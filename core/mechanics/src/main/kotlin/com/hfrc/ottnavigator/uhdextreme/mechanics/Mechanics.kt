@@ -1,0 +1,215 @@
+// GENERATED FILE - do not edit by hand.
+// Source of truth: app/mechanics.json (version 1).
+// Regenerate: python tools/gen_port_mechanics.py
+package com.hfrc.ottnavigator.uhdextreme.mechanics
+
+/**
+ * Every number this port relies on, in one place. Values read from the original
+ * APK are marked with the evidence id of the disassembly that showed them;
+ * the rest were carried over from the desktop prototype and still need
+ * confirming. Nothing else in the code base may repeat these literals.
+ */
+object Mechanics {
+    /** How many values the contract holds. */
+    const val VALUE_COUNT: Int = 83
+
+    /** How many of them are backed by a recorded source. */
+    const val SOURCED_COUNT: Int = 58
+
+    object Ladder {
+        /** designed (core.Variant.key) (field order) */
+        const val rung_order: String = "pixels,hdr,fps,kbps,audio,node_stability"
+        /** designed (px wide) */
+        const val resolution_6k_min_px: Int = 5000
+        /** designed (px wide) */
+        const val resolution_4k_min_px: Int = 3400
+        /** designed (px wide) */
+        const val resolution_1440p_min_px: Int = 2400
+        /** designed (px wide) */
+        const val resolution_1080p_min_px: Int = 1700
+        /** designed (px wide) */
+        const val resolution_720p_min_px: Int = 1200
+        /** prototype value - not yet confirmed (rung) */
+        const val multi_rung_1: String = "720p25 3500kbps"
+        /** prototype value - not yet confirmed (rung) */
+        const val multi_rung_2: String = "1080p25 6500kbps"
+        /** prototype value - not yet confirmed (rung) */
+        const val multi_rung_3: String = "1080p50 HDR10 9000kbps"
+        /** prototype value - not yet confirmed (rung) */
+        const val multi_rung_4: String = "2160p25 HDR10 14000kbps"
+        /** prototype value - not yet confirmed (rung) */
+        const val multi_rung_5: String = "2160p50 HDR10 5.1 20000kbps"
+        /** prototype value - not yet confirmed (text) */
+        const val chain_1080: String = "x2 SR + CAS + RCAS"
+        /** prototype value - not yet confirmed (text) */
+        const val chain_1440: String = "x2.7 SR + deband + tone-map PQ to HLG"
+        /** prototype value - not yet confirmed (text) */
+        const val chain_2160: String = "x4 SR + deband + tone-map PQ to HDR10 + dither"
+        /** prototype value - not yet confirmed (text) */
+        const val chain_6k: String = "x1.5 SR + detail synthesis + dither"
+        /** prototype value - not yet confirmed (kbps) */
+        const val bitrate_600p: Int = 1800
+        /** prototype value - not yet confirmed (kbps) */
+        const val bitrate_800p: Int = 3500
+        /** prototype value - not yet confirmed (kbps) */
+        const val bitrate_1100p: Int = 6500
+        /** prototype value - not yet confirmed (kbps) */
+        const val bitrate_1500p: Int = 9000
+        /** prototype value - not yet confirmed (kbps) */
+        const val bitrate_1800p: Int = 11000
+        /** prototype value - not yet confirmed (kbps) */
+        const val bitrate_2200p: Int = 18000
+        /** prototype value - not yet confirmed (kbps) */
+        const val bitrate_max: Int = 24000
+        /** brief §2 (rule) */
+        const val start_rung: String = "ceiling of the device"
+    }
+
+    object Buffering {
+        /** brief §4 (s) */
+        const val buffer_target: Int = 60
+        /** brief §5 (s) */
+        const val preroll_max: Int = 12
+        /** brief §5 (segments) */
+        const val preroll_segments: Int = 3
+        /** brief §5 (s) */
+        const val preroll_seconds_per_segment: Int = 6
+        /** brief §6 (s) */
+        const val emergency_drop_buffer: Int = 4
+        /** brief §7 (attempts) */
+        const val retry_times: Int = 3
+        /** brief §7 (ms) */
+        const val quick_switch: Int = 800
+        /** APK dex ag.a->f235b:[I (ms) */
+        const val cache_options_ms: String = "5000,20000,40000,60000,1000"
+        /** APK dex ag.a->f235b:[I (options) */
+        const val cache_option_count: Int = 5
+        /** APK dex ng.a-><init>: ag.a.b(ctx, i(k4.B0), i(k4.f3604e0), ...) (preference) */
+        const val cache_setting: String = "cg.k4->f3604e0"
+        /** APK dex ng.a-><init> (preference) */
+        const val engine_variant_setting: String = "cg.k4->B0"
+
+        /** The cache menu as numbers, split from [cache_options_ms]. */
+        val CACHE_OPTIONS_MS: LongArray =
+            cache_options_ms.split(',').map { it.trim().toLong() }.toLongArray()
+    }
+
+    object Director {
+        /** brief §6 (ratio) */
+        const val usable_throughput_factor: Double = 0.85
+        /** brief §6 (ratio) */
+        const val degraded_bitrate_factor: Double = 1.4
+        /** brief §6 (%) */
+        const val degraded_dropped_pct: Double = 1.0
+        /** brief §6 (s) */
+        const val degraded_buffer: Int = 20
+        /** brief §6 (degC) */
+        const val thermal_curve_start: Int = 78
+        /** brief §6 (ratio) */
+        const val thermal_factor_min: Double = 0.55
+        /** brief §6 (degC) */
+        const val thermal_margin: Int = 6
+        /** brief §6 (ratio) */
+        const val dropped_factor: Double = 0.9
+        /** brief §6 (s) */
+        const val switch_floor: Int = 40
+        /** brief §6 (s) */
+        const val hysteresis: Int = 20
+        /** brief §6 (per 60 s) */
+        const val max_switches: Int = 4
+        /** brief §6 (ratio) */
+        const val canary_factor: Double = 1.5
+        /** brief §6 (x buffer floor) */
+        const val canary_buffer_floor: Double = 0.6
+        /** brief §6 (s) */
+        const val recovery_clean: Int = 30
+        /** brief §6 (ratio) */
+        const val watchdog_fps_ratio: Double = 0.85
+        /** brief §6 (s) */
+        const val watchdog_window: Int = 2
+        /** brief §8 (ms) */
+        const val director_interval: Int = 500
+        /** brief §8 (mode) */
+        const val director_mode: String = "Rules (offline)"
+    }
+
+    object Devices {
+        /** prototype value - not yet confirmed (profile) */
+        const val device_profile_0: String = "Desktop 3840x2160@60 120Mbps HDR10 5.1 16GB 85C 6K yes"
+        /** prototype value - not yet confirmed (profile) */
+        const val device_profile_1: String = "Amlogic S905X4 3840x2160@60 80Mbps HDR10 stereo 4GB 95C no"
+        /** prototype value - not yet confirmed (profile) */
+        const val device_profile_2: String = "Rockchip RK3588 3840x2160@60 120Mbps DV 5.1 8GB 85C 6K yes"
+        /** prototype value - not yet confirmed (profile) */
+        const val device_profile_3: String = "4K stick 3840x2160@30 40Mbps HDR10 stereo 2GB 80C no"
+        /** prototype value - not yet confirmed (profile) */
+        const val device_profile_4: String = "1GB box 1920x1080@30 14Mbps SDR mono 1GB 70C no"
+    }
+
+    object Settings {
+        /** APK dex PlayerHud#c: cg.k4->n1 selects one of 8 layouts (label) */
+        const val hud_style: String = "Style 2"
+        /** APK string res cfg_player_hide_menu (s) */
+        const val menu_hide_seconds: Int = 5
+        /** APK string res cfg_show_ch_numbers (flag) */
+        const val show_numbers: Boolean = true
+        /** APK string res cfg_stream_q (flag) */
+        const val show_quality: Boolean = true
+        /** APK string res cfg_stream_tech (flag) */
+        const val stream_tech_chip: Boolean = true
+        /** APK string res cfg_prov_remove_sd_hd (flag) */
+        const val remove_sd: Boolean = true
+        /** APK string res cfg_prov_categories_merge (flag) */
+        const val merge_categories: Boolean = false
+        /** APK dex ng.a.<init>: setAudioDelay(ms * 1000) (ms) */
+        const val audio_delay_step: Int = 50
+        /** APK dex ng.a-><init>: setAudioDelay(ms*1000), d() = getAudioDelay()/1000 (units) */
+        const val audio_delay_units: String = "ms in, microseconds inside VLC"
+        /** APK dex PlayerHud->c: cases 1,2,3,4,5|6,7|8 (styles) */
+        const val hud_style_count: Int = 8
+        /** APK dex PlayerHud->c (resource ids) */
+        const val hud_layout_ids: String = "2131624232..2131624237"
+        /** APK dex cg.k4 fields (settings) */
+        const val settings_count: Int = 275
+        /** APK dex cg.k4-><clinit> (method) */
+        const val preference_key_encryption: String = "jc.a->a(long) decrypts every key and label at runtime"
+    }
+
+    object Guide {
+        /** prototype value - not yet confirmed (h) */
+        const val guide_hours: Double = 3.0
+        /** prototype value - not yet confirmed (alpha) */
+        const val guide_transparency: Double = 0.35
+    }
+
+    object Look {
+        /** designed (render.S) (x) */
+        const val supersample: Int = 2
+        /** task requirement (frames) */
+        const val screenshot_frames: Int = 120
+        /** designed (px) */
+        const val window_default: String = "1440x900"
+        /** designed (hex) */
+        const val backdrop: String = "#090C14"
+        /** designed (hex) */
+        const val accent_mint: String = "#5BE9C8"
+        /** designed (hex) */
+        const val accent_blue: String = "#7AA2FF"
+    }
+
+    object Library {
+        /** prototype value - not yet confirmed (channels) */
+        const val channels_rendered: Int = 24
+        /** prototype value - not yet confirmed (days) */
+        const val epg_span: String = "-1d..+2d"
+    }
+
+    object Player {
+        /** APK dex PlayerHud->d 0x0006 const-wide/16 0x3e8 (applies only while Log/z0->j is set) (ms) */
+        const val hud_refresh_throttle_ms: Int = 1000
+        /** APK dex ng.a-><init> (volume) */
+        const val mute_volume: String = "100/0"
+        /** APK dex ng.a->F() (source) */
+        const val bitrate_source: String = "IMedia\$VideoTrack->bitrate (decoder-reported)"
+    }
+}

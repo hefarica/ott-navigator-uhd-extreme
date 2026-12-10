@@ -1,0 +1,8 @@
+# local toolchain used only for verifying the suite without Gradle
+.tools/
+# build output
+build/
+.gradle/
+dist/
+local.properties
+*.iml
