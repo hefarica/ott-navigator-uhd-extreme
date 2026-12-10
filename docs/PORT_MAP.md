@@ -99,5 +99,25 @@ need checking against the original.
 | `vlc_args_per_variant` | `Mechanics.Buffering.vlc_args_per_variant` | `vlc_args_per_variant is the recorded value` | `ev_139d1d65` |
 | `track_kind_codes` | `Mechanics.Player.track_kind_codes` | `track_kind_codes is the recorded value` | `ev_2f4b5998` |
 | `track_list_unknown_code` | `Mechanics.Player.track_list_unknown_code` | `track_list_unknown_code is the recorded value` | `ev_2f4b5998` |
+| `quality_style_setting` | `Mechanics.Player.quality_style_setting` | `quality_style_setting is the recorded value` | `ev_461f63a3` |
+| `quality_style_values` | `Mechanics.Player.quality_style_values` | `quality_style_values is the recorded value` | `ev_461f63a3` |
+| `res_class_hd_min_h` | `Mechanics.Player.res_class_hd_min_h` | `res_class_hd_min_h is the recorded value` | `ev_461f63a3` |
+| `res_class_fhd_min_h` | `Mechanics.Player.res_class_fhd_min_h` | `res_class_fhd_min_h is the recorded value` | `ev_461f63a3` |
+| `res_class_2k_min_h` | `Mechanics.Player.res_class_2k_min_h` | `res_class_2k_min_h is the recorded value` | `ev_461f63a3` |
+| `res_class_4k_min_h` | `Mechanics.Player.res_class_4k_min_h` | `res_class_4k_min_h is the recorded value` | `ev_461f63a3` |
+| `res_class_8k_min_h` | `Mechanics.Player.res_class_8k_min_h` | `res_class_8k_min_h is the recorded value` | `ev_461f63a3` |
+| `res_pair_720p` | `Mechanics.Player.res_pair_720p` | `res_pair_720p is the recorded value` | `ev_461f63a3` |
+| `res_pair_1080p` | `Mechanics.Player.res_pair_1080p` | `res_pair_1080p is the recorded value` | `ev_461f63a3` |
+| `res_pair_1440p` | `Mechanics.Player.res_pair_1440p` | `res_pair_1440p is the recorded value` | `ev_461f63a3` |
+| `res_pair_2160p` | `Mechanics.Player.res_pair_2160p` | `res_pair_2160p is the recorded value` | `ev_461f63a3` |
+| `res_pair_4320p` | `Mechanics.Player.res_pair_4320p` | `res_pair_4320p is the recorded value` | `ev_461f63a3` |
+| `res_pair_separator` | `Mechanics.Player.res_pair_separator` | `res_pair_separator is the recorded value` | `ev_461f63a3` |
+| `bitrate_divisor` | `Mechanics.Player.bitrate_divisor` | `bitrate_divisor is the recorded value` | `ev_461f63a3` |
+| `bitrate_min_shown_bps` | `Mechanics.Player.bitrate_min_shown_bps` | `bitrate_min_shown_bps is the recorded value` | `ev_461f63a3` |
+| `bitrate_round_factor` | `Mechanics.Player.bitrate_round_factor` | `bitrate_round_factor is the recorded value` | `ev_461f63a3` |
+| `fps_min_shown` | `Mechanics.Player.fps_min_shown` | `fps_min_shown is the recorded value` | `ev_461f63a3` |
+| `mono_max_channels` | `Mechanics.Player.mono_max_channels` | `mono_max_channels is the recorded value` | `ev_461f63a3` |
+| `surround_5_1_max_channels` | `Mechanics.Player.surround_5_1_max_channels` | `surround_5_1_max_channels is the recorded value` | `ev_461f63a3` |
+| `surround_7_1_channels` | `Mechanics.Player.surround_7_1_channels` | `surround_7_1_channels is the recorded value` | `ev_461f63a3` |
 
-Totals: 91 values, 66 sourced, 25 unconfirmed.
+Totals: 111 values, 86 sourced, 25 unconfirmed.

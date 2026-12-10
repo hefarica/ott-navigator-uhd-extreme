@@ -11,10 +11,10 @@ package com.hfrc.ottnavigator.uhdextreme.mechanics
  */
 object Mechanics {
     /** How many values the contract holds. */
-    const val VALUE_COUNT: Int = 91
+    const val VALUE_COUNT: Int = 111
 
     /** How many of them are backed by a recorded source. */
-    const val SOURCED_COUNT: Int = 66
+    const val SOURCED_COUNT: Int = 86
 
     object Ladder {
         /** designed (core.Variant.key) (field order) */
@@ -227,5 +227,45 @@ object Mechanics {
         const val track_kind_codes: String = "1=audio, 2=video, 3=spu"
         /** APK dex ng.a->j(I): const/4 v11, 0xc (code) */
         const val track_list_unknown_code: String = "12"
+        /** APK dex ig.a->a(Context) offsets 0x0004..0x0010: sget cg.k4->C3, q(true) compared with "hd" then "num" (preference) */
+        const val quality_style_setting: String = "cg.k4->C3"
+        /** APK dex ig.a->a(Context) offsets 0x000b..0x001f: const-string "hd", const-string "num"; any other value returns "" (values) */
+        const val quality_style_values: String = "hd,num"
+        /** APK dex ig.a->a(Context) offset 0x0053 const/16 0x2d0 -> "HD" (px height) */
+        const val res_class_hd_min_h: Int = 720
+        /** APK dex ig.a->a(Context) offset 0x004f const/16 0x438 -> "FHD" (px height) */
+        const val res_class_fhd_min_h: Int = 1080
+        /** APK dex ig.a->a(Context) offset 0x0051 const/16 0x5a0 -> "2K" (px height) */
+        const val res_class_2k_min_h: Int = 1440
+        /** APK dex ig.a->a(Context) offset 0x0055 const/16 0x870 -> "4K" (px height) */
+        const val res_class_4k_min_h: Int = 2160
+        /** APK dex ig.a->a(Context) offset 0x0057 const/16 0x10e0 -> "8K" (px height) */
+        const val res_class_8k_min_h: Int = 4320
+        /** APK dex ig.a->a(Context) offsets 0x00ac,0x00b6 const/16 0x500,0x2d0 -> "720p" (px) */
+        const val res_pair_720p: String = "1280x720"
+        /** APK dex ig.a->a(Context) offsets 0x00c4,0x00cf const/16 0x780,0x438 -> "1080p" (px) */
+        const val res_pair_1080p: String = "1920x1080"
+        /** APK dex ig.a->a(Context) offsets 0x00db,0x00e6 const/16 0xa00,0x5a0 -> "1440p" (px) */
+        const val res_pair_1440p: String = "2560x1440"
+        /** APK dex ig.a->a(Context) offsets 0x00f2,0x00fd const/16 0xf00,0x870 -> "2160p" (px) */
+        const val res_pair_2160p: String = "3840x2160"
+        /** APK dex ig.a->a(Context) offsets 0x0109,0x0114 const/16 0x1e00,0x10e0 -> "4320p" (px) */
+        const val res_pair_4320p: String = "7680x4320"
+        /** APK dex ig.a->a(Context) offset 0x0127 const/16 0xd7: width + (char)0xd7 + height for unlisted pairs (char code) */
+        const val res_pair_separator: Int = 215
+        /** APK dex ig.a->a(Context) offsets 0x0170..0x0184: int-to-double, div by 0x400 twice (1024*1024) (bps per Mbps) */
+        const val bitrate_divisor: Int = 1048576
+        /** APK dex ig.a->a(Context) offset 0x0170 const/16 0x400: if-le bitrate, 1024 -> skip (bps) */
+        const val bitrate_min_shown_bps: Int = 1024
+        /** APK dex ig.a->a(Context) offsets 0x0181..0x0189: multiply by 10, Math.rint, divide by 10 = one decimal (x) */
+        const val bitrate_round_factor: Int = 10
+        /** APK dex ig.a->a(Context) offset 0x0151 const-wide/high16 0x3ff0000000000000: shown only above 1.0 (fps) */
+        const val fps_min_shown: Double = 1.0
+        /** APK dex ig.a->a(Context) offset 0x01b0: channel count == 1 -> "mono" (channels) */
+        const val mono_max_channels: Int = 1
+        /** APK dex ig.a->a(Context) offset 0x01e0: count in 2..5 -> "5.1" (channels) */
+        const val surround_5_1_max_channels: Int = 5
+        /** APK dex ig.a->a(Context) offset 0x01ec: count == 8 -> "7.1" (channels) */
+        const val surround_7_1_channels: Int = 8
     }
 }

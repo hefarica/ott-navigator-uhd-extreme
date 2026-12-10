@@ -1,3 +1,19 @@
+// pluginManagement has to be the first block in this file, so it comes before anything else.
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
 rootProject.name = "ottnavigator-uhdextreme"
 
 // Phase 1 contains only :core:mechanics. It is a plain Kotlin/JVM module, so it compiles

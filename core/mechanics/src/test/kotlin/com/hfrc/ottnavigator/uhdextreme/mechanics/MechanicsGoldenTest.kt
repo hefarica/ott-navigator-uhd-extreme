@@ -444,11 +444,91 @@ class MechanicsGoldenTest {
     fun `track_list_unknown_code is the recorded value`() {
         assertEquals("12", Mechanics.Player.track_list_unknown_code)
     }
+    @Test
+    fun `quality_style_setting is the recorded value`() {
+        assertEquals("cg.k4->C3", Mechanics.Player.quality_style_setting)
+    }
+    @Test
+    fun `quality_style_values is the recorded value`() {
+        assertEquals("hd,num", Mechanics.Player.quality_style_values)
+    }
+    @Test
+    fun `res_class_hd_min_h is the recorded value`() {
+        assertEquals(720, Mechanics.Player.res_class_hd_min_h)
+    }
+    @Test
+    fun `res_class_fhd_min_h is the recorded value`() {
+        assertEquals(1080, Mechanics.Player.res_class_fhd_min_h)
+    }
+    @Test
+    fun `res_class_2k_min_h is the recorded value`() {
+        assertEquals(1440, Mechanics.Player.res_class_2k_min_h)
+    }
+    @Test
+    fun `res_class_4k_min_h is the recorded value`() {
+        assertEquals(2160, Mechanics.Player.res_class_4k_min_h)
+    }
+    @Test
+    fun `res_class_8k_min_h is the recorded value`() {
+        assertEquals(4320, Mechanics.Player.res_class_8k_min_h)
+    }
+    @Test
+    fun `res_pair_720p is the recorded value`() {
+        assertEquals("1280x720", Mechanics.Player.res_pair_720p)
+    }
+    @Test
+    fun `res_pair_1080p is the recorded value`() {
+        assertEquals("1920x1080", Mechanics.Player.res_pair_1080p)
+    }
+    @Test
+    fun `res_pair_1440p is the recorded value`() {
+        assertEquals("2560x1440", Mechanics.Player.res_pair_1440p)
+    }
+    @Test
+    fun `res_pair_2160p is the recorded value`() {
+        assertEquals("3840x2160", Mechanics.Player.res_pair_2160p)
+    }
+    @Test
+    fun `res_pair_4320p is the recorded value`() {
+        assertEquals("7680x4320", Mechanics.Player.res_pair_4320p)
+    }
+    @Test
+    fun `res_pair_separator is the recorded value`() {
+        assertEquals(215, Mechanics.Player.res_pair_separator)
+    }
+    @Test
+    fun `bitrate_divisor is the recorded value`() {
+        assertEquals(1048576, Mechanics.Player.bitrate_divisor)
+    }
+    @Test
+    fun `bitrate_min_shown_bps is the recorded value`() {
+        assertEquals(1024, Mechanics.Player.bitrate_min_shown_bps)
+    }
+    @Test
+    fun `bitrate_round_factor is the recorded value`() {
+        assertEquals(10, Mechanics.Player.bitrate_round_factor)
+    }
+    @Test
+    fun `fps_min_shown is the recorded value`() {
+        assertEquals(1.0, Mechanics.Player.fps_min_shown, 0.0)
+    }
+    @Test
+    fun `mono_max_channels is the recorded value`() {
+        assertEquals(1, Mechanics.Player.mono_max_channels)
+    }
+    @Test
+    fun `surround_5_1_max_channels is the recorded value`() {
+        assertEquals(5, Mechanics.Player.surround_5_1_max_channels)
+    }
+    @Test
+    fun `surround_7_1_channels is the recorded value`() {
+        assertEquals(8, Mechanics.Player.surround_7_1_channels)
+    }
 
     @Test
     fun `the contract holds every value and marks the sourced ones`() {
-        assertEquals("value count", 91, Mechanics.VALUE_COUNT)
-        assertEquals("sourced count", 66, Mechanics.SOURCED_COUNT)
+        assertEquals("value count", 111, Mechanics.VALUE_COUNT)
+        assertEquals("sourced count", 86, Mechanics.SOURCED_COUNT)
     }
 
     @Test
