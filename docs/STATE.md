@@ -21,6 +21,7 @@ sesión o citado con su evidencia. Lo demás se marca **sin verificar en esta se
 | G3 host login probe (documento) | `2c200b6` (`g3: host login probe http/https`) | `git log --oneline` (esta sesión) |
 | G1 build limpio (t43) | `3e1e17b` (`g1: clean flavor/abi build evidence`) | `git log` (esta sesión) + [BUILD.md](BUILD.md) append t43 |
 | G2 startup gate (intento 1) | `d32ffdc` (`g2: startup gate evidence`) | `git log` (esta sesión) + [G2_STARTUP.md](G2_STARTUP.md) |
+| G7-a firma y distribución (t48) | `g7a: signed release and adb install script` (hash en el reporte de t48) | `docs/SIGNING.md`, `docs/devices/evidence/logs/g7a-*` |
 | commit de esta entrega (G1-b) | `g1: truthful README, STATE and secret ignores` (hash en el reporte de t45) | commit de docs sobre `d32ffdc` |
 
 Comprobado en esta sesión: `git diff --name-only c201102..HEAD` **no contiene ningún fichero
@@ -39,7 +40,7 @@ fuente del APK es, por tanto, el mismo `c201102` sobre el que se midió la matri
 | **G4** primer frame en dispositivo | **PENDIENTE** | Código presente (`PlaybackService`, `PlaybackController`, extras `uhdextreme.test.url`, `UHDSTATS`), pero no hay ejecución en stick/emulador: 0 PASS de dispositivo (AUDIT §5, [ACCEPTANCE.md](ACCEPTANCE.md) §0.4). |
 | **G5** zapping real (30 cambios) | **PENDIENTE** | `ZapModel` + `fixture-30` + `KeyMapping` tienen tests estáticos, pero los 30 cambios reales no se ejecutaron; además el zapping contra el panel real depende de G3 (AUDIT §5). |
 | **G6** agresión de calidad / motores | **PENDIENTE / INDETERMINADA** | Existen shaders (43/0), LL (33/0), VVC probe (18/0), Lua (38/0) y selector de motores (19/0), pero: `:player:mpv` es placeholder y libmpv es UNAVAILABLE; shaders/LL/Lua no están cableados al player; VVC solo tiene probe/política (decode BLOCKED); Conviva real BLOCKED; no hay `.so` empaquetadas; no hay medición en dispositivo (RSS/térmica/dropped). Cualquier afirmación de “agresión” hoy sería teórica (AUDIT §4–§5). |
-| **G7** release firmada / distribución | **PENDIENTE** | No hay `signingConfig` ni keystore: `app/build.gradle.kts` no declara signing y los APK release se llaman `*-release-unsigned.apk`. Verificado en esta sesión: `apksigner verify` → `DOES NOT VERIFY / ERROR: Missing META-INF/MANIFEST.MF`. El release compila (t43) pero no es publicable ni actualizable de forma firmada. Tampoco hay CI (AUDIT §5). **Discrepancia documental:** el encargo de t45 menciona que la firma llegaría en G3; [AUDIT.md](AUDIT.md) §5 la sitúa en G7. No se asume ninguna de las dos: hoy la firma no existe. |
+| **G7** release firmada / distribución | **PARCIAL (G7-a HECHA; G7 total PENDIENTE)** | `signingConfig.release` lee `app/port/keystore.properties` (git-ignored) y firma el release; keystore PKCS12/RSA-4096 **fuera del repo** (`%USERPROFILE%\.uhd\release.keystore`); 6 APK release firmados (base/full × 3 ABI) verificados con `apksigner verify --print-certs` (v1+v2, v3 no presente) y copiados a `app/port/dist/` (git-ignored); certificado SHA-256 `e1885ea2…c9d4029`. Instalador `scripts/install_adb.sh` + wrapper `.ps1`. Pendiente para cerrar G7: CI, QA_REPORT, instalación/verificación en dispositivo y publicación; **no hay PASS de dispositivo**. Evidencia: [SIGNING.md](SIGNING.md), `docs/devices/evidence/logs/g7a-*`. |
 
 ## 3. Build, flavours y artefactos (G1 / t43)
 
@@ -135,8 +136,10 @@ Inventario comprobado en esta sesión con `git ls-files`:
   ([ACCESS.md](ACCESS.md) §5).
 - Las credenciales del panel se guardan en la app con `EncryptedSharedPreferences` (API 23+) y
   solo se persisten tras login correcto; el panel de referencia usa `demo`/`demo` sintético.
-- El release sigue sin firma: cuando G3/G7 añada signing, el keystore y `keystore.properties`
-  quedan cubiertos por el `.gitignore` de §6.
+- El release ya está firmado localmente (G7-a): el keystore vive **fuera del repositorio**
+  (`%USERPROFILE%\.uhd\release.keystore`) y `app/port/keystore.properties` (contraseñas incluidas)
+  está cubierto por el `.gitignore` de §6 (`git check-ignore -v` verificado). `dist/` también está
+  gitignored. No hay ningún secreto trackeado.
 
 ## 8. Comprobaciones ejecutadas para escribir este documento
 
@@ -152,6 +155,8 @@ Inventario comprobado en esta sesión con `git ls-files`:
 | logs trackeados | `git ls-files logs docs/devices/evidence/logs` | 1 log de build (retirado) + 34 de evidencia (conservados) |
 | contrato de mecánicas | lectura de `Mechanics.kt` | `VALUE_COUNT = 184`, `SOURCED_COUNT = 158` |
 | tests | — | **no re-ejecutados en G1-b** (evidencia t33, §4) |
+| firma release | `apksigner verify --print-certs` sobre los 6 APK release | exit 0, 1 firmante, `Verifies`; v1=true, v2=true, v3=false; cert SHA-256 `e1885ea2…c9d4029` |
+| keystore fuera del repo | `git check-ignore -v keystore.properties` y `dist/...` | ambos ignorados; keystore en `%USERPROFILE%\.uhd\release.keystore` |
 
 ## 9. Lo que queda explícitamente sin verificar
 
@@ -160,5 +165,6 @@ Inventario comprobado en esta sesión con `git ls-files`:
   INDETERMINADA (runtime Xiaomi alternativo, MISMATCH) y G4–G6 sin ejecución.
 - Login real contra panel, captura/equivalencia PHP y credenciales reales (G3).
 - Conviva real, libmpv, decodificación VVC software y shaders/LL cableados (G6).
-- Firma de release, keystore, CI y publicación (G7).
+- CI/publicación de la release firmada (G7 total) y la instalación/verificación de los APK firmados
+  en dispositivo (G7-a solo produjo y verificó los artefactos en host).
 - La afirmación de G3_LOGIN_HOST sobre el host: es un documento de sonda, no un PASS de app.

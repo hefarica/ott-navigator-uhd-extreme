@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     kotlin("android")
     id("org.jetbrains.kotlin.plugin.compose")
+}
+
+// ---- Release signing ----------------------------------------------------------------------
+// Reads app/port/keystore.properties (git-ignored; produced by the release tooling described
+// in docs/SIGNING.md). When the file is absent the release build stays unsigned exactly as
+// before, so CI and the device harness can build without secrets. The credentials are only
+// handed to AGP: they never reach BuildConfig, a log line or a committed file.
+val keystorePropertiesFile = rootProject.file("keystore.properties")
+val keystoreProperties = Properties()
+if (keystorePropertiesFile.isFile) {
+    keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
 android {
@@ -54,14 +67,26 @@ android {
         }
     }
 
+    signingConfigs {
+        if (keystorePropertiesFile.isFile) {
+            create("release") {
+                storeFile = file(keystoreProperties.getProperty("storeFile"))
+                storePassword = keystoreProperties.getProperty("storePassword")
+                keyAlias = keystoreProperties.getProperty("keyAlias")
+                keyPassword = keystoreProperties.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         // Debug stays unminified so the device harness can read stack traces and inspect.
         debug {
             isMinifyEnabled = false
             isShrinkResources = false
         }
-        // Release: R8 minify + resource shrinking. Unsigned for now (no signingConfig yet):
-        // the device evidence gate uses the debug APKs; signing lands with distribution.
+        // Release: R8 minify + resource shrinking. Signed with `signingConfigs.release` when
+        // app/port/keystore.properties exists; otherwise the build stays unsigned (AGP names
+        // the APK `*-unsigned.apk`) and the device evidence gate uses the debug APKs.
         release {
             isMinifyEnabled = true
             isShrinkResources = true
@@ -69,6 +94,7 @@ android {
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
             )
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 

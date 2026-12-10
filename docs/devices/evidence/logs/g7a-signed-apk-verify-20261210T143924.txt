@@ -1,0 +1,58 @@
+# G7-a signed release verification - 2026-12-10T14:39:24-05:00
+build log: docs/devices/evidence/logs/g7a-signed-release-build-20261210T142824.log
+
+## release APKs produced (worktree)
+app\build\outputs\apk\base\release\app-base-arm64-v8a-release.apk  bytes=2105307  sha256=B083FEF9DB5544D27F26C33F1F3060B2C81262B7193424370376F01DC353D446
+app\build\outputs\apk\base\release\app-base-armeabi-v7a-release.apk  bytes=2105307  sha256=B083FEF9DB5544D27F26C33F1F3060B2C81262B7193424370376F01DC353D446
+app\build\outputs\apk\base\release\app-base-x86_64-release.apk  bytes=2105307  sha256=B083FEF9DB5544D27F26C33F1F3060B2C81262B7193424370376F01DC353D446
+app\build\outputs\apk\full\release\app-full-arm64-v8a-release.apk  bytes=2105310  sha256=E3FF1452FED7A305C6E3EAEF21D19471B9D84EA04A84DE6B455E2F6EC6793572
+app\build\outputs\apk\full\release\app-full-armeabi-v7a-release.apk  bytes=2105310  sha256=E3FF1452FED7A305C6E3EAEF21D19471B9D84EA04A84DE6B455E2F6EC6793572
+app\build\outputs\apk\full\release\app-full-x86_64-release.apk  bytes=2105310  sha256=E3FF1452FED7A305C6E3EAEF21D19471B9D84EA04A84DE6B455E2F6EC6793572
+
+## apksigner verify --print-certs
+### app-base-arm64-v8a-release.apk (apksigner exit=0)
+  Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+  Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+  Signer #1 certificate SHA-1 digest: dfa89269f7707d55db6897288c4a2d395951a633
+
+### app-base-armeabi-v7a-release.apk (apksigner exit=0)
+  Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+  Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+  Signer #1 certificate SHA-1 digest: dfa89269f7707d55db6897288c4a2d395951a633
+
+### app-base-x86_64-release.apk (apksigner exit=0)
+  Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+  Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+  Signer #1 certificate SHA-1 digest: dfa89269f7707d55db6897288c4a2d395951a633
+
+### app-full-arm64-v8a-release.apk (apksigner exit=0)
+  Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+  Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+  Signer #1 certificate SHA-1 digest: dfa89269f7707d55db6897288c4a2d395951a633
+
+### app-full-armeabi-v7a-release.apk (apksigner exit=0)
+  Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+  Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+  Signer #1 certificate SHA-1 digest: dfa89269f7707d55db6897288c4a2d395951a633
+
+### app-full-x86_64-release.apk (apksigner exit=0)
+  Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+  Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+  Signer #1 certificate SHA-1 digest: dfa89269f7707d55db6897288c4a2d395951a633
+
+all_signed=True
+## aapt2 badging - app-base-arm64-v8a-release.apk
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+targetSdkVersion:'36'
+application: label='OTT Navigator UHD Extreme' icon='' banner='res/9n.png'
+launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon=''
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/9n.png'
+
+## dist/ copies (git-ignored)
+dist/app-base-arm64-v8a-release-signed.apk  bytes=2105307  sha256=B083FEF9DB5544D27F26C33F1F3060B2C81262B7193424370376F01DC353D446
+dist/app-base-armeabi-v7a-release-signed.apk  bytes=2105307  sha256=B083FEF9DB5544D27F26C33F1F3060B2C81262B7193424370376F01DC353D446
+dist/app-base-x86_64-release-signed.apk  bytes=2105307  sha256=B083FEF9DB5544D27F26C33F1F3060B2C81262B7193424370376F01DC353D446
+dist/app-full-arm64-v8a-release-signed.apk  bytes=2105310  sha256=E3FF1452FED7A305C6E3EAEF21D19471B9D84EA04A84DE6B455E2F6EC6793572
+dist/app-full-armeabi-v7a-release-signed.apk  bytes=2105310  sha256=E3FF1452FED7A305C6E3EAEF21D19471B9D84EA04A84DE6B455E2F6EC6793572
+dist/app-full-x86_64-release-signed.apk  bytes=2105310  sha256=E3FF1452FED7A305C6E3EAEF21D19471B9D84EA04A84DE6B455E2F6EC6793572
