@@ -1,0 +1,17 @@
+{
+  "kind": "install",
+  "at": "2026-12-10T14:13:44.7092441-05:00",
+  "target": "xiaomi-mitv-4k",
+  "serial": "192.168.1.2:5555",
+  "model": "MiTV-AFMU1",
+  "manufacturer": "Xiaomi",
+  "sdk": "34",
+  "apk": "C:\\Users\\HFRC\\Documents\\Craft Anything\\ott-navigator-1-6-9-4-1\\app\\port\\app\\build\\outputs\\apk\\base\\debug\\app-base-armeabi-v7a-debug.apk",
+  "apkBytes": 11883928,
+  "installExit": 0,
+  "replace": true,
+  "grant": true,
+  "pmMatch": "package:com.hfrc.ottnavigator.uhdextreme",
+  "pmPath": "package:/data/app/~~pN42rQCp4d3FzL68cccdyQ==/com.hfrc.ottnavigator.uhdextreme-9F9PjNHsixgclW5s4k_Mbw==/base.apk",
+  "ok": true
+}

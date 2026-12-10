@@ -1,0 +1,36 @@
+== OTT Navigator UHD Extreme device preflight ==
+timestamp : 2026-12-10T14:12:53.7841257-05:00
+adb       : C:\Android\platform-tools\adb.exe (Version 36.0.2-14143358)
+host      : 192.168.1.3 (prefix 192.168.1)
+required  : xiaomi-mitv-4k, firetv-aftka, generic
+-- connect attempts --
+  adb connect 192.168.1.2:5555 -> connected to 192.168.1.2:5555
+-- LAN scan 192.168.1.1-254:5555 --
+  open 5555: 192.168.1.2
+-- adb devices -l --
+List of devices attached
+192.168.1.2:5555       device product:adastra model:MiTV_AFMU1 device:twilight transport_id:1
+
+-- targets --
+[MISMATCH ] xiaomi-mitv-4k   192.168.1.2:5555         model=MiTV-AFMU1
+            reason: model MiTV-AFMU1 != expected MiTV_AFMU1
+            ro.product.manufacturer = Xiaomi
+            ro.build.version.name = <absent>
+            ro.build.version.release = 14
+            ro.build.version.sdk = 34
+            ro.product.cpu.abi = armeabi-v7a
+            ro.product.cpu.abilist = armeabi-v7a,armeabi
+            ro.product.device = twilight
+            ro.build.fingerprint = Xiaomi/adastra/twilight:14/UKG3.250107.001/V816.0.25.6.13.1.UZFAATK:user/release-keys
+[OFFLINE  ] firetv-aftka     not discovered           model=-
+            reason: no adb device answers with model AFTKA (or another AFT* model)
+[OFFLINE  ] generic          no adb device            model=-
+            reason: no adb device other than the two sticks is attached
+
+RESULT: NOT READY
+  required target not online: xiaomi-mitv-4k is MISMATCH
+  required target not online: firetv-aftka is OFFLINE
+  required target not online: generic is OFFLINE
+exit code will be 2
+evidence  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\docs\devices\evidence\preflight-20261210T141253.json
+PREFLIGHT_EXIT=2

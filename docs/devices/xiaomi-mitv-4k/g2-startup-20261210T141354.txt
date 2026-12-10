@@ -1,0 +1,88 @@
+G2 cold-start measurements on 192.168.1.2:5555 at 2026-12-10T14:13:54.6464328-05:00
+package=com.hfrc.ottnavigator.uhdextreme activity=com.hfrc.ottnavigator.uhdextreme/.MainActivity
+--- cold_start_1 (wall=4947 ms) ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 4461
+WaitTime: 4481
+Complete
+--- cold_start_2 (wall=3437 ms) ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 3111
+WaitTime: 3122
+Complete
+--- cold_start_3 (wall=2907 ms) ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2650
+WaitTime: 2662
+Complete
+--- cold_start_4 (wall=2803 ms) ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2552
+WaitTime: 2569
+Complete
+--- cold_start_5 (wall=2747 ms) ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2342
+WaitTime: 2353
+Complete
+
+--- crash buffer ---
+
+
+--- lastanr ---
+ACTIVITY MANAGER LAST ANR (dumpsys activity lastanr)
+  <no ANR has occurred since boot>
+
+--- resumed/top activity + pid ---
+    topResumedActivity=ActivityRecord{9121384 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity t181}
+pid=15892
+
+--- main logcat (gms/crash/anr filter) ---
+12-10 14:14:22.771   699   726 W WindowManager: Failed to deliver inset control state change to w=Window{5d13ee2 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity EXITING}
+12-10 14:14:23.125   699   716 W WindowManager: Exception thrown during dispatchAppVisibility Window{5d13ee2 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity EXITING}
+12-10 14:14:23.620   699   754 I AppsFilter: interaction: PackageSetting{5193526 com.hfrc.ottnavigator.uhdextreme/10114} -> PackageSetting{e0786c com.disney.disneyplus/10107} BLOCKED
+12-10 14:14:24.171  9614  9649 I katniss_interactor_PackageCache: Apps for Intent { act=android.intent.action.MAIN cat=[android.intent.category.LEANBACK_LAUNCHER] }: [AppInfo(enabled=true, longVersionCode=1, packageName=com.android.tv.settings, versionCode=1, versionName=1.0), AppInfo(enabled=true, longVersionCode=85440928, packageName=com.android.vending, versionCode=85440928, versionName=54.4.09-34 [8] [PR] 1025624981), AppInfo(enabled=true, longVersionCode=803302320, packageName=com.google.android.youtube.tv, versionCode=803302320, versionName=8.03.302), AppInfo(enabled=true, longVersionCode=152, packageName=com.mitv.tvhome.atv, versionCode=152, versionName=4.22.152.1), AppInfo(enabled=true, longVersionCode=152, packageName=com.mitv.tvhome.atv, versionCode=152, versionName=4.22.152.1), AppInfo(enabled=true, longVersionCode=606024150, packageName=com.amazon.amazonvideo.livingroom, versionCode=606024150, versionName=6.24.15+v16.0.1.422-allAbis), AppInfo(enabled=true, longVersionCode=722275470, packageName=com.google.android.play.games, versionCode=722275470, versionName=2026.12.72227 (1033354275.1033354275-040700)), AppInfo(enabled=true, longVersionCode=112007300, packageName=com.google.android.youtube.tvmusic, versionCode=112007300, versionName=1.12.07), AppInfo(enabled=true, longVersionCode=67, packageName=com.mitv.tvhome.mitvplus, versionCode=67, versionName=3.22.67), AppInfo(enabled=true, longVersionCode=28901, packageName=com.netflix.ninja, versionCode=28901, versionName=13.2.4 build 28901), AppInfo(enabled=true, longVersionCode=203, packageName=com.xiaomi.mitv.smartshare, versionCode=203, versionName=1.4.3), AppInfo(enabled=true, longVersionCode=2, packageName=com.ape.aure, versionCode=2, versionName=1.1-connectivity), AppInfo(enabled=true, longVersionCode=700, packageName=com.ape.crystalagent, versionCode=700, versionName=4.0.8-unified-700-quality-spine), AppInfo(enabled=true, longVersionCode=8, packageName=com.ape.liveosd, versionCode=8, versionName=2.6-live-capacity), AppInfo(enabled=true, longVersionCode=5, packageName=com.ape.rendererlab, versionCode=5, versionName=2.3-omega), AppInfo(enabled=true, longVersionCode=170400, packageName=com.apple.atve.androidtv.appletv, versionCode=170400, versionName=17.0.4), AppInfo(enabled=true, longVersionCode=1796250390, packageName=com.disney.disneyplus, versionCode=1796250390, versionName=26.22.0+rc3-2026.12.02), AppInfo(enabled=true, longVersionCode=75, packageName=com.esaba.downloader, versionCode=75, versionName=2.0.4-ForGoogleAndroidDevices), AppInfo(enabled=true, longVersionCode=1, packageName=com.hfrc.ottnavigator.uhdextreme, versionCode=1, versionName=0.1.0-phase1-base), AppInfo(enabled=true, longVersionCode=546, packageName=com.mercadolibre.android.mplay_tv, versionCode=546, versionName=1.45.0), AppInfo(enabled=true, longVersionCode=1842010082, packageName=com.wbd.stream, versionCode=1842010082, versionName=22.1.0.82), AppInfo(enabled=true, longVersionCode=26110708, packageName=studio.scillarium.ottnavigator, versionCode=26110708, versionName=1.7.6.1)]
+12-10 14:14:24.176  9614  9649 I katniss_interactor_PackageCache: Apps for experience type AMATI: [AppInfo(enabled=true, longVersionCode=558576, packageName=com.google.android.apps.tv.dreamx, versionCode=558576, versionName=3.3.22.1023381474), AppInfo(enabled=true, longVersionCode=264633115, packageName=com.google.android.gms, versionCode=264633115, versionName=26.46.33 (180300-1025939565)), AppInfo(enabled=true, longVersionCode=844979, packageName=com.google.android.apps.tv.launcherx, versionCode=844979, versionName=1.0.1022477184), AppInfo(enabled=true, longVersionCode=803302320, packageName=com.google.android.youtube.tv, versionCode=803302320, versionName=8.03.302)]
+12-10 14:14:24.607   699 13089 V ActivityTaskManager: packageName  = com.hfrc.ottnavigator.uhdextreme
+12-10 14:14:24.626   699 13089 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-10 14:14:24.627   936  1010 V WindowManagerShell: Transition requested: android.os.BinderProxy@e3e0e36 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=181 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity } baseActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} topActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} origActivity=null realActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} numActivities=1 lastActiveTime=111516975 supportsMultiWindow=false resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@c84b137} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{a0866a4 com.hfrc.ottnavigator.uhdextreme.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-10 14:14:24.629   699   725 D LaunchOtherAppsUtils: enablestart process : com.hfrc.ottnavigator.uhdextreme , hostingRecord = next-top-activity
+12-10 14:14:24.639   699   725 D LaunchOtherAppsUtils: processName = com.hfrc.ottnavigator.uhdextreme, hostingRecord = com.android.server.am.HostingRecord@ce750a1, shall not intercept!
+12-10 14:14:24.639   699   725 D LaunchOtherAppsUtils: processName = com.hfrc.ottnavigator.uhdextreme, hostingRecord = com.android.server.am.HostingRecord@69492c6, shall not intercept!
+12-10 14:14:24.644   699   732 I ActivityManager: Start proc 15892:com.hfrc.ottnavigator.uhdextreme/u0a114 for next-top-activity {com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+12-10 14:14:24.656 15892 15892 I ator.uhdextreme: Late-enabling -Xcheck:jni
+12-10 14:14:24.696 15892 15892 I ator.uhdextreme: Using CollectorTypeCC GC.
+12-10 14:14:24.731   699 22160 D ActivityManager: boost :com.hfrc.ottnavigator.uhdextreme pid:15892
+12-10 14:14:24.737   699 22160 D ActivityTaskManager: speedboot-pid is: 15892 procName is: com.hfrc.ottnavigator.uhdextreme durationMs is: 1500
+12-10 14:14:24.738   699   873 D TVQSService-speedui: handleSchedThreads begin: threads: 15892, procName: com.hfrc.ottnavigator.uhdextreme, mode: 0
+12-10 14:14:24.752  1470  1470 D MiTv-TvService-Parent: current foreground packagename is com.hfrc.ottnavigator.uhdextreme mFgClassName: com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-10 14:14:24.787 15892 15892 W ziparchive: Unable to open '/data/app/~~pN42rQCp4d3FzL68cccdyQ==/com.hfrc.ottnavigator.uhdextreme-9F9PjNHsixgclW5s4k_Mbw==/base.dm': No such file or directory
+12-10 14:14:24.787 15892 15892 W ziparchive: Unable to open '/data/app/~~pN42rQCp4d3FzL68cccdyQ==/com.hfrc.ottnavigator.uhdextreme-9F9PjNHsixgclW5s4k_Mbw==/base.dm': No such file or directory
+12-10 14:14:24.788  4229  4229 I Logger  : [2] [a.onReceive] top changed,package:com.hfrc.ottnavigator.uhdextreme,component:com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-10 14:14:25.044 15892 15892 D nativeloader: Configuring clns-4 for other apk /data/app/~~pN42rQCp4d3FzL68cccdyQ==/com.hfrc.ottnavigator.uhdextreme-9F9PjNHsixgclW5s4k_Mbw==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~pN42rQCp4d3FzL68cccdyQ==/com.hfrc.ottnavigator.uhdextreme-9F9PjNHsixgclW5s4k_Mbw==/lib/arm, permitted_path=/data:/mnt/expand:/data/user/0/com.hfrc.ottnavigator.uhdextreme
+12-10 14:14:25.073 15892 15892 V GraphicsEnvironment: ANGLE GameManagerService for com.hfrc.ottnavigator.uhdextreme: false
+12-10 14:14:25.073 15892 15892 V GraphicsEnvironment: com.hfrc.ottnavigator.uhdextreme is not listed in per-application setting
+12-10 14:14:26.568   699  1669 D CoreBackPreview: Window{58e4f5b u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@6136896, mPriority=0, mIsAnimationCallback=false}
+12-10 14:14:26.955   699   722 W ziparchive: Unable to open '/data/app/~~pN42rQCp4d3FzL68cccdyQ==/com.hfrc.ottnavigator.uhdextreme-9F9PjNHsixgclW5s4k_Mbw==/base.dm': No such file or directory
+12-10 14:14:26.961   699   722 I ActivityTaskManager: Displayed com.hfrc.ottnavigator.uhdextreme/.MainActivity for user 0: +2s342ms
+12-10 14:14:26.963   699   722 V WindowManager: Sent Transition #61 createdAt=12-10 14:14:24.613 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=181 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity } baseActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} topActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} origActivity=null realActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} numActivities=1 lastActiveTime=111516975 supportsMultiWindow=false resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{6157822 Task{abcb76d #181 type=standard A=10114:com.hfrc.ottnavigator.uhdextreme}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{e0ab2b3 com.hfrc.ottnavigator.uhdextreme.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-10 14:14:26.964   699   722 V WindowManager:     info={id=61 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{6157822 Task{abcb76d #181 type=standard A=10114:com.hfrc.ottnavigator.uhdextreme}}} m=OPEN f=NONE leash=Surface(name=Task=181)/@0xa256c17 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{2231470 Task{3765484 #176 type=standard A=10107:com.disney.disneyplus}}} m=TO_BACK f=NONE leash=Surface(name=Task=176)/@0x1970017 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-10 14:14:27.313   699   716 I ImeTracker: com.hfrc.ottnavigator.uhdextreme:1b9ec09b: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-10 14:14:27.313   699   716 I ImeTracker: com.hfrc.ottnavigator.uhdextreme:1b9ec09b: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-10 14:14:27.320  2091  2091 I GoogleInputMethodService: GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.hfrc.ottnavigator.uhdextreme, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-10 14:14:27.329   699 13089 W PackageConfigPersister: App-specific configuration not found for packageName: com.hfrc.ottnavigator.uhdextreme and userId: 0
