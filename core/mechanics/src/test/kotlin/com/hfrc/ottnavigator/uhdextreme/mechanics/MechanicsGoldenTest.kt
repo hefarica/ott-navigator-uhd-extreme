@@ -524,11 +524,47 @@ class MechanicsGoldenTest {
     fun `surround_7_1_channels is the recorded value`() {
         assertEquals(8, Mechanics.Player.surround_7_1_channels)
     }
+    @Test
+    fun `vlc_data_path is the recorded value`() {
+        assertEquals("/system/usr/share", Mechanics.Player.vlc_data_path)
+    }
+    @Test
+    fun `jni_volume_failure is the recorded value`() {
+        assertEquals(-1, Mechanics.Player.jni_volume_failure)
+    }
+    @Test
+    fun `jni_video_track_failure is the recorded value`() {
+        assertEquals(-2, Mechanics.Player.jni_video_track_failure)
+    }
+    @Test
+    fun `media_track_type_audio is the recorded value`() {
+        assertEquals(0, Mechanics.Player.media_track_type_audio)
+    }
+    @Test
+    fun `media_track_type_video is the recorded value`() {
+        assertEquals(1, Mechanics.Player.media_track_type_video)
+    }
+    @Test
+    fun `media_track_type_text is the recorded value`() {
+        assertEquals(2, Mechanics.Player.media_track_type_text)
+    }
+    @Test
+    fun `media_track_type_unknown is the recorded value`() {
+        assertEquals(-1, Mechanics.Player.media_track_type_unknown)
+    }
+    @Test
+    fun `media_track_bitrate_word is the recorded value`() {
+        assertEquals(8, Mechanics.Player.media_track_bitrate_word)
+    }
+    @Test
+    fun `audio_delay_native_passthrough is the recorded value`() {
+        assertEquals(1, Mechanics.Player.audio_delay_native_passthrough)
+    }
 
     @Test
     fun `the contract holds every value and marks the sourced ones`() {
-        assertEquals("value count", 111, Mechanics.VALUE_COUNT)
-        assertEquals("sourced count", 86, Mechanics.SOURCED_COUNT)
+        assertEquals("value count", 120, Mechanics.VALUE_COUNT)
+        assertEquals("sourced count", 95, Mechanics.SOURCED_COUNT)
     }
 
     @Test

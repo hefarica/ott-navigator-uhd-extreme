@@ -119,5 +119,14 @@ need checking against the original.
 | `mono_max_channels` | `Mechanics.Player.mono_max_channels` | `mono_max_channels is the recorded value` | `ev_461f63a3` |
 | `surround_5_1_max_channels` | `Mechanics.Player.surround_5_1_max_channels` | `surround_5_1_max_channels is the recorded value` | `ev_461f63a3` |
 | `surround_7_1_channels` | `Mechanics.Player.surround_7_1_channels` | `surround_7_1_channels is the recorded value` | `ev_461f63a3` |
+| `vlc_data_path` | `Mechanics.Player.vlc_data_path` | `vlc_data_path is the recorded value` | `ev_306e819d` |
+| `jni_volume_failure` | `Mechanics.Player.jni_volume_failure` | `jni_volume_failure is the recorded value` | `ev_1e4e796a` |
+| `jni_video_track_failure` | `Mechanics.Player.jni_video_track_failure` | `jni_video_track_failure is the recorded value` | `ev_e64f481b` |
+| `media_track_type_audio` | `Mechanics.Player.media_track_type_audio` | `media_track_type_audio is the recorded value` | `ev_23d87068` |
+| `media_track_type_video` | `Mechanics.Player.media_track_type_video` | `media_track_type_video is the recorded value` | `ev_23d87068` |
+| `media_track_type_text` | `Mechanics.Player.media_track_type_text` | `media_track_type_text is the recorded value` | `ev_23d87068` |
+| `media_track_type_unknown` | `Mechanics.Player.media_track_type_unknown` | `media_track_type_unknown is the recorded value` | `ev_23d87068` |
+| `media_track_bitrate_word` | `Mechanics.Player.media_track_bitrate_word` | `media_track_bitrate_word is the recorded value` | `ev_23d87068` |
+| `audio_delay_native_passthrough` | `Mechanics.Player.audio_delay_native_passthrough` | `audio_delay_native_passthrough is the recorded value` | `ev_21c067a1` |
 
-Totals: 111 values, 86 sourced, 25 unconfirmed.
+Totals: 120 values, 95 sourced, 25 unconfirmed.

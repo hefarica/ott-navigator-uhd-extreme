@@ -11,10 +11,10 @@ package com.hfrc.ottnavigator.uhdextreme.mechanics
  */
 object Mechanics {
     /** How many values the contract holds. */
-    const val VALUE_COUNT: Int = 111
+    const val VALUE_COUNT: Int = 120
 
     /** How many of them are backed by a recorded source. */
-    const val SOURCED_COUNT: Int = 86
+    const val SOURCED_COUNT: Int = 95
 
     object Ladder {
         /** designed (core.Variant.key) (field order) */
@@ -267,5 +267,23 @@ object Mechanics {
         const val surround_5_1_max_channels: Int = 5
         /** APK dex ig.a->a(Context) offset 0x01ec: count == 8 -> "7.1" (channels) */
         const val surround_7_1_channels: Int = 8
+        /** APK native libvlcjni.so Java_org_videolan_libvlc_LibVLC_nativeNew @ 0x9224: setenv("VLC_DATA_PATH", "/system/usr/share", 1) is hardcoded (path) */
+        const val vlc_data_path: String = "/system/usr/share"
+        /** APK native libvlcjni.so getVolume @ 0x9ea4 and setVolume @ 0x9ecc return 0xffffffff when the player instance is gone (sentinel) */
+        const val jni_volume_failure: Int = -1
+        /** APK native libvlcjni.so nativeGetVideoTrack @ 0xaa60 returns 0xfffffffe when the player instance is gone (sentinel) */
+        const val jni_video_track_failure: Int = -2
+        /** APK native libvlcjni.so Media_nativeGetTracks @ 0xc7fc: switch on the track's type word, case 0 -> audio class (track type) */
+        const val media_track_type_audio: Int = 0
+        /** APK native libvlcjni.so Media_nativeGetTracks @ 0xc7fc: case 1 -> video class, built with the bitrate word (track type) */
+        const val media_track_type_video: Int = 1
+        /** APK native libvlcjni.so Media_nativeGetTracks @ 0xc7fc: case 2 -> subtitle class, adding the encoding string (track type) */
+        const val media_track_type_text: Int = 2
+        /** APK native libvlcjni.so Media_nativeGetTracks @ 0xc7fc: case 0xffffffff -> unknown class (track type) */
+        const val media_track_type_unknown: Int = -1
+        /** APK native libvlcjni.so Media_nativeGetTracks @ 0xc7fc: puVar18[8] is passed to the video track constructor, i.e. i_bitrate at byte offset 32 (word index) */
+        const val media_track_bitrate_word: Int = 8
+        /** APK native libvlcjni.so nativeSetAudioDelay @ 0xaba8 passes the argument straight to libvlc_audio_set_delay; the x1000 scaling is Java-side in ng.a->C(J) (bool) */
+        const val audio_delay_native_passthrough: Int = 1
     }
 }
