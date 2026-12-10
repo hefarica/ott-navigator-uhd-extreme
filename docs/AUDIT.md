@@ -286,3 +286,15 @@ reproducción. Los huecos reales son estructurales, no comentarios:
 
 Ninguna fila de dispositivo es PASS: 0 PASS de dispositivo, 3 targets BLOCKED (Mi TV, Fire TV,
 genérico). Los conteos de test son los de la matriz `c201102`; G0 no ha re-ejecutado nada.
+
+## 8. Verificación del Lead (G0 aceptada)
+
+- Fecha: 2026-12-10 (America/Bogota).
+- Rama de trabajo: `fix/playback`; commit de G0 `5f008bee421fe58b59b4b952447491db363848a1`
+  (`docs(g0): access method and real inventory audit for fix/playback`).
+- Remoto: `origin/fix/playback` apunta al mismo SHA; árbol de trabajo limpio; `master`
+  permanece en `c201102aeb12dca461905f0478b30a0b0b69f954` (sin mezclar).
+- Alcance respetado: G0 no modificó código de producción y no ejecutó el build de G1.
+- Veredicto: **G0 aceptada como auditoría real** (51 FUNCIONAL, 6 STUB, 0 ROTO, 6 FALTA).
+  La siguiente puerta es **G1: build limpio** (`assembleBaseDebug`/`assembleFullDebug` tras
+  `clean`, documentando la desviación de nombres por flavors).
