@@ -1,4 +1,11 @@
-# G2 — identity and cold start (attempt 1)
+# G2 — identity and cold start (attempt 1; historical mismatch)
+
+> **SCOPE RULING ADDENDUM (2026-12-10, Lead).** This runtime `MiTV-AFMU1` (Xiaomi, Android 14 /
+> API 34, `AMLS905X5M`, `armeabi-v7a`, 2 GB) is now the **real corrected Xiaomi target**; the
+> brief's API30/S905Y4 identity is historical. The earlier `MISMATCH` record below is kept as
+> history. Re-measured cold starts on the corrected target (G2-bis, same methodology) were
+> **4162 / 3760 / 4003 / 3840 / 3828 ms → 0/5 < 2.5 s**. **G2 = FAIL objetivo** (t50 optimizes);
+> no PASS is claimed. Evidence: `docs/devices/xiaomi-real/g2bis-coldstart-20261210T142636.txt`.
 
 Date: 2026-12-10T14:12–14:14 America/Bogota · branch `fix/playback` · no app code changed.
 

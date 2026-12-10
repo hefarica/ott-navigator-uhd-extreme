@@ -39,7 +39,7 @@ Target ids and identity rules (the model is identity evidence, never a capabilit
 
 | target id | expected identity |
 |---|---|
-| `xiaomi-mitv-4k` | `ro.product.model = MiTV_AFMU1` (default address `192.168.1.2:5555`) |
+| `xiaomi-mitv-4k` | `ro.product.model` normalized to `MiTV-AFMU1`/`MiTV_AFMU1`; real unit is Xiaomi Android 14 / API 34, SoC `AMLS905X5M`, `armeabi-v7a`, default address `192.168.1.2:5555`. Historical note: the original brief's `MiTV_AFMU1` / API 30 / S905Y4 identity is obsolete for this unit and is kept only as history. |
 | `firetv-aftka` | `ro.product.model = AFTKA` (or another `AFT*` / manufacturer Amazon) |
 | `generic` | any online adb device that is not one of the two sticks (phone, tablet, emulator) |
 
@@ -344,16 +344,20 @@ install/probe/zap sequence, `-Minutes 2 -Interval 15` for a commissioning run.
 target's ABI (§4.2) and gms-check resolves it again for the banner attribute. Pass
 `-ApkPath` to acceptance only to force one specific APK into both steps.
 
-## 5. Offline behavior (verified on this PC, 2026-12-10)
+## 5. Offline behavior (historical run: this PC, 2026-12-10 morning)
 
-No device is online, so every device script was run against the empty adb list. All exited
+> Historical note (2026-12-10 14:20): the Xiaomi unit is now ONLINE and the target identity
+> was corrected to `MiTV-AFMU1`/API 34/S905X5M (see §1 table). The block below preserves the
+> earlier no-device run; it is not the current state.
+
+No device was online at that time, so every device script was run against the empty adb list. All exited
 **2** and printed the raw adb error; none created a device evidence directory:
 
 ```
 $ pwsh -NoProfile -File app/port/scripts/device/install.ps1 -Target xiaomi-mitv-4k -SkipConnect
 == install ==
 ...
-ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV-AFMU1/MiTV_AFMU1 (expected address '192.168.1.2:5555')
 
 raw `adb devices -l`:
   List of devices attached

@@ -153,11 +153,14 @@ dependencies {
     implementation("androidx.compose.foundation:foundation:1.6.8")
     implementation("androidx.compose.runtime:runtime:1.6.8")
 
-    // LAN TS owns the ExoPlayer; HLS uses the HLS module. Both are 1.4.1 (cached locally).
-    implementation("androidx.media3:media3-exoplayer:1.4.1")
-    implementation("androidx.media3:media3-exoplayer-hls:1.4.1")
-    implementation("androidx.media3:media3-ui:1.4.1")
-    implementation("androidx.media3:media3-datasource:1.4.1")
+    // LAN TS owns the ExoPlayer; HLS uses the HLS module. G4 keeps the newest Media3 release that
+    // still supports minSdk 21: Media3 1.9.0 raised its minSdk to 23 (checked against the
+    // official release notes and the AAR manifest), so 1.8.1 is the latest compatible stable.
+    // See docs/STATE.md and docs/G4_PLAYBACK_PATH.md for the evidence.
+    implementation("androidx.media3:media3-exoplayer:1.8.1")
+    implementation("androidx.media3:media3-exoplayer-hls:1.8.1")
+    implementation("androidx.media3:media3-ui:1.8.1")
+    implementation("androidx.media3:media3-datasource:1.8.1")
 
     // Encrypted DeviceProfile store (API 21 compatible manifest in 1.1.0-alpha06).
     implementation("androidx.security:security-crypto:1.1.0-alpha06")

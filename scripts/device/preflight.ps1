@@ -11,16 +11,19 @@
   nothing more.
 
   Targets
-    xiaomi-mitv-4k  Xiaomi Mi TV Stick 4K, expected model MiTV_AFMU1,
-                    expected address 192.168.1.2:5555
+    xiaomi-mitv-4k  Xiaomi Mi TV Stick 4K, real unit identity:
+                    model MiTV-AFMU1 (normalized MiTV-AFMU1/MiTV_AFMU1),
+                    Android 14 / API 34, SoC AMLS905X5M, armeabi-v7a,
+                    address 192.168.1.2:5555.
+                    Historical note: the old brief said MiTV_AFMU1 / API 30 / S905Y4;
+                    that identity is obsolete for this unit and is kept only as history.
     firetv-aftka    Amazon Fire TV Stick 4K, expected model AFTKA
                     (address can be given, or found with -ScanLan)
     generic         any other adb device: a phone/tablet/box, or the API 34 AVD
                     created by scripts/device/README-emulator steps
 
   A target is ONLINE only when adb reports state `device` AND the model matches
-  the expected identity. A device that answers but reports another model is
-  MISMATCH, which is not usable for acceptance.
+  the normalized expected identity (separator/case variants are the same unit).
 
   Exit codes
     0  every target listed in -Require is ONLINE
@@ -393,16 +396,16 @@ try {
   if (-not $miSerial) {
     foreach ($k in $online.Keys) {
       $mdl = Format-Prop $online[$k].Props 'ro.product.model'
-      if ($mdl -ieq 'MiTV_AFMU1') { $miSerial = $k; $miInfo = $online[$k]; break }
+      if (($mdl -replace '[^A-Za-z0-9]', '') -ieq 'MiTVAFMU1') { $miSerial = $k; $miInfo = $online[$k]; break }
     }
   }
   if ($miSerial) {
     $claimed.Add($miSerial)
     $mdl = Format-Prop $miInfo.Props 'ro.product.model'
-    if ($mdl -ieq 'MiTV_AFMU1') {
+    if (($mdl -replace '[^A-Za-z0-9]', '') -ieq 'MiTVAFMU1') {
       $miResult = New-TargetResult 'xiaomi-mitv-4k' 'ONLINE' $miSerial $miSerial $miInfo.Props ''
     } else {
-      $miResult = New-TargetResult 'xiaomi-mitv-4k' 'MISMATCH' $miSerial $miSerial $miInfo.Props ("model {0} != expected MiTV_AFMU1" -f $mdl)
+      $miResult = New-TargetResult 'xiaomi-mitv-4k' 'MISMATCH' $miSerial $miSerial $miInfo.Props ("model {0} != expected MiTV-AFMU1/MiTV_AFMU1" -f $mdl)
     }
   } else {
     $state = ($devices | Where-Object { $_.Serial -eq $MiTvAddress } | Select-Object -First 1)

@@ -432,11 +432,15 @@ function Resolve-TargetDevice {
     }
     $chosen = $exact[0]
   } elseif ($Target -eq 'xiaomi-mitv-4k') {
+    # Real unit evidence 2026-12-10: ro.product.model=MiTV-AFMU1 (Xiaomi spells it with a
+    # hyphen), Android 14 / API 34, SoC AMLS905X5M, armeabi-v7a. The old brief identity
+    # (MiTV_AFMU1 / API 30 / S905Y4) is historical and must not block this unit. Model is
+    # identity only, never a capability ceiling; separator/case variants are the same target.
     $chosen = $null
     foreach ($d in $candidates) {
       $props = Get-DevicePropsAll -AdbPath $AdbPath -Serial $d.Serial
       $model = Get-PropValue $props.Props 'ro.product.model'
-      if ($model -ieq 'MiTV_AFMU1') { $chosen = $d; break }
+      if (($model -replace '[^A-Za-z0-9]', '') -ieq 'MiTVAFMU1') { $chosen = $d; break }
     }
     if (-not $chosen -and $MiTvAddress) {
       $byAddress = @($candidates | Where-Object { $_.Serial -eq $MiTvAddress })
@@ -445,7 +449,7 @@ function Resolve-TargetDevice {
     if (-not $chosen) {
       $hint = ''
       if ($MiTvAddress) { $hint = $MiTvAddress }
-      throw (New-DeviceFailure -Context "no online device reports ro.product.model=MiTV_AFMU1 (expected address '$hint')" -AdbPath $AdbPath -Serial $hint)
+      throw (New-DeviceFailure -Context "no online device reports ro.product.model=MiTV-AFMU1/MiTV_AFMU1 (expected address '$hint')" -AdbPath $AdbPath -Serial $hint)
     }
   } elseif ($Target -eq 'firetv-aftka') {
     $chosen = $null
@@ -466,7 +470,7 @@ function Resolve-TargetDevice {
     foreach ($d in $candidates) {
       $props = Get-DevicePropsAll -AdbPath $AdbPath -Serial $d.Serial
       $model = Get-PropValue $props.Props 'ro.product.model'
-      if ($model -ieq 'MiTV_AFMU1') { continue }
+      if (($model -replace '[^A-Za-z0-9]', '') -ieq 'MiTVAFMU1') { continue }
       if ($model -match '^AFT' -or (Get-PropValue $props.Props 'ro.product.manufacturer') -match 'Amazon') { continue }
       $chosen = $d
       break

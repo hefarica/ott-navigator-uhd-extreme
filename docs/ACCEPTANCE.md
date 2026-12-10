@@ -1,5 +1,16 @@
 # ACCEPTANCE — final integration acceptance (t33 attempt 2)
 
+> **G2-bis / G4 addendum (2026-12-10T14:51-05:00).** The Lead accepted the online
+> `MiTV-AFMU1` (Xiaomi, Android 14/API 34, AMLS905X5M, armeabi-v7a, 2 GB) as the **real
+> corrected Xiaomi target**; the brief's API30/S905Y4 row is historical. Measured on it:
+> G2 cold start **FAIL** (5 runs 4162/3760/4003/3840/3828 ms, 0/5 < 2.5 s), TS first
+> `PLAYING` at ~21.5 s with `video/avc`, RSS 98–112 MB, dropped 0, no crash/ANR; the 10-min
+> baseline/HLS/zap are **INDETERMINADOS** because the device's ADB went offline
+> (`ping` OK, 5555/43201 timeout, `adb devices` offline). No 2 h/30 min/2 h-HLS PASS is
+> claimed. See [G4_DEVICE_BASELINE.md](G4_DEVICE_BASELINE.md) and
+> [G2_STARTUP.md](G2_STARTUP.md). The final t33 static verdict below is unchanged; its
+> device/real rows remain BLOCKED except for this explicitly partial G2/G4 evidence.
+
 > **FINAL: STATIC/BUILD GATES PASS; every device, real-panel and real-SDK criterion is
 > BLOCKED. 0 device/real PASS.** Signed 2026-12-10T12:46-05:00 after t41 fixed the Conviva
 > isolation test (test-only change: skip `app/src/test|androidTest` and match only

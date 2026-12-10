@@ -1,0 +1,11 @@
+--------- beginning of main
+12-10 14:31:51.259 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":98,"rung":0,"codecMime":null}
+12-10 14:31:52.477 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1175,"playerState":"BUFFERING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-10 14:31:53.579 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2349,"playerState":"BUFFERING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-10 14:31:54.679 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3053,"playerState":"BUFFERING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-10 14:31:55.786 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":4226,"playerState":"BUFFERING","rssMb":112,"rung":0,"codecMime":"video/avc"}
+12-10 14:31:56.877 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":5399,"playerState":"BUFFERING","rssMb":108,"rung":0,"codecMime":"video/avc"}
+12-10 14:31:57.974 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":6338,"playerState":"BUFFERING","rssMb":108,"rung":0,"codecMime":"video/avc"}
+12-10 14:31:59.069 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":7511,"playerState":"BUFFERING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-10 14:32:00.164 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":8450,"playerState":"BUFFERING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-10 14:32:01.257 16939 16939 I UHDSTATS: {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":9858,"playerState":"BUFFERING","rssMb":109,"rung":0,"codecMime":"video/avc"}

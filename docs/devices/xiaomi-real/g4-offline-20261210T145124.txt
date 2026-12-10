@@ -1,0 +1,10 @@
+G4 device-offline evidence 2026-12-10T14:51:24.5039326-05:00
+$ ping -n 3 192.168.1.2 -> 3/3 replies (12-38 ms)
+$ adb devices -l
+List of devices attached
+192.168.1.2:5555       offline product:adastra model:MiTV_AFMU1 device:twilight transport_id:1
+
+$ TCP 192.168.1.2:5555 -> TIMEOUT (>3000 ms)
+$ TCP 192.168.1.2:43201 -> TIMEOUT (>3000 ms)
+$ adb connect retries (3x, 12s each) -> TIMEOUT each
+physical action: wake TV with remote, ensure Settings > Device Preferences > Developer options > USB debugging / Network debugging still ON, then 'adb connect 192.168.1.2:5555'.

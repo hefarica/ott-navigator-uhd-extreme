@@ -1,0 +1,48 @@
+G2-bis cold starts on corrected target 192.168.1.2:5555 at 2026-12-10T14:26:36.7085519-05:00
+--- cold_start_1 ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 4162
+WaitTime: 4176
+Complete
+--- cold_start_2 ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 3760
+WaitTime: 3770
+Complete
+--- cold_start_3 ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 4003
+WaitTime: 4014
+Complete
+--- cold_start_4 ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 3840
+WaitTime: 3851
+Complete
+--- cold_start_5 ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 3828
+WaitTime: 3840
+Complete
+
+--- crash buffer ---
+
+
+--- lastanr ---
+ACTIVITY MANAGER LAST ANR (dumpsys activity lastanr)
+  <no ANR has occurred since boot>

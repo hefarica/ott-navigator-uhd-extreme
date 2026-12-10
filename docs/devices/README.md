@@ -6,9 +6,18 @@ device. Where a probe could not produce evidence, it says so instead of guessing
 
 ## 1. The answer, without ambiguity
 
+> **Target correction (2026-12-10, Lead scope ruling).** The Xiaomi unit is now ONLINE and is
+> accepted as the real Xiaomi target: `MiTV-AFMU1` (normalized with `MiTV_AFMU1`), Xiaomi,
+> **Android 14 / API 34**, SoC **AMLS905X5M**, ABI **armeabi-v7a**, 2 GB,
+> `192.168.1.2:5555`. The original brief identity (`MiTV_AFMU1` / API 30 / S905Y4) is
+> **historical and obsolete**; the earlier `MISMATCH` evidence is preserved below as history.
+> Fire TV and generic remain offline. G2 cold-start gate on this corrected target is **FAIL**
+> (0/5 under 2.5 s; see [G2_STARTUP.md](../G2_STARTUP.md) and
+> [G4_DEVICE_BASELINE.md](../G4_DEVICE_BASELINE.md)).
+
 | target id | physical target | executable **now**? | why |
 |---|---|---|---|
-| `xiaomi-mitv-4k` | Xiaomi Mi TV Stick 4K (MiTV_AFMU1, Android 11 / API 30, Amlogic S905Y4, 2 GB) | **NO — OFFLINE** | answers ICMP at `192.168.1.2`, but no ADB endpoint answers: `adb connect 192.168.1.2:5555` produces no output and is killed at 20 s; every TCP port tested is silent |
+| `xiaomi-mitv-4k` | Xiaomi Mi TV Stick 4K — real unit `MiTV-AFMU1` (Android 14 / API 34, AMLS905X5M, armeabi-v7a, 2 GB) | **YES — ONLINE** | `adb connect 192.168.1.2:5555` connected; preflight target ONLINE at 2026-12-10T14:20:33; the brief's API30/S905Y4 row is historical |
 | `firetv-aftka` | Amazon Fire TV Stick 4K (AFTKA, Fire OS 7 / API 28, 2 GB, no GMS) | **NO — NOT PRESENT** | no AFT* model on adb, no host accepts TCP 5555, no ARP entry can be verified as a Fire TV |
 | `generic` → folder `generic-android` | any Android API 21–36 phone/tablet/box, or the API 34 AVD | **NO** | no physical generic device is attached; the emulator is installed but has no AVD/system image and disk is 4.61 GB free (needs ~12 GB) — see `generic-android/summary.md` |
 
@@ -40,7 +49,7 @@ only device output is the absence evidence (adb errors, TCP probes, preflight JS
 
 | | `xiaomi-mitv-4k` | `firetv-aftka` | `generic` (folder `generic-android`) |
 |---|---|---|---|
-| expected identity | `ro.product.model = MiTV_AFMU1` | `ro.product.model = AFTKA`, manufacturer Amazon | anything that is not the two sticks |
+| expected identity | `ro.product.model` normalized to `MiTV-AFMU1`/`MiTV_AFMU1`; real unit API 34, S905X5M, armeabi-v7a (brief API30/S905Y4 historical) | `ro.product.model = AFTKA`, manufacturer Amazon | anything that is not the two sticks |
 | expected address | `192.168.1.2:5555` | unknown (DHCP) | `emulator-5554` if an AVD runs |
 | first seen by adb | never | never | never |
 | ping | 4/4 replies, TTL 64, 45–118 ms | not applicable (no candidate) | not applicable |

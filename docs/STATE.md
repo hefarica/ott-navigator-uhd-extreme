@@ -35,9 +35,9 @@ fuente del APK es, por tanto, el mismo `c201102` sobre el que se midió la matri
 |---|---|---|
 | **G0** acceso + inventario | **HECHA** | Acceso HTTPS verificado y rama publicada; [ACCESS.md](ACCESS.md); auditoría real de 63 filas en [AUDIT.md](AUDIT.md) (51 FUNCIONAL, 6 STUB, 0 ROTO, 6 FALTA). Commit `5f008be`; aceptada por el Lead (AUDIT §8). |
 | **G1** build limpio base+full × 3 ABI | **HECHA** (t43) | Build desde limpio real con `clean :app:assembleBaseDebug :app:assembleFullDebug`: exit 0, 4m51s, 257 tareas ejecutadas; 6 APK; `assembleBaseRelease` exit 0 y `check_apk_size` PASS; auditoría no-GMS exit 0. Evidencia: [BUILD.md](BUILD.md) append t43 + `docs/devices/evidence/logs/g1-*`. Artefactos y hashes re-verificados en esta sesión (§3). |
-| **G2** acceso a dispositivo real (ADB) | **INDETERMINADA** | G2 startup gate intento 1 ([G2_STARTUP.md](G2_STARTUP.md), commit `d32ffdc`): un runtime Xiaomi respondió en `192.168.1.2:5555`, pero **no es el target esperado**: `MiTV-AFMU1` (guion), **Android 14 / API 34**, SoC `AMLS905X5M`, producto `adastra`/`twilight`, ABI `armeabi-v7a`; preflight lo clasifica **MISMATCH** frente a `MiTV_AFMU1`/API 30/S905Y4. En ese runtime alternativo el objetivo de cold start **no se cumplió** (1 de 5 arranques <2,5 s; mediana 2650 ms; sin crash/ANR/diálogo). Fire TV y genérico siguen OFFLINE. **0 PASS para los targets previstos.** Evidencia: `docs/G2_STARTUP.md`, `docs/devices/evidence/g2-*`, `docs/devices/xiaomi-mitv-4k/install-20261210T141344/`. |
+| **G2** acceso a dispositivo real (ADB) | **FAIL objetivo (target real corregido)** | **Ruling del Lead (2026-12-10):** el runtime `MiTV-AFMU1` (Xiaomi, Android 14 / API 34, `AMLS905X5M`, `armeabi-v7a`, 2 GB, `192.168.1.2:5555`) es el **target Xiaomi real corregido**; el brief API30/S905Y4 queda como dato histórico erróneo. Contrato de identidad actualizado en `scripts/device` (modelo normalizado). Cold start G2-bis en el target corregido: **4162 / 3760 / 4003 / 3840 / 3828 ms → 0/5 < 2,5 s**, sin crash/ANR; **G2 no es PASS** y t50 (app-engineer) lo optimiza. El antiguo MISMATCH de `docs/G2_STARTUP.md` se conserva como histórico. Evidencia: `docs/devices/xiaomi-real/g2bis-coldstart-20261210T142636.txt`, `docs/devices/evidence/preflight-20261210T142033.json`. |
 | **G3** login real contra panel | **PENDIENTE / INDETERMINADA** | `docs/G3_LOGIN_HOST.md` (commit `2c200b6`) documenta una sonda host HTTP/HTTPS, pero la autenticación **en la app** está marcada INDETERMINADA en ese mismo documento porque depende de G2/dispositivo; el panel de referencia es sintético (`demo`/`demo`) y no hay credenciales reales (`OTT_XTREAM_*`) ni captura [AUDIT.md](AUDIT.md) §5. |
-| **G4** primer frame en dispositivo | **PENDIENTE** | Código presente (`PlaybackService`, `PlaybackController`, extras `uhdextreme.test.url`, `UHDSTATS`), pero no hay ejecución en stick/emulador: 0 PASS de dispositivo (AUDIT §5, [ACCEPTANCE.md](ACCEPTANCE.md) §0.4). |
+| **G4** primer frame en dispositivo | **INDETERMINADA / PARCIAL** | Target real corregido: primer `PLAYING` TS a ~21,5 s (buffer 15,1 s, `video/avc`, RSS 98–112 MB, dropped 0), sin crash/ANR; el soak de 10 min/HLS/zap **no se completó** porque el ADB del equipo se cayó (ping OK, 5555/43201 TIMEOUT, `adb devices` offline; 3 reintentos). Evidencia: [G4_DEVICE_BASELINE.md](G4_DEVICE_BASELINE.md), `docs/devices/xiaomi-real/`. 30 min/2 h/HLS sostenido siguen INDETERMINADOS. |
 | **G5** zapping real (30 cambios) | **PENDIENTE** | `ZapModel` + `fixture-30` + `KeyMapping` tienen tests estáticos, pero los 30 cambios reales no se ejecutaron; además el zapping contra el panel real depende de G3 (AUDIT §5). |
 | **G6** agresión de calidad / motores | **PENDIENTE / INDETERMINADA** | Existen shaders (43/0), LL (33/0), VVC probe (18/0), Lua (38/0) y selector de motores (19/0), pero: `:player:mpv` es placeholder y libmpv es UNAVAILABLE; shaders/LL/Lua no están cableados al player; VVC solo tiene probe/política (decode BLOCKED); Conviva real BLOCKED; no hay `.so` empaquetadas; no hay medición en dispositivo (RSS/térmica/dropped). Cualquier afirmación de “agresión” hoy sería teórica (AUDIT §4–§5). |
 | **G7** release firmada / distribución | **PARCIAL (G7-a HECHA; G7 total PENDIENTE)** | `signingConfig.release` lee `app/port/keystore.properties` (git-ignored) y firma el release; keystore PKCS12/RSA-4096 **fuera del repo** (`%USERPROFILE%\.uhd\release.keystore`); 6 APK release firmados (base/full × 3 ABI) verificados con `apksigner verify --print-certs` (v1+v2, v3 no presente) y copiados a `app/port/dist/` (git-ignored); certificado SHA-256 `e1885ea2…c9d4029`. Instalador `scripts/install_adb.sh` + wrapper `.ps1`. Pendiente para cerrar G7: CI, QA_REPORT, instalación/verificación en dispositivo y publicación; **no hay PASS de dispositivo**. Evidencia: [SIGNING.md](SIGNING.md), `docs/devices/evidence/logs/g7a-*`. |
@@ -168,3 +168,50 @@ Inventario comprobado en esta sesión con `git ls-files`:
 - CI/publicación de la release firmada (G7 total) y la instalación/verificación de los APK firmados
   en dispositivo (G7-a solo produjo y verificó los artefactos en host).
 - La afirmación de G3_LOGIN_HOST sobre el host: es un documento de sonda, no un PASS de app.
+
+## 10. Actualización G4 (t47) — Media3 y camino de reproducción
+
+Esta sección registra el cambio de runtime de reproducción de t47. No reclama PASS de dispositivo:
+el primer frame/soak siguen siendo evidencia de la puerta de dispositivo correspondiente.
+
+### Media3 1.4.1 → 1.8.1
+
+| elemento | valor |
+|---|---|
+| versión anterior | **1.4.1** (exoplayer, exoplayer-hls, ui, datasource) |
+| versión nueva | **1.8.1** (`app/build.gradle.kts:160-163`) |
+| motivo | La última estable de Media3 **1.11.1** se intentó de verdad y falló en `:app:processBaseDebugMainManifest`: `uses-sdk:minSdkVersion 21 cannot be smaller than version 23 declared in library androidx.media3:media3-exoplayer-hls:1.11.1`. Las notas oficiales de Media3 indican que **1.9.0** subió `minSdk` a 23; **1.8.1** es la última estable compatible con el `minSdk 21` del producto. |
+| compatibilidad | El código existente compila sin cambios de API con 1.8.1; `:core:net`, `:app:testBaseDebugUnitTest`, `:app:assembleBaseDebug` y `:app:assembleFullDebug` en verde. |
+| APK debug (base/full, arm64) | base 15.788.171 B sha256 `30DBE7BC…FB3182`; full 15.797.546 B sha256 `555A9CCB…B8F0D`. El tamaño sube por las clases nuevas de Media3; el gate de 45 MiB es de release (G1/G7). |
+
+### Cambios de camino de reproducción (t47)
+
+- **Datasource resiliente** (`app/src/main/kotlin/.../playback/net/`): clasificación de
+  403/404/4xx/5xx/timeout, backoff exponencial con jitter/techo derivado de
+  `Mechanics.Buffering.retry_times`+`quick_switch`, hooks inyectables de rotación 403 y
+  re-resolución 404 (sin credenciales en código), `Range` y cancelación cooperativa.
+- **Buffer** (`PlaybackBufferPlan.kt`): `minBufferMs`=suelo 30 s, `maxBufferMs`=`BudgetPolicy`
+  acotado al cap 90 s (30 s en el perfil 2 GB), pre-roll 15 s (pánico), `targetBufferBytes`
+  explícito positivo (nunca -1).
+- **Conexión única** (`SingleConnectionLimiter.kt`): `max_connections` leído de `user_info` en
+  ingest; permiso uno-a-uno desde `open` hasta `close`; el controller hace `stop()` de la fuente
+  anterior antes de abrir la siguiente.
+- **Cola de cambios** (`SerialSwitchQueue.kt`): un cambio en vuelo, coalescing al último; prueba
+  de 20 cambios rápidos sin solape y con una sola conexión; placeholder hasta primer frame.
+- **Forma real del panel** (`:core:net`): tolera `category_ids` array, `is_adult` int y
+  `custom_sid: null` observados en G3, manteniendo fixtures y rechazos de tipo/extra.
+- **IDR:** Media3 1.8.1 no expone API pública de IDR/keyframe (verificado con `javap` sobre
+  `ExoPlayer`/`DefaultTrackSelector`); el cambio se aplica en la siguiente frontera de
+  chunk/segmento con placeholder; no se promete alineación IDR exacta.
+- Documento completo con `archivo:línea`: [G4_PLAYBACK_PATH.md](G4_PLAYBACK_PATH.md).
+
+### Verificación y límites
+
+- `:core:net:testDebugUnitTest`: **47/0** (3 tests nuevos de forma real).
+- `:app:testBaseDebugUnitTest`: **78/0** (25 tests nuevos de resiliencia/buffer/cola).
+- `:app:assembleBaseDebug` y `:app:assembleFullDebug`: BUILD SUCCESSFUL.
+- Commits de t47: `3aa055e`, `46a2cfe`, `7676f74` y este commit de Media3/docs.
+- **INDETERMINADO:** primer frame/soak de 30 min con este código en el dispositivo (la evidencia
+  G4-bis de la puerta de dispositivo es de otro workstream y no se reclama aquí); token/re-resolve
+  reales no cableados (hooks null); retry de mitad de cuerpo no implementado (solo apertura/
+  cabeceras); HLS serializado puede bajar throughput con `max_connections=1`.

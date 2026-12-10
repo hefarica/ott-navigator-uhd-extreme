@@ -1,0 +1,13 @@
+install report 2026-12-10T14:20:59.8417746-05:00
+target=xiaomi-mitv-4k serial=192.168.1.2:5555 model=MiTV-AFMU1 manufacturer=Xiaomi sdk=34
+apk=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk bytes=11883928
+
+$ adb install -r -g <apk>
+Performing Streamed Install
+Success
+
+$ adb shell pm list packages | findstr uhdextreme
+package:com.hfrc.ottnavigator.uhdextreme
+
+$ adb shell pm path com.hfrc.ottnavigator.uhdextreme
+package:/data/app/~~_agwEBgnRbQYhWiljT7iHA==/com.hfrc.ottnavigator.uhdextreme-V9a2w8vOA-mzMX6qLHFGZg==/base.apk

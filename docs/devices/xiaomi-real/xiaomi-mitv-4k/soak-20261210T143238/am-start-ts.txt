@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 4006
+WaitTime: 4015
+Complete
