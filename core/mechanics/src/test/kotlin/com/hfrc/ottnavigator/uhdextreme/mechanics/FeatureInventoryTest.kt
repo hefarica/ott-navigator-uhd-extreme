@@ -20,9 +20,9 @@ import org.junit.Test
 class FeatureInventoryTest {
 
     private val expectedScreens = 5
-    private val expectedSections = 6
-    private val expectedSettings = 37
-    private val expectedRows = 41
+    private val expectedSections = 12
+    private val expectedSettings = 61
+    private val expectedRows = 65
 
     // ------------------------------------------------------------------ screens
 
@@ -54,8 +54,9 @@ class FeatureInventoryTest {
     // ------------------------------------------------------------------ sections
 
     @Test
-    fun `the six settings sections are present and in order`() {
+    fun `the twelve settings sections are present and in order`() {
         assertEquals("sections", expectedSections, FeatureInventory.sections.size)
+        // Append-only: the original six keep their places, the six block-1 sections follow.
         assertEquals(
             "section order",
             listOf(
@@ -65,6 +66,12 @@ class FeatureInventoryTest {
                 "Quality engine (MAXQ)",
                 "Quality director",
                 "Device & about",
+                "Provider",
+                "Home screen",
+                "Visual style",
+                "Controls",
+                "Media library",
+                "Parental",
             ),
             FeatureInventory.sections.map { it.name },
         )

@@ -78,6 +78,59 @@
         "Provider",
         "Channels · programmes"
       ]
+    },
+    {
+      "name": "Provider",
+      "rows": [
+        "Source",
+        "Scheme",
+        "Port",
+        "Max connections"
+      ]
+    },
+    {
+      "name": "Home screen",
+      "rows": [
+        "Start on",
+        "Sidebar width",
+        "Hero rows",
+        "Clock"
+      ]
+    },
+    {
+      "name": "Visual style",
+      "rows": [
+        "Accent",
+        "Panel density",
+        "Selection bar",
+        "Section counts"
+      ]
+    },
+    {
+      "name": "Controls",
+      "rows": [
+        "Key hints",
+        "Guide step",
+        "Number keys",
+        "Back returns"
+      ]
+    },
+    {
+      "name": "Media library",
+      "rows": [
+        "Films strand",
+        "Films sorted by",
+        "History kept"
+      ]
+    },
+    {
+      "name": "Parental",
+      "rows": [
+        "Lock settings",
+        "PIN length",
+        "Lock adult categories",
+        "Hide unrated"
+      ]
     }
   ],
   "settings": [
@@ -265,6 +318,121 @@
       "name": "llm_endpoint",
       "type": "text",
       "default": "not configured"
+    },
+    {
+      "name": "provider_source",
+      "type": "text",
+      "default": "Demo library"
+    },
+    {
+      "name": "provider_scheme",
+      "type": "text",
+      "default": "http"
+    },
+    {
+      "name": "provider_port",
+      "type": "int",
+      "default": "80"
+    },
+    {
+      "name": "max_connections",
+      "type": "int",
+      "default": "1"
+    },
+    {
+      "name": "start_screen",
+      "type": "text",
+      "default": "channels"
+    },
+    {
+      "name": "hero_rows",
+      "type": "int",
+      "default": "0"
+    },
+    {
+      "name": "sidebar_width",
+      "type": "int",
+      "default": "196"
+    },
+    {
+      "name": "show_clock",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "accent_choice",
+      "type": "text",
+      "default": "Cyan"
+    },
+    {
+      "name": "panel_density",
+      "type": "text",
+      "default": "Comfortable"
+    },
+    {
+      "name": "selection_bar",
+      "type": "text",
+      "default": "Filled"
+    },
+    {
+      "name": "show_section_counts",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "key_hints",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "guide_step_min",
+      "type": "int",
+      "default": "30"
+    },
+    {
+      "name": "number_jump",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "back_exits",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "show_vod",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "library_sort",
+      "type": "text",
+      "default": "Number"
+    },
+    {
+      "name": "record_keep_days",
+      "type": "int",
+      "default": "7"
+    },
+    {
+      "name": "lock_adult",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "unrated_hidden",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "pin_digits",
+      "type": "int",
+      "default": "4"
+    },
+    {
+      "name": "lock_settings",
+      "type": "bool",
+      "default": "false"
     }
   ]
 }

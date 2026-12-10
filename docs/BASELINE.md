@@ -18,7 +18,7 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 | 4 | `settings` |
 | 5 | `director` |
 
-## Settings sections (6)
+## Settings sections (12)
 
 | # | section | rows |
 |---|---|---|
@@ -28,6 +28,12 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 | 4 | Quality engine (MAXQ) | 9 |
 | 5 | Quality director | 5 |
 | 6 | Device & about | 7 |
+| 7 | Provider | 4 |
+| 8 | Home screen | 4 |
+| 9 | Visual style | 4 |
+| 10 | Controls | 4 |
+| 11 | Media library | 3 |
+| 12 | Parental | 4 |
 
 ## Rows, section by section
 
@@ -90,7 +96,48 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 - Provider
 - Channels · programmes
 
-## Settings and their defaults (37)
+### Provider
+
+- Source
+- Scheme
+- Port
+- Max connections
+
+### Home screen
+
+- Start on
+- Sidebar width
+- Hero rows
+- Clock
+
+### Visual style
+
+- Accent
+- Panel density
+- Selection bar
+- Section counts
+
+### Controls
+
+- Key hints
+- Guide step
+- Number keys
+- Back returns
+
+### Media library
+
+- Films strand
+- Films sorted by
+- History kept
+
+### Parental
+
+- Lock settings
+- PIN length
+- Lock adult categories
+- Hide unrated
+
+## Settings and their defaults (60)
 
 | setting | type | default |
 |---|---|---|
@@ -131,6 +178,29 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 | `director_interval_ms` | int | `500` |
 | `always_premium` | bool | `true` |
 | `llm_endpoint` | text | `not configured` |
+| `provider_source` | text | `Demo library` |
+| `provider_scheme` | text | `http` |
+| `provider_port` | int | `80` |
+| `max_connections` | int | `1` |
+| `start_screen` | text | `channels` |
+| `hero_rows` | int | `0` |
+| `sidebar_width` | int | `196` |
+| `show_clock` | bool | `false` |
+| `accent_choice` | text | `Cyan` |
+| `panel_density` | text | `Comfortable` |
+| `selection_bar` | text | `Filled` |
+| `show_section_counts` | bool | `true` |
+| `key_hints` | bool | `true` |
+| `guide_step_min` | int | `30` |
+| `number_jump` | bool | `true` |
+| `back_exits` | bool | `true` |
+| `show_vod` | bool | `false` |
+| `library_sort` | text | `Number` |
+| `record_keep_days` | int | `7` |
+| `lock_adult` | bool | `false` |
+| `unrated_hidden` | bool | `false` |
+| `pin_digits` | int | `4` |
+| `lock_settings` | bool | `false` |
 
 ## How this is kept honest
 
