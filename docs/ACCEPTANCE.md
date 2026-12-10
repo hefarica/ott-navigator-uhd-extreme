@@ -8,6 +8,15 @@
 > [VERIFICATION_T33.md](VERIFICATION_T33.md). The t12 interim matrix is kept further down for
 > history and must not be read as the final verdict.
 
+> **Nota G1 (posterior, t43):** este documento es la matriz de `c201102`. El build limpio de G1
+> (`fix/playback` en `3e1e17b`) reconstruyó `assembleBaseDebug`/`assembleFullDebug` y el release
+> base: base debug **11.883.928 B** `1C2AF10E…`, full debug **11.893.303 B** `C8BE73C0…`, release
+> base **2.067.468 B** `9CFD645B…` (unsigned). Los hashes de §0.2 son históricos y **no deben
+> reutilizarse como lock**; el lock vigente está en el append t43 de [BUILD.md](BUILD.md) y en
+> [STATE.md](STATE.md) §3. La matriz de tests de §0.1 se midió sobre el mismo código fuente: el
+> diff `c201102..HEAD` no contiene ficheros de producción. Los criterios de dispositivo siguen
+> **BLOCKED** (0 PASS).
+
 Generated 2026-12-10 ~05:40 America/Bogota from the workspace tree
 `C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1`.
 

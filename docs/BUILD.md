@@ -1,5 +1,10 @@
 # Build: Android toolchain, modules and the first APK
 
+> **Historical, append-only build log.** Sections are added in task order and the early ones
+> describe the phase-1 skeleton; they are not the current state. Current status/commands:
+> [STATE.md](STATE.md) and [README.md](../README.md). The authoritative clean-build record is the
+> t43 append at the end.
+
 Snapshot of the machine this was run on. Every result below was produced on 2026-12-10 on this
 host; nothing here is projected or inferred. Device install and on-device runs are **not**
 covered by this document (no ADB device was online) - see `docs/QA_REPORT.md` and the device
@@ -28,9 +33,9 @@ evidence tasks for that.
 
 | Module | Plugin | Purpose in this phase |
 |---|---|---|
-| `:core:mechanics` | `kotlin("jvm")` | **Unchanged phase-1 contract** (169 values). Sources, golden test and `PORT_MAP.md` are generated and were not hand-edited here. |
+| `:core:mechanics` | `kotlin("jvm")` | **Historical phase-1 row.** The contract is generated and today holds **184 values** (`VALUE_COUNT = 184`, `SOURCED_COUNT = 158`, verified in G1-b by reading `Mechanics.kt`), not 169. Sources, golden test and `PORT_MAP.md` are generated and must not be hand-edited. |
 | `:core:compat` | `kotlin("jvm")`, no Android classes | Policy core skeleton for the compatibility work: `DeviceFacts` / `DecodeFacts` / `ThermalFacts` / `ThermalStatus`, `PlaybackBudget` / `ProfilePolicy` / `ConservativeProfilePolicy`. Depends on `:core:mechanics` so it reads `Mechanics.Probe.fallback_*` and `Mechanics.Conformance.api_min/api_max` symbolically. 5 unit tests. |
-| `:app` | `com.android.application` + `kotlin("android")` + compose plugin | Application shell: namespace/applicationId `com.hfrc.ottnavigator.uhdextreme`, minSdk **21**, compileSdk/targetSdk **36**, landscape, `LAUNCHER` + `LEANBACK_LAUNCHER`, one Compose `BasicText` in `MainActivity`. |
+| `:app` | `com.android.application` + `kotlin("android")` + compose plugin | **Historical t1 row (superseded).** `:app` exists and is no longer a `BasicText` shell: it contains the capability probe, encrypted profile, gated Compose-for-TV UI, Media3 playback controller/service and the Live/EPG ingestion path. Current map: [STATE.md](STATE.md) and [README.md](../README.md). `minSdk 21`, `compileSdk/targetSdk 36`, flavors `base`/`full`. |
 
 `:core:compat` skeleton laws, pinned by `ProfilePolicyTest`: an unmeasured decoder limit falls
 back to the mechanics contract's 1080p30 profile (never an invented 4K/6K ceiling), tunneled
@@ -231,8 +236,9 @@ The size/sha256 in the t1 section above are the t1 build's, kept as history.
   keep.
 - Device install / cold start / playback evidence was **not** produced here: no ADB device was
   online during this build. That is the device-verifier's gate, not a build result.
-- `README.md` and `docs/QA_REPORT.md` are phase-1 snapshots and still say no APK can be built;
-  `BUILD.md` is the current build truth.
+- `docs/QA_REPORT.md` remains a phase-1 historical snapshot and is not current status.
+  `README.md` was corrected by G1-b and now points to `docs/STATE.md`; `BUILD.md` is an
+  append-only build log whose authoritative clean-build record is the t43 append.
 
 ---
 

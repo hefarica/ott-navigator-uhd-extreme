@@ -162,7 +162,7 @@ cáscara/el contrato pero no hace la función; **ROTO** = no compila o falla; **
 |---|---|---|---|---|---|---|
 | FFmpeg 7.1.6 arm64 + enlace VVC | `native/evidence/*` | SÍ (evidencia) | N/A | evidencia de build host | FUNCIONAL (host) | no empaquetado en el APK |
 | libmpv | — | **FALTA** | — | — | **FALTA** | UNAVAILABLE en este host |
-| vvdec 3.3.0 | `native/evidence/`, `logs/vvdec-3.3.0.log` | SÍ (evidencia) | N/A | evidencia host | **STUB** | sin integración en el player; decode real BLOCKED |
+| vvdec 3.3.0 | `native/evidence/` (símbolos) | SÍ (evidencia) | N/A | evidencia host | **STUB** | sin integración en el player; decode real BLOCKED. El log de build `logs/vvdec-3.3.0.log` (solo cabecera) se retiró del índice en G1-b; ver [STATE.md](STATE.md) §6 |
 | Toolchain NDK/CMake/Ninja + hello-world | `native/`, `tools/native/check_env.ps1` | SÍ | N/A | evidencia t14 | FUNCIONAL (host) | base para G6 |
 
 ### 3.10 Release y operaciones

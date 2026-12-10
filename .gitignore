@@ -8,3 +8,16 @@ build/
 dist/
 local.properties
 *.iml
+
+# secrets and signing material: never commit
+keystore.properties
+*.jks
+*.keystore
+.env
+.env.*
+!server/.env.example
+
+# build logs are not repository content; device evidence logs are explicitly kept
+*.log
+!docs/devices/evidence/logs/*.log
+/logs/
