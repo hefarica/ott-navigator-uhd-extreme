@@ -1,0 +1,42 @@
+G2 raw ADB/TCP probe 2026-12-10T14:18:25.9429827-05:00
+note: kill-server/start-server drops the TCP device; adb connect was required again before getprop/logcat
+$ adb devices -l (before restart)
+List of devices attached
+192.168.1.2:5555       device product:adastra model:MiTV_AFMU1 device:twilight transport_id:1
+
+
+$ adb kill-server; adb start-server; adb devices -l
+List of devices attached
+
+
+$ adb connect 192.168.1.2:5555
+connected to 192.168.1.2:5555
+
+$ adb devices -l (after reconnect)
+List of devices attached
+192.168.1.2:5555       device product:adastra model:MiTV_AFMU1 device:twilight transport_id:1
+
+
+$ adb -s 192.168.1.2:5555 shell getprop (selected)
+ro.product.model = MiTV-AFMU1
+ro.product.manufacturer = Xiaomi
+ro.build.version.sdk = 34
+ro.build.version.release = 14
+ro.product.cpu.abi = armeabi-v7a
+ro.product.cpu.abilist = armeabi-v7a,armeabi
+ro.soc.model = AMLS905X5M
+ro.board.platform = s7d
+ro.product.device = twilight
+ro.product.name = adastra
+ro.build.fingerprint = Xiaomi/adastra/twilight:14/UKG3.250107.001/V816.0.25.6.13.1.UZFAATK:user/release-keys
+
+$ TCP checks
+192.168.1.2:5555 -> CONNECTED (62ms)
+192.168.1.2:43201 -> CONNECTED (7ms)
+
+$ adb logcat -b crash -d
+
+
+$ adb shell dumpsys activity lastanr
+ACTIVITY MANAGER LAST ANR (dumpsys activity lastanr)
+  <no ANR has occurred since boot>
