@@ -17,19 +17,45 @@ file is stale.
 
 A row with no observable effect would be a bug; the effect column is what a
 reviewer checks, and the D-pad walk in `FeatureInventoryTest` proves every section
-can be entered and left.
+can be entered and left. `tools/check_settings_effects.py` goes further: it calls
+each row's own change handler on the app it then draws, with that row's section
+open, and fails when the five screens come out the same. Every row with a change
+handler is covered by it today; a row whose value is only typed (the provider
+login) is covered by that script's credential check instead.
+
+## Sections: what was asked for, what exists
+
+The request named 12 sections. The tree has 14, because two of the requested
+topics split in the original and one did not fit a single heading:
+
+- *Quality engine (MAXQ)* is split into **Quality director** and **Quality
+  engine**. That split is ours: the original has no switching ladder at all (the
+  player engine's own methods only read the decoder's track and adjust rate,
+  volume and delay), while the only quality rule it does have is a height
+  classifier in `ig.a` that labels the overlay 8K/4K/2K/FHD/HD/SD.
+- **Lists & categories** and **Media library** are separate because they hold
+  different things: the original's list preferences (`cfg_prov_categories_merge`,
+  `cfg_prov_channel_name`) and its film strand.
+- **Provider data** holds the Xtream Codes login. It is a section of its own
+  because a provider cannot be entered without it: `Server`, `Username` and
+  `Password` open a text editor on Enter (`App.edit_field`), and the password is
+  drawn as a fixed-width mask, never as its own characters, on every screen.
+  A live panel is supplied as `OTT_XTREAM_HOST` / `OTT_XTREAM_USER` /
+  `OTT_XTREAM_PASS` in the environment (`Settings.apply_environment`), which
+  `Settings.load` overlays on the saved file, so no secret is ever committed.
 
 ## Player
 
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
 | Buffer size | `buffer_seconds` | int | `60` | the ms value handed to the player as its cache before opening a stream | ev_656ca79099454c1a964b5f660df3f7fddc51ed780ba3600d8d537bee5399a4d5, ev_7c4aeaeb4599df25ea9256f3dbc5799f5ebe74c3273ae2a086e08a0e0b048139 |
-| Resize mode | `resize_mode` | list | `Fit (letterbox)` | the display scalar applied to the video surface | estimated |
-| Decoder | `codec_mode` | list | `Hardware, fall back to software` | which MediaCodec path a stream requests, and whether it falls back | ev_0dfd53cf1a77c62d1e0f0e70e51f0d8bb9dd2b1f2b5c4a0d8e1bb54c0b2751ed |
+| Bitrate preference | `bitrate_preference` | text | `Auto (MAXQ)` | where the ladder starts: the top rung or the safe one | estimated |
+| Resize mode | `resize_mode` | text | `Fit (letterbox)` | the display scalar applied to the video surface | estimated |
+| Decoder | `codec_mode` | text | `Hardware, fall back to software` | which MediaCodec path a stream requests, and whether it falls back | ev_0dfd53cf1a77c62d1e0f0e70e51f0d8bb9dd2b1f2b5c4a0d8e1bb54c0b2751ed |
 | Match frame rate | `auto_frame_rate` | bool | `true` | whether the display rate follows the stream's frame rate | ev_2f4b59988182c4e86bc8bff650fb146d01799f6d52b101e33335f4affe16bf62 |
 | Retries before engine switch | `retry_times` | int | `3` | how many failed opens before the engine swaps | estimated |
 | Quick switch | `quick_switch_ms` | int | `800` | the pause length of the fade between two channels | estimated |
-| HUD style | `hud_style` | list | `Style 2` | which of the eight overlay layouts the player draws | ev_2f4b59988182c4e86bc8bff650fb146d01799f6d52b101e33335f4affe16bf62, ev_60e7ccbc952332144904318c28b3546162086126217e67862859572a9dba4270 |
+| HUD style | `hud_style` | text | `Style 2` | which of the eight overlay layouts the player draws | ev_2f4b59988182c4e86bc8bff650fb146d01799f6d52b101e33335f4affe16bf62, ev_60e7ccbc952332144904318c28b3546162086126217e67862859572a9dba4270 |
 | Menu hides after | `menu_hide_seconds` | int | `5` | seconds of no input before the overlay fades out | ev_f987c7c9b5d7a1be7d17206a13ed47f5c439ad53094ca892c2e1c1c3a00442ee |
 | Audio delay | `audio_delay_ms` | int | `0` | the offset added to the audio clock, in ms, passed as ms x 1000 | ev_21c067a1b8a23ec1fb4e5ac1e0dbbd18d7d7d6ba1b9e9ff5e83a45c5f5c6736, ev_306e819d9d8ce7c516d020f70226ca726644cf9a45f4843349319fa7480c9e16 |
 | Picture in picture | `pip` | bool | `true` | whether leaving the player keeps a small surface alive | estimated |
@@ -44,7 +70,8 @@ can be entered and left.
 | Fold duplicates | `fold_duplicates` | bool | `false` | how many channel rows survive when a name repeats | ev_f987c7c9b5d7a1be7d17206a13ed47f5c439ad53094ca892c2e1c1c3a00442ee |
 | Hide SD twins | `remove_sd` | bool | `true` | whether an SD channel is dropped once a better twin exists | ev_f987c7c9b5d7a1be7d17206a13ed47f5c439ad53094ca892c2e1c1c3a00442ee, ev_7b489be70dbd6447252afcef900a330656538736fcfe590ed2898db33a424af7 |
 | Favourites first | `favorites_first` | bool | `true` | the position favourites take in every list | estimated |
-| Sort order | `channel_sort` | list | `Provider order` | the comparator used on the channel list | estimated |
+| Sort order | `channel_sort` | text | `Provider order` | the comparator used on the channel list | estimated |
+| Merge categories | `merge_categories` | bool | `false` | one merged heading instead of the provider's own (cfg_prov_categories_merge) | estimated |
 
 ## Guide
 
@@ -58,9 +85,9 @@ can be entered and left.
 
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
-| Device profile | `device_profile` | list | `Desktop / x86_64 (this PC)` | the ceiling everything is clamped to | estimated |
+| Device profile | `device_profile` | text | `Desktop / x86_64 (this PC)` | the ceiling everything is clamped to | estimated |
 | Synthetic upscaling | `synthetic_chain` | bool | `true` | offer rungs the chain can build | estimated |
-| Force UHD from HD | `force_4k_from_hd` | bool | `true` | allow the chain to invent 4K from an HD source | estimated |
+| Force UHD from HD | `force_4k_from_hd` | bool | `false` | allow the chain to invent 4K from an HD source | estimated |
 | Switch floor | `switch_floor` | int | `40` | buffer needed before any raise | estimated |
 | Hysteresis | `hysteresis` | int | `20` | quiet time after a switch before another | estimated |
 | Switches per minute | `max_switches` | int | `4` | the budget the director may spend | estimated |
@@ -72,11 +99,12 @@ can be entered and left.
 
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
-| Mode | `director_mode` | list | `Rules (offline)` | the director that picks the rung | estimated |
+| Mode | `director_mode` | text | `Rules (offline)` | the director that picks the rung | estimated |
 | Enabled | `director_enabled` | bool | `true` | run the director at all | estimated |
 | Cadence | `director_interval_ms` | int | `500` | how often a fresh decision is made | estimated |
 | Prefer premium | `always_premium` | bool | `true` | keep HDR and 5.1 when the rung allows it | estimated |
-| Model endpoint | `llm_endpoint` | list | `not configured` | a local model, when one is configured | estimated |
+| Model endpoint | `llm_endpoint` | text | `not configured` | a local model, when one is configured | estimated |
+| Recovery notes | `recovery_clean` | int | `30` | keep underruns and engine switches in the log | estimated |
 
 ## Device & about
 
@@ -94,16 +122,13 @@ can be entered and left.
 
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
-| Source | `provider_source` | list | `Demo library` | whether the list is the demo library or asked from a panel | estimated |
-| Scheme | `provider_scheme` | list | `http` | the transport printed in the URL the app would call | estimated |
-| Port | `provider_port` | int | `80` | the port printed in the URL the app would call | estimated |
-| Max connections | `max_connections` | int | `1` | how many streams the connection manager may keep open | estimated |
+| Source | `provider_source` | text | `Demo library` | whether the list is the demo library or asked from a panel | estimated |
 
 ## Home screen
 
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
-| Start on | `start_screen` | list | `channels` | the screen the window opens on | estimated |
+| Start on | `start_screen` | text | `channels` | the screen the window opens on | estimated |
 | Sidebar width | `sidebar_width` | int | `196` | the width of the category rail, in pixels | estimated |
 | Hero rows | `hero_rows` | int | `0` | the number of featured rows above the list, 0 for none | estimated |
 | Clock | `show_clock` | bool | `false` | whether the header prints the time | estimated |
@@ -112,9 +137,9 @@ can be entered and left.
 
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
-| Accent | `accent_choice` | list | `Cyan` | the colour of the header rule and the selection bar | estimated |
-| Panel density | `panel_density` | list | `Comfortable` | the height of a settings row | estimated |
-| Selection bar | `selection_bar` | list | `Filled` | how the chosen category is marked | estimated |
+| Accent | `accent_choice` | text | `Cyan` | the colour of the header rule and the selection bar | estimated |
+| Panel density | `panel_density` | text | `Comfortable` | the height of a settings row | estimated |
+| Selection bar | `selection_bar` | text | `Filled` | how the chosen category is marked | estimated |
 | Section counts | `show_section_counts` | bool | `true` | whether each section shows its row total | estimated |
 
 ## Controls
@@ -122,18 +147,16 @@ can be entered and left.
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
 | Key hints | `key_hints` | bool | `true` | whether the key legend is drawn at the foot of a screen | estimated |
-| Repeat rate | - | action | - | how fast a held direction repeats | estimated |
+| Guide step | `guide_step_min` | int | `30` | how far the arrows jump in the guide | estimated |
 | Number keys | `number_jump` | bool | `true` | whether typing digits jumps to a channel | estimated |
-| Back exits | - | action | - | whether back closes the app instead of stepping back | estimated |
+| Back returns | `back_exits` | bool | `true` | whether back leaves the screen or the app | estimated |
 
 ## Media library
 
 | Row | Key | Type | Default | Effect | Evidence |
 |---|---|---|---|---|---|
-| Films | - | action | - | whether the film strand appears in the library | estimated |
-| Series | - | action | - | whether the series strand appears in the library | estimated |
-| Sort | - | action | - | the comparator used on the library | estimated |
-| Keep recordings | - | action | - | how long a recording survives before it is dropped | estimated |
+| Films strand | `show_vod` | bool | `false` | list the film group as its own strand | estimated |
+| Films sorted by | `library_sort` | text | `Number` | how the film strand is ordered | estimated |
 
 ## Parental
 
@@ -144,11 +167,28 @@ can be entered and left.
 | Lock adult categories | `lock_adult` | bool | `false` | whether adult-marked groups are hidden from the lists | estimated |
 | Hide unrated | `unrated_hidden` | bool | `false` | whether channels with no quality tag are hidden | estimated |
 
+## Provider data
+
+| Row | Key | Type | Default | Effect | Evidence |
+|---|---|---|---|---|---|
+| Server | `provider_host` | text | `provider.example` | the panel's host name, e.g. line.example.com | estimated |
+| Username | `provider_user` | text | `not set` | the Xtream Codes user name | estimated |
+| Password | `provider_pass` | text | `not set` | the Xtream Codes password, stored but never drawn | estimated |
+| Scheme | `provider_scheme` | text | `http` | the transport printed in the URL the app would call | estimated |
+| Port | `provider_port` | int | `80` | the port printed in the URL the app would call | estimated |
+| Max connections | `max_connections` | int | `1` | how many streams the connection manager may keep open | estimated |
+
+## Recordings
+
+| Row | Key | Type | Default | Effect | Evidence |
+|---|---|---|---|---|---|
+| History kept | `record_keep_days` | int | `7` | how much of the director's log survives | estimated |
+
 ## Totals
 
-- sections: 12
-- rows: 65
-- settings: 60
+- sections: 14
+- rows: 70
+- settings: 63
 - proven rows: 10
 - grounded rows: 0
-- estimated rows: 55
+- estimated rows: 60

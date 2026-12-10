@@ -42,7 +42,7 @@ object FeatureInventory {
         Setting("guide_catchup", "bool", "true"),
         Setting("device_profile", "text", "Desktop / x86_64 (this PC)"),
         Setting("synthetic_chain", "bool", "true"),
-        Setting("force_4k_from_hd", "bool", "true"),
+        Setting("force_4k_from_hd", "bool", "false"),
         Setting("switch_floor", "int", "40"),
         Setting("hysteresis", "int", "20"),
         Setting("max_switches", "int", "4"),
@@ -56,6 +56,9 @@ object FeatureInventory {
         Setting("always_premium", "bool", "true"),
         Setting("llm_endpoint", "text", "not configured"),
         Setting("provider_source", "text", "Demo library"),
+        Setting("provider_host", "text", "provider.example"),
+        Setting("provider_user", "text", "not set"),
+        Setting("provider_pass", "text", "not set"),
         Setting("provider_scheme", "text", "http"),
         Setting("provider_port", "int", "80"),
         Setting("max_connections", "int", "1"),
@@ -81,17 +84,19 @@ object FeatureInventory {
     )
 
     val sections: List<Section> = listOf(
-        Section("Player", listOf("Buffer size", "Resize mode", "Decoder", "Match frame rate", "Retries before engine switch", "Quick switch", "HUD style", "Menu hides after", "Audio delay", "Picture in picture", "Recording")),
-        Section("Lists & categories", listOf("Channel numbers", "Quality badges", "Fold duplicates", "Hide SD twins", "Favourites first", "Sort order")),
+        Section("Player", listOf("Buffer size", "Bitrate preference", "Resize mode", "Decoder", "Match frame rate", "Retries before engine switch", "Quick switch", "HUD style", "Menu hides after", "Audio delay", "Picture in picture", "Recording")),
+        Section("Lists & categories", listOf("Channel numbers", "Quality badges", "Fold duplicates", "Hide SD twins", "Favourites first", "Sort order", "Merge categories")),
         Section("Guide", listOf("Overlay transparency", "Hours visible", "Catch-up")),
         Section("Quality engine (MAXQ)", listOf("Device profile", "Synthetic upscaling", "Force UHD from HD", "Switch floor", "Hysteresis", "Switches per minute", "Canary headroom", "Pre-roll cap", "Pre-roll segments")),
-        Section("Quality director", listOf("Mode", "Enabled", "Cadence", "Prefer premium", "Model endpoint")),
+        Section("Quality director", listOf("Mode", "Enabled", "Cadence", "Prefer premium", "Model endpoint", "Recovery notes")),
         Section("Device & about", listOf("Profile ceiling", "HDR and audio ceiling", "Thermal limit", "Memory", "Codecs", "Provider", "Channels · programmes")),
-        Section("Provider", listOf("Source", "Scheme", "Port", "Max connections")),
+        Section("Provider", listOf("Source")),
         Section("Home screen", listOf("Start on", "Sidebar width", "Hero rows", "Clock")),
         Section("Visual style", listOf("Accent", "Panel density", "Selection bar", "Section counts")),
         Section("Controls", listOf("Key hints", "Guide step", "Number keys", "Back returns")),
-        Section("Media library", listOf("Films strand", "Films sorted by", "History kept")),
+        Section("Media library", listOf("Films strand", "Films sorted by")),
         Section("Parental", listOf("Lock settings", "PIN length", "Lock adult categories", "Hide unrated")),
+        Section("Provider data", listOf("Server", "Username", "Password", "Scheme", "Port", "Max connections")),
+        Section("Recordings", listOf("History kept")),
     )
 }

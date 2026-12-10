@@ -18,28 +18,31 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 | 4 | `settings` |
 | 5 | `director` |
 
-## Settings sections (12)
+## Settings sections (14)
 
 | # | section | rows |
 |---|---|---|
-| 1 | Player | 11 |
-| 2 | Lists & categories | 6 |
+| 1 | Player | 12 |
+| 2 | Lists & categories | 7 |
 | 3 | Guide | 3 |
 | 4 | Quality engine (MAXQ) | 9 |
-| 5 | Quality director | 5 |
+| 5 | Quality director | 6 |
 | 6 | Device & about | 7 |
-| 7 | Provider | 4 |
+| 7 | Provider | 1 |
 | 8 | Home screen | 4 |
 | 9 | Visual style | 4 |
 | 10 | Controls | 4 |
-| 11 | Media library | 3 |
+| 11 | Media library | 2 |
 | 12 | Parental | 4 |
+| 13 | Provider data | 6 |
+| 14 | Recordings | 1 |
 
 ## Rows, section by section
 
 ### Player
 
 - Buffer size
+- Bitrate preference
 - Resize mode
 - Decoder
 - Match frame rate
@@ -59,6 +62,7 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 - Hide SD twins
 - Favourites first
 - Sort order
+- Merge categories
 
 ### Guide
 
@@ -85,6 +89,7 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 - Cadence
 - Prefer premium
 - Model endpoint
+- Recovery notes
 
 ### Device & about
 
@@ -99,9 +104,6 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 ### Provider
 
 - Source
-- Scheme
-- Port
-- Max connections
 
 ### Home screen
 
@@ -128,7 +130,6 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 
 - Films strand
 - Films sorted by
-- History kept
 
 ### Parental
 
@@ -137,7 +138,20 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 - Lock adult categories
 - Hide unrated
 
-## Settings and their defaults (60)
+### Provider data
+
+- Server
+- Username
+- Password
+- Scheme
+- Port
+- Max connections
+
+### Recordings
+
+- History kept
+
+## Settings and their defaults (63)
 
 | setting | type | default |
 |---|---|---|
@@ -165,7 +179,7 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 | `guide_catchup` | bool | `true` |
 | `device_profile` | text | `Desktop / x86_64 (this PC)` |
 | `synthetic_chain` | bool | `true` |
-| `force_4k_from_hd` | bool | `true` |
+| `force_4k_from_hd` | bool | `false` |
 | `switch_floor` | int | `40` |
 | `hysteresis` | int | `20` |
 | `max_switches` | int | `4` |
@@ -179,6 +193,9 @@ must keep drawing a non-blank picture (the checker reads back the pixel range).
 | `always_premium` | bool | `true` |
 | `llm_endpoint` | text | `not configured` |
 | `provider_source` | text | `Demo library` |
+| `provider_host` | text | `provider.example` |
+| `provider_user` | text | `not set` |
+| `provider_pass` | text | `not set` |
 | `provider_scheme` | text | `http` |
 | `provider_port` | int | `80` |
 | `max_connections` | int | `1` |

@@ -1,0 +1,469 @@
+{
+  "version": 1,
+  "screens": [
+    "channels",
+    "guide",
+    "player",
+    "settings",
+    "director"
+  ],
+  "sections": [
+    {
+      "name": "Player",
+      "rows": [
+        "Buffer size",
+        "Bitrate preference",
+        "Resize mode",
+        "Decoder",
+        "Match frame rate",
+        "Retries before engine switch",
+        "Quick switch",
+        "HUD style",
+        "Menu hides after",
+        "Audio delay",
+        "Picture in picture",
+        "Recording"
+      ]
+    },
+    {
+      "name": "Lists & categories",
+      "rows": [
+        "Channel numbers",
+        "Quality badges",
+        "Fold duplicates",
+        "Hide SD twins",
+        "Favourites first",
+        "Sort order",
+        "Merge categories"
+      ]
+    },
+    {
+      "name": "Guide",
+      "rows": [
+        "Overlay transparency",
+        "Hours visible",
+        "Catch-up"
+      ]
+    },
+    {
+      "name": "Quality engine (MAXQ)",
+      "rows": [
+        "Device profile",
+        "Synthetic upscaling",
+        "Force UHD from HD",
+        "Switch floor",
+        "Hysteresis",
+        "Switches per minute",
+        "Canary headroom",
+        "Pre-roll cap",
+        "Pre-roll segments"
+      ]
+    },
+    {
+      "name": "Quality director",
+      "rows": [
+        "Mode",
+        "Enabled",
+        "Cadence",
+        "Prefer premium",
+        "Model endpoint",
+        "Recovery notes"
+      ]
+    },
+    {
+      "name": "Device & about",
+      "rows": [
+        "Profile ceiling",
+        "HDR and audio ceiling",
+        "Thermal limit",
+        "Memory",
+        "Codecs",
+        "Provider",
+        "Channels · programmes"
+      ]
+    },
+    {
+      "name": "Provider",
+      "rows": [
+        "Source"
+      ]
+    },
+    {
+      "name": "Home screen",
+      "rows": [
+        "Start on",
+        "Sidebar width",
+        "Hero rows",
+        "Clock"
+      ]
+    },
+    {
+      "name": "Visual style",
+      "rows": [
+        "Accent",
+        "Panel density",
+        "Selection bar",
+        "Section counts"
+      ]
+    },
+    {
+      "name": "Controls",
+      "rows": [
+        "Key hints",
+        "Guide step",
+        "Number keys",
+        "Back returns"
+      ]
+    },
+    {
+      "name": "Media library",
+      "rows": [
+        "Films strand",
+        "Films sorted by"
+      ]
+    },
+    {
+      "name": "Parental",
+      "rows": [
+        "Lock settings",
+        "PIN length",
+        "Lock adult categories",
+        "Hide unrated"
+      ]
+    },
+    {
+      "name": "Provider data",
+      "rows": [
+        "Server",
+        "Username",
+        "Password",
+        "Scheme",
+        "Port",
+        "Max connections"
+      ]
+    },
+    {
+      "name": "Recordings",
+      "rows": [
+        "History kept"
+      ]
+    }
+  ],
+  "settings": [
+    {
+      "name": "buffer_seconds",
+      "type": "int",
+      "default": "60"
+    },
+    {
+      "name": "resize_mode",
+      "type": "text",
+      "default": "Fit (letterbox)"
+    },
+    {
+      "name": "codec_mode",
+      "type": "text",
+      "default": "Hardware, fall back to software"
+    },
+    {
+      "name": "auto_frame_rate",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "bitrate_preference",
+      "type": "text",
+      "default": "Auto (MAXQ)"
+    },
+    {
+      "name": "retry_times",
+      "type": "int",
+      "default": "3"
+    },
+    {
+      "name": "quick_switch_ms",
+      "type": "int",
+      "default": "800"
+    },
+    {
+      "name": "hud_style",
+      "type": "text",
+      "default": "Style 2"
+    },
+    {
+      "name": "menu_hide_seconds",
+      "type": "int",
+      "default": "5"
+    },
+    {
+      "name": "audio_delay_ms",
+      "type": "int",
+      "default": "0"
+    },
+    {
+      "name": "pip",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "recording",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "show_numbers",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "show_quality",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "fold_duplicates",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "remove_sd",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "favorites_first",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "merge_categories",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "channel_sort",
+      "type": "text",
+      "default": "Provider order"
+    },
+    {
+      "name": "guide_transparency",
+      "type": "float",
+      "default": "0.35"
+    },
+    {
+      "name": "guide_hours",
+      "type": "float",
+      "default": "3.0"
+    },
+    {
+      "name": "guide_catchup",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "device_profile",
+      "type": "text",
+      "default": "Desktop / x86_64 (this PC)"
+    },
+    {
+      "name": "synthetic_chain",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "force_4k_from_hd",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "switch_floor",
+      "type": "int",
+      "default": "40"
+    },
+    {
+      "name": "hysteresis",
+      "type": "int",
+      "default": "20"
+    },
+    {
+      "name": "max_switches",
+      "type": "int",
+      "default": "4"
+    },
+    {
+      "name": "canary_factor",
+      "type": "float",
+      "default": "1.5"
+    },
+    {
+      "name": "recovery_clean",
+      "type": "int",
+      "default": "30"
+    },
+    {
+      "name": "preroll_max",
+      "type": "int",
+      "default": "12"
+    },
+    {
+      "name": "preroll_segments",
+      "type": "int",
+      "default": "3"
+    },
+    {
+      "name": "director_mode",
+      "type": "text",
+      "default": "Rules (offline)"
+    },
+    {
+      "name": "director_enabled",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "director_interval_ms",
+      "type": "int",
+      "default": "500"
+    },
+    {
+      "name": "always_premium",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "llm_endpoint",
+      "type": "text",
+      "default": "not configured"
+    },
+    {
+      "name": "provider_source",
+      "type": "text",
+      "default": "Demo library"
+    },
+    {
+      "name": "provider_host",
+      "type": "text",
+      "default": "provider.example"
+    },
+    {
+      "name": "provider_user",
+      "type": "text",
+      "default": "not set"
+    },
+    {
+      "name": "provider_pass",
+      "type": "text",
+      "default": "not set"
+    },
+    {
+      "name": "provider_scheme",
+      "type": "text",
+      "default": "http"
+    },
+    {
+      "name": "provider_port",
+      "type": "int",
+      "default": "80"
+    },
+    {
+      "name": "max_connections",
+      "type": "int",
+      "default": "1"
+    },
+    {
+      "name": "start_screen",
+      "type": "text",
+      "default": "channels"
+    },
+    {
+      "name": "hero_rows",
+      "type": "int",
+      "default": "0"
+    },
+    {
+      "name": "sidebar_width",
+      "type": "int",
+      "default": "196"
+    },
+    {
+      "name": "show_clock",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "accent_choice",
+      "type": "text",
+      "default": "Cyan"
+    },
+    {
+      "name": "panel_density",
+      "type": "text",
+      "default": "Comfortable"
+    },
+    {
+      "name": "selection_bar",
+      "type": "text",
+      "default": "Filled"
+    },
+    {
+      "name": "show_section_counts",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "key_hints",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "guide_step_min",
+      "type": "int",
+      "default": "30"
+    },
+    {
+      "name": "number_jump",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "back_exits",
+      "type": "bool",
+      "default": "true"
+    },
+    {
+      "name": "show_vod",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "library_sort",
+      "type": "text",
+      "default": "Number"
+    },
+    {
+      "name": "record_keep_days",
+      "type": "int",
+      "default": "7"
+    },
+    {
+      "name": "lock_adult",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "unrated_hidden",
+      "type": "bool",
+      "default": "false"
+    },
+    {
+      "name": "pin_digits",
+      "type": "int",
+      "default": "4"
+    },
+    {
+      "name": "lock_settings",
+      "type": "bool",
+      "default": "false"
+    }
+  ]
+}
