@@ -1,0 +1,177 @@
+=== sdkmanager --install emulator start 2026-12-10T02:05:47.3006341-05:00 ===
+Loading package information...                                                  
+Loading local repository...                                                     
+[                                       ] 3% Loading local repository...        
+[                                       ] 3% Fetch remote repository...         
+[=                                      ] 3% Fetch remote repository...         
+[=                                      ] 4% Fetch remote repository...         
+[=                                      ] 5% Fetch remote repository...         
+[==                                     ] 5% Fetch remote repository...         
+[==                                     ] 6% Fetch remote repository...         
+[==                                     ] 7% Fetch remote repository...         
+[==                                     ] 7% Computing updates...               
+[===                                    ] 8% Computing updates...               
+[===                                    ] 10% Computing updates...              
+[===                                    ] 10% Installing Android Emulator       
+[===                                    ] 10% Downloading emulator-windows_x64-1
+[====                                   ] 10% Downloading emulator-windows_x64-1
+[====                                   ] 11% Downloading emulator-windows_x64-1
+[====                                   ] 12% Downloading emulator-windows_x64-1
+[=====                                  ] 13% Downloading emulator-windows_x64-1
+[=====                                  ] 14% Downloading emulator-windows_x64-1
+[=====                                  ] 15% Downloading emulator-windows_x64-1
+[======                                 ] 15% Downloading emulator-windows_x64-1
+[======                                 ] 16% Downloading emulator-windows_x64-1
+[======                                 ] 17% Downloading emulator-windows_x64-1
+[=======                                ] 18% Downloading emulator-windows_x64-1
+[=======                                ] 19% Downloading emulator-windows_x64-1
+[=======                                ] 20% Downloading emulator-windows_x64-1
+[========                               ] 20% Downloading emulator-windows_x64-1
+[========                               ] 21% Downloading emulator-windows_x64-1
+[========                               ] 22% Downloading emulator-windows_x64-1
+[=========                              ] 23% Downloading emulator-windows_x64-1
+[=========                              ] 24% Downloading emulator-windows_x64-1
+[=========                              ] 25% Downloading emulator-windows_x64-1
+[==========                             ] 25% Downloading emulator-windows_x64-1
+[==========                             ] 26% Downloading emulator-windows_x64-1
+[==========                             ] 27% Downloading emulator-windows_x64-1
+[===========                            ] 28% Downloading emulator-windows_x64-1
+[===========                            ] 29% Downloading emulator-windows_x64-1
+[===========                            ] 30% Downloading emulator-windows_x64-1
+[============                           ] 30% Downloading emulator-windows_x64-1
+[============                           ] 31% Downloading emulator-windows_x64-1
+[============                           ] 32% Downloading emulator-windows_x64-1
+[============                           ] 33% Downloading emulator-windows_x64-1
+[============                           ] 33% Unzipping...                      
+[============                           ] 33% Unzipping... emulator/            
+[============                           ] 33% Unzipping... emulator/bin64/      
+[============                           ] 33% Unzipping... emulator/drivers/    
+[============                           ] 33% Unzipping... emulator/include/    
+[============                           ] 33% Unzipping... emulator/lib/        
+[============                           ] 33% Unzipping... emulator/lib64/      
+[============                           ] 33% Unzipping... emulator/qemu/       
+[============                           ] 33% Unzipping... emulator/resources/  
+[============                           ] 33% Unzipping... emulator/concrt140.dl
+[=============                          ] 33% Unzipping... emulator/concrt140.dl
+[=============                          ] 33% Unzipping... emulator/crashpad_han
+[=============                          ] 33% Unzipping... emulator/crashreport.
+[=============                          ] 33% Unzipping... emulator/emulator-che
+[=============                          ] 33% Unzipping... emulator/emulator.exe
+[=============                          ] 33% Unzipping... emulator/libabseil_dl
+[=============                          ] 33% Unzipping... emulator/libandroid-e
+[=============                          ] 34% Unzipping... emulator/libandroid-e
+[=============                          ] 34% Unzipping... emulator/libglib2_win
+[=============                          ] 34% Unzipping... emulator/liblibprotob
+[=============                          ] 34% Unzipping... emulator/LICENSE     
+[=============                          ] 34% Unzipping... emulator/mksdcard.exe
+[=============                          ] 34% Unzipping... emulator/msvcp140.dll
+[=============                          ] 34% Unzipping... emulator/msvcp140_1.d
+[=============                          ] 34% Unzipping... emulator/msvcp140_2.d
+[=============                          ] 34% Unzipping... emulator/msvcp140_ato
+[=============                          ] 34% Unzipping... emulator/msvcp140_cod
+[=============                          ] 34% Unzipping... emulator/netsimd.exe 
+[=============                          ] 34% Unzipping... emulator/nimble_bridg
+[=============                          ] 34% Unzipping... emulator/NOTICE.csv  
+[=============                          ] 34% Unzipping... emulator/NOTICE.txt  
+[=============                          ] 34% Unzipping... emulator/qemu-img.exe
+[=============                          ] 34% Unzipping... emulator/qsn.exe     
+[=============                          ] 35% Unzipping... emulator/qsn.exe     
+[==============                         ] 35% Unzipping... emulator/qsn.exe     
+[==============                         ] 35% Unzipping... emulator/source.prope
+[==============                         ] 35% Unzipping... emulator/vccorlib140.
+[==============                         ] 35% Unzipping... emulator/vcruntime140
+[==============                         ] 35% Unzipping... emulator/bin64/cygblk
+[==============                         ] 35% Unzipping... emulator/bin64/cygcom
+[==============                         ] 35% Unzipping... emulator/bin64/cyge2p
+[==============                         ] 35% Unzipping... emulator/bin64/cygext
+[==============                         ] 35% Unzipping... emulator/bin64/cyggcc
+[==============                         ] 35% Unzipping... emulator/bin64/cygico
+[==============                         ] 35% Unzipping... emulator/bin64/cygint
+[==============                         ] 35% Unzipping... emulator/bin64/cyguui
+[==============                         ] 35% Unzipping... emulator/bin64/cygwin
+[==============                         ] 35% Unzipping... emulator/bin64/e2fsck
+[==============                         ] 35% Unzipping... emulator/bin64/resize
+[==============                         ] 35% Unzipping... emulator/bin64/tune2f
+[==============                         ] 35% Unzipping... emulator/drivers/Andr
+[==============                         ] 35% Unzipping... emulator/drivers/Inst
+[==============                         ] 35% Unzipping... emulator/drivers/usba
+[==============                         ] 35% Unzipping... emulator/drivers/UsbA
+[==============                         ] 35% Unzipping... emulator/include/flat
+[==============                         ] 35% Unzipping... emulator/lib/cmake/  
+[==============                         ] 35% Unzipping... emulator/lib/pc-bios/
+[==============                         ] 35% Unzipping... emulator/lib/pkgconfi
+[==============                         ] 35% Unzipping... emulator/lib/adb_serv
+[==============                         ] 35% Unzipping... emulator/lib/advanced
+[==============                         ] 35% Unzipping... emulator/lib/ca-bundl
+[==============                         ] 35% Unzipping... emulator/lib/emu-orig
+[==============                         ] 35% Unzipping... emulator/lib/emulated
+[==============                         ] 35% Unzipping... emulator/lib/emulator
+[==============                         ] 35% Unzipping... emulator/lib/flatbuff
+[==============                         ] 35% Unzipping... emulator/lib/grpc_end
+[==============                         ] 35% Unzipping... emulator/lib/hardware
+[==============                         ] 35% Unzipping... emulator/lib/hostapd.
+[==============                         ] 35% Unzipping... emulator/lib/snapshot
+[==============                         ] 35% Unzipping... emulator/lib/ui_contr
+[==============                         ] 35% Unzipping... emulator/lib/cmake/fl
+[==============                         ] 35% Unzipping... emulator/lib/pc-bios/
+[==============                         ] 35% Unzipping... emulator/lib/pkgconfi
+[==============                         ] 35% Unzipping... emulator/lib64/gles_a
+[==============                         ] 35% Unzipping... emulator/lib64/gles_s
+[==============                         ] 35% Unzipping... emulator/lib64/qt/   
+[==============                         ] 35% Unzipping... emulator/lib64/vulkan
+[==============                         ] 35% Unzipping... emulator/lib64/libabs
+[==============                         ] 35% Unzipping... emulator/lib64/liband
+[==============                         ] 36% Unzipping... emulator/lib64/liband
+[==============                         ] 36% Unzipping... emulator/lib64/libemu
+[==============                         ] 36% Unzipping... emulator/lib64/libgfx
+[==============                         ] 36% Unzipping... emulator/lib64/libgli
+[==============                         ] 36% Unzipping... emulator/lib64/libima
+[==============                         ] 36% Unzipping... emulator/lib64/liblib
+[==============                         ] 36% Unzipping... emulator/lib64/libsha
+[==============                         ] 36% Unzipping... emulator/lib64/gles_a
+[==============                         ] 37% Unzipping... emulator/lib64/gles_a
+[==============                         ] 37% Unzipping... emulator/lib64/gles_s
+[==============                         ] 37% Unzipping... emulator/lib64/qt/bin
+[==============                         ] 37% Unzipping... emulator/lib64/qt/lib
+[==============                         ] 37% Unzipping... emulator/lib64/qt/plu
+[==============                         ] 37% Unzipping... emulator/lib64/qt/res
+[==============                         ] 37% Unzipping... emulator/lib64/qt/tra
+[==============                         ] 37% Unzipping... emulator/lib64/qt/bin
+[===============                        ] 38% Unzipping... emulator/lib64/qt/bin
+[===============                        ] 38% Unzipping... emulator/lib64/qt/lib
+[===============                        ] 39% Unzipping... emulator/lib64/qt/lib
+[===============                        ] 40% Unzipping... emulator/lib64/qt/lib
+[================                       ] 40% Unzipping... emulator/lib64/qt/lib
+[================                       ] 41% Unzipping... emulator/lib64/qt/lib
+[================                       ] 41% Unzipping... emulator/lib64/qt/plu
+[================                       ] 42% Unzipping... emulator/lib64/qt/plu
+[================                       ] 42% Unzipping... emulator/lib64/qt/res
+[================                       ] 42% Unzipping... emulator/lib64/qt/tra
+[=================                      ] 43% Unzipping... emulator/lib64/qt/tra
+[=================                      ] 43% Unzipping... emulator/lib64/vulkan
+[=================                      ] 44% Unzipping... emulator/lib64/vulkan
+[=================                      ] 44% Unzipping... emulator/qemu/windows
+[=================                      ] 45% Unzipping... emulator/qemu/windows
+[==================                     ] 45% Unzipping... emulator/qemu/windows
+[==================                     ] 46% Unzipping... emulator/qemu/windows
+[==================                     ] 47% Unzipping... emulator/qemu/windows
+[===================                    ] 48% Unzipping... emulator/qemu/windows
+[===================                    ] 49% Unzipping... emulator/qemu/windows
+[===================                    ] 50% Unzipping... emulator/qemu/windows
+[====================                   ] 50% Unzipping... emulator/qemu/windows
+[====================                   ] 51% Unzipping... emulator/qemu/windows
+[====================                   ] 52% Unzipping... emulator/qemu/windows
+[=====================                  ] 53% Unzipping... emulator/qemu/windows
+[=====================                  ] 54% Unzipping... emulator/qemu/windows
+[=====================                  ] 54% Unzipping... emulator/resources/ma
+[=====================                  ] 54% Unzipping... emulator/resources/sk
+[=====================                  ] 54% Unzipping... emulator/resources/de
+[=====================                  ] 54% Unzipping... emulator/resources/po
+[=====================                  ] 54% Unzipping... emulator/resources/To
+[=====================                  ] 55% Unzipping... emulator/resources/To
+[=====================                  ] 55% Unzipping... emulator/resources/ma
+[=====================                  ] 55% Unzipping... emulator/resources/sk
+[=======================================] 100% Unzipping... emulator/resources/s
+
+
+=== exit=0 end 2026-12-10T02:08:35.8016764-05:00 ===

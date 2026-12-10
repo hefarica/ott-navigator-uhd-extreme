@@ -1,0 +1,3 @@
+# The Conviva customer key is supplied locally through keystore.properties (BuildConfig) or a
+# runtime encrypted store. Never commit a real key.
+keystore.properties

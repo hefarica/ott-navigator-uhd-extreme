@@ -1,0 +1,324 @@
+=== t12 prohibited-practice audit 2026-12-10T05:13:09.7722839-05:00 ===
+$ test-results totals
+mechanics TEST-com.hfrc.ottnavigator.uhdextreme.mechanics.ArchitectureTest: tests=3 failures=0 errors=0 skipped=0
+mechanics TEST-com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest: tests=14 failures=0 errors=0 skipped=0
+mechanics TEST-com.hfrc.ottnavigator.uhdextreme.mechanics.MechanicsGoldenTest: tests=180 failures=0 errors=0 skipped=26
+compat TEST-com.hfrc.ottnavigator.uhdextreme.compat.BudgetPolicyTest: tests=15 failures=0 errors=0 skipped=0
+compat TEST-com.hfrc.ottnavigator.uhdextreme.compat.CapabilityPolicyTest: tests=18 failures=0 errors=0 skipped=0
+compat TEST-com.hfrc.ottnavigator.uhdextreme.compat.ProfilePersistenceTest: tests=5 failures=0 errors=0 skipped=0
+compat TEST-com.hfrc.ottnavigator.uhdextreme.compat.ProfilePolicyTest: tests=7 failures=0 errors=0 skipped=0
+compat TEST-com.hfrc.ottnavigator.uhdextreme.compat.QuirkPolicyTest: tests=20 failures=0 errors=0 skipped=0
+compat TEST-com.hfrc.ottnavigator.uhdextreme.compat.SettingsGateTest: tests=10 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.KeyMapAndHooksTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.KeyMapAndHooksTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.ProfileCodecTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.ProfileCodecTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeAppIsolationTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeAppIsolationTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeFormatAndErrorMappingTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeFormatAndErrorMappingTest: tests=4 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserverTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserverTest: tests=11 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.SelfCheckInvariantsTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.SelfCheckInvariantsTest: tests=1 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.SettingsModelGatingTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.SettingsModelGatingTest: tests=6 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.StatsJsonContractTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.StatsJsonContractTest: tests=4 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.ThermalGovernorTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.ThermalGovernorTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testBaseDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.ZapContractTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.ZapContractTest: tests=7 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.KeyMapAndHooksTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.KeyMapAndHooksTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.ProfileCodecTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.ProfileCodecTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeAppIsolationTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeAppIsolationTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeFormatAndErrorMappingTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoeFormatAndErrorMappingTest: tests=4 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserverTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserverTest: tests=11 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.SelfCheckInvariantsTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.SelfCheckInvariantsTest: tests=1 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.SettingsModelGatingTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.SettingsModelGatingTest: tests=6 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.StatsJsonContractTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.StatsJsonContractTest: tests=4 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.ThermalGovernorTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.ThermalGovernorTest: tests=5 failures=0 errors=0 skipped=0
+APP app\port\app\build\test-results\testFullDebugUnitTest\TEST-com.hfrc.ottnavigator.uhdextreme.ZapContractTest.xml :: TEST-com.hfrc.ottnavigator.uhdextreme.ZapContractTest: tests=7 failures=0 errors=0 skipped=0
+
+$ model-identifier occurrences in production source (main only; tests/docs excluded)
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\playback\ThermalGovernor.kt:24: * - after [Mechanics.Director.recovery_clean] seconds at a status below the ceiling, one rung is
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\probe\AndroidCapabilityProbe.kt:65: val model = Build.MODEL ?: ""
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\probe\AndroidCapabilityProbe.kt:66: val device = Build.DEVICE ?: "unknown"
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\probe\AndroidCapabilityProbe.kt:74: model.startsWith("AFT", ignoreCase = true)
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\profile\ProfileRepository.kt:124: model = Build.MODEL ?: "",
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\profile\ProfileRepository.kt:127: device = Build.DEVICE ?: "unknown",
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\qoe\PlayerQoeSignals.kt:37: /** Playback entered buffering after it had already started (a rebuffer). */
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\qoe\QoePlayerObserver.kt:24: * - repeated first-frame/ready notifications after playback started are ignored;
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:126: label = "Menu hides after (s)",
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsModel.kt:105: * `true` from surviving a profile change (for example a 2 GB probe after a 4 GB cache).
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsModel.kt:148: * the settings-integrity check requires byte-identical content after force-stop and relaunch.
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\PlaybackService.kt:101: // Stop the QoE dispatcher after the controller emitted its final session end (release).
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:167: check("direct entry clears after commit", entry.commit() == null)
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:230: check("thermal recovers one rung after clean window", recovered.changed && recovered.rung == 0, recovered.reason ?: "")
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:341: model = "MiTV-AFMU1",
+MODEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:375: device = "mitv-afmu1",
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\DeviceFacts.kt:212: * @property device `Build.DEVICE`, recorded for the evidence log and quirk matching.
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:69: * ([Mechanics.Conformance.quirk_firetv_aftka_id] and friends) so `DEVICE_QUIRKS.md` and the
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:74: /** The Fire TV Stick 4K model identifier (`AFTKA`) as the build reports it. */
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:75: const val FIRE_TV_MODEL: String = "aftka"
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:77: /** The Xiaomi Mi TV Stick 4K model identifier (`MiTV-AFMU1`) as the build reports it. */
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:78: const val XIAOMI_MODEL: String = "mitv-afmu1"
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:91: id = Mechanics.Conformance.quirk_firetv_aftka_id,
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:92: confirmationRequirement = Mechanics.Conformance.quirk_firetv_aftka_confirms,
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:93: evidenceDescription = "Fire TV Stick 4K (AFTKA) runs Fire OS without Google Play services. " +
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:102: id = Mechanics.Conformance.quirk_xiaomi_mitv_id,
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:103: confirmationRequirement = Mechanics.Conformance.quirk_xiaomi_mitv_confirms,
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:104: evidenceDescription = "Xiaomi Mi TV Stick 4K (MiTV-AFMU1) reports platform thermal status and " +
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:195: * Model identifiers are compared after normalising both sides: trim, lowercase, and strip
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:196: * every non-alphanumeric character. Vendors spell the same device `MiTV-AFMU1`,
+MODEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:197: * `MiTV_AFMU1` or `MiTV AFMU1`, and the quirk must not depend on which separator the build
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:22: model = "MiTV-AFMU1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:20: assertEquals(Mechanics.Conformance.quirk_firetv_aftka_id, QuirkPolicy.FIRE_TV.id)
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:21: assertEquals(Mechanics.Conformance.quirk_xiaomi_mitv_id, QuirkPolicy.XIAOMI.id)
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:25: Mechanics.Conformance.quirk_firetv_aftka_confirms,
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:29: Mechanics.Conformance.quirk_xiaomi_mitv_confirms,
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:62: assertTrue(profile.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:70: assertTrue(Mechanics.Conformance.quirk_firetv_aftka_confirms.contains("gms_available=false"))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:80: profile.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:94: assertFalse(profile.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:104: assertTrue(profile.hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:117: assertFalse(profile.hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:157: assertTrue(withQuirk.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:208: "MiTV-AFMU1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:209: "MiTV_AFMU1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:210: "MiTV AFMU1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:211: "mitv-afmu1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:212: "  MiTV-AFMU1  ",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:213: "mitvafmu1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:216: private val fireTvSpellings = listOf("AFTKA", "aftka", " Aftka ", "aFtKa")
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:225: profile.hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:239: CompatibilityPolicy.profile(facts).hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:246: CompatibilityPolicy.profile(facts).hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:252: fun `every vendor spelling of AFTKA applies the Fire TV quirk`() {
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:258: profile.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:270: model = "MiTV_AFMU1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:277: xiaomiProfile.hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:285: model = "aftka",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:292: profile.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:316: val xiaomiNearMiss = TestFacts.xiaomi().copy(model = "MiTV-AFMU1X", device = "unknown")
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:319: .hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:322: val fireTvNearMiss = TestFacts.fireTv().copy(model = "AFTKA1", device = "unknown")
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:325: .hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id),
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:334: assertFalse(phoneProfile.hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:335: assertFalse(phoneProfile.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:339: model = "MiTV_AFMU1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:345: assertFalse(xiaomiProfile.hasQuirk(Mechanics.Conformance.quirk_xiaomi_mitv_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:357: assertTrue(withQuirk.hasQuirk(Mechanics.Conformance.quirk_firetv_aftka_id))
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:123: /** A coherent 2 GB Fire TV Stick 4K (AFTKA) with no Play services. */
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:127: model = "AFTKA",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:134: device = "aftka",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:171: /** A coherent 2 GB Xiaomi Mi TV Stick 4K (MiTV-AFMU1) that reports platform thermal status. */
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:175: model = "MiTV-AFMU1",
+MODEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:182: device = "mitv-afmu1",
+MODEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:290: /** t17 brief (deterministic engine fallback: primary engine, fall back after 3 consecutive failures) (consecutive failures) */
+MODEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:402: const val quirk_firetv_aftka_id: String = "firetv/aftka"
+MODEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:404: const val quirk_firetv_aftka_confirms: String = "gms_available=false"
+MODEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:406: const val quirk_xiaomi_mitv_id: String = "xiaomi/mitv-afmu1"
+MODEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:408: const val quirk_xiaomi_mitv_confirms: String = "thermal_status_supported=true"
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\FeatureInventory.kt:87: Section("Player", listOf("Buffer size", "Bitrate preference", "Resize mode", "Decoder", "Match frame rate", "Retries before engine switch", "Quick switch", "HUD style", "Menu hides after", "Audio delay", "Picture in picture", "Recording")),
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:772: fun `quirk_firetv_aftka_id is the recorded value`() {
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:773: assertEquals("firetv/aftka", Mechanics.Conformance.quirk_firetv_aftka_id)
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:776: fun `quirk_firetv_aftka_confirms is the recorded value`() {
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:777: assertEquals("gms_available=false", Mechanics.Conformance.quirk_firetv_aftka_confirms)
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:780: fun `quirk_xiaomi_mitv_id is the recorded value`() {
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:781: assertEquals("xiaomi/mitv-afmu1", Mechanics.Conformance.quirk_xiaomi_mitv_id)
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:784: fun `quirk_xiaomi_mitv_confirms is the recorded value`() {
+MODEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:785: assertEquals("thermal_status_supported=true", Mechanics.Conformance.quirk_xiaomi_mitv_confirms)
+MODEL app\port\core\modules\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\modules\ModuleContract.kt:22: * - the module must be stoppable again afterwards.
+MODEL app\port\core\player\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\player\PlayerEngine.kt:85: /** Release every resource; the engine is unusable afterwards. */
+MODEL app\port\core\player\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\player\PlayerEngineSelector.kt:15: * the primary engine, and after [Mechanics.Player.engine_fallback_failures] consecutive failures
+MODEL app\port\core\player\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\player\FallbackEngineSelectorTest.kt:9: * The deterministic fallback policy: primary first, one fallback after exactly
+MODEL app\port\core\player\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\player\FallbackEngineSelectorTest.kt:28: fun `the fallback happens only after the recorded threshold of consecutive failures`() {
+MODEL app\port\core\player\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\player\FallbackEngineSelectorTest.kt:35: assertEquals("the engine after the switch is the fallback", mpv, selector.current())
+
+$ tunnel / operating-rate occurrences in production source
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\playback\PlaybackController.kt:51: * - no `KEY_OPERATING_RATE` is ever set: the controller does not touch MediaCodec/MediaFormat;
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\playback\PlaybackController.kt:52: * - tunneled playback is never enabled: the track-selection parameters are never given a
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\playback\PlaybackController.kt:53: *   tunneling flag (Media3's default is disabled) and no codec tunneling is requested;
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\probe\AndroidCapabilityProbe.kt:262: // Tunneled playback is deliberately left null: a codec advertising the tunnel feature
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\probe\AndroidCapabilityProbe.kt:263: // is not a probe of a working tunneled session, and the law is "no tunnel default".
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\probe\AndroidCapabilityProbe.kt:264: tunneled = null,
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\profile\ProfileCodec.kt:67: field(out, "decodeTunneled", triOrDash(facts.decode.tunneled))
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\profile\ProfileCodec.kt:141: tunneled = optionalBool(scalar["decodeTunneled"]),
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:207: id = SettingsGate.TUNNELED_PLAYBACK,
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:208: label = "Tunneled playback",
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:212: gateId = SettingsGate.TUNNELED_PLAYBACK,
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:213: description = "Off unless the probe proves tunneled playback works.",
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:379: label = "KEY_OPERATING_RATE",
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\ui\UhdApp.kt:487: "tunneled playback" to budget.allowTunneled.toString(),
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\ui\UhdApp.kt:493: "KEY_OPERATING_RATE allowed" to capabilities.operatingRateAllowed.toString(),
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:82: SettingsGate.TUNNELED_PLAYBACK,
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:106: // The Xiaomi quirk profile refuses KEY_OPERATING_RATE and tunnel explicitly.
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:110: val tunnel = xiaomiModel.setToggle(SettingsGate.TUNNELED_PLAYBACK, true, xiaomi)
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:111: check("xiaomi refuses KEY_OPERATING_RATE", !rate.accepted, rate.reason ?: "")
+TUNNEL app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:112: check("xiaomi refuses tunneled playback", !tunnel.accepted, tunnel.reason ?: "")
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:27: * @property allowTunneled whether tunneled playback may be used. False unless proven.
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:43: val allowTunneled: Boolean,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:127: allowTunneled = Mechanics.Probe.tunnel_default_enabled || facts.decode.tunneled == true,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:16: * [Mechanics.Probe] (1080p30 SDR, tunnel off, ML off) with the reasons attached.
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:103: operatingRateAllowed = true,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:135: operatingRateAllowed = and(
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:136: capabilities.operatingRateAllowed,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:137: corrections.operatingRateAllowed,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:148: allowTunneled = and(correctedBudget.allowTunneled, corrections.tunneledPlayback),
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:213: if (!correctedBudget.allowTunneled) {
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:215: DegradationCode.TUNNEL_NOT_PROVEN,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:216: "tunneled playback stays off until the probe proves it",
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:260: * The conservative profile: 1080p30 SDR, tunnel off, ML off, one decoder instance, no
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:271: allowTunneled = Mechanics.Probe.fallback_tunneled_playback,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:290: operatingRateAllowed = false,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:315: DegradationCode.TUNNEL_NOT_PROVEN,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:316: "tunneled playback is off in the conservative profile",
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\DeviceFacts.kt:61: * @property tunneled whether the probe proved tunneled playback works. It stays `null`
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\DeviceFacts.kt:62: *   (and therefore off) until a probe proves it: no tunnel default on these sticks.
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\DeviceFacts.kt:71: val tunneled: Boolean? = null,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\DeviceProfile.kt:27: const val TUNNEL_NOT_PROVEN: String = "tunnel_not_proven"
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\DeviceProfile.kt:77: * @property operatingRateAllowed whether `KEY_OPERATING_RATE` may be set (never on Xiaomi).
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\DeviceProfile.kt:92: val operatingRateAllowed: Boolean,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicy.kt:11: *   the conservative 1080p30 SDR / tunnel-off / ML-off profile from the mechanics contract. It is
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicy.kt:28: /** The conservative fallback: 1080p30 SDR, tunnel off, ML off, whatever the facts say. */
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:37: val tunneledPlayback: Boolean? = null,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:38: val operatingRateAllowed: Boolean? = null,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:94: "Tunneled playback is off, the player keeps the SurfaceView + direct MediaCodec path, " +
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:105: "throttles under sustained load. Tunneled playback is off, KEY_OPERATING_RATE is never " +
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:123: tunneledPlayback = false,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:131: tunneledPlayback = false,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicy.kt:132: operatingRateAllowed = false,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:41: const val TUNNELED_PLAYBACK: String = "tunneled_playback"
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:65: TUNNELED_PLAYBACK,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:97: TUNNELED_PLAYBACK,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:98: budget.allowTunneled,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:99: "tunneled playback was not proven by the probe, or a quirk corrected it off",
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:174: capabilities.operatingRateAllowed,
+TUNNEL app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:175: "KEY_OPERATING_RATE must never be set on this device",
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:219: fun `tunneled playback is off unless the probe proves it`() {
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:220: assertFalse(BudgetPolicy.budget(TestFacts.probed2Gb()).allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:221: val proven = TestFacts.probed2Gb().copy(decode = TestFacts.probed2Gb().decode.copy(tunneled = true))
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:222: assertTrue(BudgetPolicy.budget(proven).allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:223: assertFalse(Mechanics.Probe.tunnel_default_enabled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:163: fun `a probe failure yields 1080p30 SDR with no tunnel and no ML`() {
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:172: assertFalse(profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:176: assertTrue(profile.degradationCodes.contains(DegradationCode.TUNNEL_NOT_PROVEN))
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:229: fun `the conservative profile is 1080p30 SDR tunnel-off and ML-off whatever the facts say`() {
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:236: assertFalse(profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:13: * 1080p30 profile (never an invented 6K ceiling), tunneled playback is never defaulted on, and
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:37: fun `tunneled playback stays off until the probe proves it`() {
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:38: assertFalse(ProbeDrivenProfilePolicy.budget(TestFacts.probed4Gb()).allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:41: decode = TestFacts.probed4Gb().decode.copy(tunneled = true),
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:43: assertTrue(ProbeDrivenProfilePolicy.budget(probed).allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:90: assertFalse(budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:67: assertFalse("tunnel stays off on Fire TV", profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:84: assertTrue(profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:105: assertFalse("KEY_OPERATING_RATE must never be set on Xiaomi", profile.capabilities.operatingRateAllowed)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:109: assertFalse("tunnel stays off on Xiaomi", profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:118: assertTrue(profile.capabilities.operatingRateAllowed)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:120: assertTrue(profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:201: assertFalse(profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:227: assertFalse(profile.capabilities.operatingRateAllowed)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:262: assertFalse(profile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:279: assertTrue(xiaomiProfile.capabilities.operatingRateAllowed)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:280: assertTrue(xiaomiProfile.budget.allowTunneled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:310: assertTrue(profile.capabilities.operatingRateAllowed)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:87: fun `a 2 GB profile disables 6K, native 4K and tunnel`() {
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:92: assertFalse(stateOf(profile, SettingsGate.TUNNELED_PLAYBACK).enabled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:154: assertFalse(stateOf(profile, SettingsGate.TUNNELED_PLAYBACK).enabled)
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:30: tunneled = null,
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:142: tunneled = true,
+TUNNEL app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:190: tunneled = true,
+TUNNEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:305: /** t3 brief (conservative fallback: tunnel off) (flag) */
+TUNNEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:306: const val fallback_tunneled_playback: Boolean = false
+TUNNEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:309: /** team LAW: no tunnel default on these sticks; only a probe-confirmed capability may turn it on (flag) */
+TUNNEL app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:310: const val tunnel_default_enabled: Boolean = false
+TUNNEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:596: fun `fallback_tunneled_playback is the recorded value`() {
+TUNNEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:597: assertEquals(false, Mechanics.Probe.fallback_tunneled_playback)
+TUNNEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:604: fun `tunnel_default_enabled is the recorded value`() {
+TUNNEL app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:605: assertEquals(false, Mechanics.Probe.tunnel_default_enabled)
+
+$ 6K occurrences in production source
+SIXK app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:369: id = SettingsGate.RESOLUTION_6K,
+SIXK app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:370: label = "6K",
+SIXK app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:374: gateId = SettingsGate.RESOLUTION_6K,
+SIXK app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\settings\SettingsCatalog.kt:375: description = "Needs a 4 GB class box and a declared 6K decoder.",
+SIXK app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\ui\UhdApp.kt:488: "6K allowed" to budget.allowSixK.toString(),
+SIXK app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\SelfCheck.kt:85: SettingsGate.RESOLUTION_6K,
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:37: * @property allowSixK whether a 6K rung may ever be offered. Never on 2 GB.
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:51: val allowSixK: Boolean,
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:79: * - 6K is refused on 2 GB no matter what the decoder claims;
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:135: allowSixK = sixKAllowed(facts, ramClass, declaredWidth),
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:171: /** Whether the declared width reaches the contract's 6K classification threshold. */
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:172: fun claims6k(declaredWidth: Int): Boolean =
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:173: declaredWidth >= Mechanics.Ladder.resolution_6k_min_px
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:176: * Whether a 6K rung may ever be offered.
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:179: * [Mechanics.Budget.sixk_min_ram_mb] and the decoder must declare
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:180: * [Mechanics.Ladder.resolution_6k_min_px]. A 2 GB box therefore never gets 6K.
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:182: fun sixKAllowed(facts: DeviceFacts, ramClass: RamClass, declaredWidth: Int): Boolean =
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:184: facts.totalRamMb >= Mechanics.Budget.sixk_min_ram_mb &&
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicy.kt:185: claims6k(declaredWidth)
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:10: * LAW: probe first, never a model-name ceiling. Resolution, frame-rate, HDR, codec and 6K
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:188: if (!correctedBudget.allowSixK) {
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:191: if (BudgetPolicy.claims6k(declaredWidth)) {
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:192: "the decoder declares 6K but the RAM class refuses it"
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:194: "the decoder does not declare the 6K width"
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:262: * never gets 6K even here).
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CompatibilityPolicy.kt:279: allowSixK = false,
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:59: const val RESOLUTION_6K: String = "resolution_6k"
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:83: RESOLUTION_6K,
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:168: RESOLUTION_6K,
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:169: budget.allowSixK,
+SIXK app\port\core\compat\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGate.kt:170: "6K needs at least " + Mechanics.Budget.sixk_min_ram_mb + " MB of RAM and a 6K decoder",
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:11: * Budget boundaries: the RAM classes, the cache split, the 2 GB ceiling, the 6K refusal and the
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:107: fun `2 GB never gets 6K, even when the decoder declares it`() {
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:108: val declaring6k = TestFacts.probed2Gb().copy(
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:113: assertTrue(BudgetPolicy.claims6k(declaring6k.decode.maxWidth!!))
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:114: assertFalse(BudgetPolicy.budget(declaring6k).allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:118: fun `6K needs both 4 GB of RAM and a 6K decoder row`() {
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:119: assertTrue(BudgetPolicy.budget(TestFacts.probed6kCapable()).allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:121: val threeGb = TestFacts.probed6kCapable().copy(totalRamMb = 3072)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:122: assertFalse(BudgetPolicy.budget(threeGb).allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:124: val fourGbNo6k = TestFacts.probed4Gb()
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\BudgetPolicyTest.kt:125: assertFalse(BudgetPolicy.budget(fourGbNo6k).allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:230: for (facts in listOf(TestFacts.probed4Gb(), TestFacts.probed6kCapable(), TestFacts.fireTv())) {
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:238: assertFalse(profile.budget.allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:280: fun `a 2 GB profile records the RAM ceiling and the 6K refusal`() {
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\CapabilityPolicyTest.kt:285: assertFalse(profile.budget.allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:13: * 1080p30 profile (never an invented 6K ceiling), tunneled playback is never defaulted on, and
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:28: fun `unknown probe falls back to the conservative profile, never to 6K`() {
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:33: assertFalse(budget.allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\ProfilePolicyTest.kt:91: assertFalse(budget.allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\QuirkPolicyTest.kt:137: assertFalse(profile.budget.allowSixK)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:52: CompatibilityPolicy.conservativeProfile(TestFacts.probed6kCapable()),
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:87: fun `a 2 GB profile disables 6K, native 4K and tunnel`() {
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:89: assertFalse(stateOf(profile, SettingsGate.RESOLUTION_6K).enabled)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:94: "the 6K refusal must quote the RAM rule",
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:95: stateOf(profile, SettingsGate.RESOLUTION_6K).reason!!
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:96: .contains(Mechanics.Budget.sixk_min_ram_mb.toString()),
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:101: fun `a 4 GB profile enables native 4K and refuses 6K until the decoder declares it`() {
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:105: assertFalse(stateOf(fourGb, SettingsGate.RESOLUTION_6K).enabled)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:107: val sixK = CompatibilityPolicy.profile(TestFacts.probed6kCapable())
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\SettingsGateTest.kt:108: assertTrue(stateOf(sixK, SettingsGate.RESOLUTION_6K).enabled)
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:55: /** A generic coherent 4 GB box: 4K60 HEVC with HDR10 and Dolby Vision, no 6K row. */
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:103: /** A coherent 8 GB box that declares a 6K-capable HEVC decoder. */
+SIXK app\port\core\compat\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\compat\TestFacts.kt:104: fun probed6kCapable(): DeviceFacts = probed4Gb().copy(
+SIXK app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:23: const val resolution_6k_min_px: Int = 5000
+SIXK app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:49: const val chain_6k: String = "x1.5 SR + detail synthesis + dither"
+SIXK app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:140: const val device_profile_0: String = "Desktop 3840x2160@60 120Mbps HDR10 5.1 16GB 85C 6K yes"
+SIXK app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:144: const val device_profile_2: String = "Rockchip RK3588 3840x2160@60 120Mbps DV 5.1 8GB 85C 6K yes"
+SIXK app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:346: /** team LAW: 2GB never 6K, so the 6K rung needs at least this much RAM (MB) */
+SIXK app\port\core\mechanics\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\Mechanics.kt:347: const val sixk_min_ram_mb: Int = 4096
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:22: fun `resolution_6k_min_px is the recorded value`() {
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:23: assertEquals(5000, Mechanics.Ladder.resolution_6k_min_px)
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:91: fun `chain_6k is the recorded value`() {
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:93: assertEquals("x1.5 SR + detail synthesis + dither", Mechanics.Ladder.chain_6k)
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:271: assertEquals("Desktop 3840x2160@60 120Mbps HDR10 5.1 16GB 85C 6K yes", Mechanics.Devices.device_profile_0)
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:283: assertEquals("Rockchip RK3588 3840x2160@60 120Mbps DV 5.1 8GB 85C 6K yes", Mechanics.Devices.device_profile_2)
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:674: fun `sixk_min_ram_mb is the recorded value`() {
+SIXK app\port\core\mechanics\src\test\kotlin\com\hfrc\ottnavigator\uhdextreme\mechanics\MechanicsGoldenTest.kt:675: assertEquals(4096, Mechanics.Budget.sixk_min_ram_mb)
+
+$ GMS/Play/Firebase/Cast/Billing occurrences in production source
+GMS app\port\app\src\main\kotlin\com\hfrc\ottnavigator\uhdextreme\probe\AndroidCapabilityProbe.kt:463: const val GMS_PACKAGE: String = "com.google.android.gms"
+
+$ APK files and sizes
+APK app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk 11744758 bytes
+APK app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk 11744758 bytes
+APK app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk 11744758 bytes
+APK app\port\app\build\outputs\apk\base\release\app-base-arm64-v8a-release-unsigned.apk 606739 bytes
+APK app\port\app\build\outputs\apk\base\release\app-base-armeabi-v7a-release-unsigned.apk 606739 bytes
+APK app\port\app\build\outputs\apk\base\release\app-base-x86_64-release-unsigned.apk 606739 bytes
+APK app\port\app\build\outputs\apk\full\debug\app-full-arm64-v8a-debug.apk 16342232 bytes
+APK app\port\app\build\outputs\apk\full\debug\app-full-armeabi-v7a-debug.apk 16342232 bytes
+APK app\port\app\build\outputs\apk\full\debug\app-full-x86_64-debug.apk 16342232 bytes

@@ -3,6 +3,19 @@
 The desktop prototype it comes from is one folder up (`app/main.py`, Python + tkinter). This
 folder is the start of the native port: Kotlin, later Compose for TV and Media3.
 
+## Compatibility documentation
+
+- [docs/DEVICE_QUIRKS.md](docs/DEVICE_QUIRKS.md) — every quirk: applies-when predicate
+  (model + probe fact), corrections, static tests, and the BLOCKED device verdict.
+- [docs/COMPATIBILITY.md](docs/COMPATIBILITY.md) — settings ↔ capability ↔ probe ↔ UI
+  matrix (disabled rows carry a visible reason; no device PASS claimed).
+- [docs/devices/README.md](docs/devices/README.md) — target matrix, current execution
+  status, per-target evidence index and the exact commands to reproduce.
+- [docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) — interim acceptance matrix: static/build gates
+  PASS, every device criterion BLOCKED with its resume command.
+- [docs/VERIFICATION_T39.md](docs/VERIFICATION_T39.md) — round-2 verification: 53/0 app
+  gate, APK/manifest evidence, temporal hash warning, three device criteria BLOCKED.
+
 ## What is here
 
 ```

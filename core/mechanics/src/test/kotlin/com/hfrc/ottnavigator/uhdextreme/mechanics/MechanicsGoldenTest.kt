@@ -352,6 +352,12 @@ class MechanicsGoldenTest {
     fun `volume_default is the recorded value`() {
         assertEquals(100, Mechanics.Settings.volume_default)
     }
+    @Ignore("design choice: no counterpart in the original APK")
+    @Test
+    fun `secret_mask_length is the recorded value`() {
+        // TODO: confirm against the original before trusting this
+        assertEquals(8, Mechanics.Settings.secret_mask_length)
+    }
 
     // ---- guide
     @Ignore("design choice: no counterpart in the original APK")
@@ -560,11 +566,279 @@ class MechanicsGoldenTest {
     fun `audio_delay_native_passthrough is the recorded value`() {
         assertEquals(1, Mechanics.Player.audio_delay_native_passthrough)
     }
+    @Test
+    fun `engine_fallback_failures is the recorded value`() {
+        assertEquals(3, Mechanics.Player.engine_fallback_failures)
+    }
+
+    // ---- probe
+    @Test
+    fun `probe_version is the recorded value`() {
+        assertEquals(1, Mechanics.Probe.probe_version)
+    }
+    @Test
+    fun `fallback_max_width_px is the recorded value`() {
+        assertEquals(1920, Mechanics.Probe.fallback_max_width_px)
+    }
+    @Test
+    fun `fallback_max_height_px is the recorded value`() {
+        assertEquals(1080, Mechanics.Probe.fallback_max_height_px)
+    }
+    @Test
+    fun `fallback_max_fps is the recorded value`() {
+        assertEquals(30, Mechanics.Probe.fallback_max_fps)
+    }
+    @Test
+    fun `fallback_dynamic_range is the recorded value`() {
+        assertEquals("SDR", Mechanics.Probe.fallback_dynamic_range)
+    }
+    @Test
+    fun `fallback_tunneled_playback is the recorded value`() {
+        assertEquals(false, Mechanics.Probe.fallback_tunneled_playback)
+    }
+    @Test
+    fun `fallback_ml_upscaling is the recorded value`() {
+        assertEquals(false, Mechanics.Probe.fallback_ml_upscaling)
+    }
+    @Test
+    fun `tunnel_default_enabled is the recorded value`() {
+        assertEquals(false, Mechanics.Probe.tunnel_default_enabled)
+    }
+    @Test
+    fun `coherent_facts_required is the recorded value`() {
+        assertEquals(true, Mechanics.Probe.coherent_facts_required)
+    }
+    @Test
+    fun `coherent_facts_rule is the recorded value`() {
+        assertEquals("width, height and fps must be positive; maxWidth <= displayWidth; HDR only with a wide-color display", Mechanics.Probe.coherent_facts_rule)
+    }
+    @Test
+    fun `quirks_require_probe_confirmation is the recorded value`() {
+        assertEquals(true, Mechanics.Probe.quirks_require_probe_confirmation)
+    }
+    @Test
+    fun `model_name_resolution_ceiling is the recorded value`() {
+        assertEquals(false, Mechanics.Probe.model_name_resolution_ceiling)
+    }
+    @Test
+    fun `model_name_codec_ceiling is the recorded value`() {
+        assertEquals(false, Mechanics.Probe.model_name_codec_ceiling)
+    }
+
+    // ---- budget
+    @Test
+    fun `ram_class_2gb_max_mb is the recorded value`() {
+        assertEquals(2048, Mechanics.Budget.ram_class_2gb_max_mb)
+    }
+    @Test
+    fun `ram_class_4gb_min_mb is the recorded value`() {
+        assertEquals(4096, Mechanics.Budget.ram_class_4gb_min_mb)
+    }
+    @Test
+    fun `cache_budget_2gb_mb is the recorded value`() {
+        assertEquals(32, Mechanics.Budget.cache_budget_2gb_mb)
+    }
+    @Test
+    fun `cache_budget_mid_mb is the recorded value`() {
+        assertEquals(48, Mechanics.Budget.cache_budget_mid_mb)
+    }
+    @Test
+    fun `cache_budget_4gb_mb is the recorded value`() {
+        assertEquals(64, Mechanics.Budget.cache_budget_4gb_mb)
+    }
+    @Test
+    fun `target_buffer_seconds_cap is the recorded value`() {
+        assertEquals(90, Mechanics.Budget.target_buffer_seconds_cap)
+    }
+    @Test
+    fun `target_buffer_seconds_floor is the recorded value`() {
+        assertEquals(30, Mechanics.Budget.target_buffer_seconds_floor)
+    }
+    @Test
+    fun `target_buffer_seconds_panic is the recorded value`() {
+        assertEquals(15, Mechanics.Budget.target_buffer_seconds_panic)
+    }
+    @Test
+    fun `target_buffer_bytes_never_negative is the recorded value`() {
+        assertEquals(true, Mechanics.Budget.target_buffer_bytes_never_negative)
+    }
+    @Test
+    fun `target_buffer_bytes_rule is the recorded value`() {
+        assertEquals("always set an explicit positive byte count; -1 (unbounded) is forbidden on <=2GB", Mechanics.Budget.target_buffer_bytes_rule)
+    }
+    @Test
+    fun `rss_ceiling_mb is the recorded value`() {
+        assertEquals(350, Mechanics.Budget.rss_ceiling_mb)
+    }
+    @Test
+    fun `sixk_min_ram_mb is the recorded value`() {
+        assertEquals(4096, Mechanics.Budget.sixk_min_ram_mb)
+    }
+    @Test
+    fun `bits_per_byte is the recorded value`() {
+        assertEquals(8, Mechanics.Budget.bits_per_byte)
+    }
+    @Test
+    fun `bytes_per_megabyte is the recorded value`() {
+        assertEquals(1048576, Mechanics.Budget.bytes_per_megabyte)
+    }
+
+    // ---- thermal
+    @Test
+    fun `severe_stepdown_seconds is the recorded value`() {
+        assertEquals(90, Mechanics.Thermal.severe_stepdown_seconds)
+    }
+    @Test
+    fun `severe_stepdown_rungs is the recorded value`() {
+        assertEquals(1, Mechanics.Thermal.severe_stepdown_rungs)
+    }
+    @Test
+    fun `watchdog_interval_ms is the recorded value`() {
+        assertEquals(15000, Mechanics.Thermal.watchdog_interval_ms)
+    }
+    @Test
+    fun `proxy_api_min is the recorded value`() {
+        assertEquals(21, Mechanics.Thermal.proxy_api_min)
+    }
+    @Test
+    fun `proxy_api_max is the recorded value`() {
+        assertEquals(28, Mechanics.Thermal.proxy_api_max)
+    }
+    @Test
+    fun `proxy_source is the recorded value`() {
+        assertEquals("BatteryManager ACTION_BATTERY_CHANGED EXTRA_TEMPERATURE, tenths of a degree Celsius", Mechanics.Thermal.proxy_source)
+    }
+
+    // ---- decoder
+    @Test
+    fun `max_instances_quirk_box is the recorded value`() {
+        assertEquals(1, Mechanics.Decoder.max_instances_quirk_box)
+    }
+    @Test
+    fun `multiview_max_panels_2gb is the recorded value`() {
+        assertEquals(2, Mechanics.Decoder.multiview_max_panels_2gb)
+    }
+    @Test
+    fun `multiview_max_panels_default is the recorded value`() {
+        assertEquals(4, Mechanics.Decoder.multiview_max_panels_default)
+    }
+    @Test
+    fun `two_gb_max_width_px is the recorded value`() {
+        assertEquals(1920, Mechanics.Decoder.two_gb_max_width_px)
+    }
+    @Test
+    fun `two_gb_max_height_px is the recorded value`() {
+        assertEquals(1080, Mechanics.Decoder.two_gb_max_height_px)
+    }
+    @Test
+    fun `two_gb_max_fps is the recorded value`() {
+        assertEquals(60, Mechanics.Decoder.two_gb_max_fps)
+    }
+    @Test
+    fun `pip_enabled is the recorded value`() {
+        assertEquals(true, Mechanics.Decoder.pip_enabled)
+    }
+
+    // ---- conformance
+    @Test
+    fun `soak_seconds is the recorded value`() {
+        assertEquals(7200, Mechanics.Conformance.soak_seconds)
+    }
+    @Test
+    fun `sample_interval_seconds is the recorded value`() {
+        assertEquals(60, Mechanics.Conformance.sample_interval_seconds)
+    }
+    @Test
+    fun `zap_count is the recorded value`() {
+        assertEquals(30, Mechanics.Conformance.zap_count)
+    }
+    @Test
+    fun `crash_buffer_empty is the recorded value`() {
+        assertEquals(true, Mechanics.Conformance.crash_buffer_empty)
+    }
+    @Test
+    fun `crash_buffer is the recorded value`() {
+        assertEquals("crash", Mechanics.Conformance.crash_buffer)
+    }
+    @Test
+    fun `api_min is the recorded value`() {
+        assertEquals(21, Mechanics.Conformance.api_min)
+    }
+    @Test
+    fun `api_max is the recorded value`() {
+        assertEquals(36, Mechanics.Conformance.api_max)
+    }
+    @Test
+    fun `quirk_firetv_aftka_id is the recorded value`() {
+        assertEquals("firetv/aftka", Mechanics.Conformance.quirk_firetv_aftka_id)
+    }
+    @Test
+    fun `quirk_firetv_aftka_confirms is the recorded value`() {
+        assertEquals("gms_available=false", Mechanics.Conformance.quirk_firetv_aftka_confirms)
+    }
+    @Test
+    fun `quirk_xiaomi_mitv_id is the recorded value`() {
+        assertEquals("xiaomi/mitv-afmu1", Mechanics.Conformance.quirk_xiaomi_mitv_id)
+    }
+    @Test
+    fun `quirk_xiaomi_mitv_confirms is the recorded value`() {
+        assertEquals("thermal_status_supported=true", Mechanics.Conformance.quirk_xiaomi_mitv_confirms)
+    }
+    @Test
+    fun `quirk_any_2gb_id is the recorded value`() {
+        assertEquals("any-2gb", Mechanics.Conformance.quirk_any_2gb_id)
+    }
+    @Test
+    fun `quirk_any_2gb_confirms is the recorded value`() {
+        assertEquals("ram_total_mb<=2048", Mechanics.Conformance.quirk_any_2gb_confirms)
+    }
+
+    // ---- shader
+    @Test
+    fun `frame_window_frames is the recorded value`() {
+        assertEquals(120, Mechanics.Shader.frame_window_frames)
+    }
+    @Test
+    fun `frame_p95_quantile is the recorded value`() {
+        assertEquals(0.95, Mechanics.Shader.frame_p95_quantile, 0.0)
+    }
+    @Test
+    fun `frame_budget_ratio is the recorded value`() {
+        assertEquals(0.9, Mechanics.Shader.frame_budget_ratio, 0.0)
+    }
+
+    // ---- ll
+    @Test
+    fun `target_offset_ll_ms is the recorded value`() {
+        assertEquals(2500, Mechanics.Ll.target_offset_ll_ms)
+    }
+    @Test
+    fun `target_offset_stable_ms is the recorded value`() {
+        assertEquals(9000, Mechanics.Ll.target_offset_stable_ms)
+    }
+    @Test
+    fun `min_playback_speed is the recorded value`() {
+        assertEquals(0.97, Mechanics.Ll.min_playback_speed, 0.0)
+    }
+    @Test
+    fun `max_playback_speed is the recorded value`() {
+        assertEquals(1.03, Mechanics.Ll.max_playback_speed, 0.0)
+    }
+    @Test
+    fun `target_latency_ms is the recorded value`() {
+        assertEquals(6000, Mechanics.Ll.target_latency_ms)
+    }
+
+    // ---- lua
+    @Test
+    fun `callback_budget_ms is the recorded value`() {
+        assertEquals(250, Mechanics.Lua.callback_budget_ms)
+    }
 
     @Test
     fun `the contract holds every value and marks the sourced ones`() {
-        assertEquals("value count", 120, Mechanics.VALUE_COUNT)
-        assertEquals("sourced count", 95, Mechanics.SOURCED_COUNT)
+        assertEquals("value count", 184, Mechanics.VALUE_COUNT)
+        assertEquals("sourced count", 158, Mechanics.SOURCED_COUNT)
     }
 
     @Test

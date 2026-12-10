@@ -3,6 +3,8 @@
 # build output
 build/
 .gradle/
+# Kotlin 2.x session/build-tool state
+.kotlin/
 dist/
 local.properties
 *.iml

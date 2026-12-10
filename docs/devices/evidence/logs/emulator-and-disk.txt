@@ -1,0 +1,55 @@
+== Android emulator evidence — captured 2026-12-10T02:22:17.5692639-05:00 ==
+
+== emulator -version ==
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+Copyright (C) 2006-2024 The Android Open Source Project and many others.
+This program is a derivative of the QEMU CPU emulator (www.qemu.org).
+
+  This software is licensed under the terms of the GNU General Public
+  License version 2, as published by the Free Software Foundation, and
+  may be copied, distributed, and modified under those terms.
+
+  This program is distributed in the hope that it will be useful,
+  but WITHOUT ANY WARRANTY; without even the implied warranty of
+  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+  GNU General Public License for more details.
+
+INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+
+== emulator -accel-check ==
+accel:
+0
+WHPX(10.0.26200) is installed and usable.
+accel
+accel_check_exit=0
+
+== disk footprint of system-images;android-34;aosp_atd;x86_64 (measured, then removed) ==
+extracted file: system.img logical size = 8203 MB (not NTFS-sparse: 'fsutil sparse queryflag' said not sparse)
+measured disk timeline on C: (wall clock, America/Bogota):
+  02:00:12  free = 10.68 GB   (before emulator package install)
+  02:08:35  free =  9.24 GB   (after emulator 37.3.10 install)
+  02:15:01  free =  7.35 GB   (image zip 586.40 MB downloaded, system.img unzip in progress)
+  02:16:05  free =  0.85 GB   (system.img fully unpacked, 8203 MB logical)
+  02:16:2x  free =  9.00 GB   (system-images\android-34 and AVD uhdextreme-api34 removed)
+AVD uhdextreme-api34 created          = yes (config.ini 3516 B, userdata.img 1 MiB)
+decision                              = image + AVD removed to restore build headroom for the parallel Gradle build (t1)
+
+== installed SDK packages (sdkmanager --list_installed) ==
+Warning: This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+Loading package information...                                                  
+Loading local repository...                                                     
+[=========                              ] 25% Loading local repository...       
+[=========                              ] 25% Fetch remote repository...        
+[=======================================] 100% Fetch remote repository...       
+
+Installed packages:
+  Path                 | Version | Description                | Location            
+  -------              | ------- | -------                    | -------             
+  build-tools;34.0.0   | 34.0.0  | Android SDK Build-Tools 34 | build-tools\34.0.0  
+  build-tools;35.0.0   | 35.0.0  | Android SDK Build-Tools 35 | build-tools\35.0.0  
+  build-tools;36.0.0   | 36.0.0  | Android SDK Build-Tools 36 | build-tools\36.0.0  
+  emulator             | 37.3.10 | Android Emulator           | emulator            
+  platform-tools       | 37.0.0  | Android SDK Platform-Tools | platform-tools      
+  platforms;android-34 | 3       | Android SDK Platform 34    | platforms\android-34
+  platforms;android-36 | 2       | Android SDK Platform 36    | platforms\android-36

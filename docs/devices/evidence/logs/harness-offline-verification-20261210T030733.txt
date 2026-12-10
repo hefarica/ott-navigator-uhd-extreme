@@ -1,0 +1,152 @@
+Harness offline verification — captured 2026-12-10T03:07:33.3761826-05:00 on host 192.168.1.3
+Purpose: prove every device script exits non-zero with the raw adb error and invents nothing when no target is online.
+Acceptance output is redirected to app\port\scripts\device\fixtures\.state\offline-acceptance so docs/devices stays clean for real device runs.
+
+== preflight.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/preflight.ps1 -SkipConnect -Require xiaomi-mitv-4k,firetv-aftka,generic
+== OTT Navigator UHD Extreme device preflight ==
+timestamp : 2026-12-10T03:07:35.7945184-05:00
+adb       : C:\Android\platform-tools\adb.exe (Version 36.0.2-14143358)
+host      : 192.168.1.3 (prefix 192.168.1)
+required  : xiaomi-mitv-4k, firetv-aftka, generic
+-- adb devices -l --
+List of devices attached
+
+-- targets --
+[OFFLINE  ] xiaomi-mitv-4k   192.168.1.2:5555         model=-
+            reason: no adb 'device' entry for 192.168.1.2:5555 (-SkipConnect)
+[OFFLINE  ] firetv-aftka     not discovered           model=-
+            reason: no adb device answers with model AFTKA (or another AFT* model)
+[OFFLINE  ] generic          no adb device            model=-
+            reason: no adb device other than the two sticks is attached
+
+RESULT: NOT READY
+  required target not online: xiaomi-mitv-4k is OFFLINE
+  required target not online: firetv-aftka is OFFLINE
+  required target not online: generic is OFFLINE
+exit code will be 2
+exit=2
+
+== install.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/install.ps1 -Target xiaomi-mitv-4k -SkipConnect
+== install ==
+timestamp : 2026-12-10T03:07:46.4053532-05:00
+adb       : C:\Android\platform-tools\adb.exe
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+
+raw `adb devices -l`:
+  List of devices attached
+
+raw `adb -s 192.168.1.2:5555 get-state`:
+  error: device '192.168.1.2:5555' not found
+exit=2
+
+== probe.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/probe.ps1 -Target xiaomi-mitv-4k -SkipConnect
+== probe ==
+timestamp : 2026-12-10T03:07:47.4731335-05:00
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+
+raw `adb devices -l`:
+  List of devices attached
+
+raw `adb -s 192.168.1.2:5555 get-state`:
+  error: device '192.168.1.2:5555' not found
+exit=2
+
+== soak.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/soak.ps1 -Target xiaomi-mitv-4k -SkipConnect -Minutes 0.1 -Interval 1 -TsUrl http://192.168.1.3:18080/live.ts
+== soak ==
+timestamp : 2026-12-10T03:07:48.2649626-05:00
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+
+raw `adb devices -l`:
+  List of devices attached
+
+raw `adb -s 192.168.1.2:5555 get-state`:
+  error: device '192.168.1.2:5555' not found
+exit=2
+
+== zap30.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/zap30.ps1 -Target xiaomi-mitv-4k -SkipConnect
+== zap30 ==
+timestamp : 2026-12-10T03:07:49.4243061-05:00
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+
+raw `adb devices -l`:
+  List of devices attached
+
+raw `adb -s 192.168.1.2:5555 get-state`:
+  error: device '192.168.1.2:5555' not found
+exit=2
+
+== crashcheck.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/crashcheck.ps1 -Target xiaomi-mitv-4k -SkipConnect
+== crashcheck ==
+timestamp : 2026-12-10T03:07:50.7184549-05:00
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+
+raw `adb devices -l`:
+  List of devices attached
+
+raw `adb -s 192.168.1.2:5555 get-state`:
+  error: device '192.168.1.2:5555' not found
+exit=2
+
+== settings-integrity.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/settings-integrity.ps1 -Target xiaomi-mitv-4k -SkipConnect
+== settings-integrity ==
+timestamp : 2026-12-10T03:07:52.0083213-05:00
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+
+raw `adb devices -l`:
+  List of devices attached
+
+raw `adb -s 192.168.1.2:5555 get-state`:
+  error: device '192.168.1.2:5555' not found
+exit=2
+
+== gms-check.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/gms-check.ps1 -Target firetv-aftka -SkipConnect
+== gms-check ==
+timestamp : 2026-12-10T03:07:53.1261672-05:00
+ERROR: No usable ADB device: no online device reports a Fire TV identity (model AFTKA / AFT* / manufacturer Amazon)
+
+raw `adb devices -l`:
+  List of devices attached
+exit=2
+
+== acceptance.ps1 ==
+$ pwsh -NoProfile -File app/port/scripts/device/acceptance.ps1 -Target xiaomi-mitv-4k -SkipSoak -SkipConnect -EvidenceRoot app\port\scripts\device\fixtures\.state\offline-acceptance
+== acceptance ==
+timestamp : 2026-12-10T03:07:54.1361609-05:00
+target    : xiaomi-mitv-4k (profile mitv)
+
+---- step: preflight ----
+== OTT Navigator UHD Extreme device preflight ==
+timestamp : 2026-12-10T03:07:54.6828575-05:00
+adb       : C:\Android\platform-tools\adb.exe (Version 36.0.2-14143358)
+host      : 192.168.1.3 (prefix 192.168.1)
+required  : xiaomi-mitv-4k
+-- adb devices -l --
+List of devices attached
+
+-- targets --
+[OFFLINE  ] xiaomi-mitv-4k   192.168.1.2:5555         model=-
+            reason: no adb 'device' entry for 192.168.1.2:5555 (-SkipConnect)
+[OFFLINE  ] firetv-aftka     not discovered           model=-
+            reason: no adb device answers with model AFTKA (or another AFT* model)
+[OFFLINE  ] generic          no adb device            model=-
+            reason: no adb device other than the two sticks is attached
+
+RESULT: NOT READY
+  required target not online: xiaomi-mitv-4k is OFFLINE
+exit code will be 2
+evidence  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\scripts\device\fixtures\.state\offline-acceptance\xiaomi-mitv-4k\preflight-20261210T030754.json
+
+RESULT: ACCEPTANCE FAIL
+  preflight          exit=2
+  aborted: preflight failed: the target is not online with the expected identity; device steps were not run.
+evidence  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\scripts\device\fixtures\.state\offline-acceptance\xiaomi-mitv-4k\acceptance-20261210T030754
+exit=2
+

@@ -1,0 +1,23 @@
+UHD Extreme :module:ll local fixtures
+ffmpeg: ffmpeg version 8.0.1-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers
+ffmpeg binary: C:\Users\HFRC\AppData\Local\Microsoft\WinGet\Packages\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\ffmpeg-8.0.1-full_build\bin\ffmpeg.EXE
+
+hls_fmp4: HLS with fMP4/CMAF segments (-hls_segment_type fmp4 -hls_time 2 -hls_list_size 6).
+dash: DASH (-f dash -seg_duration 2 -use_template 1 -use_timeline 1).
+ll_short: SHORT-SEGMENT APPROXIMATION of low latency (1 s segments, 12-entry window).
+  It is NOT LL-HLS/LL-DASH: shaka-packager is not installed, so this fixture carries no
+  EXT-X-PART/LL-DASH tags and must never be described as true LL. See docs/LL_PROFILES.md.
+
+The hashes in FIXTURES.sha256 are pinned to the ffmpeg build above and these exact
+commands; another ffmpeg build may encode different bytes. Sources are ffmpeg lavfi
+testsrc2 + sine only, so every fixture is local/own-origin.
+
+REGENERATE (workspace root): python app/port/tools/fixtures/gen_ll_fixtures.py
+
+COMMANDS:
+(each command runs with cwd=<fixtures>/<set> so the init/segment files land there)
+ffmpeg -f lavfi -i testsrc2=size=160x90:rate=25 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 16 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact -map_metadata -1 -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -profile:v main -pix_fmt yuv420p -b:v 200k -g 50 -c:a aac -b:a 64k -movflags +frag_keyframe+empty_moov+default_base_moof -f hls -hls_time 2 -hls_list_size 6 -hls_segment_type fmp4 -hls_fmp4_init_filename init.mp4 -hls_segment_filename seg_%03d.m4s index.m3u8
+ffmpeg -f lavfi -i testsrc2=size=160x90:rate=25 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 16 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact -map_metadata -1 -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -profile:v main -pix_fmt yuv420p -b:v 200k -g 50 -c:a aac -b:a 64k -movflags +frag_keyframe+empty_moov+default_base_moof -f dash -seg_duration 2 -use_template 1 -use_timeline 1 -init_seg_name init-$RepresentationID$.m4s -media_seg_name chunk-$RepresentationID$-$Number$.m4s -adaptation_sets id=0,streams=v id=1,streams=a manifest.mpd
+ffmpeg -f lavfi -i testsrc2=size=160x90:rate=25 -f lavfi -i sine=frequency=440:sample_rate=48000 -t 16 -fflags +bitexact -flags:v +bitexact -flags:a +bitexact -map_metadata -1 -map 0:v:0 -map 1:a:0 -c:v libx264 -preset veryfast -profile:v main -pix_fmt yuv420p -b:v 200k -g 50 -c:a aac -b:a 64k -movflags +frag_keyframe+empty_moov+default_base_moof -g 25 -keyint_min 25 -sc_threshold 0 -f hls -hls_time 1 -hls_list_size 12 -hls_segment_type fmp4 -hls_fmp4_init_filename init.mp4 -hls_segment_filename seg_%03d.m4s index.m3u8
+
+FILES: 48, total bytes: 1600178

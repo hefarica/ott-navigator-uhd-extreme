@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DEBUG-ONLY manifest: the deterministic control bridge the device harness documents in
+    scripts/device/README.md section 2. Release builds merge no receiver, so the DEBUG_COMMAND
+    action and the extra hooks do not exist outside a debuggable APK.
+-->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <application>
+        <receiver
+            android:name=".debug.DebugCommandReceiver"
+            android:exported="true">
+            <intent-filter>
+                <action android:name="com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND" />
+                <action android:name="com.hfrc.ottnavigator.uhdextreme.TEST_SNAPSHOT" />
+            </intent-filter>
+        </receiver>
+    </application>
+
+</manifest>

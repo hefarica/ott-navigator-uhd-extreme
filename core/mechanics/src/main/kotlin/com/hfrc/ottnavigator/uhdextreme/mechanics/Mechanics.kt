@@ -11,10 +11,10 @@ package com.hfrc.ottnavigator.uhdextreme.mechanics
  */
 object Mechanics {
     /** How many values the contract holds. */
-    const val VALUE_COUNT: Int = 120
+    const val VALUE_COUNT: Int = 184
 
     /** How many of them are backed by a recorded source. */
-    const val SOURCED_COUNT: Int = 95
+    const val SOURCED_COUNT: Int = 158
 
     object Ladder {
         /** designed (core.Variant.key) (field order) */
@@ -177,6 +177,8 @@ object Mechanics {
         const val preference_key_encryption: String = "jc.a->a(long) decrypts every key and label at runtime"
         /** APK dex og.e1->h()I: const/16 0x64 at offset 0x0007, returned when nothing is stored (volume) */
         const val volume_default: Int = 100
+        /** prototype value - not yet confirmed (characters) */
+        const val secret_mask_length: Int = 8
     }
 
     object Guide {
@@ -285,5 +287,155 @@ object Mechanics {
         const val media_track_bitrate_word: Int = 8
         /** APK native libvlcjni.so nativeSetAudioDelay @ 0xaba8 passes the argument straight to libvlc_audio_set_delay; the x1000 scaling is Java-side in ng.a->C(J) (bool) */
         const val audio_delay_native_passthrough: Int = 1
+        /** t17 brief (deterministic engine fallback: primary engine, fall back after 3 consecutive failures) (consecutive failures) */
+        const val engine_fallback_failures: Int = 3
+    }
+
+    object Probe {
+        /** t3 brief (probe contract): a stored DeviceProfile carries this version and is re-probed when it moves (schema version) */
+        const val probe_version: Int = 1
+        /** t3 brief (conservative fallback 1080p30 SDR) (px) */
+        const val fallback_max_width_px: Int = 1920
+        /** t3 brief (conservative fallback 1080p30 SDR) (px) */
+        const val fallback_max_height_px: Int = 1080
+        /** t3 brief (conservative fallback 1080p30 SDR) (fps) */
+        const val fallback_max_fps: Int = 30
+        /** t3 brief (conservative fallback 1080p30 SDR) (range) */
+        const val fallback_dynamic_range: String = "SDR"
+        /** t3 brief (conservative fallback: tunnel off) (flag) */
+        const val fallback_tunneled_playback: Boolean = false
+        /** t3 brief (conservative fallback: ML off) (flag) */
+        const val fallback_ml_upscaling: Boolean = false
+        /** team LAW: no tunnel default on these sticks; only a probe-confirmed capability may turn it on (flag) */
+        const val tunnel_default_enabled: Boolean = false
+        /** t3 brief (coherent-facts rule): contradictory probe facts shrink the profile to the fallback, they are never trusted (flag) */
+        const val coherent_facts_required: Boolean = true
+        /** t3 brief (coherent-facts rule) (rule) */
+        const val coherent_facts_rule: String = "width, height and fps must be positive; maxWidth <= displayWidth; HDR only with a wide-color display"
+        /** team LAW: quirks only correct what the probe confirms (flag) */
+        const val quirks_require_probe_confirmation: Boolean = true
+        /** team LAW: never a model-name ceiling; the ladder comes from the probe (flag) */
+        const val model_name_resolution_ceiling: Boolean = false
+        /** team LAW: never a model-name ceiling; codecs come from MediaCodecList (flag) */
+        const val model_name_codec_ceiling: Boolean = false
+    }
+
+    object Budget {
+        /** t3 brief (RAM budget: <=2048 MB is the 2GB class) (MB) */
+        const val ram_class_2gb_max_mb: Int = 2048
+        /** t3 brief (RAM budget: >=4096 MB is the 4GB class) (MB) */
+        const val ram_class_4gb_min_mb: Int = 4096
+        /** t3 brief (cache budget 32 MB on <=2GB) (MB) */
+        const val cache_budget_2gb_mb: Int = 32
+        /** designed (3GB interpolation between the 32MB <=2GB and 64MB >=4GB tiers) (MB) */
+        const val cache_budget_mid_mb: Int = 48
+        /** t3 brief (cache budget 64 MB on >=4GB) (MB) */
+        const val cache_budget_4gb_mb: Int = 64
+        /** t3 brief (targetBufferSeconds cap) (s) */
+        const val target_buffer_seconds_cap: Int = 90
+        /** t3 brief (targetBufferSeconds floor) (s) */
+        const val target_buffer_seconds_floor: Int = 30
+        /** t3 brief (panic refill below the floor) (s) */
+        const val target_buffer_seconds_panic: Int = 15
+        /** team LAW: an explicit targetBufferBytes on 2GB, never -1 (flag) */
+        const val target_buffer_bytes_never_negative: Boolean = true
+        /** team LAW: an explicit targetBufferBytes on 2GB, never -1 (rule) */
+        const val target_buffer_bytes_rule: String = "always set an explicit positive byte count; -1 (unbounded) is forbidden on <=2GB"
+        /** t3 brief (RSS ceiling for the device soak) (MB) */
+        const val rss_ceiling_mb: Int = 350
+        /** team LAW: 2GB never 6K, so the 6K rung needs at least this much RAM (MB) */
+        const val sixk_min_ram_mb: Int = 4096
+        /** unit constant: the cache*8 term of the buffer formula (bits) */
+        const val bits_per_byte: Int = 8
+        /** unit constant: 1024*1024, MiB to bytes for the cache budget (bytes) */
+        const val bytes_per_megabyte: Int = 1048576
+    }
+
+    object Thermal {
+        /** t3 brief (Xiaomi quirk: a SEVERE status held this long steps the ladder down) (s) */
+        const val severe_stepdown_seconds: Int = 90
+        /** designed (one rung per SEVERE step-down once severe_stepdown_seconds elapses; approved as designed, not brief-sourced) (rungs) */
+        const val severe_stepdown_rungs: Int = 1
+        /** designed (thermal watchdog poll interval; the status listener is push, this is the safety net) (ms) */
+        const val watchdog_interval_ms: Int = 15000
+        /** t3 brief (API28 proxy window: minSdk) (API) */
+        const val proxy_api_min: Int = 21
+        /** Android: PowerManager.getCurrentThermalStatus is API 29, so API 21..28 needs the temperature proxy (API) */
+        const val proxy_api_max: Int = 28
+        /** t3 brief (API28 proxy window) (source) */
+        const val proxy_source: String = "BatteryManager ACTION_BATTERY_CHANGED EXTRA_TEMPERATURE, tenths of a degree Celsius"
+    }
+
+    object Decoder {
+        /** t3 brief (max supported decoder instances on quirk boxes) (instances) */
+        const val max_instances_quirk_box: Int = 1
+        /** t3 brief (multiview cap on 2GB) (panels) */
+        const val multiview_max_panels_2gb: Int = 2
+        /** designed (non-2GB default; the 2GB quirk keeps multiview_max_panels_2gb) (panels) */
+        const val multiview_max_panels_default: Int = 4
+        /** t6 brief (2GB ceiling is 1080p60; 4K is an SR upscale unless codec+thermal facts sustain native 4K) (px) */
+        const val two_gb_max_width_px: Int = 1920
+        /** t6 brief (2GB ceiling is 1080p60; 4K is an SR upscale unless codec+thermal facts sustain native 4K) (px) */
+        const val two_gb_max_height_px: Int = 1080
+        /** t6 brief (2GB ceiling is 1080p60) (fps) */
+        const val two_gb_max_fps: Int = 60
+        /** t3 brief (PiP enabled where the probe allows it) (flag) */
+        const val pip_enabled: Boolean = true
+    }
+
+    object Conformance {
+        /** t3 brief (device test contract: 2h soak) (s) */
+        const val soak_seconds: Int = 7200
+        /** t3 brief (device test contract: one RSS sample per interval) (s) */
+        const val sample_interval_seconds: Int = 60
+        /** t3 brief (device test contract: 30x zap) (zaps) */
+        const val zap_count: Int = 30
+        /** t3 brief (device test contract: crash buffer empty, 0 crash and 0 ANR) (flag) */
+        const val crash_buffer_empty: Boolean = true
+        /** t3 brief (device test contract: crash buffer empty) (logcat buffer) */
+        const val crash_buffer: String = "crash"
+        /** t3 brief (supported Android API range 21..36) (API) */
+        const val api_min: Int = 21
+        /** t3 brief (supported Android API range 21..36) (API) */
+        const val api_max: Int = 36
+        /** t3 brief (quirk table) (quirk id) */
+        const val quirk_firetv_aftka_id: String = "firetv/aftka"
+        /** t3 brief (quirk table: the correction applies only when the probe confirms no GMS) (capability confirmation) */
+        const val quirk_firetv_aftka_confirms: String = "gms_available=false"
+        /** t3 brief (quirk table) (quirk id) */
+        const val quirk_xiaomi_mitv_id: String = "xiaomi/mitv-afmu1"
+        /** t3 brief (quirk table: the step-down applies only when the probe confirms thermal status) (capability confirmation) */
+        const val quirk_xiaomi_mitv_confirms: String = "thermal_status_supported=true"
+        /** t3 brief (quirk table) (quirk id) */
+        const val quirk_any_2gb_id: String = "any-2gb"
+        /** t3 brief (quirk table: the 2GB corrections apply only when the probe reports this much RAM) (capability confirmation) */
+        const val quirk_any_2gb_confirms: String = "ram_total_mb<=2048"
+    }
+
+    object Shader {
+        /** t20 brief (rolling 120-frame p95 window) (frames) */
+        const val frame_window_frames: Int = 120
+        /** t20 brief (p95 measure) (quantile) */
+        const val frame_p95_quantile: Double = 0.95
+        /** t20 brief (budget = 0.9 of the nominal frame interval) (ratio) */
+        const val frame_budget_ratio: Double = 0.9
+    }
+
+    object Ll {
+        /** t26 brief (LL targetOffsetMs 2500) (ms) */
+        const val target_offset_ll_ms: Int = 2500
+        /** t26 brief (stable fallback targetOffsetMs 9000) (ms) */
+        const val target_offset_stable_ms: Int = 9000
+        /** t26 brief (LL min playback speed 0.97) (ratio) */
+        const val min_playback_speed: Double = 0.97
+        /** t26 brief (LL max playback speed 1.03) (ratio) */
+        const val max_playback_speed: Double = 1.03
+        /** t26 brief (LL target < 6 s) (ms) */
+        const val target_latency_ms: Int = 6000
+    }
+
+    object Lua {
+        /** t28 brief (cooperative 250 ms per-callback watchdog) (ms) */
+        const val callback_budget_ms: Int = 250
     }
 }

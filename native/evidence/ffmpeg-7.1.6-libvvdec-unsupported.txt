@@ -1,0 +1,18 @@
+FFmpeg 7.1.6 has no libvvdec wrapper - evidence captured 2026-12-10T05:37:13.5914672-05:00
+source: https://ffmpeg.org/releases/ffmpeg-7.1.6.tar.xz
+source sha256: D1406DEA139DBA8B99409D78222272FE25FE30CC5DAD7E11C70874F45E4ED17F
+
+1) occurrences of 'vvdec' in configure: 0
+2) occurrences of 'libvvenc' in configure: 4   (the encoder option DOES exist)
+
+3) 'configure --help' lines mentioning vvdec / vvenc:
+     --enable-libvvenc        enable H.266/VVC encoding via vvenc [no]
+
+4) FFmpeg's own rejection of the option the task asked for:
+   Unknown option "--enable-libvvdec".
+   See /c/Users/HFRC/Documents/Craft Anything/ott-navigator-1-6-9-4-1/app/port/native/sources/ffmpeg-7.1.6/configure --help for available options.
+   configure-exit=1
+
+CONCLUSION: --enable-libvvdec is not a valid FFmpeg configure option in n7.1.x, n8.x, n9.x
+            or master (checked 2026-12-10). This build therefore enables FFmpeg's NATIVE
+            VVC decoder/parser/BSF instead, and vvdec is built separately as evidence.

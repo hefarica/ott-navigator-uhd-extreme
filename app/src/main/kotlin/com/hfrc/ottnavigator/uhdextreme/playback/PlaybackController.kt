@@ -1,0 +1,601 @@
+package com.hfrc.ottnavigator.uhdextreme.playback
+
+import android.content.Context
+import android.content.Intent
+import android.content.IntentFilter
+import android.media.AudioFormat
+import android.os.BatteryManager
+import android.os.Build
+import android.os.Handler
+import android.os.Looper
+import android.os.PowerManager
+import android.os.SystemClock
+import android.util.Log
+import androidx.media3.common.MediaItem
+import androidx.media3.common.PlaybackException
+import androidx.media3.common.Player
+import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.DefaultDataSource
+import androidx.media3.datasource.DefaultHttpDataSource
+import androidx.media3.exoplayer.DefaultLoadControl
+import androidx.media3.exoplayer.DefaultRenderersFactory
+import androidx.media3.exoplayer.ExoPlayer
+import androidx.media3.exoplayer.analytics.AnalyticsListener
+import androidx.media3.exoplayer.audio.AudioCapabilities
+import androidx.media3.exoplayer.audio.AudioSink
+import androidx.media3.exoplayer.audio.DefaultAudioSink
+import androidx.media3.exoplayer.hls.HlsMediaSource
+import androidx.media3.exoplayer.source.MediaSource
+import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
+import com.hfrc.ottnavigator.uhdextreme.compat.AudioEncoding
+import com.hfrc.ottnavigator.uhdextreme.compat.BudgetPolicy
+import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
+import com.hfrc.ottnavigator.uhdextreme.compat.ThermalStatus
+import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
+import com.hfrc.ottnavigator.uhdextreme.player.PlayerState
+import com.hfrc.ottnavigator.uhdextreme.player.StreamFormat
+import com.hfrc.ottnavigator.uhdextreme.qoe.Media3PlayerQoeListener
+import com.hfrc.ottnavigator.uhdextreme.qoe.QoeErrorTaxonomy
+import com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserver
+import com.hfrc.ottnavigator.uhdextreme.util.AndroidStats
+
+/**
+ * The Media3 playback controller for the compatibility slice.
+ *
+ * It owns exactly one [ExoPlayer] instance: one video decoder, one audio renderer, one surface.
+ * That construction is the `maxDecoderInstances = 1` correction on the quirk boxes; there is no
+ * multiview player pool in this slice.
+ *
+ * LAW points encoded here (each is grep-provable):
+ * - no `KEY_OPERATING_RATE` is ever set: the controller does not touch MediaCodec/MediaFormat;
+ * - tunneled playback is never enabled: the track-selection parameters are never given a
+ *   tunneling flag (Media3's default is disabled) and no codec tunneling is requested;
+ * - audio passthrough is built only from the probe-announced encodings; PCM decoding and a
+ *   `DefaultAudioSink` are always configured, but bitstream encodings are added only when the
+ *   profile announced them;
+ * - the buffer plan is an explicit positive byte count from [BudgetPolicy], never `-1`;
+ * - `UHDSTATS {json}` is emitted once per second while a session is active.
+ */
+class PlaybackController(
+    private val context: Context,
+    private val profile: DeviceProfile,
+    private val announcedPassthrough: Set<AudioEncoding>,
+    private val onSnapshot: (PlaybackSnapshot) -> Unit,
+    /**
+     * Optional QoE observer (null = QoE fully disabled). It only enqueues into the non-blocking
+     * dispatcher; no QoE failure can surface as a player error.
+     */
+    private val qoe: QoePlayerObserver? = null,
+) {
+
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private val presets: List<QualityPreset> = QualityPresets.forProfile(profile)
+    private val bufferPlan = BudgetPolicy.bufferPlan(profile.budget, TARGET_BITRATE_BPS)
+
+    private var channels: List<TestChannel> = FixtureChannels.fixture30()
+    private var zap = ZapModel(channels, presets)
+    private var directEntry = DirectEntry(zap.directEntryDigits)
+
+    private val governor = ThermalGovernor(profile.thermal, presets.size)
+    private var thermal: ThermalStatus = ThermalStatus.NONE
+
+    private var active = false
+    private var testMode = false
+    private var released = false
+    private var renderedFirstFrame = false
+    private var droppedFrameCount = 0L
+    private var lastStatsLine = ""
+    private var lastSwitch = ""
+    private var errorMessage: String? = null
+    private var retryCount = 0
+    private var currentUrl: String? = null
+    private var currentFormat: StreamFormat = StreamFormat.UNKNOWN
+    private var currentChannel: TestChannel? = null
+
+    private val httpDataSourceFactory: DataSource.Factory =
+        DefaultHttpDataSource.Factory()
+            .setAllowCrossProtocolRedirects(true)
+            .setUserAgent(USER_AGENT)
+
+    private val dataSourceFactory: DataSource.Factory =
+        DefaultDataSource.Factory(context, httpDataSourceFactory)
+
+    private val trackSelector = DefaultTrackSelector(context)
+
+    val exoPlayer: ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
+        .setTrackSelector(trackSelector)
+        .setLoadControl(buildLoadControl())
+        .setWakeMode(WAKE_MODE)
+        .setHandleAudioBecomingNoisy(true)
+        .build()
+
+    private val statsRunnable = object : Runnable {
+        override fun run() {
+            if (released) return
+            emitStats()
+            publish()
+            mainHandler.postDelayed(this, STATS_INTERVAL_MS)
+        }
+    }
+
+    private val thermalRunnable = object : Runnable {
+        override fun run() {
+            if (released) return
+            thermal = sampleThermal()
+            val tick = governor.onTick(SystemClock.elapsedRealtime(), thermal)
+            if (tick.changed) {
+                applyPreset(tick.rung)
+                lastSwitch = "thermal " + (tick.reason ?: "step") + " rung=" + tick.rung
+                Log.i(TAG_SWITCH, "switch result=thermal rung=" + tick.rung + " reason=" + (tick.reason ?: "step"))
+            }
+            publish()
+            mainHandler.postDelayed(this, THERMAL_INTERVAL_MS)
+        }
+    }
+
+    init {
+        exoPlayer.addListener(object : Player.Listener {
+            override fun onPlaybackStateChanged(playbackState: Int) {
+                publish()
+            }
+
+            override fun onIsPlayingChanged(isPlaying: Boolean) {
+                publish()
+            }
+
+            override fun onPlayerError(error: PlaybackException) {
+                handlePlayerError(error)
+            }
+        })
+        exoPlayer.addAnalyticsListener(object : AnalyticsListener {
+            override fun onDroppedVideoFrames(
+                eventTime: AnalyticsListener.EventTime,
+                droppedFrames: Int,
+                elapsedMs: Long,
+            ) {
+                droppedFrameCount += droppedFrames.toLong()
+                publish()
+            }
+
+            override fun onRenderedFirstFrame(
+                eventTime: AnalyticsListener.EventTime,
+                output: Any,
+                renderTimeMs: Long,
+            ) {
+                renderedFirstFrame = true
+                publish()
+            }
+        })
+        val qoeObserver = qoe
+        if (qoeObserver != null) {
+            // The bridge is both the Player.Listener and the AnalyticsListener: real Media3
+            // transitions (first frame, buffering, track changes, dropped frames, seek) feed the
+            // pure observer, which only enqueues QoE events.
+            val qoeListener = Media3PlayerQoeListener(exoPlayer, qoeObserver)
+            exoPlayer.addListener(qoeListener)
+            exoPlayer.addAnalyticsListener(qoeListener)
+        }
+        applyPreset(governor.rung)
+        publish()
+    }
+
+    // ------------------------------------------------------------------ public controls
+
+    val isActive: Boolean
+        get() = active
+
+    fun isTestMode(): Boolean = testMode
+
+    /** Seed the deterministic `fixture-30` list; the harness cold-starts with this extra. */
+    fun seedChannels(directory: String?) {
+        channels = FixtureChannels.forDirectory(directory)
+        zap = ZapModel(channels, presets)
+        directEntry = DirectEntry(zap.directEntryDigits)
+        testMode = true
+        lastSwitch = "channels seeded=" + channels.size
+        Log.i(TAG_SWITCH, "list result=seeded directory=" + (directory ?: "<none>") + " count=" + channels.size)
+        publish()
+    }
+
+    /** Start the first fixture channel; used when the launch extras seed the list only. */
+    fun playFirstChannel() {
+        if (channels.isEmpty()) return
+        zap.select(channels.first().number)
+        playChannel(zap.currentChannel, "start")
+    }
+
+    /** Play one URL (launch extra or DEBUG_COMMAND). The format is inferred when not supplied. */
+    fun playUrl(url: String, format: StreamFormat?) {
+        currentChannel = null
+        val effective = format ?: TestHooks.formatFromUrl(url) ?: StreamFormat.UNKNOWN
+        // The raw URL goes to the observer, which redacts credentials before emission; the QoE
+        // event carries the asset name, never the URL.
+        qoe?.onChannelSelected(url, true, effective.name, "none")
+        startPlayback(url, effective, "url")
+    }
+
+    fun togglePlayPause() {
+        if (!active) return
+        if (exoPlayer.isPlaying) {
+            exoPlayer.pause()
+        } else {
+            exoPlayer.play()
+        }
+        publish()
+    }
+
+    fun pausePlayback() {
+        if (active) exoPlayer.pause()
+        publish()
+    }
+
+    fun resumePlayback() {
+        if (active) exoPlayer.play()
+        publish()
+    }
+
+    /** CHANNEL_UP. */
+    fun zapNext() {
+        if (channels.isEmpty()) return
+        playChannel(zap.next(), "channel_up")
+    }
+
+    /** CHANNEL_DOWN. */
+    fun zapPrevious() {
+        if (channels.isEmpty()) return
+        playChannel(zap.previous(), "channel_down")
+    }
+
+    /** PROG_BLUE: cycle the fixed quality presets and re-constrain the video track. */
+    fun cycleQuality() {
+        val rung = governor.cycleManual()
+        applyPreset(rung)
+        qoe?.onVariantChanged(presets[rung].label, 0, "manual")
+        lastSwitch = "quality " + presets[rung].label
+        Log.i(TAG_SWITCH, "switch result=quality rung=" + rung + " preset=" + presets[rung].label)
+        publish()
+    }
+
+    /** One digit of direct channel entry. */
+    fun takeDigit(value: Int) {
+        if (directEntry.append(value)) publish()
+    }
+
+    /** DPAD_CENTER: commit the direct-entry buffer against the deterministic list. */
+    fun commitDirectEntry() {
+        val number = directEntry.commit()
+        if (number == null) {
+            publish()
+            return
+        }
+        val selected = zap.select(number)
+        if (selected == null) {
+            lastSwitch = "direct " + number + " ignored"
+            Log.i(TAG_SWITCH, "switch result=ignored direct_channel=" + number)
+            publish()
+            return
+        }
+        playChannel(selected, "direct_" + number)
+    }
+
+    fun stop() {
+        qoe?.onPlaybackStopped("stop")
+        active = false
+        retryCount = 0
+        renderedFirstFrame = false
+        mainHandler.removeCallbacks(statsRunnable)
+        mainHandler.removeCallbacks(thermalRunnable)
+        try {
+            exoPlayer.stop()
+            exoPlayer.clearMediaItems()
+        } catch (t: Throwable) {
+            // A stop on an already-released player is not an app error.
+        }
+        lastSwitch = "stopped"
+        Log.i(TAG_SWITCH, "switch result=stopped")
+        publish()
+    }
+
+    fun release() {
+        qoe?.onPlaybackStopped("release")
+        released = true
+        mainHandler.removeCallbacks(statsRunnable)
+        mainHandler.removeCallbacks(thermalRunnable)
+        try {
+            exoPlayer.release()
+        } catch (t: Throwable) {
+            // Release is best effort during service teardown.
+        }
+    }
+
+    // ------------------------------------------------------------------ internals
+
+    private fun playChannel(channel: TestChannel, reason: String) {
+        // A channel change ends the previous QoE session with reason "zap" and starts the new one.
+        qoe?.onChannelSelected(channel.name, true, channel.format.name, "none")
+        currentChannel = channel
+        startPlayback(channel.url, channel.format, reason + " channel=" + channel.number)
+    }
+
+    private fun startPlayback(url: String, format: StreamFormat, reason: String) {
+        currentUrl = url
+        currentFormat = format
+        active = true
+        renderedFirstFrame = false
+        errorMessage = null
+        retryCount = 0
+        try {
+            exoPlayer.setMediaSource(buildMediaSource(url, format))
+            exoPlayer.prepare()
+            exoPlayer.play()
+            lastSwitch = "requested " + reason
+            Log.i(
+                TAG_SWITCH,
+                "switch result=requested reason=" + reason + " format=" + format.name + " url=" + url,
+            )
+        } catch (t: Throwable) {
+            errorMessage = "start failed: " + t.javaClass.simpleName
+            lastSwitch = "failed " + reason
+            Log.w(TAG_SWITCH, "switch result=failed reason=" + reason + " detail=" + t.javaClass.simpleName)
+        }
+        startLoops()
+        publish()
+    }
+
+    private fun buildMediaSource(url: String, format: StreamFormat): MediaSource {
+        val item = MediaItem.fromUri(url)
+        return when (format) {
+            StreamFormat.HLS -> HlsMediaSource.Factory(dataSourceFactory)
+                .setAllowChunklessPreparation(true)
+                .createMediaSource(item)
+            StreamFormat.MPEG_TS,
+            StreamFormat.CMAF_FMP4,
+            StreamFormat.PROGRESSIVE_MP4,
+            StreamFormat.UNKNOWN,
+            -> ProgressiveMediaSource.Factory(dataSourceFactory).createMediaSource(item)
+        }
+    }
+
+    private fun startLoops() {
+        mainHandler.removeCallbacks(statsRunnable)
+        mainHandler.removeCallbacks(thermalRunnable)
+        mainHandler.post(statsRunnable)
+        mainHandler.postDelayed(thermalRunnable, THERMAL_INTERVAL_MS)
+    }
+
+    private fun buildLoadControl(): DefaultLoadControl {
+        val plan = BudgetPolicy.bufferPlan(profile.budget, TARGET_BITRATE_BPS)
+        val minBufferMs = Mechanics.Budget.target_buffer_seconds_floor * MILLIS_PER_SECOND
+        val maxBufferMs = plan.targetBufferSeconds * MILLIS_PER_SECOND
+        val bufferForPlaybackMs = plan.panicBufferSeconds * MILLIS_PER_SECOND
+        return DefaultLoadControl.Builder()
+            .setBufferDurationsMs(
+                minBufferMs,
+                maxBufferMs,
+                bufferForPlaybackMs,
+                bufferForPlaybackMs,
+            )
+            // Explicit positive byte count from BudgetPolicy: never -1 on a 2 GB box.
+            .setTargetBufferBytes(plan.targetBufferBytes.toInt())
+            .build()
+    }
+
+    private fun applyPreset(rung: Int) {
+        val preset = presets.getOrNull(rung) ?: return
+        try {
+            exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+                .buildUpon()
+                .setMaxVideoSize(preset.maxWidth, preset.maxHeight)
+                .build()
+        } catch (t: Throwable) {
+            Log.w(TAG_SWITCH, "switch result=preset_failed preset=" + preset.label)
+        }
+    }
+
+    private fun handlePlayerError(error: PlaybackException) {
+        val failedUrl = currentUrl
+        if (failedUrl == null) {
+            errorMessage = "player error " + error.errorCode
+            publish()
+            return
+        }
+        if (retryCount < Mechanics.Buffering.retry_times) {
+            retryCount++
+            val delay = Mechanics.Buffering.quick_switch.toLong() * retryCount
+            lastSwitch = "retry " + retryCount
+            Log.w(TAG_SWITCH, "switch result=retry count=" + retryCount + " code=" + error.errorCode)
+            mainHandler.postDelayed({
+                if (active && !released) startPlayback(failedUrl, currentFormat, "retry_" + retryCount)
+            }, delay)
+        } else {
+            errorMessage = "playback error code " + error.errorCode
+            lastSwitch = "error " + error.errorCode
+            Log.e(TAG_SWITCH, "switch result=error final code=" + error.errorCode)
+        }
+        // One QoE error event per real error transition: the retry budget decides fatal.
+        qoe?.onError(
+            error.errorCodeName,
+            QoeErrorTaxonomy.category(error.errorCode),
+            fatal = retryCount >= Mechanics.Buffering.retry_times,
+        )
+        publish()
+    }
+
+    private fun emitStats() {
+        if (!active) return
+        qoe?.onBufferLevel(bufferMs())
+        val json = StatsJson.line(
+            droppedFrames = droppedFrameCount,
+            thermalStatus = thermal,
+            bufferMs = bufferMs(),
+            playerState = playerState(),
+            rssMb = AndroidStats.rssMb(context),
+            rung = governor.rung,
+            codecMime = codecMime(),
+        )
+        lastStatsLine = json
+        Log.i(TAG_STATS, json)
+    }
+
+    private fun bufferMs(): Long = try {
+        (exoPlayer.bufferedPosition - exoPlayer.currentPosition).coerceAtLeast(0L)
+    } catch (t: Throwable) {
+        0L
+    }
+
+    private fun codecMime(): String? = try {
+        exoPlayer.videoFormat?.sampleMimeType
+    } catch (t: Throwable) {
+        null
+    }
+
+    private fun playerState(): PlayerState {
+        if (errorMessage != null) return PlayerState.ERROR
+        if (!active) return PlayerState.IDLE
+        return when (exoPlayer.playbackState) {
+            Player.STATE_IDLE -> PlayerState.IDLE
+            Player.STATE_BUFFERING -> PlayerState.BUFFERING
+            Player.STATE_READY -> if (exoPlayer.playWhenReady) PlayerState.PLAYING else PlayerState.PAUSED
+            Player.STATE_ENDED -> PlayerState.ENDED
+            else -> PlayerState.IDLE
+        }
+    }
+
+    private fun sampleThermal(): ThermalStatus {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+            try {
+                val power = context.getSystemService(Context.POWER_SERVICE) as? PowerManager
+                val raw = power?.currentThermalStatus
+                if (raw != null && raw >= 0) {
+                    return when (raw) {
+                        PowerManager.THERMAL_STATUS_NONE -> ThermalStatus.NONE
+                        PowerManager.THERMAL_STATUS_LIGHT -> ThermalStatus.LIGHT
+                        PowerManager.THERMAL_STATUS_MODERATE -> ThermalStatus.MODERATE
+                        PowerManager.THERMAL_STATUS_SEVERE -> ThermalStatus.SEVERE
+                        PowerManager.THERMAL_STATUS_CRITICAL -> ThermalStatus.CRITICAL
+                        PowerManager.THERMAL_STATUS_EMERGENCY -> ThermalStatus.EMERGENCY
+                        PowerManager.THERMAL_STATUS_SHUTDOWN -> ThermalStatus.SHUTDOWN
+                        else -> ThermalStatus.NONE
+                    }
+                }
+            } catch (t: Throwable) {
+                // Fall through to the proxy window below.
+            }
+        }
+        if (Build.VERSION.SDK_INT in Mechanics.Thermal.proxy_api_min..Mechanics.Thermal.proxy_api_max) {
+            val tenths = batteryTemperatureTenths()
+            if (tenths != null) {
+                val celsius = tenths / TENTHS_PER_DEGREE
+                val start = Mechanics.Director.thermal_curve_start
+                val margin = Mechanics.Director.thermal_margin
+                return when {
+                    celsius >= start -> ThermalStatus.SEVERE
+                    celsius >= start - margin -> ThermalStatus.MODERATE
+                    else -> ThermalStatus.NONE
+                }
+            }
+        }
+        return ThermalStatus.NONE
+    }
+
+    private fun batteryTemperatureTenths(): Int? {
+        return try {
+            val sticky = context.registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+            val raw = sticky?.getIntExtra(BatteryManager.EXTRA_TEMPERATURE, Int.MIN_VALUE) ?: return null
+            if (raw == Int.MIN_VALUE) null else raw
+        } catch (t: Throwable) {
+            null
+        }
+    }
+
+    private fun publish() {
+        val preset = presets.getOrNull(governor.rung) ?: presets[0]
+        onSnapshot(
+            PlaybackSnapshot(
+                active = active,
+                testMode = testMode,
+                channelNumber = currentChannel?.number ?: 0,
+                channelName = currentChannel?.name ?: (currentUrl ?: ""),
+                channelCount = channels.size,
+                quality = preset.label,
+                rung = governor.rung,
+                playerState = playerState(),
+                renderedFirstFrame = renderedFirstFrame,
+                droppedFrames = droppedFrameCount,
+                bufferMs = bufferMs(),
+                thermal = thermal,
+                statsLine = lastStatsLine,
+                lastSwitch = lastSwitch,
+                digits = directEntry.text,
+                error = errorMessage,
+            ),
+        )
+    }
+
+    private companion object {
+        const val TAG_STATS: String = "UHDSTATS"
+        const val TAG_SWITCH: String = "UHDSWITCH"
+        const val USER_AGENT: String = "OTTNavigatorUHD/0.1 (Android)"
+
+        /** The contract cadence: at least one UHDSTATS line per second while playing. */
+        const val STATS_INTERVAL_MS: Long = 1000L
+
+        /** The mechanics watchdog interval is the thermal sampling cadence. */
+        val THERMAL_INTERVAL_MS: Long = Mechanics.Thermal.watchdog_interval_ms.toLong()
+
+        const val MILLIS_PER_SECOND: Int = 1000
+        const val TENTHS_PER_DEGREE: Int = 10
+
+        /** The contract's ladder ceiling bitrate, converted from kbps to bps for the buffer plan. */
+        val TARGET_BITRATE_BPS: Long = Mechanics.Ladder.bitrate_max.toLong() * 1000L
+
+        /**
+         * ExoPlayer wake mode: the network wake lock keeps a live HTTP stream alive while the TV
+         * surface is backgrounded in Picture-in-Picture.
+         */
+        const val WAKE_MODE: Int = androidx.media3.common.C.WAKE_MODE_NETWORK
+    }
+}
+
+/**
+ * Renderers factory whose audio sink is built from the probe-announced encodings only.
+ *
+ * PCM decoding is always available (it is not passthrough), but AC3/E-AC3/Atmos are added to
+ * `AudioCapabilities` only when the sink advertised them: Media3 will therefore never choose a
+ * bitstream passthrough the probe did not confirm.
+ */
+private class ProbeRenderersFactory(
+    context: Context,
+    private val announcedPassthrough: Set<AudioEncoding>,
+) : DefaultRenderersFactory(context) {
+
+    override fun buildAudioSink(
+        context: Context,
+        enableFloatOutput: Boolean,
+        enableAudioTrackPlaybackParams: Boolean,
+    ): AudioSink {
+        val encodings = mutableListOf<Int>()
+        encodings += AudioFormat.ENCODING_PCM_16BIT
+        encodings += AudioFormat.ENCODING_PCM_FLOAT
+        if (AudioEncoding.AC3 in announcedPassthrough) {
+            encodings += AudioFormat.ENCODING_AC3
+        }
+        if (AudioEncoding.E_AC3 in announcedPassthrough) {
+            encodings += AudioFormat.ENCODING_E_AC3
+        }
+        if (AudioEncoding.ATMOS in announcedPassthrough && Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+            encodings += AudioFormat.ENCODING_E_AC3_JOC
+        }
+        val capabilities = AudioCapabilities(
+            encodings.toIntArray(),
+            Mechanics.Player.surround_7_1_channels,
+        )
+        return DefaultAudioSink.Builder(context)
+            .setAudioCapabilities(capabilities)
+            .setEnableFloatOutput(false)
+            .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)
+            .build()
+    }
+}

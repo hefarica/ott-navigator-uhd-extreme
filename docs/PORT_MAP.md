@@ -92,6 +92,7 @@ need checking against the original.
 | `settings_count` | `Mechanics.Settings.settings_count` | `settings_count is the recorded value` | `ev_656ca790` |
 | `preference_key_encryption` | `Mechanics.Settings.preference_key_encryption` | `preference_key_encryption is the recorded value` | `ev_a730ba18` |
 | `volume_default` | `Mechanics.Settings.volume_default` | `volume_default is the recorded value` | `ev_e316ad24` |
+| `secret_mask_length` | `Mechanics.Settings.secret_mask_length` | `secret_mask_length is the recorded value` | **unconfirmed** (prototype) |
 | `mute_rule` | `Mechanics.Player.mute_rule` | `mute_rule is the recorded value` | `ev_2f4b5998` |
 | `audio_delay_vlc_factor` | `Mechanics.Player.audio_delay_vlc_factor` | `audio_delay_vlc_factor is the recorded value` | `ev_2f4b5998` |
 | `framerate_rule` | `Mechanics.Player.framerate_rule` | `framerate_rule is the recorded value` | `ev_2f4b5998` |
@@ -128,5 +129,68 @@ need checking against the original.
 | `media_track_type_unknown` | `Mechanics.Player.media_track_type_unknown` | `media_track_type_unknown is the recorded value` | `ev_23d87068` |
 | `media_track_bitrate_word` | `Mechanics.Player.media_track_bitrate_word` | `media_track_bitrate_word is the recorded value` | `ev_23d87068` |
 | `audio_delay_native_passthrough` | `Mechanics.Player.audio_delay_native_passthrough` | `audio_delay_native_passthrough is the recorded value` | `ev_21c067a1` |
+| `engine_fallback_failures` | `Mechanics.Player.engine_fallback_failures` | `engine_fallback_failures is the recorded value` | t17 brief (deterministic engine fallback: primary engine, fall back after 3 consecutive failures) |
+| `probe_version` | `Mechanics.Probe.probe_version` | `probe_version is the recorded value` | t3 brief (probe contract): a stored DeviceProfile carries this version and is re-probed when it moves |
+| `fallback_max_width_px` | `Mechanics.Probe.fallback_max_width_px` | `fallback_max_width_px is the recorded value` | t3 brief (conservative fallback 1080p30 SDR) |
+| `fallback_max_height_px` | `Mechanics.Probe.fallback_max_height_px` | `fallback_max_height_px is the recorded value` | t3 brief (conservative fallback 1080p30 SDR) |
+| `fallback_max_fps` | `Mechanics.Probe.fallback_max_fps` | `fallback_max_fps is the recorded value` | t3 brief (conservative fallback 1080p30 SDR) |
+| `fallback_dynamic_range` | `Mechanics.Probe.fallback_dynamic_range` | `fallback_dynamic_range is the recorded value` | t3 brief (conservative fallback 1080p30 SDR) |
+| `fallback_tunneled_playback` | `Mechanics.Probe.fallback_tunneled_playback` | `fallback_tunneled_playback is the recorded value` | t3 brief (conservative fallback: tunnel off) |
+| `fallback_ml_upscaling` | `Mechanics.Probe.fallback_ml_upscaling` | `fallback_ml_upscaling is the recorded value` | t3 brief (conservative fallback: ML off) |
+| `tunnel_default_enabled` | `Mechanics.Probe.tunnel_default_enabled` | `tunnel_default_enabled is the recorded value` | team LAW: no tunnel default on these sticks; only a probe-confirmed capability may turn it on |
+| `coherent_facts_required` | `Mechanics.Probe.coherent_facts_required` | `coherent_facts_required is the recorded value` | t3 brief (coherent-facts rule): contradictory probe facts shrink the profile to the fallback, they are never trusted |
+| `coherent_facts_rule` | `Mechanics.Probe.coherent_facts_rule` | `coherent_facts_rule is the recorded value` | t3 brief (coherent-facts rule) |
+| `quirks_require_probe_confirmation` | `Mechanics.Probe.quirks_require_probe_confirmation` | `quirks_require_probe_confirmation is the recorded value` | team LAW: quirks only correct what the probe confirms |
+| `model_name_resolution_ceiling` | `Mechanics.Probe.model_name_resolution_ceiling` | `model_name_resolution_ceiling is the recorded value` | team LAW: never a model-name ceiling; the ladder comes from the probe |
+| `model_name_codec_ceiling` | `Mechanics.Probe.model_name_codec_ceiling` | `model_name_codec_ceiling is the recorded value` | team LAW: never a model-name ceiling; codecs come from MediaCodecList |
+| `ram_class_2gb_max_mb` | `Mechanics.Budget.ram_class_2gb_max_mb` | `ram_class_2gb_max_mb is the recorded value` | t3 brief (RAM budget: <=2048 MB is the 2GB class) |
+| `ram_class_4gb_min_mb` | `Mechanics.Budget.ram_class_4gb_min_mb` | `ram_class_4gb_min_mb is the recorded value` | t3 brief (RAM budget: >=4096 MB is the 4GB class) |
+| `cache_budget_2gb_mb` | `Mechanics.Budget.cache_budget_2gb_mb` | `cache_budget_2gb_mb is the recorded value` | t3 brief (cache budget 32 MB on <=2GB) |
+| `cache_budget_mid_mb` | `Mechanics.Budget.cache_budget_mid_mb` | `cache_budget_mid_mb is the recorded value` | designed (3GB interpolation between the 32MB <=2GB and 64MB >=4GB tiers) |
+| `cache_budget_4gb_mb` | `Mechanics.Budget.cache_budget_4gb_mb` | `cache_budget_4gb_mb is the recorded value` | t3 brief (cache budget 64 MB on >=4GB) |
+| `target_buffer_seconds_cap` | `Mechanics.Budget.target_buffer_seconds_cap` | `target_buffer_seconds_cap is the recorded value` | t3 brief (targetBufferSeconds cap) |
+| `target_buffer_seconds_floor` | `Mechanics.Budget.target_buffer_seconds_floor` | `target_buffer_seconds_floor is the recorded value` | t3 brief (targetBufferSeconds floor) |
+| `target_buffer_seconds_panic` | `Mechanics.Budget.target_buffer_seconds_panic` | `target_buffer_seconds_panic is the recorded value` | t3 brief (panic refill below the floor) |
+| `target_buffer_bytes_never_negative` | `Mechanics.Budget.target_buffer_bytes_never_negative` | `target_buffer_bytes_never_negative is the recorded value` | team LAW: an explicit targetBufferBytes on 2GB, never -1 |
+| `target_buffer_bytes_rule` | `Mechanics.Budget.target_buffer_bytes_rule` | `target_buffer_bytes_rule is the recorded value` | team LAW: an explicit targetBufferBytes on 2GB, never -1 |
+| `rss_ceiling_mb` | `Mechanics.Budget.rss_ceiling_mb` | `rss_ceiling_mb is the recorded value` | t3 brief (RSS ceiling for the device soak) |
+| `sixk_min_ram_mb` | `Mechanics.Budget.sixk_min_ram_mb` | `sixk_min_ram_mb is the recorded value` | team LAW: 2GB never 6K, so the 6K rung needs at least this much RAM |
+| `bits_per_byte` | `Mechanics.Budget.bits_per_byte` | `bits_per_byte is the recorded value` | unit constant: the cache*8 term of the buffer formula |
+| `bytes_per_megabyte` | `Mechanics.Budget.bytes_per_megabyte` | `bytes_per_megabyte is the recorded value` | unit constant: 1024*1024, MiB to bytes for the cache budget |
+| `severe_stepdown_seconds` | `Mechanics.Thermal.severe_stepdown_seconds` | `severe_stepdown_seconds is the recorded value` | t3 brief (Xiaomi quirk: a SEVERE status held this long steps the ladder down) |
+| `severe_stepdown_rungs` | `Mechanics.Thermal.severe_stepdown_rungs` | `severe_stepdown_rungs is the recorded value` | designed (one rung per SEVERE step-down once severe_stepdown_seconds elapses; approved as designed, not brief-sourced) |
+| `watchdog_interval_ms` | `Mechanics.Thermal.watchdog_interval_ms` | `watchdog_interval_ms is the recorded value` | designed (thermal watchdog poll interval; the status listener is push, this is the safety net) |
+| `proxy_api_min` | `Mechanics.Thermal.proxy_api_min` | `proxy_api_min is the recorded value` | t3 brief (API28 proxy window: minSdk) |
+| `proxy_api_max` | `Mechanics.Thermal.proxy_api_max` | `proxy_api_max is the recorded value` | Android: PowerManager.getCurrentThermalStatus is API 29, so API 21..28 needs the temperature proxy |
+| `proxy_source` | `Mechanics.Thermal.proxy_source` | `proxy_source is the recorded value` | t3 brief (API28 proxy window) |
+| `max_instances_quirk_box` | `Mechanics.Decoder.max_instances_quirk_box` | `max_instances_quirk_box is the recorded value` | t3 brief (max supported decoder instances on quirk boxes) |
+| `multiview_max_panels_2gb` | `Mechanics.Decoder.multiview_max_panels_2gb` | `multiview_max_panels_2gb is the recorded value` | t3 brief (multiview cap on 2GB) |
+| `multiview_max_panels_default` | `Mechanics.Decoder.multiview_max_panels_default` | `multiview_max_panels_default is the recorded value` | designed (non-2GB default; the 2GB quirk keeps multiview_max_panels_2gb) |
+| `two_gb_max_width_px` | `Mechanics.Decoder.two_gb_max_width_px` | `two_gb_max_width_px is the recorded value` | t6 brief (2GB ceiling is 1080p60; 4K is an SR upscale unless codec+thermal facts sustain native 4K) |
+| `two_gb_max_height_px` | `Mechanics.Decoder.two_gb_max_height_px` | `two_gb_max_height_px is the recorded value` | t6 brief (2GB ceiling is 1080p60; 4K is an SR upscale unless codec+thermal facts sustain native 4K) |
+| `two_gb_max_fps` | `Mechanics.Decoder.two_gb_max_fps` | `two_gb_max_fps is the recorded value` | t6 brief (2GB ceiling is 1080p60) |
+| `pip_enabled` | `Mechanics.Decoder.pip_enabled` | `pip_enabled is the recorded value` | t3 brief (PiP enabled where the probe allows it) |
+| `soak_seconds` | `Mechanics.Conformance.soak_seconds` | `soak_seconds is the recorded value` | t3 brief (device test contract: 2h soak) |
+| `sample_interval_seconds` | `Mechanics.Conformance.sample_interval_seconds` | `sample_interval_seconds is the recorded value` | t3 brief (device test contract: one RSS sample per interval) |
+| `zap_count` | `Mechanics.Conformance.zap_count` | `zap_count is the recorded value` | t3 brief (device test contract: 30x zap) |
+| `crash_buffer_empty` | `Mechanics.Conformance.crash_buffer_empty` | `crash_buffer_empty is the recorded value` | t3 brief (device test contract: crash buffer empty, 0 crash and 0 ANR) |
+| `crash_buffer` | `Mechanics.Conformance.crash_buffer` | `crash_buffer is the recorded value` | t3 brief (device test contract: crash buffer empty) |
+| `api_min` | `Mechanics.Conformance.api_min` | `api_min is the recorded value` | t3 brief (supported Android API range 21..36) |
+| `api_max` | `Mechanics.Conformance.api_max` | `api_max is the recorded value` | t3 brief (supported Android API range 21..36) |
+| `quirk_firetv_aftka_id` | `Mechanics.Conformance.quirk_firetv_aftka_id` | `quirk_firetv_aftka_id is the recorded value` | t3 brief (quirk table) |
+| `quirk_firetv_aftka_confirms` | `Mechanics.Conformance.quirk_firetv_aftka_confirms` | `quirk_firetv_aftka_confirms is the recorded value` | t3 brief (quirk table: the correction applies only when the probe confirms no GMS) |
+| `quirk_xiaomi_mitv_id` | `Mechanics.Conformance.quirk_xiaomi_mitv_id` | `quirk_xiaomi_mitv_id is the recorded value` | t3 brief (quirk table) |
+| `quirk_xiaomi_mitv_confirms` | `Mechanics.Conformance.quirk_xiaomi_mitv_confirms` | `quirk_xiaomi_mitv_confirms is the recorded value` | t3 brief (quirk table: the step-down applies only when the probe confirms thermal status) |
+| `quirk_any_2gb_id` | `Mechanics.Conformance.quirk_any_2gb_id` | `quirk_any_2gb_id is the recorded value` | t3 brief (quirk table) |
+| `quirk_any_2gb_confirms` | `Mechanics.Conformance.quirk_any_2gb_confirms` | `quirk_any_2gb_confirms is the recorded value` | t3 brief (quirk table: the 2GB corrections apply only when the probe reports this much RAM) |
+| `frame_window_frames` | `Mechanics.Shader.frame_window_frames` | `frame_window_frames is the recorded value` | t20 brief (rolling 120-frame p95 window) |
+| `frame_p95_quantile` | `Mechanics.Shader.frame_p95_quantile` | `frame_p95_quantile is the recorded value` | t20 brief (p95 measure) |
+| `frame_budget_ratio` | `Mechanics.Shader.frame_budget_ratio` | `frame_budget_ratio is the recorded value` | t20 brief (budget = 0.9 of the nominal frame interval) |
+| `target_offset_ll_ms` | `Mechanics.Ll.target_offset_ll_ms` | `target_offset_ll_ms is the recorded value` | t26 brief (LL targetOffsetMs 2500) |
+| `target_offset_stable_ms` | `Mechanics.Ll.target_offset_stable_ms` | `target_offset_stable_ms is the recorded value` | t26 brief (stable fallback targetOffsetMs 9000) |
+| `min_playback_speed` | `Mechanics.Ll.min_playback_speed` | `min_playback_speed is the recorded value` | t26 brief (LL min playback speed 0.97) |
+| `max_playback_speed` | `Mechanics.Ll.max_playback_speed` | `max_playback_speed is the recorded value` | t26 brief (LL max playback speed 1.03) |
+| `target_latency_ms` | `Mechanics.Ll.target_latency_ms` | `target_latency_ms is the recorded value` | t26 brief (LL target < 6 s) |
+| `callback_budget_ms` | `Mechanics.Lua.callback_budget_ms` | `callback_budget_ms is the recorded value` | t28 brief (cooperative 250 ms per-callback watchdog) |
 
-Totals: 120 values, 95 sourced, 25 unconfirmed.
+Totals: 184 values, 158 sourced, 26 unconfirmed.

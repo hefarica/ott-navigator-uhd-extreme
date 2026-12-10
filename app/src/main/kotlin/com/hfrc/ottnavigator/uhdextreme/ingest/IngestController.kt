@@ -1,0 +1,311 @@
+package com.hfrc.ottnavigator.uhdextreme.ingest
+
+import android.os.Handler
+import android.os.Looper
+import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
+import com.hfrc.ottnavigator.uhdextreme.net.IngestException
+import com.hfrc.ottnavigator.uhdextreme.net.XtreamCategory
+import com.hfrc.ottnavigator.uhdextreme.net.XtreamClient
+import com.hfrc.ottnavigator.uhdextreme.net.XtreamCredentials
+import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
+import com.hfrc.ottnavigator.uhdextreme.player.StreamFormat
+
+/**
+ * The app ingestion controller: saved panel settings, login, live categories/streams, short EPG
+ * and catch-up requests.
+ *
+ * Blocking network work runs on a private worker thread; every result is published to the UI
+ * thread as one new [IngestUiState]. Errors become an inline [IngestUiState.error] string — never
+ * a dialog — and no exception message contains the panel URL with credentials (the client keeps
+ * them out of its error text).
+ */
+class IngestController(
+    private val store: IngestSettingsStore,
+    private val onState: (IngestUiState) -> Unit,
+) {
+    private val mainHandler = Handler(Looper.getMainLooper())
+
+    private var state = IngestUiState(
+        encryptionAvailable = store.encryptionAvailable,
+        encryptionError = store.encryptionError,
+    )
+
+    private var client: XtreamClient? = null
+    private var categories: List<XtreamCategory> = emptyList()
+    private var streams: List<XtreamLiveStream> = emptyList()
+    private var selectedCategory: String? = null
+    private var selectedStream: XtreamLiveStream? = null
+    private var epgListings: List<EpgListing> = emptyList()
+
+    fun current(): IngestUiState = state
+
+    /** Load the saved (encrypted) panel settings without contacting the network. */
+    fun loadSaved(): IngestUiState {
+        val saved = store.load()
+        if (saved != null) {
+            setState(
+                state.copy(
+                    baseUrl = saved.baseUrl,
+                    username = saved.username,
+                    password = saved.password,
+                    savedCredential = true,
+                    status = "saved credentials; press Connect",
+                ),
+            )
+        } else {
+            setState(state)
+        }
+        return state
+    }
+
+    /** Validate, log in, load categories and streams, then save the credentials securely. */
+    fun connect(baseUrl: String, username: String, password: String) {
+        setState(
+            state.copy(
+                baseUrl = baseUrl,
+                username = username,
+                password = password,
+                loading = true,
+                connected = false,
+                error = null,
+                status = "connecting…",
+                categories = emptyList(),
+                streams = emptyList(),
+                selectedCategoryId = null,
+                selectedStream = null,
+                epgListings = emptyList(),
+                panelLabel = "",
+            ),
+        )
+        Thread {
+            try {
+                val credentials = XtreamCredentials(baseUrl.trim(), username.trim(), password)
+                val newClient = XtreamClient(credentials)
+                val account = newClient.login()
+                val loadedCategories = newClient.liveCategories()
+                val loadedStreams = newClient.liveStreams()
+                store.save(SavedIngest(credentials.baseUrl, credentials.username, credentials.password))
+                client = newClient
+                categories = loadedCategories
+                streams = loadedStreams
+                selectedCategory = null
+                selectedStream = null
+                epgListings = emptyList()
+                val label = account.serverInfo.url + ":" + account.serverInfo.port +
+                    " · " + account.userInfo.status + " · auth " + account.userInfo.auth
+                setState(
+                    state.copy(
+                        loading = false,
+                        connected = true,
+                        error = null,
+                        panelLabel = label,
+                        categories = categories,
+                        streams = streams,
+                        selectedCategoryId = null,
+                        selectedStream = null,
+                        epgListings = emptyList(),
+                        savedCredential = true,
+                        status = "connected: " + categories.size + " categories, " + streams.size + " channels",
+                    ),
+                )
+            } catch (e: IngestException) {
+                fail(e)
+            } catch (t: Throwable) {
+                failUnexpected(t)
+            }
+        }.apply { name = "uhd-ingest-connect" }.start()
+    }
+
+    /** Base-URL switch: the same flow reloads categories/streams from the new panel. */
+    fun selectCategory(categoryId: String?) {
+        val active = client
+        if (active == null) {
+            setState(state.copy(error = "not connected: choose a panel and press Connect", loading = false))
+            return
+        }
+        selectedCategory = categoryId
+        selectedStream = null
+        epgListings = emptyList()
+        setState(
+            state.copy(
+                loading = true,
+                error = null,
+                selectedCategoryId = categoryId,
+                selectedStream = null,
+                epgListings = emptyList(),
+                streams = emptyList(),
+                status = if (categoryId == null) "loading all channels…" else "loading category " + categoryId + "…",
+            ),
+        )
+        Thread {
+            try {
+                val loaded = active.liveStreams(categoryId)
+                streams = loaded
+                setState(
+                    state.copy(
+                        loading = false,
+                        streams = loaded,
+                        status = loaded.size.toString() + " channel(s)",
+                    ),
+                )
+            } catch (e: IngestException) {
+                fail(e)
+            } catch (t: Throwable) {
+                failUnexpected(t)
+            }
+        }.apply { name = "uhd-ingest-category" }.start()
+    }
+
+    /** Select a channel and load its short EPG. */
+    fun loadEpg(stream: XtreamLiveStream) {
+        val active = client
+        if (active == null) {
+            setState(state.copy(error = "not connected: choose a panel and press Connect", loading = false))
+            return
+        }
+        selectedStream = stream
+        epgListings = emptyList()
+        setState(
+            state.copy(
+                loading = true,
+                error = null,
+                selectedStream = stream,
+                epgListings = emptyList(),
+                status = "loading EPG for " + stream.name + "…",
+            ),
+        )
+        Thread {
+            try {
+                val epg = active.shortEpg(stream.streamId)
+                epgListings = epg.listings
+                setState(
+                    state.copy(
+                        loading = false,
+                        epgListings = epg.listings,
+                        status = if (epg.listings.isEmpty()) {
+                            "no EPG listings for this channel"
+                        } else {
+                            epg.listings.size.toString() + " EPG listing(s)"
+                        },
+                    ),
+                )
+            } catch (e: IngestException) {
+                fail(e)
+            } catch (t: Throwable) {
+                failUnexpected(t)
+            }
+        }.apply { name = "uhd-ingest-epg" }.start()
+    }
+
+    fun disconnect() {
+        client = null
+        categories = emptyList()
+        streams = emptyList()
+        selectedCategory = null
+        selectedStream = null
+        epgListings = emptyList()
+        setState(
+            state.copy(
+                connected = false,
+                loading = false,
+                panelLabel = "",
+                categories = emptyList(),
+                streams = emptyList(),
+                selectedCategoryId = null,
+                selectedStream = null,
+                epgListings = emptyList(),
+                error = null,
+                status = "disconnected",
+            ),
+        )
+    }
+
+    /** Forget the saved credentials (the encrypted store is cleared). */
+    fun forget() {
+        try {
+            store.clear()
+        } catch (t: Throwable) {
+            // Forget is best effort; the UI still reports the cleared session.
+        }
+        client = null
+        categories = emptyList()
+        streams = emptyList()
+        selectedCategory = null
+        selectedStream = null
+        epgListings = emptyList()
+        setState(
+            IngestUiState(
+                encryptionAvailable = store.encryptionAvailable,
+                encryptionError = store.encryptionError,
+                status = "credentials forgotten",
+            ),
+        )
+    }
+
+    /**
+     * Play a live channel through the existing player path (no second player is created).
+     * The Xtream client builds the documented `/live/user/pass/id.ts` URL.
+     */
+    fun liveRequest(streamId: Int): IngestPlaybackRequest? {
+        val active = client ?: return null
+        val stream = streams.firstOrNull { it.streamId == streamId }
+            ?: selectedStream?.takeIf { it.streamId == streamId }
+            ?: return null
+        return IngestPlaybackRequest(
+            url = active.livePlaybackUrl(stream, "ts"),
+            format = StreamFormat.MPEG_TS,
+            label = "live · " + stream.name,
+        )
+    }
+
+    /**
+     * Catch-up request for one EPG listing: the documented timeshift URL with the stream's own
+     * archive duration. Only offered when the channel advertises catch-up.
+     */
+    fun catchUpRequest(streamId: Int, listingId: String): IngestPlaybackRequest? {
+        val active = client ?: return null
+        val stream = streams.firstOrNull { it.streamId == streamId }
+            ?: selectedStream?.takeIf { it.streamId == streamId }
+            ?: return null
+        if (!stream.hasCatchUp) return null
+        val listing = epgListings.firstOrNull { it.id == listingId } ?: return null
+        return IngestPlaybackRequest(
+            url = active.catchUpUrl(stream, listing),
+            format = StreamFormat.MPEG_TS,
+            label = "catch-up · " + stream.name + " · " + listing.title,
+        )
+    }
+
+    private fun fail(e: IngestException) {
+        setState(
+            state.copy(
+                loading = false,
+                connected = false,
+                error = e.code + ": " + (e.message ?: "panel request failed"),
+                status = "not connected",
+            ),
+        )
+    }
+
+    private fun failUnexpected(t: Throwable) {
+        setState(
+            state.copy(
+                loading = false,
+                error = "unexpected " + t.javaClass.simpleName + ": " + (t.message ?: "no detail"),
+                status = "not connected",
+            ),
+        )
+    }
+
+    private fun setState(newState: IngestUiState) {
+        if (Looper.myLooper() == Looper.getMainLooper()) {
+            state = newState
+            onState(newState)
+        } else {
+            mainHandler.post {
+                state = newState
+                onState(newState)
+            }
+        }
+    }
+}

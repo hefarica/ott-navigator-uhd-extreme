@@ -1,0 +1,26 @@
+FFmpeg 7.1.6 x86_64 - VVC decode path proof (2026-12-10T05:37:50.3191888-05:00)
+libavcodec: C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\native\build\x86_64\lib\libavcodec.so
+  bytes  = 15998136
+  sha256 = 2FB2ED772A12DD40E396E31766DC62EB1B70B0458FF2FF936A0D59785B69E3BA
+
+1) configure flags embedded in the library itself (avcodec_configuration()):
+   FOUND   --enable-decoder=vvc
+   FOUND   --enable-parser=vvc
+   FOUND   --enable-bsf=vvc_mp4toannexb
+   FOUND   --enable-bsf=vvc_metadata
+
+2) VVC codec descriptor string in the binary: 'H.266 / VVC' present = True ; 'vvc' occurrences = 186
+
+3) llvm-nm -D --defined-only (public dynamic API) vvc matches = 0
+   (expected 0: libavcodec exports only the av* public API, internal decoder symbols
+    are hidden by the version script - this is not evidence of absence)
+   llvm-nm (static symtab) ff_vvc_* matches = 0 (library is stripped on install)
+
+4) llvm-readelf -d NEEDED (must NOT contain libvvdec - no wrapper exists upstream):
+  0x0000000000000001 (NEEDED)       Shared library: [libswresample.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libavutil.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+  0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+
+5) see ffmpeg-7.1.6-x86_64-configure-summary.txt for the configure summary
+   ('Enabled decoders: ... vvc', 'Enabled parsers: ... vvc', 'Enabled bsfs: ... vvc_*').

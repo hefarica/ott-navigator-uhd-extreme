@@ -1,0 +1,23 @@
+=== t12 verification 2026-12-10T05:04:51.3442604-05:00 ===
+cwd=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1
+command=.\app\port\gradlew.bat -p app\port :core:mechanics:test :core:compat:test :app:assembleDebug :app:testDebugUnitTest --console=plain
+disk_before_free_gb=4.68
+Starting a Gradle Daemon, 1 busy and 15 stopped Daemons could not be reused, use --status for details
+[Incubating] Problems report is available at: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Cannot locate tasks that match ':app:testDebugUnitTest' as task 'testDebugUnitTest' is ambiguous in project ':app'. Candidates are: 'testBaseDebugUnitTest', 'testFullDebugUnitTest'.
+
+* Try:
+> Run gradlew tasks to get a list of available tasks.
+> For more on name expansion, please refer to https://docs.gradle.org/8.11.1/userguide/command_line_interface.html#sec:name_abbreviation in the Gradle documentation.
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+BUILD FAILED in 2m 3s
+EXIT_CODE=1
+disk_after_free_gb=4.66

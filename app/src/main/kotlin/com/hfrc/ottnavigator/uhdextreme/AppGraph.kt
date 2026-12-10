@@ -1,0 +1,185 @@
+package com.hfrc.ottnavigator.uhdextreme
+
+import android.content.Context
+import android.content.pm.ApplicationInfo
+import android.os.StatFs
+import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
+import com.hfrc.ottnavigator.uhdextreme.ingest.IngestController
+import com.hfrc.ottnavigator.uhdextreme.ingest.IngestSettingsStore
+import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
+import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackController
+import com.hfrc.ottnavigator.uhdextreme.playback.TestHooks
+import com.hfrc.ottnavigator.uhdextreme.profile.ProfileRepository
+import com.hfrc.ottnavigator.uhdextreme.profile.ResolvedProfile
+import com.hfrc.ottnavigator.uhdextreme.settings.SettingMutation
+import com.hfrc.ottnavigator.uhdextreme.settings.SettingsModel
+import com.hfrc.ottnavigator.uhdextreme.settings.SettingsStore
+import com.hfrc.ottnavigator.uhdextreme.ui.AppUiState
+
+/** The recording quota check shown in the UI: both figures are bytes on internal storage. */
+data class RecordingQuota(
+    val freeBytes: Long,
+    val requiredBytes: Long,
+    val freeMb: Long,
+    val requiredMb: Long,
+    val sufficient: Boolean,
+)
+
+/**
+ * Process-wide wiring: the resolved profile, the settings model, the probe repository and the
+ * single playback controller hand-off between the activity and the foreground service.
+ *
+ * This is not a service locator for teammates: every dependency is created once here from the
+ * application context, and the classes remain constructor-injectable for the pure tests.
+ */
+object AppGraph {
+
+    private lateinit var appContext: Context
+
+    val ui: AppUiState = AppUiState()
+
+    lateinit var settingsStore: SettingsStore
+        private set
+
+    lateinit var profileRepository: ProfileRepository
+        private set
+
+    /** Secure panel settings + the ingestion client controller for the Live/EPG tab. */
+    lateinit var ingestStore: IngestSettingsStore
+        private set
+
+    lateinit var ingestController: IngestController
+        private set
+
+    var settings: SettingsModel? = null
+        private set
+
+    var resolved: ResolvedProfile? = null
+        private set
+
+    /** Set by [PlaybackService] when its controller exists; null until the service is bound. */
+    var controller: PlaybackController? = null
+
+    /** Set by [PlaybackService] so the debug broadcast receiver can drive the live player. */
+    var debugCommandHandler: ((TestHooks.DebugCommand) -> Unit)? = null
+
+    val isDebuggable: Boolean
+        get() = (appContext.applicationInfo.flags and ApplicationInfo.FLAG_DEBUGGABLE) != 0
+
+    val context: Context
+        get() = appContext
+
+    /** Idempotent: Application.onCreate and the first Activity both call it. */
+    fun initialize(context: Context) {
+        if (::appContext.isInitialized) return
+        appContext = context.applicationContext
+        settingsStore = SettingsStore(appContext)
+        profileRepository = ProfileRepository(appContext)
+        ingestStore = IngestSettingsStore(appContext)
+        ingestController = IngestController(ingestStore) { newState -> ui.ingest = newState }
+        ui.ingest = ingestController.loadSaved()
+    }
+
+    /**
+     * Install a resolved profile: load persisted settings, force refused gated toggles off,
+     * publish the evidence and write the deterministic debug snapshot. Runs on the UI thread.
+     */
+    fun applyResolved(result: ResolvedProfile) {
+        resolved = result
+        val model = SettingsModel()
+        model.load(settingsStore.readAll())
+        // Deliberately do not persist a "sanitised" value for a gate the profile currently
+        // refuses: the profile's support verdict can move with the thermal sample (native-4K
+        // support on a 2 GB box), and a write here would make the harness settings-integrity
+        // hashes differ between two launches. Effective state is enforced by the model and shown
+        // by the UI; the stored value only changes when the user's accepted mutation changes it.
+        settings = model
+
+        ui.profile = result.profile
+        ui.facts = result.facts
+        ui.evidence = result.evidence
+        ui.fireOsName = result.fireOsName
+        ui.encryptionAvailable = result.encryptionAvailable
+        ui.encryptionError = result.encryptionError
+        ui.profilePersisted = result.persisted
+        ui.profileLoadedFromCache = result.loadedFromCache
+        ui.profileFingerprint = result.fingerprint
+        ui.storeName = result.storeName
+        ui.requestedLargeHeap = result.requestedLargeHeap
+        ui.probeFailureCount = result.probeFailureCount
+        ui.settingsModel = model
+        ui.probeError = null
+        ui.probing = false
+        ui.settingsRevision++
+        settingsStore.writeDebugSnapshot(model.snapshotJson(result.profile))
+        ui.selfCheck = SelfCheck.summaryIfDebug(isDebuggable)
+    }
+
+    /** Record a failed probe (the repository already resolves to the conservative profile). */
+    fun recordProbeFailure(message: String) {
+        ui.probing = false
+        ui.probeError = message
+    }
+
+    /** Apply one settings mutation through the model's gate-aware setter and persist it. */
+    fun setSetting(id: String, requested: String): SettingMutation {
+        val model = settings ?: return SettingMutation(false, null, "no settings model")
+        val profile = ui.profile ?: return SettingMutation(false, null, "no device profile")
+        val mutation = model.setValue(id, requested, profile)
+        if (mutation.accepted) {
+            settingsStore.write(id, mutation.value ?: requested)
+            ui.settingsRevision++
+            ui.message = null
+            settingsStore.writeDebugSnapshot(model.snapshotJson(profile))
+        }
+        return mutation
+    }
+
+    /** Flip a boolean row through the same gate-aware path. */
+    fun flipSetting(id: String): SettingMutation {
+        val model = settings ?: return SettingMutation(false, null, "no settings model")
+        val profile = ui.profile ?: return SettingMutation(false, null, "no device profile")
+        val mutation = model.flip(id, profile)
+        if (mutation.accepted) {
+            settingsStore.write(id, mutation.value ?: "false")
+            ui.settingsRevision++
+            ui.message = null
+            settingsStore.writeDebugSnapshot(model.snapshotJson(profile))
+        }
+        return mutation
+    }
+
+    /** Rewrite the deterministic debug snapshot on demand (`TEST_SNAPSHOT` broadcast). */
+    fun writeDebugSnapshot() {
+        val model = settings ?: return
+        val profile = ui.profile ?: return
+        settingsStore.writeDebugSnapshot(model.snapshotJson(profile))
+    }
+
+    /** PiP is on when the persisted setting says so (not capability-gated in this slice). */
+    fun pipEnabled(): Boolean = settings?.value("pip") != "false"
+
+    /**
+     * Estimate the internal-storage need for a full-length recording at the contract's maximum
+     * ladder bitrate, and compare it with the free space. Both figures derive from Mechanics:
+     * the ceiling bitrate and the 2 h conformance window; the 1000 factor is the kbps unit.
+     */
+    fun recordingQuota(): RecordingQuota {
+        val freeBytes = try {
+            StatFs(appContext.filesDir.absolutePath).availableBytes
+        } catch (t: Throwable) {
+            0L
+        }
+        val requiredBytes = Mechanics.Ladder.bitrate_max.toLong() * KILOBIT_IN_BITS *
+            Mechanics.Conformance.soak_seconds.toLong() / Mechanics.Budget.bits_per_byte
+        return RecordingQuota(
+            freeBytes = freeBytes,
+            requiredBytes = requiredBytes,
+            freeMb = freeBytes / Mechanics.Budget.bytes_per_megabyte,
+            requiredMb = requiredBytes / Mechanics.Budget.bytes_per_megabyte,
+            sufficient = freeBytes >= requiredBytes,
+        )
+    }
+
+    private const val KILOBIT_IN_BITS: Long = 1000L
+}

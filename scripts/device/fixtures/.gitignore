@@ -1,0 +1,4 @@
+# Generated fixture media and runtime state (recreate with generate-media.ps1 / fixtures.ps1)
+media/
+.state/
+__pycache__/

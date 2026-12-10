@@ -1,0 +1,22 @@
+Fixtures verify — captured 2026-12-10T03:04:34.4648084-05:00
+$ pwsh -NoProfile -File app/port/scripts/device/fixtures.ps1 -Action verify
+fixture not running; starting a temporary instance for verification
+python    : C:\Users\HFRC\AppData\Local\Programs\Python\Python312\python.exe
+fixtures  : RUNNING pid=12892 port=18080 window=4 rate=1
+media     : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\scripts\device\fixtures\media
+local     : http://127.0.0.1:18080/live.ts   http://127.0.0.1:18080/live.m3u8
+LAN       : http://192.168.1.3:18080/live.ts   http://192.168.1.3:18080/live.m3u8
+LAN check : OK (http://192.168.1.3:18080/health)
+logs      : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\scripts\device\fixtures\.state\server.out.log  C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\scripts\device\fixtures\.state\server.err.log
+device commands:
+  pwsh -NoProfile -File app/port/scripts/device/soak.ps1 -Target <target> -Minutes 120 -Interval 60 -TsUrl http://192.168.1.3:18080/live.ts
+  pwsh -NoProfile -File app/port/scripts/device/soak.ps1 -Target <target> -Minutes 120 -Interval 60 -HlsUrl http://192.168.1.3:18080/live.m3u8
+  [PASS] health: status=ok segments=30
+  [PASS] live.ts endless stream (>=512 KiB, 0x47 sync, video/mp2t): status=200 type=video/mp2t bytes=1048576 firstByte=0x47 in 3,4s
+  [PASS] live.m3u8 advances and segments are TS: window first-seq 0 -> 1; last-seq 3 -> 4; segment /seg/1.ts bytes=627920 firstByte=0x47
+  [PASS] ffprobe live.ts (h264 video + width): {     "programs": [         {             "streams": [                 {                     "codec_name": "h264",                     "width": 1280,                     "height": 720                 },                 {                     "codec_name": "aac"                 }             ]        ...
+  [PASS] ffprobe live.m3u8 (format contains hls): format_name=hls
+verify    : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\scripts\device\fixtures\.state\verify-20261210T030431.json
+stopped fixture pid=12892
+RESULT: FIXTURES VERIFY PASS
+exit=0

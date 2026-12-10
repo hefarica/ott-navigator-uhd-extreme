@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    DEBUG-ONLY network security config. It replaces the main config only in debug builds.
+
+    This is the file the device harness runs with: the LAN fixtures (LAN TS and HLS over plain
+    http://) are served from the harness PC, which is 192.168.1.3 on the Wi-Fi LAN
+    (docs/devices/evidence/logs/lan-probes-20261210T021726.txt, captured 2026-12-10T02:17:26).
+    The same loopback / emulator-host exceptions as the main config are kept.
+
+    It is still not general cleartext: base-config stays cleartextTrafficPermitted="false", and
+    cleartext is exempted only for the documented fixture hosts. If the harness host changes,
+    add exactly one line here:
+
+        <domain includeSubdomains="false">NEW.LAN.IP.HERE</domain>
+
+    Release builds never see this file: they use res/xml/network_security_config.xml, which has
+    no LAN exception at all.
+-->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
+        <domain includeSubdomains="false">10.0.2.2</domain>
+        <!-- harness PC on the Wi-Fi LAN (device evidence fixtures) -->
+        <domain includeSubdomains="false">192.168.1.3</domain>
+    </domain-config>
+</network-security-config>

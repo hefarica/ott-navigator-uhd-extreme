@@ -1,0 +1,24 @@
+no-GMS audit of the Android port (port root: C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port)
+rule: GMS/Play/Firebase/Cast/Billing ARTIFACTS are banned; one capability-detection literal is allowed
+forbidden pattern: com\.google\.android\.gms|com\.google\.android\.play|com\.google\.firebase|com\.google\.android\.cast|com\.android\.billingclient|play-services|GoogleApiAvailability|GoogleApiClient|GoogleSignInClient|FirebaseAnalytics|FirebaseMessaging|FirebaseApp|BillingClient
+detection allowlist entries: 1
+
+== 1. Gradle dependency graph (AUTHORITATIVE) (baseDebugRuntimeClasspath, fullDebugRuntimeClasspath) ==
+baseDebugRuntimeClasspath gradle exit: 0
+PASS no GMS-family coordinate in baseDebugRuntimeClasspath (allowlist does not apply)
+fullDebugRuntimeClasspath gradle exit: 0
+PASS no GMS-family coordinate in fullDebugRuntimeClasspath (allowlist does not apply)
+
+== 2. Source tree (best-effort guard; imports/manifest/deps still fail) ==
+files scanned: 183
+detection allowlist: 1 site(s)
+  ALLOW app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/probe/AndroidCapabilityProbe.kt:463  [const val GMS_PACKAGE: String = "com.google.android.gms"]  (PackageManager presence probe (GMS_PACKAGE -> getPackageInfo) that confirms the Fire TV quirk gms_available=false)
+PASS no forbidden GMS-family reference outside the detection allowlist in 183 source file(s)
+
+== 3. Built APKs (AUTHORITATIVE; debug variants, one APK per flavor) ==
+debug APKs found: 6; scanning 2 (one per flavor; ABI splits share dex)
+PASS app-base-arm64-v8a-debug.apk: no GMS-family package string in 12 dex entry(ies) (allowlist does not apply)
+PASS app-full-arm64-v8a-debug.apk: no GMS-family package string in 12 dex entry(ies) (allowlist does not apply)
+
+AUDIT PASS: no GMS / Google Play / Firebase / Cast / Billing artifact anywhere checked; 1 allowlisted detection site(s)
+EXIT_CODE=0

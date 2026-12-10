@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  SYNTHETIC XMLTV FIXTURE for the Xtream contract tests (task t24).
+  Not a real EPG capture and not a real channel line-up. The times are fixed
+  synthetic values; the real-panel capture task (t30/t31) replaces this file
+  with a redacted capture or the live EPG proxy output.
+-->
+<tv generator-info-name="uhdextreme synthetic xtream fixture" source-info-name="synthetic">
+  <channel id="npo1.nl">
+    <display-name>NPO 1 4K ULTRA</display-name>
+    <icon src="https://icons.example.invalid/live/npo1.png"/>
+  </channel>
+  <channel id="npo2.nl">
+    <display-name>NPO 2 4K ULTRA</display-name>
+    <icon src="https://icons.example.invalid/live/npo2.png"/>
+  </channel>
+  <channel id="beinsports1.ar">
+    <display-name>BEIN SPORTS 1 8K</display-name>
+    <icon src="https://icons.example.invalid/live/beinsports1.png"/>
+  </channel>
+  <programme start="20261210060000 +0000" stop="20261210070000 +0000" channel="npo1.nl">
+    <title lang="en">Synthetic Morning News</title>
+    <desc lang="en">Synthetic breakfast bulletin for contract tests.</desc>
+  </programme>
+  <programme start="20261210180000 +0000" stop="20261210200000 +0000" channel="npo1.nl">
+    <title lang="en">Synthetic Sports Block</title>
+    <desc lang="en">Synthetic sports roundup for contract tests.</desc>
+  </programme>
+  <programme start="20261210120000 +0000" stop="20261210130000 +0000" channel="npo2.nl">
+    <title lang="en">Synthetic Midday Show</title>
+    <desc lang="en">Synthetic midday magazine for contract tests.</desc>
+  </programme>
+  <programme start="20261210180000 +0000" stop="20261210200000 +0000" channel="beinsports1.ar">
+    <title lang="en">Synthetic Sports Block</title>
+    <desc lang="en">Synthetic sports roundup for contract tests.</desc>
+  </programme>
+</tv>

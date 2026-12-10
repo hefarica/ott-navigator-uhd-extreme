@@ -1,0 +1,103 @@
+LAN / device probe evidence — captured 2026-12-10T02:17:26.4051638-05:00 on host 192.168.1.3/24 (Wi-Fi)
+
+== ping -n 4 -w 1000 192.168.1.2 ==
+Haciendo ping a 192.168.1.2 con 32 bytes de datos:
+Respuesta desde 192.168.1.2: bytes=32 tiempo=70ms TTL=64
+Respuesta desde 192.168.1.2: bytes=32 tiempo=84ms TTL=64
+Respuesta desde 192.168.1.2: bytes=32 tiempo=103ms TTL=64
+Respuesta desde 192.168.1.2: bytes=32 tiempo=118ms TTL=64
+
+Estad�sticas de ping para 192.168.1.2:
+    Paquetes: enviados = 4, recibidos = 4, perdidos = 0
+    (0% perdidos),
+Tiempos aproximados de ida y vuelta en milisegundos:
+    M�nimo = 70ms, M�ximo = 118ms, Media = 93ms
+
+== arp -a (LAN interface 192.168.1.3) ==
+Interfaz: 192.168.1.3 --- 0x11
+  Direcci�n de Internet          Direcci�n f�sica      Tipo
+  192.168.1.1           c4-e5-32-91-63-06     din�mico  
+  192.168.1.2           80-9d-65-e0-1e-54     din�mico  
+  192.168.1.7           86-4d-86-f8-d1-a3     din�mico  
+  192.168.1.8           9e-e0-f3-d6-e3-dc     din�mico  
+  192.168.1.9           8a-33-be-ff-9c-27     din�mico  
+  192.168.1.10          5a-9a-75-49-cf-6c     din�mico  
+  192.168.1.252         00-00-ca-01-02-03     din�mico  
+  192.168.1.254         90-93-5a-0d-de-72     din�mico  
+  192.168.1.255         ff-ff-ff-ff-ff-ff     est�tico  
+  224.0.0.22            01-00-5e-00-00-16     est�tico  
+  224.0.0.251           01-00-5e-00-00-fb     est�tico  
+  224.0.0.252           01-00-5e-00-00-fc     est�tico  
+  239.255.255.250       01-00-5e-7f-ff-fa     est�tico  
+  255.255.255.255       ff-ff-ff-ff-ff-ff     est�tico  
+
+Interfaz: 172.19.0.1 --- 0x22
+  Direcci�n de Internet          Direcci�n f�sica      Tipo
+  172.19.14.7           00-15-5d-c8-20-e8     din�mico  
+  172.19.15.255         ff-ff-ff-ff-ff-ff     est�tico  
+  224.0.0.22            01-00-5e-00-00-16     est�tico  
+  224.0.0.251           01-00-5e-00-00-fb     est�tico  
+  239.255.255.250       01-00-5e-7f-ff-fa     est�tico
+
+== TCP 5555 scan 192.168.1.1-254 (400ms connect deadline, 64 concurrent) ==
+scan_seconds=8.3
+open_5555: NONE
+
+== Mi TV 192.168.1.2 port map (3000ms deadline) ==
+192.168.1.2:22 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:80 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:443 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:554 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:1900 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:5037 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:5555 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:5556 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:6466 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:6467 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:8008 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:8009 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:9080 -> TIMEOUT/FILTERED (>3000 ms)
+192.168.1.2:43201 -> TIMEOUT/FILTERED (>3000 ms)
+
+== connectivity controls (prove the PC itself can open LAN TCP) ==
+192.168.1.254:443 -> CONNECTED (10ms)
+1.1.1.1:443 -> CONNECTED (70ms)
+8.8.8.8:53 -> CONNECTED (26ms)
+192.168.1.1:53 -> TIMEOUT/FILTERED (>5000 ms)
+
+== ICMP sweep 192.168.1.1-254 (800ms, 64 concurrent) ==
+alive 192.168.1.3 rtt=0ms ttl=128
+alive 192.168.1.7 rtt=169ms ttl=64
+alive 192.168.1.8 rtt=99ms ttl=64
+alive 192.168.1.10 rtt=162ms ttl=64
+alive 192.168.1.252 rtt=4ms ttl=64
+alive 192.168.1.254 rtt=4ms ttl=64
+
+== TV-relevant TCP ports on other live LAN hosts (600ms) ==
+192.168.1.7 -> no open port among [5555,8008,8009,6466,6467,7000,8080,8443,9080,55000]
+192.168.1.8 -> no open port among [5555,8008,8009,6466,6467,7000,8080,8443,9080,55000]
+192.168.1.252 -> no open port among [5555,8008,8009,6466,6467,7000,8080,8443,9080,55000]
+
+== adb (from preflight; see preflight JSON for the bounded connect record) ==
+Android Debug Bridge version 1.0.41
+Version 36.0.2-14143358
+Installed as C:\Android\platform-tools\adb.exe
+Running on Windows 10.0.26200
+List of devices attached
+
+== re-probe 2026-12-10T02:20:57.7885873-05:00: .2 vs .10 with 5000ms deadline ==
+192.168.1.2:5555 -> TIMEOUT (>5000 ms)
+192.168.1.10:5555 -> TIMEOUT (>5000 ms)
+note: adb connect 192.168.1.10:5555 answered in seconds with WSAECONNREFUSED (10061); adb connect 192.168.1.2:5555 produced no output and was killed at 20s.
+
+== bounded adb connect per live host (8s kill) 2026-12-10T02:21:18.9767085-05:00 ==
+192.168.1.7:5555 -> TIMEOUT after 8s (client killed) [8061 ms]
+192.168.1.8:5555 -> cannot connect to 192.168.1.8:5555: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (10061) [5001 ms]
+192.168.1.10:5555 -> cannot connect to 192.168.1.10:5555: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (10061) [6056 ms]
+192.168.1.252:5555 -> cannot connect to 192.168.1.252:5555: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (10061) [4795 ms]
+192.168.1.254:5555 -> cannot connect to 192.168.1.254:5555: No se puede establecer una conexión ya que el equipo de destino denegó expresamente dicha conexión. (10061) [4369 ms]
+192.168.1.2:5555 -> TIMEOUT after 8s (client killed) [8058 ms]
+192.168.1.99:5555 -> TIMEOUT after 8s (client killed) [8029 ms]
+
+== adb devices -l after attempts ==
+List of devices attached

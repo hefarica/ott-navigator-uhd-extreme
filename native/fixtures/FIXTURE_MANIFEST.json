@@ -1,0 +1,41 @@
+﻿{
+    "generatedAt":  "2026-12-10T03:40:04.8459289-05:00",
+    "purpose":  "Hash-pinned VVC fMP4 fixtures for on-device decode validation (device evidence is BLOCKED: no ADB device)",
+    "bitstream":  {
+                      "name":  "8b400_A_Bytedance_2.bit",
+                      "source":  "JVET VVC conformance bitstream exchange (FDIS)",
+                      "url":  "https://www.itu.int/wftp3/av-arch/jvet-site/bitstream_exchange/VVC/FDIS/8b400_A_Bytedance_2.zip",
+                      "zipSha256":  "ECF113475B8281559DB461F276A8F599C053C3EE908E2DA0F468CF59FCF571B6",
+                      "zipBytes":  44770,
+                      "sha256":  "268C753C0EC123C6F11B19B5C56FDB5FC3F545CC60CCA60F6EAEB0B179C53E78",
+                      "md5":  "59574C6B710BF9FD6A4C51A2636E8EB2",
+                      "md5Verified":  "matches the .md5 shipped inside the upstream zip",
+                      "bytes":  42256,
+                      "content":  "8-bit 4:0:0, Main10 profile / Main tier / Level 3.1, 832x480 @ 50 fps, 49 frames"
+                  },
+    "generator":  {
+                      "tool":  "C:\\Users\\HFRC\\AppData\\Local\\Microsoft\\WinGet\\Packages\\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe\\ffmpeg-8.0.1-full_build\\bin\\ffmpeg.exe",
+                      "version":  "ffmpeg version 8.0.1-full_build-www.gyan.dev Copyright (c) 2000-2025 the FFmpeg developers",
+                      "command":  "ffmpeg -fflags +genpts -r 50 -i \u003cbit\u003e -c copy -tag:v \u003cvvc1|vvi1\u003e -movflags +frag_keyframe+empty_moov+default_base_moof -f mp4 \u003cout\u003e",
+                      "note":  "host FFmpeg is the muxer only; no foreign library is shipped"
+                  },
+    "fixtures":  [
+                     {
+                         "file":  "fmp4/vvc-8b400-vvc1.mp4",
+                         "tag":  "vvc1",
+                         "bytes":  43757,
+                         "sha256":  "B9C0E0C510244CAD6866B3C324C8BDB909CC0619C8E4C94BAE5B6F134AF59A38",
+                         "sampleEntry":  "vvc1",
+                         "note":  "out-of-band parameter sets (vvcC carries the PS arrays, array_completeness=1)"
+                     },
+                     {
+                         "file":  "fmp4/vvc-8b400-vvi1.mp4",
+                         "tag":  "vvi1",
+                         "bytes":  43757,
+                         "sha256":  "26CCF77C7C406AC7A11B8D993F51DF4F76AF9587D3E7DA2B16AA52A7065D7C1C",
+                         "sampleEntry":  "vvi1",
+                         "note":  "in-band parameter sets allowed (vvcC carries PTL, array_completeness=0)"
+                     }
+                 ],
+    "verification":  "verify_vvc_fixture.py FAIL"
+}

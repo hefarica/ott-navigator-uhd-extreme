@@ -1,0 +1,227 @@
+APK resolver verification — 2026-12-10T03:40:17.9959969-05:00 — host 192.168.1.3 — no device online
+t13 layout: app/port/app/build/outputs/apk/<flavor>/<buildType>/app-<flavor>-<abi>-<buildType>.apk
+
+== list candidates ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -ListCandidates
+== resolve-apk ==
+apk root  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 3
+  app-base-arm64-v8a-debug.apk  10,7 MB  abi=arm64-v8a  universal=False
+  app-base-armeabi-v7a-debug.apk  10,7 MB  abi=armeabi-v7a  universal=False
+  app-base-x86_64-debug.apk  10,7 MB  abi=x86_64  universal=False
+RESULT: CANDIDATES LISTED
+exit=0
+
+== resolve arm64-v8a ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -Abi arm64-v8a
+== resolve-apk ==
+apk root  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 3
+  app-base-arm64-v8a-debug.apk  10,7 MB  abi=arm64-v8a  universal=False
+  app-base-armeabi-v7a-debug.apk  10,7 MB  abi=armeabi-v7a  universal=False
+  app-base-x86_64-debug.apk  10,7 MB  abi=x86_64  universal=False
+abis      : arm64-v8a (from -Abi)
+RESULT: RESOLVED C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk
+bytes     : 11218050 (10,7 MB)
+exit=0
+
+== resolve armeabi-v7a ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -Abi armeabi-v7a
+== resolve-apk ==
+apk root  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 3
+  app-base-arm64-v8a-debug.apk  10,7 MB  abi=arm64-v8a  universal=False
+  app-base-armeabi-v7a-debug.apk  10,7 MB  abi=armeabi-v7a  universal=False
+  app-base-x86_64-debug.apk  10,7 MB  abi=x86_64  universal=False
+abis      : armeabi-v7a (from -Abi)
+RESULT: RESOLVED C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk
+bytes     : 11218050 (10,7 MB)
+exit=0
+
+== resolve x86_64 ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -Abi x86_64
+== resolve-apk ==
+apk root  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 3
+  app-base-arm64-v8a-debug.apk  10,7 MB  abi=arm64-v8a  universal=False
+  app-base-armeabi-v7a-debug.apk  10,7 MB  abi=armeabi-v7a  universal=False
+  app-base-x86_64-debug.apk  10,7 MB  abi=x86_64  universal=False
+abis      : x86_64 (from -Abi)
+RESULT: RESOLVED C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk
+bytes     : 11218050 (10,7 MB)
+exit=0
+
+== resolve unsupported abi x86 ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -Abi x86
+== resolve-apk ==
+apk root  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 3
+  app-base-arm64-v8a-debug.apk  10,7 MB  abi=arm64-v8a  universal=False
+  app-base-armeabi-v7a-debug.apk  10,7 MB  abi=armeabi-v7a  universal=False
+  app-base-x86_64-debug.apk  10,7 MB  abi=x86_64  universal=False
+abis      : x86 (from -Abi)
+ERROR: No base debug split matches the device ABI list [x86].
+Pass -ApkPath explicitly, or build the matching split.
+Candidates:
+  C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk  (10,7 MB, abi=arm64-v8a, universal=False)
+  C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk  (10,7 MB, abi=armeabi-v7a, universal=False)
+  C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk  (10,7 MB, abi=x86_64, universal=False)
+exit=2
+
+== resolve with empty apk root ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -Abi arm64-v8a -ApkRoot C:\Users\HFRC\AppData\Local\Temp\uhd-empty-apkroot-52d63a54d7dc4f7085336ad873a31521
+== resolve-apk ==
+apk root  : C:\Users\HFRC\AppData\Local\Temp\uhd-empty-apkroot-52d63a54d7dc4f7085336ad873a31521
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 0
+abis      : arm64-v8a (from -Abi)
+ERROR: No base debug APK found under C:\Users\HFRC\AppData\Local\Temp\uhd-empty-apkroot-52d63a54d7dc4f7085336ad873a31521\base\debug.
+Expected one of: app-base-<abi>-debug.apk or a universal APK.
+Build it first: .\app\port\gradlew.bat -p app\port :app:assembleBaseDebug
+(or pass -ApkPath explicitly).
+Candidates:
+  (none)
+exit=2
+
+== resolve explicit missing -ApkPath ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -ApkPath C:\Users\HFRC\AppData\Local\Temp\does-not-exist.apk
+== resolve-apk ==
+apk root  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 3
+  app-base-arm64-v8a-debug.apk  10,7 MB  abi=arm64-v8a  universal=False
+  app-base-armeabi-v7a-debug.apk  10,7 MB  abi=armeabi-v7a  universal=False
+  app-base-x86_64-debug.apk  10,7 MB  abi=x86_64  universal=False
+ERROR: APK not found: C:\Users\HFRC\AppData\Local\Temp\does-not-exist.apk
+Pass an existing -ApkPath, or omit it to resolve the base debug APK from C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk.
+exit=2
+
+== no args, device offline ==
+$ pwsh -NoProfile -File app/port/scripts/device/resolve-apk.ps1 -Target xiaomi-mitv-4k -SkipConnect
+== resolve-apk ==
+apk root  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk
+layout    : base\debug\app-base-<abi>-debug.apk (universal if the build makes one)
+candidates: 3
+  app-base-arm64-v8a-debug.apk  10,7 MB  abi=arm64-v8a  universal=False
+  app-base-armeabi-v7a-debug.apk  10,7 MB  abi=armeabi-v7a  universal=False
+  app-base-x86_64-debug.apk  10,7 MB  abi=x86_64  universal=False
+device    : unavailable (No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555'))
+Pass -Abi <abi> or -ApkPath <file> to resolve without a device.
+RESULT: NO DEVICE AND NO ABI
+exit=2
+
+== aapt2 badging on resolved splits ==
+-- arm64-v8a --
+path=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+application-debuggable
+
+targetSdkVersion:'36'
+-- armeabi-v7a --
+path=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+application-debuggable
+
+targetSdkVersion:'36'
+-- x86_64 --
+path=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+application-debuggable
+
+targetSdkVersion:'36'
+
+
+== device-abilist parsing (synthetic DeviceFacts, no device) ==
+case=mitv abis=arm64-v8a,armeabi-v7a,armeabi -> app-base-arm64-v8a-debug.apk
+case=firetv abis=armeabi-v7a,armeabi -> app-base-armeabi-v7a-debug.apk
+case=emulator abis=x86_64 -> app-base-x86_64-debug.apk
+override -> app-base-x86_64-debug.apk
+exit=0
+
+== offline install.ps1 / gms-check.ps1 / acceptance.ps1 (no device; APK resolution not reached) ==
+-- install offline --
+== install ==
+timestamp : 2026-12-10T03:41:11.3053403-05:00
+adb       : C:\Android\platform-tools\adb.exe
+ERROR: No usable ADB device: no online device reports ro.product.model=MiTV_AFMU1 (expected address '192.168.1.2:5555')
+
+raw `adb devices -l`:
+  List of devices attached
+
+raw `adb -s 192.168.1.2:5555 get-state`:
+  error: device '192.168.1.2:5555' not found
+exit=2
+
+-- gms-check offline --
+== gms-check ==
+timestamp : 2026-12-10T03:41:25.6692447-05:00
+ERROR: No usable ADB device: no online device reports a Fire TV identity (model AFTKA / AFT* / manufacturer Amazon)
+
+raw `adb devices -l`:
+  List of devices attached
+exit=2
+
+-- acceptance offline --
+== acceptance ==
+timestamp : 2026-12-10T03:41:31.8824637-05:00
+target    : xiaomi-mitv-4k (profile mitv)
+
+---- step: preflight ----
+== OTT Navigator UHD Extreme device preflight ==
+timestamp : 2026-12-10T03:41:32.5305993-05:00
+adb       : C:\Android\platform-tools\adb.exe (Version 36.0.2-14143358)
+host      : 192.168.1.3 (prefix 192.168.1)
+required  : xiaomi-mitv-4k
+-- adb devices -l --
+List of devices attached
+
+-- targets --
+[OFFLINE  ] xiaomi-mitv-4k   192.168.1.2:5555         model=-
+            reason: no adb 'device' entry for 192.168.1.2:5555 (-SkipConnect)
+[OFFLINE  ] firetv-aftka     not discovered           model=-
+            reason: no adb device answers with model AFTKA (or another AFT* model)
+[OFFLINE  ] generic          no adb device            model=-
+            reason: no adb device other than the two sticks is attached
+
+RESULT: NOT READY
+  required target not online: xiaomi-mitv-4k is OFFLINE
+exit code will be 2
+evidence  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\docs\devices\xiaomi-mitv-4k\preflight-20261210T034132.json
+
+RESULT: ACCEPTANCE FAIL
+  preflight          exit=2
+  aborted: preflight failed: the target is not online with the expected identity; device steps were not run.
+evidence  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\docs\devices\xiaomi-mitv-4k\acceptance-20261210T034131
+exit=2
+
+== aapt2 badging evidence per resolved base-debug split ==
+-- arm64-v8a --
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+application-debuggable
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+-- armeabi-v7a --
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+application-debuggable
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+-- x86_64 --
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+application-debuggable
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+
+== actual base-debug artifacts (read at verification time) ==
+arm64-v8a bytes=11218050 path=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk
+armeabi-v7a bytes=11218050 path=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk
+x86_64 bytes=11218050 path=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk
+universal APK: none (splits.abi universalApk=false in app/build.gradle.kts)
+note: t13 reported 11,122,532 B per split; the current artifacts are 11,218,050 B because the app was rebuilt by concurrent work. The resolver keys on files, not on sizes.

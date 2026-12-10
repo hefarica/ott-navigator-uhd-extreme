@@ -1,0 +1,53 @@
+GRADLE-LOCK acquired after 8ms; tasks: :qoe:conviva:testDebugUnitTest
+> Task :qoe:conviva:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qoe:api:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qoe:api:processResources NO-SOURCE
+> Task :qoe:conviva:compileConvivaStub
+> Task :qoe:conviva:convivaStubJar
+> Task :qoe:conviva:preBuild UP-TO-DATE
+> Task :qoe:conviva:preDebugBuild UP-TO-DATE
+> Task :qoe:conviva:generateDebugBuildConfig
+> Task :qoe:conviva:generateDebugResValues
+> Task :qoe:conviva:generateDebugResources
+> Task :qoe:conviva:packageDebugResources
+> Task :qoe:conviva:preDebugUnitTestBuild UP-TO-DATE
+> Task :qoe:conviva:javaPreCompileDebug
+> Task :qoe:conviva:javaPreCompileDebugUnitTest
+> Task :qoe:conviva:parseDebugLocalResources
+> Task :qoe:conviva:generateDebugRFile
+> Task :qoe:conviva:generateDebugUnitTestStubRFile
+> Task :qoe:api:compileKotlin
+> Task :qoe:api:compileJava NO-SOURCE
+> Task :qoe:api:classes UP-TO-DATE
+> Task :qoe:api:jar
+> Task :qoe:conviva:compileDebugKotlin
+> Task :qoe:conviva:compileDebugJavaWithJavac
+> Task :qoe:conviva:processDebugJavaRes
+> Task :qoe:conviva:bundleLibRuntimeToJarDebug
+> Task :qoe:conviva:bundleLibCompileToJarDebug
+> Task :qoe:conviva:compileDebugUnitTestKotlin
+> Task :qoe:conviva:compileDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :qoe:conviva:processDebugUnitTestJavaRes
+
+> Task :qoe:conviva:testDebugUnitTest
+
+ConvivaIsolationTest > the app has no Conviva type and wires the module only in the full flavor FAILED
+    java.lang.AssertionError at ConvivaIsolationTest.kt:92
+
+30 tests completed, 1 failed
+
+> Task :qoe:conviva:testDebugUnitTest FAILED
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':qoe:conviva:testDebugUnitTest'.
+> There were failing tests. See the report at: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/qoe/conviva/build/reports/tests/testDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to get full insights.
+
+BUILD FAILED in 52s
+21 actionable tasks: 21 executed
+GRADLE-LOCK released; exit=1
+EXIT_CODE=1

@@ -1,0 +1,28 @@
+> Task :core:compat:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:mechanics:cleanTest
+> Task :core:mechanics:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:mechanics:compileKotlin UP-TO-DATE
+> Task :core:mechanics:compileJava NO-SOURCE
+> Task :core:mechanics:processResources NO-SOURCE
+> Task :core:mechanics:classes UP-TO-DATE
+> Task :core:mechanics:jar UP-TO-DATE
+> Task :core:mechanics:compileTestKotlin UP-TO-DATE
+> Task :core:mechanics:compileTestJava NO-SOURCE
+> Task :core:mechanics:processTestResources NO-SOURCE
+> Task :core:mechanics:testClasses UP-TO-DATE
+> Task :core:compat:cleanTest
+> Task :core:compat:compileKotlin UP-TO-DATE
+> Task :core:compat:compileJava NO-SOURCE
+> Task :core:compat:processResources NO-SOURCE
+> Task :core:compat:classes UP-TO-DATE
+> Task :core:compat:jar UP-TO-DATE
+> Task :core:compat:compileTestKotlin UP-TO-DATE
+> Task :core:compat:compileTestJava NO-SOURCE
+> Task :core:compat:processTestResources NO-SOURCE
+> Task :core:compat:testClasses UP-TO-DATE
+> Task :core:mechanics:test
+> Task :core:compat:test
+
+BUILD SUCCESSFUL in 3m 7s
+10 actionable tasks: 4 executed, 6 up-to-date
+EXIT_CODE=0

@@ -1,0 +1,14 @@
+APK size gate - base release, limit 45 MiB per ABI
+port root: C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port
+build: SKIPPED (-SkipBuild)
+
+APK                                          ABI                   bytes       MiB verdict
+app-base-arm64-v8a-release-unsigned.apk      arm64-v8a           2067468      1,97 PASS
+SIZE apk=app-base-arm64-v8a-release-unsigned.apk abi=arm64-v8a bytes=2067468 mib=1,97 limit_mib=45 pass=True
+app-base-armeabi-v7a-release-unsigned.apk    armeabi-v7a         2067468      1,97 PASS
+SIZE apk=app-base-armeabi-v7a-release-unsigned.apk abi=armeabi-v7a bytes=2067468 mib=1,97 limit_mib=45 pass=True
+app-base-x86_64-release-unsigned.apk         x86_64              2067468      1,97 PASS
+SIZE apk=app-base-x86_64-release-unsigned.apk abi=x86_64 bytes=2067468 mib=1,97 limit_mib=45 pass=True
+
+SIZE GATE PASS: 3 base-release APK(s), all <= 45 MiB
+EXIT_CODE=0

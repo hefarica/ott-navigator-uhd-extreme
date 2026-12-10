@@ -1,0 +1,22 @@
+== OTT Navigator UHD Extreme device preflight ==
+timestamp : 2026-12-10T04:38:44.2566977-05:00
+adb       : C:\Android\platform-tools\adb.exe (Version 36.0.2-14143358)
+host      : 192.168.1.3 (prefix 192.168.1)
+required  : firetv-aftka
+-- LAN scan 192.168.1.1-254:5555 --
+  open 5555: NONE
+-- adb devices -l --
+List of devices attached
+
+-- targets --
+[OFFLINE  ] xiaomi-mitv-4k   192.168.1.2:5555         model=-
+            reason: no adb 'device' entry for 192.168.1.2:5555 (-SkipConnect)
+[OFFLINE  ] firetv-aftka     not discovered           model=-
+            reason: no adb device answers with model AFTKA (or another AFT* model)
+[OFFLINE  ] generic          no adb device            model=-
+            reason: no adb device other than the two sticks is attached
+
+RESULT: NOT READY
+  required target not online: firetv-aftka is OFFLINE
+exit code will be 2
+evidence  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\docs\devices\firetv-aftka\preflight-20261210T043844.json

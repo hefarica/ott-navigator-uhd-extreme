@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+        Framework theme only (API 21+), so the skeleton needs no AppCompat/Material dependency
+        beyond what Compose brings in. The real UI theme arrives with the :app UI task.
+    -->
+    <style name="Theme.OttNavigatorUhdExtreme" parent="android:Theme.Material.NoActionBar">
+        <item name="android:windowBackground">#FF000000</item>
+        <item name="android:colorBackground">#FF000000</item>
+    </style>
+</resources>

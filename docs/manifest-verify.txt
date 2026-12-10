@@ -1,0 +1,232 @@
+# :app shell / manifest verification
+
+Generated: 2026-12-10T03:15:41-05:00
+Workspace: C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1
+
+APK: `C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk`
+APK size: 11122532 bytes
+APK sha256: C20F03FBDC125EC0BF55E7A3A7C09B6E3E16272DDF9A4495AACD8E85625DDCE9
+
+Verifier entry points:
+
+- package: `com.hfrc.ottnavigator.uhdextreme`
+- activity: `com.hfrc.ottnavigator.uhdextreme/.MainActivity` (declared as `com.hfrc.ottnavigator.uhdextreme.MainActivity`)
+- service: `com.hfrc.ottnavigator.uhdextreme/.PlaybackService` (foregroundServiceType=mediaPlayback)
+
+## Contract checklist
+
+- [PASS] package is com.hfrc.ottnavigator.uhdextreme - package=com.hfrc.ottnavigator.uhdextreme
+- [PASS] minSdkVersion is 21 - minSdkVersion=21
+- [PASS] targetSdkVersion is 36 - targetSdkVersion=36
+- [PASS] MAIN/LAUNCHER entry present - launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity' label='' icon=''
+- [PASS] MAIN/LEANBACK_LAUNCHER entry present - leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity' label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+- [PASS] leanback entry carries the banner - leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity' label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+- [PASS] application declares the banner - application: label='OTT Navigator UHD Extreme' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+- [PASS] uses-feature leanback not required - android.software.leanback required=false
+- [PASS] uses-feature touchscreen not required - android.hardware.touchscreen required=false
+- [PASS] uses-feature picture_in_picture not required - android.software.picture_in_picture required=false
+- [PASS] window orientation is landscape - implied android.hardware.screen.landscape
+- [PASS] uses-permission android.permission.INTERNET - android.permission.INTERNET
+- [PASS] uses-permission android.permission.FOREGROUND_SERVICE - android.permission.FOREGROUND_SERVICE
+- [PASS] uses-permission android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK - android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK
+- [PASS] uses-permission android.permission.POST_NOTIFICATIONS - android.permission.POST_NOTIFICATIONS
+- [PASS] screenOrientation=landscape (0) - screenOrientation=0
+- [PASS] configChanges=orientation|screenSize|keyboardHidden|uiMode (0x6a0) - configChanges=0x6a0
+- [PASS] resizeableActivity=true - resizeableActivity=true
+- [PASS] supportsPictureInPicture=true - supportsPictureInPicture=true
+- [PASS] networkSecurityConfig declared - networkSecurityConfig=@xml/network_security_config
+- [PASS] PlaybackService declared - com.hfrc.ottnavigator.uhdextreme.PlaybackService
+- [PASS] PlaybackService is mediaPlayback (0x2) - foregroundServiceType=mediaPlayback
+- [PASS] two MAIN actions (launcher + leanback filters) - MAIN x2
+- [PASS] LAUNCHER category in its own filter - LAUNCHER
+- [PASS] LEANBACK_LAUNCHER category in its own filter - LEANBACK_LAUNCHER
+- [PASS] packaged banner is exactly 320x180 and non-blank - verify_banner.py PASS
+- [PASS] no GMS / Play / Firebase / Cast / Billing artifact - audit_no_gms.ps1 PASS
+
+VERDICT: PASS - 27/27 shell contract checks passed (build-time only; no device execution).
+
+## aapt2 dump badging
+
+```
+$ aapt2 dump badging C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk   (exit 0)
+```
+
+```
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='android.permission.ACCESS_NETWORK_STATE'
+uses-permission: name='android.permission.ACCESS_WIFI_STATE'
+uses-permission: name='android.permission.WAKE_LOCK'
+uses-permission: name='android.permission.FOREGROUND_SERVICE'
+uses-permission: name='android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK'
+uses-permission: name='android.permission.POST_NOTIFICATIONS'
+uses-permission: name='com.hfrc.ottnavigator.uhdextreme.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'OTT Navigator UHD Extreme'
+application-label-af:'OTT Navigator UHD Extreme'
+application-label-am:'OTT Navigator UHD Extreme'
+application-label-ar:'OTT Navigator UHD Extreme'
+application-label-as:'OTT Navigator UHD Extreme'
+application-label-az:'OTT Navigator UHD Extreme'
+application-label-be:'OTT Navigator UHD Extreme'
+application-label-bg:'OTT Navigator UHD Extreme'
+application-label-bn:'OTT Navigator UHD Extreme'
+application-label-bs:'OTT Navigator UHD Extreme'
+application-label-ca:'OTT Navigator UHD Extreme'
+application-label-cs:'OTT Navigator UHD Extreme'
+application-label-da:'OTT Navigator UHD Extreme'
+application-label-de:'OTT Navigator UHD Extreme'
+application-label-el:'OTT Navigator UHD Extreme'
+application-label-en-AU:'OTT Navigator UHD Extreme'
+application-label-en-CA:'OTT Navigator UHD Extreme'
+application-label-en-GB:'OTT Navigator UHD Extreme'
+application-label-en-IN:'OTT Navigator UHD Extreme'
+application-label-en-XC:'OTT Navigator UHD Extreme'
+application-label-es:'OTT Navigator UHD Extreme'
+application-label-es-US:'OTT Navigator UHD Extreme'
+application-label-et:'OTT Navigator UHD Extreme'
+application-label-eu:'OTT Navigator UHD Extreme'
+application-label-fa:'OTT Navigator UHD Extreme'
+application-label-fi:'OTT Navigator UHD Extreme'
+application-label-fr:'OTT Navigator UHD Extreme'
+application-label-fr-CA:'OTT Navigator UHD Extreme'
+application-label-gl:'OTT Navigator UHD Extreme'
+application-label-gu:'OTT Navigator UHD Extreme'
+application-label-hi:'OTT Navigator UHD Extreme'
+application-label-hr:'OTT Navigator UHD Extreme'
+application-label-hu:'OTT Navigator UHD Extreme'
+application-label-hy:'OTT Navigator UHD Extreme'
+application-label-in:'OTT Navigator UHD Extreme'
+application-label-is:'OTT Navigator UHD Extreme'
+application-label-it:'OTT Navigator UHD Extreme'
+application-label-iw:'OTT Navigator UHD Extreme'
+application-label-ja:'OTT Navigator UHD Extreme'
+application-label-ka:'OTT Navigator UHD Extreme'
+application-label-kk:'OTT Navigator UHD Extreme'
+application-label-km:'OTT Navigator UHD Extreme'
+application-label-kn:'OTT Navigator UHD Extreme'
+application-label-ko:'OTT Navigator UHD Extreme'
+application-label-ky:'OTT Navigator UHD Extreme'
+application-label-lo:'OTT Navigator UHD Extreme'
+application-label-lt:'OTT Navigator UHD Extreme'
+application-label-lv:'OTT Navigator UHD Extreme'
+application-label-mk:'OTT Navigator UHD Extreme'
+application-label-ml:'OTT Navigator UHD Extreme'
+application-label-mn:'OTT Navigator UHD Extreme'
+application-label-mr:'OTT Navigator UHD Extreme'
+application-label-ms:'OTT Navigator UHD Extreme'
+application-label-my:'OTT Navigator UHD Extreme'
+application-label-nb:'OTT Navigator UHD Extreme'
+application-label-ne:'OTT Navigator UHD Extreme'
+application-label-nl:'OTT Navigator UHD Extreme'
+application-label-or:'OTT Navigator UHD Extreme'
+application-label-pa:'OTT Navigator UHD Extreme'
+application-label-pl:'OTT Navigator UHD Extreme'
+application-label-pt:'OTT Navigator UHD Extreme'
+application-label-pt-BR:'OTT Navigator UHD Extreme'
+application-label-pt-PT:'OTT Navigator UHD Extreme'
+application-label-ro:'OTT Navigator UHD Extreme'
+application-label-ru:'OTT Navigator UHD Extreme'
+application-label-si:'OTT Navigator UHD Extreme'
+application-label-sk:'OTT Navigator UHD Extreme'
+application-label-sl:'OTT Navigator UHD Extreme'
+application-label-sq:'OTT Navigator UHD Extreme'
+application-label-sr:'OTT Navigator UHD Extreme'
+application-label-sr-Latn:'OTT Navigator UHD Extreme'
+application-label-sv:'OTT Navigator UHD Extreme'
+application-label-sw:'OTT Navigator UHD Extreme'
+application-label-ta:'OTT Navigator UHD Extreme'
+application-label-te:'OTT Navigator UHD Extreme'
+application-label-th:'OTT Navigator UHD Extreme'
+application-label-tl:'OTT Navigator UHD Extreme'
+application-label-tr:'OTT Navigator UHD Extreme'
+application-label-uk:'OTT Navigator UHD Extreme'
+application-label-ur:'OTT Navigator UHD Extreme'
+application-label-uz:'OTT Navigator UHD Extreme'
+application-label-vi:'OTT Navigator UHD Extreme'
+application-label-zh-CN:'OTT Navigator UHD Extreme'
+application-label-zh-HK:'OTT Navigator UHD Extreme'
+application-label-zh-TW:'OTT Navigator UHD Extreme'
+application-label-zu:'OTT Navigator UHD Extreme'
+application: label='OTT Navigator UHD Extreme' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+application-debuggable
+launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon=''
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+feature-group: label=''
+  uses-feature-not-required: name='android.hardware.touchscreen'
+  uses-feature-not-required: name='android.hardware.wifi'
+  uses-feature-not-required: name='android.software.leanback'
+  uses-feature-not-required: name='android.software.picture_in_picture'
+  uses-feature: name='android.hardware.screen.landscape'
+  uses-implied-feature: name='android.hardware.screen.landscape' reason='one or more activities have specified a landscape orientation'
+main
+other-receivers
+other-services
+supports-screens: 'small' 'normal' 'large' 'xlarge'
+supports-any-density: 'true'
+locales: '--_--' 'af' 'am' 'ar' 'as' 'az' 'be' 'bg' 'bn' 'bs' 'ca' 'cs' 'da' 'de' 'el' 'en-AU' 'en-CA' 'en-GB' 'en-IN' 'en-XC' 'es' 'es-US' 'et' 'eu' 'fa' 'fi' 'fr' 'fr-CA' 'gl' 'gu' 'hi' 'hr' 'hu' 'hy' 'in' 'is' 'it' 'iw' 'ja' 'ka' 'kk' 'km' 'kn' 'ko' 'ky' 'lo' 'lt' 'lv' 'mk' 'ml' 'mn' 'mr' 'ms' 'my' 'nb' 'ne' 'nl' 'or' 'pa' 'pl' 'pt' 'pt-BR' 'pt-PT' 'ro' 'ru' 'si' 'sk' 'sl' 'sq' 'sr' 'sr-Latn' 'sv' 'sw' 'ta' 'te' 'th' 'tl' 'tr' 'uk' 'ur' 'uz' 'vi' 'zh-CN' 'zh-HK' 'zh-TW' 'zu'
+densities: '120' '160' '240' '320' '480' '640' '65534'
+```
+
+## aapt2 dump xmltree (manifest facts only; full tree reproducible with the command)
+
+```
+$ aapt2 dump xmltree --file AndroidManifest.xml C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk   (exit 0)
+```
+
+```
+E: uses-feature (line=20)
+E: uses-feature (line=23)
+E: uses-feature (line=26)
+E: uses-feature (line=29)
+E: uses-permission (line=33)
+E: uses-permission (line=34)
+E: uses-permission (line=35)
+E: uses-permission (line=36)
+E: uses-permission (line=41)
+E: uses-permission (line=42)
+E: uses-permission (line=43)
+E: uses-permission (line=49)
+A: http://schemas.android.com/apk/res/android:banner(0x010103f2)=@0x7f050064
+A: http://schemas.android.com/apk/res/android:networkSecurityConfig(0x01010527)=@0x7f0e0000
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.hfrc.ottnavigator.uhdextreme.MainActivity" (Raw: "com.hfrc.ottnavigator.uhdextreme.MainActivity")
+A: http://schemas.android.com/apk/res/android:screenOrientation(0x0101001e)=0
+A: http://schemas.android.com/apk/res/android:configChanges(0x0101001f)=0x000006a0
+A: http://schemas.android.com/apk/res/android:banner(0x010103f2)=@0x7f050064
+A: http://schemas.android.com/apk/res/android:resizeableActivity(0x010104f6)=true
+A: http://schemas.android.com/apk/res/android:supportsPictureInPicture(0x010104f7)=true
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.LAUNCHER" (Raw: "android.intent.category.LAUNCHER")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.action.MAIN" (Raw: "android.intent.action.MAIN")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="android.intent.category.LEANBACK_LAUNCHER" (Raw: "android.intent.category.LEANBACK_LAUNCHER")
+A: http://schemas.android.com/apk/res/android:name(0x01010003)="com.hfrc.ottnavigator.uhdextreme.PlaybackService" (Raw: "com.hfrc.ottnavigator.uhdextreme.PlaybackService")
+A: http://schemas.android.com/apk/res/android:foregroundServiceType(0x01010599)=0x00000002
+```
+
+## packaged banner verification (res/drawable-xhdpi-v4/tv_banner.png)
+
+```
+$ python scripts/verify_banner.py <apk>/res/drawable-xhdpi-v4/tv_banner.png   (exit 0)
+```
+
+```
+banner: C:\Users\HFRC\AppData\Local\Temp\manifest-verify-1f48c162d9994043847ff4bee4a62541\tv_banner.png
+format: PNG, size: 320x180, mode: RGB
+unique colours: 869
+mean luminance: 48.62, stddev: 64.12
+non-background pixels: 8186 (14.2%)
+bright pixels in middle band: 3967
+PASS banner is exactly 320x180, non-blank and carries legible bright text
+```
+
+## no-GMS audit (Gradle graph + source tree + APK dex)
+
+```
+$ pwsh scripts/audit_no_gms.ps1   (exit 0)
+```
+
+```
+
+```
+

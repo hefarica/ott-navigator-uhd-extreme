@@ -1,0 +1,97 @@
+Generic Android runtime availability probe
+captured: 2026-12-10T04:32:20.0676438-05:00  host: 192.168.1.3 (Windows 10.0.26200)
+requirement: a physical phone/tablet over USB, or a working emulator (AVD uhdextreme-api34 or nearest)
+
+$ adb devices -l
+List of devices attached
+
+$ adb kill-server; adb start-server; adb devices -l  (fresh server)
+List of devices attached
+
+$ Get-PnpDevice | Where FriendlyName matches Android/ADB/MTP/composite
+(no Android/ADB/MTP USB device present)
+
+$ Get-PnpDevice -Class AndroidUsbDeviceClass / WPD
+Status  Class FriendlyName
+------  ----- ------------
+Unknown WPD   Apple iPhone
+Unknown WPD   Apple iPhone
+
+$ emulator.exe -version
+Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+Copyright (C) 2006-2024 The Android Open Source Project and many others.
+This program is a derivative of the QEMU CPU emulator (www.qemu.org).
+
+  This software is licensed under the terms of the GNU General Public
+  License version 2, as published by the Free Software Foundation, and
+
+$ emulator.exe -accel-check
+accel:
+0
+WHPX(10.0.26200) is installed and usable.
+accel
+exit=0
+
+$ avdmanager list avd
+Available Android Virtual Devices:
+
+$ AVD directory contents
+(empty)
+
+$ installed SDK packages (relevant)
+emulator : bin64, drivers, include, lib, lib64, qemu, resources
+system-images : 
+platform-tools : 
+platforms : android-34, android-36
+build-tools : 34.0.0, 35.0.0, 36.0.0
+
+$ disk C: free
+FreeGB UsedGB
+------ ------
+  4,61 470,82
+
+$ hypervisor
+HypervisorPresent=True
+hvhost=Running
+vmcompute=Running
+
+$ Windows Hypervisor Platform DLLs
+C:\Windows\System32\WinHvPlatform.dll exists=True
+C:\Windows\System32\WinHvEmulation.dll exists=True
+
+
+== emulator boot attempt (AVD uhdextreme-api34) — bounded 15s ==
+$ emulator.exe -avd uhdextreme-api34 -no-window -no-audio
+exit=1
+stdout: INFO         | Android emulator version 37.3.10.0 (build_id 16970787) (CL:N/A)
+INFO         | Graphics backend: gfxstream
+ERROR        | Unknown AVD name [uhdextreme-api34], use -list-avds to see valid list.
+ERROR        | HOME is defined but there is no file uhdextreme-api34.ini in $HOME\.android\avd
+ERROR        | (Note: Directories are searched in the order $ANDROID_AVD_HOME, $ANDROID_SDK_HOME\avd and $HOME\.android\avd)
+stderr: (empty)
+
+== preflight for generic target ==
+$ pwsh -NoProfile -File app/port/scripts/device/preflight.ps1 -Require generic -SkipConnect -ScanLan -EvidenceDir app/port/docs/devices/generic-android
+== OTT Navigator UHD Extreme device preflight ==
+timestamp : 2026-12-10T04:33:12.5297983-05:00
+adb       : C:\Android\platform-tools\adb.exe (Version 36.0.2-14143358)
+host      : 192.168.1.3 (prefix 192.168.1)
+required  : generic
+-- LAN scan 192.168.1.1-254:5555 --
+  open 5555: NONE
+-- adb devices -l --
+List of devices attached
+
+-- targets --
+[OFFLINE  ] xiaomi-mitv-4k   192.168.1.2:5555         model=-
+            reason: no adb 'device' entry for 192.168.1.2:5555 (-SkipConnect)
+[OFFLINE  ] firetv-aftka     not discovered           model=-
+            reason: no adb device answers with model AFTKA (or another AFT* model)
+[OFFLINE  ] generic          no adb device            model=-
+            reason: no adb device other than the two sticks is attached
+
+RESULT: NOT READY
+  required target not online: generic is OFFLINE
+exit code will be 2
+evidence  : C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\docs\devices\generic-android\preflight-20261210T043312.json
+exit=2

@@ -1,0 +1,17 @@
+# Build outputs, downloaded upstream sources and run logs: reproducible, never committed.
+#
+#   build/    - cmake/ninja trees, installed libs/headers per ABI, per-ABI *.so
+#   logs/     - console captures of the build scripts (large, machine-local)
+#   sources/  - downloaded tarballs and their extracted trees. These are third-party
+#               archives pinned by URL + SHA-256 (build_vvdec.ps1 / build_ffmpeg.ps1) and
+#               re-fetchable; the PINS belong in git, the bytes do not.
+#
+# Deliberately NOT ignored: the scripts (tools/native/*.ps1), the docs, the patches and the
+# fixtures (including fixtures/bitstreams/*.zip, which is a 44 KB conformance bitstream that
+# makes the fixture reproducible offline).
+build/
+logs/
+sources/
+# Stray archives dropped by hand under native/.
+*.tar.xz
+*.tar.bz2

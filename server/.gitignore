@@ -1,0 +1,9 @@
+# runtime cache (generated EPG documents)
+var/
+# local environment overrides, never committed
+.env
+# local logs
+*.log
+# real-panel captures are local-only provider data (only the README is tracked)
+fixtures/real/*
+!fixtures/real/README.md

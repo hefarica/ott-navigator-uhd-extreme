@@ -1,0 +1,113 @@
+{
+  "schema": 1,
+  "scripts": [
+    {
+      "id": "safe",
+      "file": "safe.lua",
+      "sha256": "c14b49f1bc01a9aacdfa500f11386835154ee42cd73abcb221d24841f9592f28",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "io_open",
+      "file": "io_open.lua",
+      "sha256": "e319d0d95977cc568e05502d7a060e3db9f05f2d7b68014cf08ddb1065cda070",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "os_execute",
+      "file": "os_execute.lua",
+      "sha256": "632adc5d71e6cf947cf1513e802d34c88acc9753063d6a6ee30a100ea8e766dc",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "dofile_use",
+      "file": "dofile_use.lua",
+      "sha256": "19d00ffbd2755f0773fef093138adcac34c7cf8a4013d1c9c150c70b4a79580d",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "require_use",
+      "file": "require_use.lua",
+      "sha256": "2a89bfc5df1d31d729ffd0bedc1062e456d81f35c2d704b300d3912a65e7762a",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "loadfile_use",
+      "file": "loadfile_use.lua",
+      "sha256": "ebaa7e5c0a4e7f43e6a6654ed9a1030b62a49dd1c7af4729b3dc3a5715002cfa",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "network_allowed",
+      "file": "network_allowed.lua",
+      "sha256": "ca203cc9e8ce3120d644a379aa03d810651b9b714493a258ce8392771be4e4c6",
+      "permissions": {
+        "network": true,
+        "disk": false
+      }
+    },
+    {
+      "id": "network_denied",
+      "file": "network_denied.lua",
+      "sha256": "f5c456e6978c437d4bb1d5c90998c6cfbe0e0ae1cdebeb4f6a827723cdd6eada",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "disk_allowed",
+      "file": "disk_allowed.lua",
+      "sha256": "76646481b12353b6751f734c0aba287e0d167420fb59d22759813e5133de4b73",
+      "permissions": {
+        "network": false,
+        "disk": true
+      }
+    },
+    {
+      "id": "disk_denied",
+      "file": "disk_denied.lua",
+      "sha256": "7af08bc61d958d8e2c1773ae9749229ac4a8cb0e2f25d6a8b5132fa0a3759bb4",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "timeout_loop",
+      "file": "timeout_loop.lua",
+      "sha256": "bb91017e9639162a3400af3e92df429a299204a4e9fdb4b16ff80ba11f3ecbc1",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    },
+    {
+      "id": "missing",
+      "file": "missing.lua",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "permissions": {
+        "network": false,
+        "disk": false
+      }
+    }
+  ]
+}

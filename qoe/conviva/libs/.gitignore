@@ -1,0 +1,4 @@
+# Proprietary Conviva SDK payloads live here and are never committed.
+# Drop the real AAR (e.g. conviva-sensor-android-x.y.z.aar) into this directory; the module
+# picks up every libs/**/*.aar automatically and only then can the Conviva sink activate.
+*.aar

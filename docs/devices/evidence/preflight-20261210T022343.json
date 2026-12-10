@@ -1,0 +1,45 @@
+{
+  "schema": "uhdextreme.device.preflight/1",
+  "invokedAt": "2026-12-10T02:23:43.6526730-05:00",
+  "hostIp": "192.168.1.3",
+  "lanPrefix": "192.168.1",
+  "adb": {
+    "path": "C:\\Android\\platform-tools\\adb.exe",
+    "version": "Version 36.0.2-14143358"
+  },
+  "adbDevicesRaw": "List of devices attached",
+  "lanScanOpen": [],
+  "require": [
+    "xiaomi-mitv-4k",
+    "firetv-aftka",
+    "generic"
+  ],
+  "targets": {
+    "generic": {
+      "status": "OFFLINE",
+      "address": "no adb device",
+      "serial": "",
+      "model": "-",
+      "reason": "no adb device other than the two sticks is attached",
+      "props": null
+    },
+    "xiaomi-mitv-4k": {
+      "status": "OFFLINE",
+      "address": "192.168.1.2:5555",
+      "serial": "",
+      "model": "-",
+      "reason": "no adb 'device' entry for 192.168.1.2:5555",
+      "props": null
+    },
+    "firetv-aftka": {
+      "status": "OFFLINE",
+      "address": "not discovered",
+      "serial": "",
+      "model": "-",
+      "reason": "no adb device answers with model AFTKA (or another AFT* model)",
+      "props": null
+    }
+  },
+  "result": "NOT_READY",
+  "exitCode": 2
+}

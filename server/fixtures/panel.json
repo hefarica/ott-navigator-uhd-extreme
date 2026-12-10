@@ -1,0 +1,349 @@
+{
+  "schema": "uhdextreme.xtream-fixture/1",
+  "synthetic": true,
+  "notice": "SYNTHETIC FIXTURE. Hand-authored data for the Xtream contract tests only. This is NOT a real panel capture, NOT a real service and NOT a real account: the only credentials are demo/demo. The real-panel capture task (t30) replaces this file with redacted captures, keeping this schema.",
+  "capture_source": "synthetic hand-authored fixture (no upstream calls)",
+  "redaction": "No real-panel values. Icons and covers use the reserved .invalid TLD. EPG title/description strings are base64-encoded exactly the way Xtream Codes returns them.",
+  "users": [
+    {
+      "username": "demo",
+      "password": "demo",
+      "message": "",
+      "status": "Active",
+      "exp_date": "1828323309",
+      "is_trial": "0",
+      "active_cons": "0",
+      "created_at": "1700000000",
+      "max_connections": "1",
+      "allowed_output_formats": ["m3u8", "ts", "rtmp"]
+    }
+  ],
+  "server": {
+    "url": "127.0.0.1",
+    "port": "8080",
+    "https_port": "25463",
+    "rtmp_port": "25462",
+    "server_protocol": "http",
+    "timezone": "Europe/Amsterdam"
+  },
+  "actions": {
+    "get_live_categories": [
+      {"category_id": "101", "category_name": "NL┃ NEDERLAND 4K ULTRA", "parent_id": 0},
+      {"category_id": "102", "category_name": "AR┃ BEIN SPORTS 8K/4K", "parent_id": 0},
+      {"category_id": "103", "category_name": "ES┃ DEPORTES HD", "parent_id": 0}
+    ],
+    "get_live_streams": [
+      {
+        "num": 1,
+        "name": "NL┃ NPO 1 4K ULTRA",
+        "stream_type": "live",
+        "stream_id": 1001,
+        "stream_icon": "https://icons.example.invalid/live/npo1.png",
+        "epg_channel_id": "npo1.nl",
+        "added": "1700000000",
+        "category_id": "101",
+        "custom_sid": "",
+        "tv_archive": 1,
+        "direct_source": "",
+        "tv_archive_duration": 7
+      },
+      {
+        "num": 2,
+        "name": "NL┃ NPO 2 4K ULTRA",
+        "stream_type": "live",
+        "stream_id": 1002,
+        "stream_icon": "https://icons.example.invalid/live/npo2.png",
+        "epg_channel_id": "npo2.nl",
+        "added": "1700000001",
+        "category_id": "101",
+        "custom_sid": "",
+        "tv_archive": 0,
+        "direct_source": "",
+        "tv_archive_duration": 0
+      },
+      {
+        "num": 3,
+        "name": "AR┃ BEIN SPORTS 1 8K",
+        "stream_type": "live",
+        "stream_id": 1003,
+        "stream_icon": "https://icons.example.invalid/live/beinsports1.png",
+        "epg_channel_id": "beinsports1.ar",
+        "added": "1700000002",
+        "category_id": "102",
+        "custom_sid": "",
+        "tv_archive": 1,
+        "direct_source": "",
+        "tv_archive_duration": 3
+      },
+      {
+        "num": 4,
+        "name": "ES┃ MOVISTAR DEPORTES HD",
+        "stream_type": "live",
+        "stream_id": 1004,
+        "stream_icon": "https://icons.example.invalid/live/movistardeportes.png",
+        "epg_channel_id": "movistardeportes.es",
+        "added": "1700000003",
+        "category_id": "103",
+        "custom_sid": "",
+        "tv_archive": 0,
+        "direct_source": "",
+        "tv_archive_duration": 0
+      }
+    ],
+    "get_vod_categories": [
+      {"category_id": "201", "category_name": "VOD┃ MOVIES 4K", "parent_id": 0},
+      {"category_id": "202", "category_name": "VOD┃ DOCUMENTARIES", "parent_id": 0}
+    ],
+    "get_vod_streams": [
+      {
+        "num": 1,
+        "name": "Synthetic Movie One (4K)",
+        "stream_type": "movie",
+        "stream_id": 2001,
+        "stream_icon": "https://icons.example.invalid/vod/movie1.jpg",
+        "rating": "8.1",
+        "rating_5based": 4.1,
+        "added": "1700000100",
+        "category_id": "201",
+        "container_extension": "mkv",
+        "custom_sid": "",
+        "direct_source": ""
+      },
+      {
+        "num": 2,
+        "name": "Synthetic Documentary Two",
+        "stream_type": "movie",
+        "stream_id": 2002,
+        "stream_icon": "https://icons.example.invalid/vod/movie2.jpg",
+        "rating": "7.4",
+        "rating_5based": 3.7,
+        "added": "1700000101",
+        "category_id": "202",
+        "container_extension": "mp4",
+        "custom_sid": "",
+        "direct_source": ""
+      }
+    ],
+    "get_series_categories": [
+      {"category_id": "301", "category_name": "SERIES┃ DRAMA", "parent_id": 0}
+    ],
+    "get_series": [
+      {
+        "num": 1,
+        "name": "Synthetic Series Alpha",
+        "series_id": 3001,
+        "cover": "https://icons.example.invalid/series/alpha.jpg",
+        "plot": "Synthetic series plot used only by the contract tests.",
+        "cast": "Synthetic Cast",
+        "director": "Synthetic Director",
+        "genre": "Drama",
+        "releaseDate": "2023-01-01",
+        "rating": "7.9",
+        "rating_5based": 3.9,
+        "backdrop_path": [],
+        "youtube_trailer": "",
+        "episode_run_time": "45",
+        "category_id": "301"
+      },
+      {
+        "num": 2,
+        "name": "Synthetic Series Beta",
+        "series_id": 3002,
+        "cover": "https://icons.example.invalid/series/beta.jpg",
+        "plot": "Second synthetic series used only by the contract tests.",
+        "cast": "Synthetic Cast",
+        "director": "Synthetic Director",
+        "genre": "Drama",
+        "releaseDate": "2024-02-02",
+        "rating": "7.1",
+        "rating_5based": 3.5,
+        "backdrop_path": [],
+        "youtube_trailer": "",
+        "episode_run_time": "30",
+        "category_id": "301"
+      }
+    ],
+    "vod_info": {
+      "2001": {
+        "info": {
+          "movie_image": "https://icons.example.invalid/vod/movie1.jpg",
+          "plot": "Synthetic plot for contract tests; not a real title.",
+          "cast": "Synthetic Actor, Demo Actress",
+          "director": "Synthetic Director",
+          "genre": "Drama",
+          "releaseDate": "2024-01-01",
+          "rating": "8.1",
+          "duration": "01:42:00",
+          "backdrop_path": []
+        },
+        "movie_data": {
+          "stream_id": 2001,
+          "name": "Synthetic Movie One (4K)",
+          "added": "1700000100",
+          "category_id": "201",
+          "container_extension": "mkv",
+          "custom_sid": "",
+          "direct_source": ""
+        }
+      },
+      "2002": {
+        "info": {
+          "movie_image": "https://icons.example.invalid/vod/movie2.jpg",
+          "plot": "Second synthetic plot for contract tests.",
+          "cast": "Synthetic Actor",
+          "director": "Synthetic Director",
+          "genre": "Documentary",
+          "releaseDate": "2022-05-05",
+          "rating": "7.4",
+          "duration": "00:52:00",
+          "backdrop_path": []
+        },
+        "movie_data": {
+          "stream_id": 2002,
+          "name": "Synthetic Documentary Two",
+          "added": "1700000101",
+          "category_id": "202",
+          "container_extension": "mp4",
+          "custom_sid": "",
+          "direct_source": ""
+        }
+      }
+    },
+    "series_info": {
+      "3001": {
+        "seasons": [
+          {"season_number": 1, "name": "Season 1", "episode_count": 2, "cover": "", "cover_big": ""}
+        ],
+        "info": {
+          "name": "Synthetic Series Alpha",
+          "cover": "https://icons.example.invalid/series/alpha.jpg",
+          "plot": "Synthetic series plot used only by the contract tests.",
+          "cast": "Synthetic Cast",
+          "director": "Synthetic Director",
+          "genre": "Drama",
+          "releaseDate": "2023-01-01",
+          "rating": "7.9"
+        },
+        "episodes": {
+          "1": [
+            {
+              "id": "31001",
+              "episode_num": 1,
+              "title": "Synthetic Episode One",
+              "container_extension": "mp4",
+              "info": {"plot": "Synthetic episode plot.", "duration": "00:45:00"},
+              "custom_sid": "",
+              "added": "1700000200",
+              "season": 1,
+              "direct_source": ""
+            },
+            {
+              "id": "31002",
+              "episode_num": 2,
+              "title": "Synthetic Episode Two",
+              "container_extension": "mp4",
+              "info": {"plot": "Synthetic episode plot two.", "duration": "00:44:00"},
+              "custom_sid": "",
+              "added": "1700000201",
+              "season": 1,
+              "direct_source": ""
+            }
+          ]
+        }
+      },
+      "3002": {
+        "seasons": [
+          {"season_number": 1, "name": "Season 1", "episode_count": 1, "cover": "", "cover_big": ""}
+        ],
+        "info": {
+          "name": "Synthetic Series Beta",
+          "cover": "https://icons.example.invalid/series/beta.jpg",
+          "plot": "Second synthetic series used only by the contract tests.",
+          "cast": "Synthetic Cast",
+          "director": "Synthetic Director",
+          "genre": "Drama",
+          "releaseDate": "2024-02-02",
+          "rating": "7.1"
+        },
+        "episodes": {
+          "1": [
+            {
+              "id": "32001",
+              "episode_num": 1,
+              "title": "Synthetic Beta Episode",
+              "container_extension": "mp4",
+              "info": {"plot": "Synthetic beta episode plot.", "duration": "00:30:00"},
+              "custom_sid": "",
+              "added": "1700000300",
+              "season": 1,
+              "direct_source": ""
+            }
+          ]
+        }
+      }
+    },
+    "short_epg": {
+      "1001": {
+        "epg_listings": [
+          {
+            "id": "1",
+            "epg_id": "1",
+            "title": "U3ludGhldGljIE1vcm5pbmcgTmV3cw==",
+            "lang": "en",
+            "start": "2026-12-10 06:00:00",
+            "end": "2026-12-10 07:00:00",
+            "description": "U3ludGhldGljIGJyZWFrZmFzdCBidWxsZXRpbiBmb3IgY29udHJhY3QgdGVzdHMu",
+            "channel_id": "npo1.nl",
+            "start_timestamp": "1796882400",
+            "stop_timestamp": "1796886000"
+          },
+          {
+            "id": "2",
+            "epg_id": "1",
+            "title": "U3ludGhldGljIFNwb3J0cyBCbG9jaw==",
+            "lang": "en",
+            "start": "2026-12-10 18:00:00",
+            "end": "2026-12-10 20:00:00",
+            "description": "U3ludGhldGljIHNwb3J0cyByb3VuZHVwIGZvciBjb250cmFjdCB0ZXN0cy4=",
+            "channel_id": "npo1.nl",
+            "start_timestamp": "1796925600",
+            "stop_timestamp": "1796932800"
+          }
+        ]
+      },
+      "1002": {
+        "epg_listings": [
+          {
+            "id": "3",
+            "epg_id": "2",
+            "title": "U3ludGhldGljIE1pZGRheSBTaG93",
+            "lang": "en",
+            "start": "2026-12-10 12:00:00",
+            "end": "2026-12-10 13:00:00",
+            "description": "U3ludGhldGljIG1pZGRheSBtYWdhemluZSBmb3IgY29udHJhY3QgdGVzdHMu",
+            "channel_id": "npo2.nl",
+            "start_timestamp": "1796904000",
+            "stop_timestamp": "1796907600"
+          }
+        ]
+      },
+      "1003": {
+        "epg_listings": [
+          {
+            "id": "4",
+            "epg_id": "3",
+            "title": "U3ludGhldGljIFNwb3J0cyBCbG9jaw==",
+            "lang": "en",
+            "start": "2026-12-10 18:00:00",
+            "end": "2026-12-10 20:00:00",
+            "description": "U3ludGhldGljIHNwb3J0cyByb3VuZHVwIGZvciBjb250cmFjdCB0ZXN0cy4=",
+            "channel_id": "beinsports1.ar",
+            "start_timestamp": "1796925600",
+            "stop_timestamp": "1796932800"
+          }
+        ]
+      }
+    }
+  },
+  "xmltv": "xmltv.xml"
+}

@@ -16,8 +16,37 @@ dependencyResolutionManagement {
 
 rootProject.name = "ottnavigator-uhdextreme"
 
-// Phase 1 contains only :core:mechanics. It is a plain Kotlin/JVM module, so it compiles
-// and its golden suite runs with nothing but a JDK - no Android SDK needed.
-// :app, :core:player, :core:net, :core:quality, :core:image, :core:data, the feature
-// modules and :tv are added as each later phase lands.
+// ---- Kotlin/JVM modules (no Android SDK needed) ----
+// :core:mechanics  generated value contract (golden suite)
+// :core:compat     probe/profile/budget/quirk policy core
+// :core:player     player contract shared by the player engines
+// :core:modules    module registry / loader
+// :qoe:api         QoE sink API shared by the QoE backends
 include(":core:mechanics")
+include(":core:compat")
+include(":core:player")
+include(":core:modules")
+include(":qoe:api")
+
+// ---- Android library modules (com.android.library, compileSdk 36, minSdk 21) ----
+// :core:net        network / provider transport
+// :player:media3   Media3 (ExoPlayer) LAN TS + HLS engine
+// :player:mpv      libmpv engine (FULL flavor only)
+// :qoe:otel        OpenTelemetry QoE sink
+// :qoe:conviva     Conviva QoE sink (FULL flavor only)
+// :module:shaders  GPU shader / upscaling module
+// :module:vvc      VVC (H.266) decode chain
+// :module:lua      Lua scripting module
+// :module:ll       low-latency native module
+include(":core:net")
+include(":player:media3")
+include(":player:mpv")
+include(":qoe:otel")
+include(":qoe:conviva")
+include(":module:shaders")
+include(":module:vvc")
+include(":module:lua")
+include(":module:ll")
+
+// ---- Application ----
+include(":app")

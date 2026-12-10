@@ -1,0 +1,131 @@
+=== t33 final evidence 2026-12-10T07:32:49.0970865-05:00 ===
+mechanics: tests=203 failures=0 errors=0 skipped=26
+compat: tests=75 failures=0 errors=0 skipped=0
+player: tests=19 failures=0 errors=0 skipped=0
+modules: tests=32 failures=0 errors=0 skipped=0
+qoe-api: tests=34 failures=0 errors=0 skipped=0
+qoe-otel: tests=33 failures=0 errors=0 skipped=0
+shaders: tests=43 failures=0 errors=0 skipped=0
+ll: tests=33 failures=0 errors=0 skipped=0
+vvc: tests=18 failures=0 errors=0 skipped=0
+lua: tests=38 failures=0 errors=0 skipped=0
+core-net: tests=44 failures=0 errors=0 skipped=0
+conviva-debug: tests=30 failures=1 errors=0 skipped=0
+app-base: tests=53 failures=0 errors=0 skipped=0
+app-full: tests=53 failures=0 errors=0 skipped=0
+app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk bytes=12226789 sha256=C840DAEC44FB4FC2F1ED5566BC9C7ED2732067EE78DE8CBD405ED4E7B8F52111
+app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk bytes=12226789 sha256=C840DAEC44FB4FC2F1ED5566BC9C7ED2732067EE78DE8CBD405ED4E7B8F52111
+app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk bytes=12226789 sha256=C840DAEC44FB4FC2F1ED5566BC9C7ED2732067EE78DE8CBD405ED4E7B8F52111
+app\port\app\build\outputs\apk\base\release\app-base-arm64-v8a-release-unsigned.apk bytes=2067468 sha256=176021215AD75CD1963A6F0E85DB20404A2CC7B4869E59F94010E4F88246B65E
+app\port\app\build\outputs\apk\base\release\app-base-armeabi-v7a-release-unsigned.apk bytes=2067468 sha256=176021215AD75CD1963A6F0E85DB20404A2CC7B4869E59F94010E4F88246B65E
+app\port\app\build\outputs\apk\base\release\app-base-x86_64-release-unsigned.apk bytes=2067468 sha256=176021215AD75CD1963A6F0E85DB20404A2CC7B4869E59F94010E4F88246B65E
+app\port\app\build\outputs\apk\full\debug\app-full-arm64-v8a-debug.apk bytes=16342291 sha256=5119DA042CC1F950BB7673C8C427E957DCF07D5AFC057D17B651BD862CA73692
+app\port\app\build\outputs\apk\full\debug\app-full-armeabi-v7a-debug.apk bytes=16342291 sha256=5119DA042CC1F950BB7673C8C427E957DCF07D5AFC057D17B651BD862CA73692
+app\port\app\build\outputs\apk\full\debug\app-full-x86_64-debug.apk bytes=16342291 sha256=5119DA042CC1F950BB7673C8C427E957DCF07D5AFC057D17B651BD862CA73692
+El argumento "app\port\scripts\check_apk_size.ps1" no se reconoce como el nombre de un archivo de script. Compruebe la ortografía del nombre o, si se incluyó una ruta de acceso, compruebe que la ruta de acceso es correcta e inténtelo de nuevo.
+
+Uso: pwsh[.exe] [-Login] [[-File] <filePath> [args]]
+                  [-Command { - | <script-block> [-args <arg-array>]
+                                | <string> [<CommandParameters>] } ]
+                  [-CommandWithArgs <string> [<CommandParameters>]
+                  [-ConfigurationName <string>] [-ConfigurationFile <filePath>]
+                  [-CustomPipeName <string>] [-EncodedCommand <Base64EncodedCommand>]
+                  [-ExecutionPolicy <ExecutionPolicy>] [-InputFormat {Text | XML}]
+                  [-Interactive] [-MTA] [-NoExit] [-NoLogo] [-NonInteractive] [-NoProfile]
+                  [-NoProfileLoadTime] [-OutputFormat {Text | XML}]
+                  [-SettingsFile <filePath>] [-SSHServerMode] [-STA]
+                  [-Version] [-WindowStyle <style>]
+                  [-WorkingDirectory <directoryPath>]
+
+       pwsh[.exe] -h | -Help | -? | /?
+
+Ayuda en pantalla de PowerShell https://aka.ms/powershell-docs
+
+Ningún parámetro distingue entre mayúsculas y minúsculas.
+check_apk_size_exit=64
+no-GMS audit of the Android port (port root: C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port)
+rule: GMS/Play/Firebase/Cast/Billing ARTIFACTS are banned; one capability-detection literal is allowed
+forbidden pattern: com\.google\.android\.gms|com\.google\.android\.play|com\.google\.firebase|com\.google\.android\.cast|com\.android\.billingclient|play-services|GoogleApiAvailability|GoogleApiClient|GoogleSignInClient|FirebaseAnalytics|FirebaseMessaging|FirebaseApp|BillingClient
+detection allowlist entries: 1
+
+== 1. Gradle dependency graph (AUTHORITATIVE) (baseDebugRuntimeClasspath, fullDebugRuntimeClasspath) ==
+baseDebugRuntimeClasspath gradle exit: 0
+PASS no GMS-family coordinate in baseDebugRuntimeClasspath (allowlist does not apply)
+fullDebugRuntimeClasspath gradle exit: 0
+PASS no GMS-family coordinate in fullDebugRuntimeClasspath (allowlist does not apply)
+
+== 2. Source tree (best-effort guard; imports/manifest/deps still fail) ==
+files scanned: 237
+detection allowlist: 1 site(s)
+  ALLOW app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/probe/AndroidCapabilityProbe.kt:463  [const val GMS_PACKAGE: String = "com.google.android.gms"]  (PackageManager presence probe (GMS_PACKAGE -> getPackageInfo) that confirms the Fire TV quirk gms_available=false)
+PASS no forbidden GMS-family reference outside the detection allowlist in 237 source file(s)
+
+== 3. Built APKs (AUTHORITATIVE; debug variants, one APK per flavor) ==
+debug APKs found: 6; scanning 2 (one per flavor; ABI splits share dex)
+PASS app-base-arm64-v8a-debug.apk: no GMS-family package string in 13 dex entry(ies) (allowlist does not apply)
+PASS app-full-arm64-v8a-debug.apk: no GMS-family package string in 13 dex entry(ies) (allowlist does not apply)
+
+AUDIT PASS: no GMS / Google Play / Firebase / Cast / Billing artifact anywhere checked; 1 allowlisted detection site(s)
+audit_no_gms_exit=0
+PASS gate refuses tunneled_playback :: tunneled playback was not proven by the probe, or a quirk corrected it off
+PASS gate refuses ml_chain_x4 :: the neural x4 chain does not fit this profile
+PASS gate refuses ml_model_real_esrgan_x4 :: real-esrgan-x4 is forbidden on this device
+PASS gate refuses resolution_6k :: 6K needs at least 4096 MB of RAM and a 6K decoder
+PASS gate refuses audio_passthrough_atmos :: the audio sink did not announce Atmos passthrough
+PASS sanitize forces refused toggles off :: {ml_chain_x4=false, ml_model_real_esrgan_x4=false, hdr10_output=false, hlg_output=false, dolby_vision_output=false, av1_decode=false, audio_passthrough_eac3=false, audio_passthrough_atmos=false, resolution_4k=false}
+PASS xiaomi refuses KEY_OPERATING_RATE :: KEY_OPERATING_RATE must never be set on this device
+PASS xiaomi refuses tunneled playback :: tunneled playback was not proven by the probe, or a quirk corrected it off
+PASS supported toggle still accepted
+PASS settings snapshot is deterministic :: {"probeVersion":1,"values":{"audio_delay_ms":"0","audio_passthrough_ac3":"true",
+PASS fixture-30 has the contract count :: 30
+PASS fixture-30 numbers are 1..30
+PASS fixture-30 covers TS and HLS
+PASS quality ladder is not empty :: ceiling 1920x1080@60, 720p
+PASS every preset stays under the ceiling
+PASS zap starts at channel 1
+PASS zap next walks 1..30
+PASS zap next wraps 30 -> 1
+PASS zap previous wraps 1 -> 30
+PASS zap direct select 17
+PASS zap direct select out of range is refused
+PASS direct entry reads 12
+PASS direct entry clears after commit
+PASS 30 quality cycles stay in the ladder
+PASS stats json is one line
+PASS stats json has droppedFrames
+PASS stats json has thermalStatus
+PASS stats json has bufferMs
+PASS stats json has playerState
+PASS stats json has rssMb
+PASS stats json has rung
+PASS stats json has codecMime
+PASS stats json values are present
+PASS stats json escapes quotes :: {"droppedFrames":1,"thermalStatus":"NONE","bufferMs":0,"playerState":"IDLE","rssMb":0,"rung":0,"codecMime":"a\"b"}
+PASS thermal starts at ceiling rung
+PASS thermal holds before the window
+PASS thermal holds just before 90 s
+PASS thermal steps one rung at 90 s :: severe_held_90s
+PASS thermal holds recovery before the clean window
+PASS thermal recovers one rung after clean window :: recovered_30s_clean
+PASS manual quality cycle moves one rung :: 1
+PASS a profile without a step-down rule never steps down
+PASS profile codec round-trips :: ok
+PASS profile codec rejects garbage
+PASS fingerprint ignores volatile facts
+PASS fingerprint tracks a stable fact
+PASS format extra hls
+PASS format extra ts
+PASS format extra rejects junk
+PASS debug play infers hls
+PASS debug play needs a url
+PASS debug zap parses
+PASS debug quit parses
+PASS debug unknown is rejected
+PASS key 166 is next
+PASS key 167 is previous
+PASS key 186 is quality
+PASS key 23 is commit
+PASS keys 7..16 map 0..9
+PASS key 6 is not a digit
+SELFCHECK PASS (60)
+selfcheck_exit=0

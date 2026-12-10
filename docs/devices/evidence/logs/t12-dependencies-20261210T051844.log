@@ -1,0 +1,5 @@
+=== t12 dependency audit 2026-12-10T05:21:53.5072824-05:00 ===
+CONFIG baseDebugRuntimeClasspath exit=0 total_lines=481 gms_hits=0
+NO_GMS_HITS baseDebugRuntimeClasspath
+CONFIG fullDebugRuntimeClasspath exit=0 total_lines=486 gms_hits=0
+NO_GMS_HITS fullDebugRuntimeClasspath

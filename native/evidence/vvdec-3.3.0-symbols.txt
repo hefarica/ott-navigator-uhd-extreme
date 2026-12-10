@@ -1,0 +1,76 @@
+=== arm64-v8a : app\port\native\build\arm64-v8a\lib\libvvdec.so ===
+sha256: A4ADDFE54DEEF2D0C47B9DB901B4FCDA550F6E9910EB6828B1394FE15341352C  bytes: 2061696
+Class:                             ELF64
+Type:                              DYN (Shared object file)
+Machine:                           AArch64
+-- NEEDED --
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc++_shared.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+-- exported vvdec_* --
+000000000019ad88 T vvdec_accessUnit_alloc
+000000000019ae48 T vvdec_accessUnit_alloc_payload
+000000000019ad68 T vvdec_accessUnit_default
+000000000019add8 T vvdec_accessUnit_free
+000000000019ae10 T vvdec_accessUnit_free_payload
+000000000019bc40 T vvdec_decode
+000000000019b868 T vvdec_decoder_close
+000000000019aea0 T vvdec_decoder_open
+000000000019b37c T vvdec_decoder_open_with_allocator
+000000000019c450 T vvdec_find_frame_sei
+000000000019c0c0 T vvdec_flush
+000000000019c7e0 T vvdec_frame_unref
+000000000019cb88 T vvdec_get_dec_information
+000000000019cf38 T vvdec_get_error_msg
+000000000019cb6c T vvdec_get_hash_error_count
+000000000019cf1c T vvdec_get_last_additional_error
+000000000019cf04 T vvdec_get_last_error
+000000000019cf3c T vvdec_get_nal_unit_type
+000000000019cf4c T vvdec_get_nal_unit_type_name
+000000000019ae94 T vvdec_get_version
+000000000019cf50 T vvdec_is_nal_unit_slice
+000000000019ad04 T vvdec_params_alloc
+000000000019ab1c T vvdec_params_default
+000000000019ad64 T vvdec_params_free
+000000000019bc1c T vvdec_set_logging_callback
+000000000019cf54 T vvdec_set_tracing
+
+=== x86_64 : app\port\native\build\x86_64\lib\libvvdec.so ===
+sha256: A16E01C42F22BC837C88E58D99DE3F75ED84EF0EB3B00BA87701549EB1AEA69A  bytes: 2271496
+Class:                             ELF64
+Type:                              DYN (Shared object file)
+Machine:                           Advanced Micro Devices X86-64
+-- NEEDED --
+0x0000000000000001 (NEEDED)       Shared library: [libm.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc++_shared.so]
+0x0000000000000001 (NEEDED)       Shared library: [libdl.so]
+0x0000000000000001 (NEEDED)       Shared library: [libc.so]
+-- exported vvdec_* --
+00000000001e1300 T vvdec_accessUnit_alloc
+00000000001e1390 T vvdec_accessUnit_alloc_payload
+00000000001e12d0 T vvdec_accessUnit_default
+00000000001e1340 T vvdec_accessUnit_free
+00000000001e1370 T vvdec_accessUnit_free_payload
+00000000001e2150 T vvdec_decode
+00000000001e1da0 T vvdec_decoder_close
+00000000001e13e0 T vvdec_decoder_open
+00000000001e18b0 T vvdec_decoder_open_with_allocator
+00000000001e2960 T vvdec_find_frame_sei
+00000000001e25e0 T vvdec_flush
+00000000001e2ce0 T vvdec_frame_unref
+00000000001e3070 T vvdec_get_dec_information
+00000000001e3430 T vvdec_get_error_msg
+00000000001e3050 T vvdec_get_hash_error_count
+00000000001e3410 T vvdec_get_last_additional_error
+00000000001e33f0 T vvdec_get_last_error
+00000000001e3440 T vvdec_get_nal_unit_type
+00000000001e3450 T vvdec_get_nal_unit_type_name
+00000000001e13d0 T vvdec_get_version
+00000000001e3460 T vvdec_is_nal_unit_slice
+00000000001e1280 T vvdec_params_alloc
+00000000001e1030 T vvdec_params_default
+00000000001e12c0 T vvdec_params_free
+00000000001e2130 T vvdec_set_logging_callback
+00000000001e3470 T vvdec_set_tracing
+

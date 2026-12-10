@@ -1,0 +1,24 @@
+=== t12 final artifacts 2026-12-10T05:40:11.3502694-05:00 ===
+APK path,size_bytes,sha256
+app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk,11927059,0F44A9705CFD49AF28E7FA49000DBD41B229F604E9974B004E0D252CDB4CF21D
+app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk,11927059,0F44A9705CFD49AF28E7FA49000DBD41B229F604E9974B004E0D252CDB4CF21D
+app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk,11927059,0F44A9705CFD49AF28E7FA49000DBD41B229F604E9974B004E0D252CDB4CF21D
+app\port\app\build\outputs\apk\full\debug\app-full-arm64-v8a-debug.apk,16342232,9EC306CE13E042DF19483E41E4616C732CE58FD6AA8AB43EE270F7099BF6A11F
+app\port\app\build\outputs\apk\base\release\app-base-arm64-v8a-release-unsigned.apk,1939060,F4BA685BEF5F8FCD78AFE2D8716C6F6CC26884619400329FEA6D83607F367CA5
+
+Test totals (XML)
+mechanics: tests=202 failures=0 errors=0 skipped=26
+compat: tests=75 failures=0 errors=0 skipped=0
+testBaseDebugUnitTest: tests=53 failures=0 errors=0 skipped=0
+testFullDebugUnitTest: tests=53 failures=0 errors=0 skipped=0
+
+SelfCheck check() call sites: 
+
+aapt2 dump badging (base arm64 debug)
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+targetSdkVersion:'36'
+application: label='OTT Navigator UHD Extreme' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+application-debuggable
+launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon=''
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'

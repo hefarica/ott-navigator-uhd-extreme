@@ -1,0 +1,24 @@
+–	Bitstream file name
+8b400_A_Bytedance_2.bit
+
+–	Explanation of bitstream features
+8-bit 4:0:0 bitstream
+cmd line /mnt/h266new/zhangna/VTM10/binvtm10.0/EncoderAppStatic -c /mnt/h266new/zhangna/VTM10/cfg10/encoder_randomaccess_vtm.cfg -c /mnt/h266new/zhangna/VTM10/cfg/per-sequence/BasketballDrill.cfg  --InputFile=/mnt/h266new/yuv/BasketballDrill_832x480_50.yuv --FramesToBeEncoded=49 --ReconFile=8bit400_A_Bytedance_1.yuv --QP=37 --BitstreamFile=8bit400_A_Bytedance_1.bin --SEIDecodedPictureHash=1 --IntraPeriod=48  --InternalBitDepth=8  --ChromaFormatIDC=400  
+
+–	Profile, tier, and level for the bitstream
+Main10 profile,Main tier,Level 3.1 
+
+–	Max picture width and height, and any additional picture width and height values used (i.e., for reference picture resample or scalability)  
+Resolution: 832x480 
+
+–	Picture rate 
+frame rate: 50
+
+–	VTM decoder release version number able to correctly decode the bitstream with identical output, or description of VTM decoder incompatibility (preferably including a corresponding error tracking issue number.) 
+The bitstream could be decoded using VVC software, tagged "VTM-10.0" in https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM. 
+
+–	VTM release version number used to generate the bitstream, if applicable
+VVC software, tagged “VTM-10.0” in https://vcgit.hhi.fraunhofer.de/jvet/VVCSoftware_VTM.
+
+–	Contact name and email of bitstream submitter
+Na Zhang,zhangna.cynthia@bytedance.com
