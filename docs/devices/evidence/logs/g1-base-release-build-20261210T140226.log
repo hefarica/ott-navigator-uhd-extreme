@@ -1,0 +1,387 @@
+GRADLE-LOCK acquired after 15ms; tasks: :app:assembleBaseRelease
+> Task :qoe:otel:preBuild UP-TO-DATE
+> Task :module:lua:preBuild UP-TO-DATE
+> Task :module:vvc:preBuild UP-TO-DATE
+> Task :module:shaders:preBuild UP-TO-DATE
+> Task :module:lua:preReleaseBuild UP-TO-DATE
+> Task :qoe:otel:preReleaseBuild UP-TO-DATE
+> Task :player:media3:preBuild UP-TO-DATE
+> Task :core:modules:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compat:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :player:media3:preReleaseBuild UP-TO-DATE
+> Task :core:net:preBuild UP-TO-DATE
+> Task :core:net:preReleaseBuild UP-TO-DATE
+> Task :qoe:api:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:ll:preBuild UP-TO-DATE
+> Task :core:player:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:shaders:preReleaseBuild UP-TO-DATE
+> Task :module:vvc:preReleaseBuild UP-TO-DATE
+> Task :core:mechanics:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:ll:preReleaseBuild UP-TO-DATE
+> Task :core:compat:processResources NO-SOURCE
+> Task :core:modules:processResources NO-SOURCE
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preBaseReleaseBuild UP-TO-DATE
+> Task :core:player:processResources NO-SOURCE
+> Task :module:lua:mergeReleaseJniLibFolders
+> Task :module:vvc:mergeReleaseJniLibFolders
+> Task :core:net:mergeReleaseJniLibFolders
+> Task :module:shaders:mergeReleaseJniLibFolders
+> Task :module:lua:mergeReleaseNativeLibs NO-SOURCE
+> Task :module:vvc:mergeReleaseNativeLibs NO-SOURCE
+> Task :module:ll:mergeReleaseJniLibFolders
+> Task :qoe:otel:mergeReleaseJniLibFolders
+> Task :core:net:mergeReleaseNativeLibs NO-SOURCE
+> Task :module:shaders:mergeReleaseNativeLibs NO-SOURCE
+> Task :player:media3:mergeReleaseJniLibFolders
+> Task :qoe:otel:mergeReleaseNativeLibs NO-SOURCE
+> Task :module:ll:mergeReleaseNativeLibs NO-SOURCE
+> Task :player:media3:mergeReleaseNativeLibs NO-SOURCE
+> Task :app:mergeBaseReleaseJniLibFolders
+> Task :module:vvc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:shaders:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:lua:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:net:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qoe:otel:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :player:media3:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:net:copyReleaseJniLibsProjectOnly
+> Task :module:lua:copyReleaseJniLibsProjectOnly
+> Task :module:shaders:copyReleaseJniLibsProjectOnly
+> Task :module:vvc:copyReleaseJniLibsProjectOnly
+> Task :player:media3:copyReleaseJniLibsProjectOnly
+> Task :qoe:otel:copyReleaseJniLibsProjectOnly
+> Task :module:ll:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:vvc:generateReleaseResValues
+> Task :module:lua:generateReleaseResValues
+> Task :module:shaders:generateReleaseResValues
+> Task :core:net:generateReleaseResValues
+> Task :player:media3:generateReleaseResValues
+> Task :qoe:otel:generateReleaseResValues
+> Task :module:ll:generateReleaseResValues
+> Task :module:ll:copyReleaseJniLibsProjectOnly
+> Task :module:lua:generateReleaseResources
+> Task :app:buildKotlinToolingMetadata
+> Task :qoe:otel:generateReleaseResources
+> Task :module:vvc:generateReleaseResources
+> Task :player:media3:generateReleaseResources
+> Task :module:ll:generateReleaseResources
+> Task :core:net:generateReleaseResources
+> Task :module:shaders:generateReleaseResources
+> Task :module:shaders:packageReleaseResources
+> Task :qoe:otel:packageReleaseResources
+> Task :module:lua:packageReleaseResources
+> Task :core:net:packageReleaseResources
+> Task :module:ll:packageReleaseResources
+> Task :module:vvc:packageReleaseResources
+> Task :module:shaders:javaPreCompileRelease
+> Task :module:shaders:parseReleaseLocalResources
+> Task :qoe:otel:javaPreCompileRelease
+> Task :module:shaders:writeReleaseAarMetadata
+> Task :player:media3:packageReleaseResources
+> Task :qoe:api:compileKotlin UP-TO-DATE
+> Task :core:mechanics:compileKotlin UP-TO-DATE
+> Task :qoe:api:compileJava NO-SOURCE
+> Task :core:mechanics:compileJava NO-SOURCE
+> Task :qoe:otel:parseReleaseLocalResources
+> Task :core:mechanics:processResources NO-SOURCE
+> Task :core:mechanics:classes UP-TO-DATE
+> Task :module:shaders:extractDeepLinksRelease
+> Task :qoe:api:processResources NO-SOURCE
+> Task :module:lua:parseReleaseLocalResources
+> Task :qoe:api:classes UP-TO-DATE
+> Task :module:lua:javaPreCompileRelease
+> Task :qoe:otel:writeReleaseAarMetadata
+> Task :core:net:javaPreCompileRelease
+> Task :qoe:api:jar UP-TO-DATE
+> Task :core:net:parseReleaseLocalResources
+> Task :module:ll:javaPreCompileRelease
+> Task :module:lua:writeReleaseAarMetadata
+> Task :module:vvc:javaPreCompileRelease
+> Task :module:ll:parseReleaseLocalResources
+> Task :core:net:writeReleaseAarMetadata
+> Task :player:media3:javaPreCompileRelease
+> Task :module:vvc:parseReleaseLocalResources
+> Task :player:media3:parseReleaseLocalResources
+> Task :module:ll:writeReleaseAarMetadata
+> Task :core:mechanics:jar UP-TO-DATE
+> Task :module:vvc:writeReleaseAarMetadata
+> Task :qoe:otel:extractDeepLinksRelease
+> Task :player:media3:writeReleaseAarMetadata
+> Task :module:lua:extractDeepLinksRelease
+> Task :qoe:otel:generateReleaseRFile
+> Task :core:net:extractDeepLinksRelease
+> Task :module:shaders:prepareReleaseArtProfile UP-TO-DATE
+> Task :module:ll:extractDeepLinksRelease
+> Task :module:lua:generateReleaseRFile
+> Task :module:shaders:mergeReleaseShaders
+> Task :module:vvc:extractDeepLinksRelease
+> Task :module:shaders:compileReleaseShaders NO-SOURCE
+> Task :module:shaders:generateReleaseAssets UP-TO-DATE
+> Task :module:ll:generateReleaseRFile
+> Task :module:lua:prepareReleaseArtProfile UP-TO-DATE
+> Task :core:net:generateReleaseRFile
+> Task :module:shaders:generateReleaseRFile
+> Task :module:vvc:generateReleaseRFile
+> Task :core:compat:compileKotlin UP-TO-DATE
+> Task :player:media3:extractDeepLinksRelease
+> Task :core:compat:compileJava NO-SOURCE
+> Task :core:compat:classes UP-TO-DATE
+> Task :core:compat:jar UP-TO-DATE
+> Task :module:lua:mergeReleaseShaders
+> Task :player:media3:generateReleaseRFile
+> Task :qoe:otel:processReleaseManifest
+> Task :module:vvc:prepareReleaseArtProfile UP-TO-DATE
+> Task :module:lua:compileReleaseShaders NO-SOURCE
+> Task :module:lua:generateReleaseAssets UP-TO-DATE
+> Task :core:net:processReleaseManifest
+> Task :module:lua:processReleaseManifest
+> Task :module:shaders:processReleaseManifest
+> Task :module:lua:mergeReleaseAssets
+> Task :module:vvc:mergeReleaseShaders
+> Task :module:vvc:compileReleaseShaders NO-SOURCE
+> Task :module:vvc:generateReleaseAssets UP-TO-DATE
+> Task :module:shaders:mergeReleaseAssets
+> Task :core:modules:compileKotlin UP-TO-DATE
+> Task :core:player:compileKotlin UP-TO-DATE
+> Task :module:vvc:processReleaseManifest
+> Task :core:modules:compileJava NO-SOURCE
+> Task :core:modules:classes UP-TO-DATE
+> Task :core:player:compileJava NO-SOURCE
+> Task :core:player:classes UP-TO-DATE
+> Task :module:ll:processReleaseManifest
+> Task :module:vvc:mergeReleaseAssets
+> Task :core:modules:jar UP-TO-DATE
+> Task :core:player:jar UP-TO-DATE
+> Task :player:media3:processReleaseManifest
+> Task :module:shaders:extractProguardFiles
+> Task :module:vvc:extractProguardFiles
+> Task :app:mergeBaseReleaseNativeLibs NO-SOURCE
+> Task :app:stripBaseReleaseDebugSymbols NO-SOURCE
+> Task :app:extractBaseReleaseNativeSymbolTables NO-SOURCE
+> Task :app:mergeBaseReleaseNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:lua:extractProguardFiles
+> Task :core:net:prepareReleaseArtProfile UP-TO-DATE
+> Task :qoe:otel:prepareReleaseArtProfile UP-TO-DATE
+> Task :player:media3:prepareReleaseArtProfile UP-TO-DATE
+> Task :app:generateBaseReleaseResValues
+> Task :core:net:mergeReleaseShaders
+> Task :qoe:otel:mergeReleaseShaders
+> Task :qoe:otel:compileReleaseShaders NO-SOURCE
+> Task :core:net:compileReleaseShaders NO-SOURCE
+> Task :qoe:otel:generateReleaseAssets UP-TO-DATE
+> Task :core:net:generateReleaseAssets UP-TO-DATE
+> Task :player:media3:mergeReleaseShaders
+> Task :player:media3:compileReleaseShaders NO-SOURCE
+> Task :player:media3:generateReleaseAssets UP-TO-DATE
+> Task :module:ll:prepareReleaseArtProfile UP-TO-DATE
+> Task :app:checkBaseReleaseDuplicateClasses
+> Task :core:net:mergeReleaseAssets
+> Task :qoe:otel:mergeReleaseAssets
+> Task :player:media3:mergeReleaseAssets
+> Task :module:ll:mergeReleaseShaders
+> Task :module:ll:compileReleaseShaders NO-SOURCE
+> Task :module:ll:generateReleaseAssets UP-TO-DATE
+> Task :app:checkBaseReleaseAarMetadata
+> Task :module:ll:mergeReleaseAssets
+> Task :qoe:otel:extractProguardFiles
+> Task :core:net:extractProguardFiles
+> Task :qoe:otel:prepareLintJarForPublish UP-TO-DATE
+> Task :core:net:prepareLintJarForPublish UP-TO-DATE
+> Task :qoe:otel:stripReleaseDebugSymbols NO-SOURCE
+> Task :core:net:stripReleaseDebugSymbols NO-SOURCE
+> Task :player:media3:extractProguardFiles
+> Task :player:media3:prepareLintJarForPublish UP-TO-DATE
+> Task :player:media3:stripReleaseDebugSymbols NO-SOURCE
+> Task :core:net:copyReleaseJniLibsProjectAndLocalJars
+> Task :core:net:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :player:media3:copyReleaseJniLibsProjectAndLocalJars
+> Task :qoe:otel:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :player:media3:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :module:ll:extractProguardFiles
+> Task :module:ll:prepareLintJarForPublish UP-TO-DATE
+> Task :module:ll:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:mapBaseReleaseSourceSetPaths
+> Task :qoe:otel:copyReleaseJniLibsProjectAndLocalJars
+> Task :qoe:otel:writeReleaseLintModelMetadata
+> Task :player:media3:writeReleaseLintModelMetadata
+> Task :module:ll:copyReleaseJniLibsProjectAndLocalJars
+> Task :module:ll:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :core:net:writeReleaseLintModelMetadata
+> Task :module:lua:prepareLintJarForPublish UP-TO-DATE
+> Task :module:lua:stripReleaseDebugSymbols NO-SOURCE
+> Task :module:vvc:prepareLintJarForPublish UP-TO-DATE
+> Task :module:ll:writeReleaseLintModelMetadata
+> Task :module:vvc:stripReleaseDebugSymbols NO-SOURCE
+> Task :module:lua:copyReleaseJniLibsProjectAndLocalJars
+> Task :module:lua:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :module:vvc:copyReleaseJniLibsProjectAndLocalJars
+> Task :module:vvc:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :module:shaders:prepareLintJarForPublish UP-TO-DATE
+> Task :module:shaders:stripReleaseDebugSymbols NO-SOURCE
+> Task :app:generateBaseReleaseResources
+> Task :module:shaders:copyReleaseJniLibsProjectAndLocalJars
+> Task :module:lua:writeReleaseLintModelMetadata
+> Task :module:shaders:extractDeepLinksForAarRelease UP-TO-DATE
+> Task :module:vvc:writeReleaseLintModelMetadata
+> Task :module:shaders:writeReleaseLintModelMetadata
+> Task :player:media3:compileReleaseKotlin
+> Task :player:media3:compileReleaseJavaWithJavac NO-SOURCE
+> Task :player:media3:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :player:media3:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :player:media3:bundleLibCompileToJarRelease
+> Task :player:media3:bundleLibRuntimeToJarRelease
+> Task :player:media3:processReleaseJavaRes
+> Task :player:media3:createFullJarRelease
+> Task :player:media3:generateReleaseLintModel
+> Task :player:media3:extractReleaseAnnotations
+> Task :player:media3:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :player:media3:mergeReleaseJavaResource
+> Task :player:media3:generateReleaseLintVitalModel
+> Task :player:media3:syncReleaseLibJars
+> Task :module:vvc:compileReleaseKotlin
+> Task :module:vvc:compileReleaseJavaWithJavac NO-SOURCE
+> Task :module:vvc:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :module:vvc:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :player:media3:bundleReleaseLocalLintAar
+> Task :module:vvc:bundleLibRuntimeToJarRelease
+> Task :module:vvc:bundleLibCompileToJarRelease
+> Task :module:vvc:processReleaseJavaRes
+> Task :module:vvc:createFullJarRelease
+> Task :module:vvc:generateReleaseLintModel
+> Task :module:vvc:extractReleaseAnnotations
+> Task :module:vvc:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:vvc:mergeReleaseJavaResource
+> Task :module:vvc:syncReleaseLibJars
+> Task :module:vvc:bundleReleaseLocalLintAar
+> Task :module:vvc:generateReleaseLintVitalModel
+> Task :module:ll:compileReleaseKotlin
+> Task :module:ll:compileReleaseJavaWithJavac NO-SOURCE
+> Task :module:ll:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :module:ll:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:ll:bundleLibRuntimeToJarRelease
+> Task :module:ll:bundleLibCompileToJarRelease
+> Task :module:ll:processReleaseJavaRes
+> Task :module:ll:createFullJarRelease
+> Task :module:ll:generateReleaseLintModel
+> Task :module:ll:extractReleaseAnnotations
+> Task :module:ll:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:ll:generateReleaseLintVitalModel
+> Task :module:ll:mergeReleaseJavaResource
+> Task :qoe:otel:compileReleaseKotlin
+> Task :core:net:compileReleaseKotlin
+> Task :app:packageBaseReleaseResources
+> Task :module:ll:syncReleaseLibJars
+> Task :module:ll:bundleReleaseLocalLintAar
+> Task :app:parseBaseReleaseLocalResources
+> Task :app:createBaseReleaseCompatibleScreenManifests
+> Task :app:extractDeepLinksBaseRelease
+> Task :app:processBaseReleaseMainManifest
+> Task :app:processBaseReleaseManifest
+> Task :app:javaPreCompileBaseRelease
+> Task :module:shaders:compileReleaseKotlin
+> Task :module:lua:compileReleaseKotlin
+> Task :app:extractProguardFiles
+> Task :app:mergeBaseReleaseStartupProfile UP-TO-DATE
+> Task :app:mergeBaseReleaseShaders
+> Task :app:compileBaseReleaseShaders NO-SOURCE
+> Task :app:generateBaseReleaseAssets UP-TO-DATE
+> Task :app:mergeBaseReleaseAssets
+> Task :app:mergeBaseReleaseResources
+> Task :app:mergeBaseReleaseArtProfile
+> Task :app:extractBaseReleaseVersionControlInfo
+> Task :module:shaders:compileReleaseJavaWithJavac NO-SOURCE
+> Task :module:shaders:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :app:compressBaseReleaseAssets
+> Task :module:shaders:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :qoe:otel:compileReleaseJavaWithJavac NO-SOURCE
+> Task :qoe:otel:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :qoe:otel:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :qoe:otel:bundleLibCompileToJarRelease
+> Task :module:shaders:bundleLibCompileToJarRelease
+> Task :module:shaders:bundleLibRuntimeToJarRelease
+> Task :qoe:otel:bundleLibRuntimeToJarRelease
+> Task :module:shaders:processReleaseJavaRes
+> Task :qoe:otel:processReleaseJavaRes
+> Task :qoe:otel:createFullJarRelease
+> Task :module:shaders:createFullJarRelease
+> Task :module:lua:compileReleaseJavaWithJavac NO-SOURCE
+> Task :module:lua:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :module:lua:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:lua:bundleLibCompileToJarRelease
+> Task :module:lua:bundleLibRuntimeToJarRelease
+> Task :module:lua:processReleaseJavaRes
+> Task :module:shaders:generateReleaseLintModel
+> Task :module:shaders:extractReleaseAnnotations
+> Task :module:shaders:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:lua:createFullJarRelease
+> Task :module:shaders:mergeReleaseJavaResource
+> Task :module:lua:generateReleaseLintModel
+> Task :module:shaders:syncReleaseLibJars
+> Task :module:lua:extractReleaseAnnotations
+> Task :module:lua:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:lua:mergeReleaseJavaResource
+> Task :module:lua:generateReleaseLintVitalModel
+> Task :core:net:compileReleaseJavaWithJavac NO-SOURCE
+> Task :core:net:mergeReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :core:net:exportReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:lua:syncReleaseLibJars
+> Task :core:net:bundleLibRuntimeToJarRelease
+> Task :core:net:bundleLibCompileToJarRelease
+> Task :core:net:processReleaseJavaRes
+> Task :module:shaders:bundleReleaseLocalLintAar
+> Task :module:lua:bundleReleaseLocalLintAar
+> Task :qoe:otel:generateReleaseLintModel
+> Task :qoe:otel:extractReleaseAnnotations
+> Task :core:net:createFullJarRelease
+> Task :qoe:otel:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :module:shaders:generateReleaseLintVitalModel
+> Task :app:collectBaseReleaseDependencies
+> Task :qoe:otel:mergeReleaseJavaResource
+> Task :qoe:otel:generateReleaseLintVitalModel
+> Task :qoe:otel:syncReleaseLibJars
+> Task :qoe:otel:bundleReleaseLocalLintAar
+> Task :core:net:generateReleaseLintModel
+> Task :core:net:extractReleaseAnnotations
+> Task :core:net:mergeReleaseConsumerProguardFiles UP-TO-DATE
+> Task :core:net:mergeReleaseJavaResource
+> Task :core:net:generateReleaseLintVitalModel
+> Task :core:net:syncReleaseLibJars
+> Task :core:net:bundleReleaseLocalLintAar
+> Task :app:sdkBaseReleaseDependencyData
+> Task :app:writeBaseReleaseAppMetadata
+> Task :app:writeBaseReleaseSigningConfigVersions
+> Task :app:processBaseReleaseManifestForPackage
+> Task :player:media3:lintVitalAnalyzeRelease
+> Task :module:vvc:lintVitalAnalyzeRelease
+> Task :module:ll:lintVitalAnalyzeRelease
+> Task :module:shaders:lintVitalAnalyzeRelease
+> Task :app:processBaseReleaseResources
+> Task :app:compileBaseReleaseKotlin
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/PlaybackService.kt:178:14 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackController.kt:591:28 'constructor(p0: IntArray?, p1: Int): AudioCapabilities' is deprecated. Deprecated in Java.
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackController.kt:596:14 'fun setAudioCapabilities(p0: AudioCapabilities): DefaultAudioSink.Builder' is deprecated. Deprecated in Java.
+
+> Task :app:compileBaseReleaseJavaWithJavac NO-SOURCE
+> Task :app:mergeBaseReleaseGeneratedProguardFiles UP-TO-DATE
+> Task :app:processBaseReleaseJavaRes
+> Task :app:generateBaseReleaseLintVitalReportModel
+> Task :app:expandBaseReleaseArtProfileWildcards
+> Task :core:net:lintVitalAnalyzeRelease
+> Task :app:mergeBaseReleaseJavaResource
+> Task :module:lua:lintVitalAnalyzeRelease
+> Task :qoe:otel:lintVitalAnalyzeRelease
+> Task :app:minifyBaseReleaseWithR8
+> Task :app:lintVitalAnalyzeBaseRelease
+> Task :app:lintVitalReportBaseRelease
+> Task :app:lintVitalBaseRelease
+> Task :app:convertShrunkResourcesToBinaryBaseRelease
+> Task :app:optimizeBaseReleaseResources
+> Task :app:compileBaseReleaseArtProfile
+> Task :app:packageBaseRelease
+> Task :app:createBaseReleaseApkListingFileRedirect
+> Task :app:assembleBaseRelease
+
+BUILD SUCCESSFUL in 7m 44s
+291 actionable tasks: 237 executed, 54 up-to-date
+GRADLE-LOCK released; exit=0

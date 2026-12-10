@@ -1,0 +1,4 @@
+APK size gate - base release, limit 45 MiB per ABI
+port root: C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port
+build: SKIPPED (-SkipBuild)
+FAIL no base-release APK found under C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\release

@@ -1,0 +1,41 @@
+# G1 APK verification — 2026-12-10T13:57:07-05:00
+
+## 6 debug APKs (base/full x 3 ABI)
+count=6
+app\port\app\build\outputs\apk\base\debug\app-base-arm64-v8a-debug.apk  bytes=11883928  sha256=1C2AF10E5E73F9800B7724AB024CEE9396B4029D7AE92FC08B5A2B5D59F5743C
+app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk  bytes=11883928  sha256=1C2AF10E5E73F9800B7724AB024CEE9396B4029D7AE92FC08B5A2B5D59F5743C
+app\port\app\build\outputs\apk\base\debug\app-base-x86_64-debug.apk  bytes=11883928  sha256=1C2AF10E5E73F9800B7724AB024CEE9396B4029D7AE92FC08B5A2B5D59F5743C
+app\port\app\build\outputs\apk\full\debug\app-full-arm64-v8a-debug.apk  bytes=11893303  sha256=C8BE73C05D8E706660B0967249C65C92A5ACAE6DA715CA69EED6204A6443E675
+app\port\app\build\outputs\apk\full\debug\app-full-armeabi-v7a-debug.apk  bytes=11893303  sha256=C8BE73C05D8E706660B0967249C65C92A5ACAE6DA715CA69EED6204A6443E675
+app\port\app\build\outputs\apk\full\debug\app-full-x86_64-debug.apk  bytes=11893303  sha256=C8BE73C05D8E706660B0967249C65C92A5ACAE6DA715CA69EED6204A6443E675
+
+## aapt2 badging — base arm64-v8a
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-base' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+targetSdkVersion:'36'
+application: label='OTT Navigator UHD Extreme' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+application-debuggable
+launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon=''
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+
+## aapt2 badging — full arm64-v8a
+package: name='com.hfrc.ottnavigator.uhdextreme' versionCode='1' versionName='0.1.0-phase1-full' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+minSdkVersion:'21'
+targetSdkVersion:'36'
+application: label='OTT Navigator UHD Extreme' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+application-debuggable
+launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon=''
+leanback-launchable-activity: name='com.hfrc.ottnavigator.uhdextreme.MainActivity'  label='' icon='' banner='res/drawable-xhdpi-v4/tv_banner.png'
+
+## banner 320x180 (base arm64)
+entry=res\drawable-xhdpi-v4\tv_banner.png
+bytes=8290
+sha256=8E46558D465BFDB5872A78CD81D3AEF103B172A0E8E9AE62EF7395BC6D0183EC
+banner: C:\Users\HFRC\AppData\Local\Temp\g1_apk_banner\x\res\drawable-xhdpi-v4\tv_banner.png
+format: PNG, size: 320x180, mode: RGB
+unique colours: 869
+mean luminance: 48.62, stddev: 64.12
+non-background pixels: 8186 (14.2%)
+bright pixels in middle band: 3967
+PASS banner is exactly 320x180, non-blank and carries legible bright text
+exit=0

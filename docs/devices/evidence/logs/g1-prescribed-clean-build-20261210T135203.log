@@ -1,0 +1,371 @@
+GRADLE-LOCK acquired after 9ms; tasks: clean :app:assembleBaseDebug :app:assembleFullDebug
+> Task :player:mpv:clean
+> Task :player:mpv:preBuild UP-TO-DATE
+> Task :player:mpv:preDebugBuild UP-TO-DATE
+> Task :player:mpv:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qoe:api:clean
+> Task :qoe:api:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:mechanics:clean
+> Task :core:mechanics:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:player:clean
+> Task :core:player:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:compat:clean
+> Task :core:compat:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:modules:clean
+> Task :core:modules:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :player:media3:clean
+> Task :player:media3:preBuild UP-TO-DATE
+> Task :player:media3:preDebugBuild UP-TO-DATE
+> Task :player:media3:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qoe:conviva:clean
+> Task :qoe:conviva:preBuild UP-TO-DATE
+> Task :qoe:conviva:preDebugBuild UP-TO-DATE
+> Task :qoe:conviva:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:net:clean
+> Task :core:net:preBuild UP-TO-DATE
+> Task :core:net:preDebugBuild UP-TO-DATE
+> Task :core:net:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:vvc:clean
+> Task :module:vvc:preBuild UP-TO-DATE
+> Task :module:vvc:preDebugBuild UP-TO-DATE
+> Task :module:vvc:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :module:lua:clean
+> Task :module:lua:preBuild UP-TO-DATE
+> Task :module:lua:preDebugBuild UP-TO-DATE
+> Task :module:lua:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:player:processResources NO-SOURCE
+> Task :core:modules:processResources NO-SOURCE
+> Task :core:compat:processResources NO-SOURCE
+> Task :module:shaders:clean
+> Task :module:shaders:preBuild UP-TO-DATE
+> Task :module:shaders:preDebugBuild UP-TO-DATE
+> Task :qoe:otel:clean
+> Task :qoe:otel:preBuild UP-TO-DATE
+> Task :qoe:otel:preDebugBuild UP-TO-DATE
+> Task :module:ll:clean
+> Task :module:ll:preBuild UP-TO-DATE
+> Task :module:ll:preDebugBuild UP-TO-DATE
+> Task :module:shaders:generateDebugResValues
+> Task :player:mpv:generateDebugResValues
+> Task :module:lua:generateDebugResValues
+> Task :core:net:generateDebugResValues
+> Task :module:ll:generateDebugResValues
+> Task :module:lua:writeDebugAarMetadata
+> Task :qoe:conviva:writeDebugAarMetadata
+> Task :player:mpv:writeDebugAarMetadata
+> Task :qoe:otel:writeDebugAarMetadata
+> Task :core:net:writeDebugAarMetadata
+> Task :module:shaders:writeDebugAarMetadata
+> Task :module:ll:writeDebugAarMetadata
+> Task :player:media3:writeDebugAarMetadata
+> Task :module:vvc:writeDebugAarMetadata
+> Task :player:media3:generateDebugResValues
+> Task :qoe:otel:generateDebugResValues
+> Task :module:vvc:generateDebugResValues
+> Task :qoe:conviva:generateDebugResValues
+> Task :core:net:generateDebugResources
+> Task :module:shaders:generateDebugResources
+> Task :module:ll:generateDebugResources
+> Task :module:lua:generateDebugResources
+> Task :player:mpv:generateDebugResources
+> Task :player:media3:generateDebugResources
+> Task :module:vvc:generateDebugResources
+> Task :qoe:otel:generateDebugResources
+> Task :qoe:conviva:generateDebugResources
+> Task :qoe:api:processResources NO-SOURCE
+> Task :core:mechanics:processResources NO-SOURCE
+> Task :qoe:conviva:extractDeepLinksDebug
+> Task :player:mpv:packageDebugResources
+> Task :module:vvc:packageDebugResources
+> Task :player:mpv:extractDeepLinksDebug
+> Task :module:vvc:extractDeepLinksDebug
+> Task :core:net:packageDebugResources
+> Task :module:lua:packageDebugResources
+> Task :player:media3:packageDebugResources
+> Task :module:ll:packageDebugResources
+> Task :module:shaders:packageDebugResources
+> Task :module:lua:extractDeepLinksDebug
+> Task :core:net:extractDeepLinksDebug
+> Task :player:media3:extractDeepLinksDebug
+> Task :module:ll:extractDeepLinksDebug
+> Task :qoe:otel:packageDebugResources
+> Task :module:shaders:extractDeepLinksDebug
+> Task :qoe:otel:extractDeepLinksDebug
+> Task :module:ll:compileDebugLibraryResources
+> Task :module:vvc:compileDebugLibraryResources
+> Task :player:mpv:compileDebugLibraryResources
+> Task :module:lua:compileDebugLibraryResources
+> Task :core:net:compileDebugLibraryResources
+> Task :qoe:conviva:processDebugManifest
+> Task :module:ll:processDebugManifest
+> Task :module:shaders:processDebugManifest
+> Task :module:vvc:processDebugManifest
+> Task :module:shaders:compileDebugLibraryResources
+> Task :player:media3:compileDebugLibraryResources
+> Task :module:lua:processDebugManifest
+> Task :qoe:otel:processDebugManifest
+> Task :core:net:processDebugManifest
+> Task :module:ll:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :qoe:otel:compileDebugLibraryResources
+> Task :player:mpv:processDebugManifest
+> Task :player:media3:processDebugManifest
+> Task :module:shaders:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :player:media3:parseDebugLocalResources
+> Task :qoe:otel:parseDebugLocalResources
+> Task :module:vvc:parseDebugLocalResources
+> Task :module:shaders:parseDebugLocalResources
+> Task :module:ll:parseDebugLocalResources
+> Task :core:net:javaPreCompileDebug
+> Task :module:ll:javaPreCompileDebug
+> Task :module:lua:javaPreCompileDebug
+> Task :module:shaders:javaPreCompileDebug
+> Task :core:net:parseDebugLocalResources
+> Task :module:lua:parseDebugLocalResources
+> Task :module:vvc:javaPreCompileDebug
+> Task :player:mpv:javaPreCompileDebug
+> Task :player:mpv:parseDebugLocalResources
+> Task :qoe:otel:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :player:media3:javaPreCompileDebug
+> Task :qoe:otel:javaPreCompileDebug
+> Task :module:vvc:mergeDebugShaders
+> Task :player:mpv:mergeDebugShaders
+> Task :module:shaders:mergeDebugShaders
+> Task :player:media3:mergeDebugShaders
+> Task :module:vvc:compileDebugShaders NO-SOURCE
+> Task :module:vvc:generateDebugAssets UP-TO-DATE
+> Task :module:shaders:compileDebugShaders NO-SOURCE
+> Task :module:shaders:generateDebugAssets UP-TO-DATE
+> Task :core:net:mergeDebugShaders
+> Task :module:ll:mergeDebugShaders
+> Task :module:lua:mergeDebugShaders
+> Task :module:ll:compileDebugShaders NO-SOURCE
+> Task :module:ll:generateDebugAssets UP-TO-DATE
+> Task :module:vvc:mergeDebugAssets
+> Task :player:media3:compileDebugShaders NO-SOURCE
+> Task :player:media3:generateDebugAssets UP-TO-DATE
+> Task :module:ll:mergeDebugAssets
+> Task :qoe:otel:mergeDebugShaders
+> Task :qoe:otel:compileDebugShaders NO-SOURCE
+> Task :qoe:otel:generateDebugAssets UP-TO-DATE
+> Task :player:media3:mergeDebugAssets
+> Task :module:vvc:mergeDebugJniLibFolders
+> Task :module:vvc:mergeDebugNativeLibs NO-SOURCE
+> Task :module:ll:mergeDebugJniLibFolders
+> Task :module:lua:compileDebugShaders NO-SOURCE
+> Task :qoe:otel:mergeDebugAssets
+> Task :player:media3:mergeDebugJniLibFolders
+> Task :module:lua:generateDebugAssets UP-TO-DATE
+> Task :core:net:compileDebugShaders NO-SOURCE
+> Task :core:net:generateDebugAssets UP-TO-DATE
+> Task :module:ll:mergeDebugNativeLibs NO-SOURCE
+> Task :core:net:mergeDebugAssets
+> Task :module:lua:mergeDebugAssets
+> Task :module:lua:mergeDebugJniLibFolders
+> Task :core:net:mergeDebugJniLibFolders
+> Task :core:net:mergeDebugNativeLibs NO-SOURCE
+> Task :module:lua:mergeDebugNativeLibs NO-SOURCE
+> Task :module:vvc:copyDebugJniLibsProjectOnly
+> Task :module:ll:copyDebugJniLibsProjectOnly
+> Task :core:net:copyDebugJniLibsProjectOnly
+> Task :module:lua:copyDebugJniLibsProjectOnly
+> Task :player:media3:mergeDebugNativeLibs NO-SOURCE
+> Task :player:media3:copyDebugJniLibsProjectOnly
+> Task :qoe:otel:mergeDebugJniLibFolders
+> Task :qoe:otel:mergeDebugNativeLibs NO-SOURCE
+> Task :player:mpv:compileDebugShaders NO-SOURCE
+> Task :player:mpv:generateDebugAssets UP-TO-DATE
+> Task :qoe:otel:copyDebugJniLibsProjectOnly
+> Task :player:mpv:mergeDebugAssets
+> Task :module:shaders:mergeDebugAssets
+> Task :player:mpv:mergeDebugJniLibFolders
+> Task :player:mpv:mergeDebugNativeLibs NO-SOURCE
+> Task :player:mpv:copyDebugJniLibsProjectOnly
+> Task :module:shaders:mergeDebugJniLibFolders
+> Task :module:shaders:mergeDebugNativeLibs NO-SOURCE
+> Task :module:shaders:copyDebugJniLibsProjectOnly
+> Task :player:media3:generateDebugRFile
+> Task :module:ll:generateDebugRFile
+> Task :module:lua:generateDebugRFile
+> Task :module:vvc:generateDebugRFile
+> Task :module:shaders:generateDebugRFile
+> Task :core:net:generateDebugRFile
+> Task :qoe:otel:generateDebugRFile
+> Task :player:mpv:generateDebugRFile
+> Task :qoe:conviva:compileConvivaStub
+> Task :qoe:conviva:packageDebugResources
+> Task :qoe:conviva:compileDebugLibraryResources
+> Task :qoe:conviva:parseDebugLocalResources
+> Task :qoe:conviva:convivaStubJar
+> Task :qoe:conviva:generateDebugRFile
+> Task :qoe:conviva:generateDebugBuildConfig
+> Task :qoe:conviva:javaPreCompileDebug
+> Task :qoe:conviva:mergeDebugShaders
+> Task :qoe:conviva:compileDebugShaders NO-SOURCE
+> Task :qoe:conviva:generateDebugAssets UP-TO-DATE
+> Task :qoe:conviva:mergeDebugAssets
+> Task :qoe:conviva:mergeDebugJniLibFolders
+> Task :qoe:conviva:mergeDebugNativeLibs NO-SOURCE
+> Task :qoe:conviva:copyDebugJniLibsProjectOnly
+> Task :player:mpv:compileDebugKotlin
+> Task :player:mpv:compileDebugJavaWithJavac NO-SOURCE
+> Task :player:media3:compileDebugKotlin
+> Task :player:media3:compileDebugJavaWithJavac NO-SOURCE
+> Task :player:mpv:processDebugJavaRes
+> Task :player:media3:processDebugJavaRes
+> Task :player:media3:bundleLibRuntimeToJarDebug
+> Task :player:mpv:bundleLibRuntimeToJarDebug
+> Task :player:media3:bundleLibCompileToJarDebug
+> Task :player:mpv:bundleLibCompileToJarDebug
+> Task :core:mechanics:compileKotlin
+> Task :core:mechanics:compileJava NO-SOURCE
+> Task :core:mechanics:classes UP-TO-DATE
+> Task :core:mechanics:jar
+> Task :app:clean
+> Task :qoe:api:compileKotlin
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preBaseDebugBuild UP-TO-DATE
+> Task :app:mergeBaseDebugNativeDebugMetadata NO-SOURCE
+> Task :app:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :core:net:compileDebugKotlin
+> Task :app:generateBaseDebugResValues
+> Task :app:mapBaseDebugSourceSetPaths
+> Task :app:checkBaseDebugAarMetadata
+> Task :app:generateBaseDebugResources
+> Task :qoe:api:compileJava NO-SOURCE
+> Task :qoe:api:classes UP-TO-DATE
+> Task :qoe:api:jar
+> Task :core:compat:compileKotlin
+> Task :module:ll:compileDebugKotlin
+> Task :core:net:compileDebugJavaWithJavac NO-SOURCE
+> Task :core:net:bundleLibCompileToJarDebug
+> Task :core:net:bundleLibRuntimeToJarDebug
+> Task :core:net:processDebugJavaRes
+> Task :module:ll:compileDebugJavaWithJavac NO-SOURCE
+> Task :module:ll:bundleLibCompileToJarDebug
+> Task :module:ll:bundleLibRuntimeToJarDebug
+> Task :module:ll:processDebugJavaRes
+> Task :core:compat:compileJava NO-SOURCE
+> Task :core:compat:classes UP-TO-DATE
+> Task :app:mergeBaseDebugResources
+> Task :core:compat:jar
+> Task :qoe:conviva:compileDebugKotlin
+> Task :qoe:otel:compileDebugKotlin
+> Task :qoe:conviva:compileDebugJavaWithJavac
+> Task :qoe:conviva:processDebugJavaRes
+> Task :qoe:conviva:bundleLibCompileToJarDebug
+> Task :qoe:conviva:bundleLibRuntimeToJarDebug
+> Task :app:packageBaseDebugResources
+> Task :app:createBaseDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksBaseDebug
+> Task :core:player:compileKotlin
+> Task :core:player:compileJava NO-SOURCE
+> Task :core:player:classes UP-TO-DATE
+> Task :core:player:jar
+> Task :qoe:otel:compileDebugJavaWithJavac NO-SOURCE
+> Task :qoe:otel:bundleLibCompileToJarDebug
+> Task :qoe:otel:bundleLibRuntimeToJarDebug
+> Task :qoe:otel:processDebugJavaRes
+> Task :app:parseBaseDebugLocalResources
+> Task :core:modules:compileKotlin
+> Task :core:modules:compileJava NO-SOURCE
+> Task :core:modules:classes UP-TO-DATE
+> Task :app:processBaseDebugMainManifest
+> Task :core:modules:jar
+> Task :app:processBaseDebugManifest
+> Task :app:javaPreCompileBaseDebug
+> Task :app:mergeBaseDebugShaders
+> Task :app:compileBaseDebugShaders NO-SOURCE
+> Task :app:generateBaseDebugAssets UP-TO-DATE
+> Task :app:mergeBaseDebugAssets
+> Task :app:processBaseDebugManifestForPackage
+> Task :app:desugarBaseDebugFileDependencies
+> Task :app:mergeBaseDebugJniLibFolders
+> Task :app:mergeBaseDebugNativeLibs NO-SOURCE
+> Task :app:stripBaseDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningBaseDebug
+> Task :app:writeBaseDebugAppMetadata
+> Task :app:writeBaseDebugSigningConfigVersions
+> Task :app:preFullDebugBuild UP-TO-DATE
+> Task :app:mergeFullDebugNativeDebugMetadata NO-SOURCE
+> Task :app:generateFullDebugResValues
+> Task :app:checkFullDebugAarMetadata
+> Task :app:mapFullDebugSourceSetPaths
+> Task :app:generateFullDebugResources
+> Task :app:compressBaseDebugAssets
+> Task :app:checkBaseDebugDuplicateClasses
+> Task :module:shaders:compileDebugKotlin
+> Task :module:shaders:compileDebugJavaWithJavac NO-SOURCE
+> Task :module:shaders:bundleLibCompileToJarDebug
+> Task :module:shaders:bundleLibRuntimeToJarDebug
+> Task :module:shaders:processDebugJavaRes
+> Task :app:packageFullDebugResources
+> Task :app:parseFullDebugLocalResources
+> Task :module:vvc:compileDebugKotlin
+> Task :module:vvc:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:createFullDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksFullDebug
+> Task :app:processFullDebugMainManifest
+> Task :app:processFullDebugManifest
+> Task :app:javaPreCompileFullDebug
+> Task :app:mergeFullDebugShaders
+> Task :app:compileFullDebugShaders NO-SOURCE
+> Task :app:generateFullDebugAssets UP-TO-DATE
+> Task :app:mergeFullDebugAssets
+> Task :app:processFullDebugManifestForPackage
+> Task :app:desugarFullDebugFileDependencies
+> Task :app:mergeFullDebugJniLibFolders
+> Task :app:mergeFullDebugNativeLibs NO-SOURCE
+> Task :app:stripFullDebugDebugSymbols NO-SOURCE
+> Task :app:validateSigningFullDebug
+> Task :app:writeFullDebugAppMetadata
+> Task :app:checkFullDebugDuplicateClasses
+> Task :app:writeFullDebugSigningConfigVersions
+> Task :app:compressFullDebugAssets
+> Task :module:vvc:bundleLibCompileToJarDebug
+> Task :module:vvc:bundleLibRuntimeToJarDebug
+> Task :module:vvc:processDebugJavaRes
+> Task :module:lua:compileDebugKotlin
+> Task :module:lua:compileDebugJavaWithJavac NO-SOURCE
+> Task :app:mergeFullDebugResources
+> Task :module:lua:bundleLibCompileToJarDebug
+> Task :module:lua:bundleLibRuntimeToJarDebug
+> Task :module:lua:processDebugJavaRes
+> Task :app:mergeLibDexBaseDebug
+> Task :app:mergeLibDexFullDebug
+> Task :app:processBaseDebugResources
+> Task :app:mergeExtDexBaseDebug
+> Task :app:mergeExtDexFullDebug
+> Task :app:processFullDebugResources
+> Task :app:compileBaseDebugKotlin
+> Task :app:compileFullDebugKotlin
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/PlaybackService.kt:178:14 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackController.kt:591:28 'constructor(p0: IntArray?, p1: Int): AudioCapabilities' is deprecated. Deprecated in Java.
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackController.kt:596:14 'fun setAudioCapabilities(p0: AudioCapabilities): DefaultAudioSink.Builder' is deprecated. Deprecated in Java.
+
+> Task :app:compileBaseDebugKotlin
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/PlaybackService.kt:178:14 'fun addAction(p0: Int, p1: CharSequence!, p2: PendingIntent!): Notification.Builder!' is deprecated. Deprecated in Java.
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackController.kt:591:28 'constructor(p0: IntArray?, p1: Int): AudioCapabilities' is deprecated. Deprecated in Java.
+w: file:///C:/Users/HFRC/Documents/Craft%20Anything/ott-navigator-1-6-9-4-1/app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackController.kt:596:14 'fun setAudioCapabilities(p0: AudioCapabilities): DefaultAudioSink.Builder' is deprecated. Deprecated in Java.
+
+> Task :app:compileBaseDebugJavaWithJavac NO-SOURCE
+> Task :app:dexBuilderBaseDebug
+> Task :app:mergeBaseDebugGlobalSynthetics
+> Task :app:processBaseDebugJavaRes
+> Task :app:compileFullDebugJavaWithJavac NO-SOURCE
+> Task :app:mergeProjectDexBaseDebug
+> Task :app:dexBuilderFullDebug
+> Task :app:mergeFullDebugGlobalSynthetics
+> Task :app:processFullDebugJavaRes
+> Task :app:mergeProjectDexFullDebug
+> Task :app:mergeFullDebugJavaResource
+> Task :app:mergeBaseDebugJavaResource
+> Task :app:packageFullDebug
+> Task :app:createFullDebugApkListingFileRedirect
+> Task :app:assembleFullDebug
+> Task :app:packageBaseDebug
+> Task :app:createBaseDebugApkListingFileRedirect
+> Task :app:assembleBaseDebug
+
+BUILD SUCCESSFUL in 4m 51s
+257 actionable tasks: 257 executed
+GRADLE-LOCK released; exit=0

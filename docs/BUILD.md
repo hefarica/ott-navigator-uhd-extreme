@@ -548,3 +548,122 @@ pwsh -File app\port\scripts\audit_no_gms.ps1                      -> exit 0 (ful
 No GMS dependency, artifact, manifest component or dex class was added; the only change is the
 audit rule (plus this announcement). Changed paths: `app/port/scripts/audit_no_gms.ps1`,
 `app/port/scripts/selftest_audit_no_gms.ps1`, and this section of `docs/BUILD.md`.
+
+---
+
+# Append 2026-12-10 (t43): G1 clean build
+
+## G1 clean build
+
+Rama `fix/playback`, HEAD `d7d15c6a3b5e4e901861da781a96f589ee229c69` (= `origin/fix/playback`),
+árbol limpio al empezar. Build **desde limpio real**: la tarea `clean` del invocador agregado limpió
+**todos** los subproyectos; el log muestra `:app:clean`, `:core:*:clean`, `:player:*:clean`,
+`:qoe:*:clean` y `:module:*:clean`.
+
+### 1. Comando prescrito (wrapper serializado)
+
+```
+pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks "clean :app:assembleBaseDebug :app:assembleFullDebug" -ExtraArguments "--console=plain"
+-> exit 0, BUILD SUCCESSFUL in 4m 51s (293.5 s), 257 actionable tasks: 257 executed (ninguna UP-TO-DATE)
+log: app/port/docs/devices/evidence/logs/g1-prescribed-clean-build-20261210T135203.log
+```
+
+### 2. APKs (6 = base|full × 3 ABI)
+
+| flavor | ABI | bytes | sha256 |
+|---|---|---|---|
+| base | arm64-v8a | 11.883.928 | `1C2AF10E5E73F9800B7724AB024CEE9396B4029D7AE92FC08B5A2B5D59F5743C` |
+| base | armeabi-v7a | 11.883.928 | same |
+| base | x86_64 | 11.883.928 | same |
+| full | arm64-v8a | 11.893.303 | `C8BE73C05D8E706660B0967249C65C92A5ACAE6DA715CA69EED6204A6443E675` |
+| full | armeabi-v7a | 11.893.303 | same |
+| full | x86_64 | 11.893.303 | same |
+
+Rutas: `app/port/app/build/outputs/apk/{base,full}/debug/app-<flavor>-<abi>-debug.apk`.
+Las tres ABI de un flavor son byte-idénticas hoy porque todavía no hay `.so` empaquetadas.
+
+`aapt2 dump badging` (build-tools 36.0.0) de **base arm64** y **full arm64**:
+
+- package `com.hfrc.ottnavigator.uhdextreme`, versionName `0.1.0-phase1-base` / `-full`
+- `minSdkVersion:'21'`, `targetSdkVersion:'36'`, `compileSdkVersion='36'`
+- `application-debuggable` presente
+- `launchable-activity` **y** `leanback-launchable-activity` = `com.hfrc.ottnavigator.uhdextreme.MainActivity`
+- banner `res/drawable-xhdpi-v4/tv_banner.png` en aplicación y actividad leanback
+
+Banner extraído del APK: `res/drawable-xhdpi-v4/tv_banner.png`, 8.290 B, sha256
+`8E46558D465BFDB5872A78CD81D3AEF103B172A0E8E9AE62EF7395BC6D0183EC`, **320x180** y no vacío
+(`verify_banner.py` PASS: 869 colores, 14,2 % de píxeles no-fondo, 3.967 píxeles brillantes en la
+banda de texto). Evidencia completa: `docs/devices/evidence/logs/g1-apk-verify-20261210T135707.txt`.
+
+### 3. Auditoría no-GMS (sin cambios en el código)
+
+```
+pwsh -NoProfile -File app/port/scripts/audit_no_gms.ps1
+-> exit 0 (213,2 s)
+```
+PASS en `baseDebugRuntimeClasspath` y `fullDebugRuntimeClasspath`; PASS en árbol de fuentes
+(237 ficheros, 1 site allowlisted: `AndroidCapabilityProbe.kt:463`); PASS en dex de
+`app-base-arm64-v8a-debug.apk` y `app-full-arm64-v8a-debug.apk` (13 entradas dex cada uno, 0
+cadenas GMS/Play/Firebase/Cast/Billing). Log:
+`docs/devices/evidence/logs/g1-audit-20261210T135848.log`.
+
+### 4. Size gate
+
+Con el árbol realmente limpio no existe ningún APK release, así que
+`pwsh -NoProfile -File app/port/tools/check_apk_size.ps1 -SkipBuild` devuelve **exit 1** con el
+mensaje explícito `no base-release APK found under .../apk/base/release` (estado limpio, no fallo
+de código; log `g1-sizegate-pre-20261210T135855.log`). Para tener un gate real se construyó el
+release base con el mismo wrapper:
+
+```
+pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBaseRelease" -ExtraArguments "--console=plain"
+-> exit 0, BUILD SUCCESSFUL in 7m 44s (466,5 s), 291 actionable tasks
+log: app/port/docs/devices/evidence/logs/g1-base-release-build-20261210T140226.log
+```
+
+`pwsh -NoProfile -File app/port/tools/check_apk_size.ps1 -SkipBuild` -> **exit 0**, `SIZE GATE PASS`:
+3 APK base-release unsigned (`app-base-{arm64-v8a,armeabi-v7a,x86_64}-release-unsigned.apk`),
+2.067.468 B = 1,97 MiB cada uno (≤45 MiB), sha256
+`9CFD645B7141D840E87909F0B5B3043BC59C044C1345AACBE7E50BC23558ED64` (idéntico en las 3 ABI, sin
+`.so`). Log: `docs/devices/evidence/logs/g1-sizegate-20261210T141021.log`.
+
+### 5. Delta contra la matriz c201102 (hallazgo y lock nuevo)
+
+`git diff --stat c201102..HEAD` = **solo docs** (`docs/ACCESS.md`, `docs/AUDIT.md`): el código del
+APK no cambió. Aun así, el build limpio produce otros bytes:
+
+| artefacto | c201102 (matriz previa) | G1 limpio | delta |
+|---|---|---|---|
+| base debug arm64 | 12.226.789 B `C840DAEC…` | 11.883.928 B `1C2AF10E…` | −342.861 B |
+| full debug arm64 | 16.342.291 B `5119DA04…` | 11.893.303 B `C8BE73C0…` | −4.448.988 B |
+| base release arm64 | 2.067.468 B `17602121…` | 2.067.468 B `9CFD645B…` | 0 B, otro hash |
+
+Interpretación honesta: los APK **debug** de la matriz `c201102` no eran reproducibles desde un
+árbol limpio (contenido incremental obsoleto; R8 lo eliminaba en release, por eso el tamaño release
+coincide exactamente). Los hashes de `c201102` quedan como históricos: **el lock válido es el de
+esta sección**, y solo para el artefacto exacto. Los bytes de release no son reproducibles bit a
+bit entre ejecuciones (timestamps de zip/build), así que un hash lock debe fijarse por artefacto,
+no por fuente.
+
+### 6. Warnings y desviaciones
+
+- 3 warnings de deprecación (no errores): `PlaybackService.kt:178`
+  `Notification.Builder.addAction`; `PlaybackController.kt:591` constructor `AudioCapabilities` y
+  `:596` `setAudioCapabilities`. No se tocó código para silenciarlos.
+- **No hubo fixes**: base y full compilan limpio; no hay flavor ROTO que documentar.
+- Nombres de task por flavors (no existe `:app:assembleDebug`): `:app:assembleBaseDebug`,
+  `:app:assembleFullDebug`; el gate de tamaño usa `:app:assembleBaseRelease`.
+- `compileSdk` no se ha tocado (36); no aplica `docs/TOOLCHAIN.md`.
+- El release sigue **sin firma** (G7); el gate de tamaño no depende de la firma.
+
+### 7. Recomendación para G2
+
+Ejecutar la matriz de tests (738 ejecuciones) sobre este árbol limpio con
+`scripts/gradle_locked.ps1`, y usar `app-base-arm64-v8a-debug.apk` (11.883.928 B, sha256
+`1C2AF10E…`) como APK de referencia. `full` compila y no queda ROTO: solo difiere en los stubs de
+mpv/Conviva. No reutilizar hashes de `c201102`.
+
+Evidencia G1 (logs): `g1-prescribed-clean-build-20261210T135203.log`,
+`g1-apk-verify-20261210T135707.txt`, `g1-audit-20261210T135848.log`,
+`g1-sizegate-pre-20261210T135855.log`, `g1-base-release-build-20261210T140226.log`,
+`g1-sizegate-20261210T141021.log` (todos bajo `app/port/docs/devices/evidence/logs/`).
