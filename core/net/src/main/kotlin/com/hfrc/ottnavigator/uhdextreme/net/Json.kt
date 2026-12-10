@@ -235,6 +235,36 @@ fun JsonValue.Obj.requireExactKeys(path: String, expected: Set<String>) {
     }
 }
 
+/**
+ * Assert this object has every [required] key and only [required] + [optional] keys.
+ *
+ * Used for shapes a real panel legitimately extends (G3 observed `category_ids` and `is_adult` on
+ * live streams). An unknown extra key is still an error: a future real-panel field must be added
+ * here deliberately instead of being swallowed.
+ */
+fun JsonValue.Obj.requireKeys(
+    path: String,
+    required: Set<String>,
+    optional: Set<String> = emptySet(),
+) {
+    for (key in required) {
+        if (!fields.containsKey(key)) throw IngestException.missing(childPath(path, key))
+    }
+    for (key in fields.keys) {
+        if (key !in required && key !in optional) throw IngestException.extra(childPath(path, key))
+    }
+}
+
+/** A string field that may legitimately be JSON null (real panels send `custom_sid: null`). */
+fun JsonValue.Obj.stringOrNull(path: String, key: String): String? {
+    val value = fields[key] ?: throw IngestException.missing(childPath(path, key))
+    return when (value) {
+        is JsonValue.Null -> null
+        is JsonValue.Str -> value.value
+        else -> throw IngestException.wrongType(childPath(path, key), "a string or null")
+    }
+}
+
 fun JsonValue.Obj.string(path: String, key: String): String {
     val value = fields[key] ?: throw IngestException.missing(childPath(path, key))
     return (value as? JsonValue.Str)?.value ?: throw IngestException.wrongType(childPath(path, key), "a string")

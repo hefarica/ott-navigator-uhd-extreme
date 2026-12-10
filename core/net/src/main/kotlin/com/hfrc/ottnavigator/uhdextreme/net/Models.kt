@@ -139,19 +139,41 @@ data class XtreamLiveStream(
     val tvArchive: Int,
     val directSource: String,
     val tvArchiveDuration: Int,
+    /**
+     * Real panels observed in G3 return the full list of category ids for a channel. The synthetic
+     * t24 fixture does not carry the field; an absent value means "same as [categoryId]".
+     */
+    val categoryIds: List<String> = emptyList(),
+    /** Real panels observed in G3 add an integer `is_adult`; the fixture does not. */
+    val isAdult: Int = 0,
 ) {
     val hasCatchUp: Boolean get() = tvArchive == 1 && tvArchiveDuration > 0
 
     companion object {
+        /** The 12 fields both the synthetic fixture and the real panel carry. */
         val FIELDS: Set<String> = setOf(
             "num", "name", "stream_type", "stream_id", "stream_icon", "epg_channel_id",
             "added", "category_id", "custom_sid", "tv_archive", "direct_source",
             "tv_archive_duration",
         )
 
+        /** Fields observed on the real panel in G3 that the synthetic fixture does not have. */
+        val OPTIONAL_FIELDS: Set<String> = setOf("category_ids", "is_adult")
+
         fun parse(value: JsonValue, path: String): XtreamLiveStream {
             val obj = value as? JsonValue.Obj ?: throw IngestException.wrongType(path, "an object")
-            obj.requireExactKeys(path, FIELDS)
+            obj.requireKeys(path, FIELDS, OPTIONAL_FIELDS)
+            val categoryIds = if (obj.fields.containsKey("category_ids")) {
+                obj.array(path, "category_ids").items.mapIndexed { index, item ->
+                    (item as? JsonValue.Str)?.value ?: throw IngestException.wrongType(
+                        path + ".category_ids[" + index + "]",
+                        "a string",
+                    )
+                }
+            } else {
+                emptyList()
+            }
+            val isAdult = if (obj.fields.containsKey("is_adult")) obj.int(path, "is_adult") else 0
             return XtreamLiveStream(
                 num = obj.int(path, "num"),
                 name = obj.string(path, "name"),
@@ -161,10 +183,12 @@ data class XtreamLiveStream(
                 epgChannelId = obj.string(path, "epg_channel_id"),
                 added = obj.string(path, "added"),
                 categoryId = obj.string(path, "category_id"),
-                customSid = obj.string(path, "custom_sid"),
+                customSid = obj.stringOrNull(path, "custom_sid") ?: "",
                 tvArchive = obj.int(path, "tv_archive"),
                 directSource = obj.string(path, "direct_source"),
                 tvArchiveDuration = obj.int(path, "tv_archive_duration"),
+                categoryIds = categoryIds,
+                isAdult = isAdult,
             )
         }
     }

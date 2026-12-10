@@ -103,6 +103,40 @@ class ModelsStrictTest {
     }
 
     @Test
+    fun `real panel shape category_ids is_adult null custom_sid parses`() {
+        val stream = XtreamLiveStream.parse(Json.parse(REAL_STREAM_JSON), "streams[0]")
+        assertEquals(1001, stream.streamId)
+        assertEquals("", stream.customSid)
+        assertEquals(listOf("101", "104"), stream.categoryIds)
+        assertEquals(0, stream.isAdult)
+        assertEquals("101", stream.categoryId)
+    }
+
+    @Test
+    fun `unknown extra stream field still fails`() {
+        val broken = REAL_STREAM_JSON.replace("\"is_adult\":0", "\"is_adult\":0,\"unexpected\":true")
+        expect(IngestException.EXTRA_FIELD) {
+            XtreamLiveStream.parse(Json.parse(broken), "streams[0]")
+        }
+    }
+
+    @Test
+    fun `real optional stream fields keep their types`() {
+        val badCategoryIds = REAL_STREAM_JSON.replace("[\"101\",\"104\"]", "\"101\"")
+        expect(IngestException.WRONG_TYPE) {
+            XtreamLiveStream.parse(Json.parse(badCategoryIds), "streams[0]")
+        }
+        val badIsAdult = REAL_STREAM_JSON.replace("\"is_adult\":0", "\"is_adult\":\"0\"")
+        expect(IngestException.WRONG_TYPE) {
+            XtreamLiveStream.parse(Json.parse(badIsAdult), "streams[0]")
+        }
+        val badCustomSid = REAL_STREAM_JSON.replace("\"custom_sid\":null", "\"custom_sid\":42")
+        expect(IngestException.WRONG_TYPE) {
+            XtreamLiveStream.parse(Json.parse(badCustomSid), "streams[0]")
+        }
+    }
+
+    @Test
     fun `parses EPG listings and decodes their base64 title and description`() {
         val epg = EpgList.parse(Json.parse(EPG_JSON), "short_epg")
         assertEquals(1, epg.listings.size)
@@ -168,6 +202,14 @@ class ModelsStrictTest {
               "stream_icon":"https://icons.example.invalid/live/npo2.png","epg_channel_id":"npo2.nl",
               "added":"1700000001","category_id":"101","custom_sid":"","tv_archive":0,
               "direct_source":"","tv_archive_duration":0}]
+        """.trimIndent()
+
+        /** The shape observed on the real panel in G3: category_ids array, is_adult int, null custom_sid. */
+        val REAL_STREAM_JSON: String = """
+            {"num":1,"name":"NL┃ NPO 1 4K ULTRA","stream_type":"live","stream_id":1001,
+             "stream_icon":"https://icons.example.invalid/live/npo1.png","epg_channel_id":"npo1.nl",
+             "added":"1700000000","category_id":"101","category_ids":["101","104"],
+             "custom_sid":null,"tv_archive":1,"direct_source":"","tv_archive_duration":7,"is_adult":0}
         """.trimIndent()
 
         val EPG_JSON: String = """
