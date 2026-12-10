@@ -1,0 +1,83 @@
+package com.hfrc.ottnavigator.uhdextreme.playback.net
+
+import android.net.Uri
+import androidx.media3.datasource.DataSource
+import androidx.media3.datasource.DataSpec
+import androidx.media3.datasource.TransferListener
+import java.io.IOException
+import java.util.concurrent.CopyOnWriteArrayList
+
+/**
+ * Media3 [DataSource] backed by [ResilientHttpEngine].
+ *
+ * It replaces the bare `DefaultHttpDataSource` for playback, so a 403/404/5xx/timeout is handled
+ * by the resilient engine instead of reaching the player as a hard failure. Transfer listeners
+ * are forwarded for Media3 statistics; the class keeps no password, header list or URL in a log.
+ */
+class ResilientDataSource(
+    private val engine: ResilientHttpEngine,
+) : DataSource {
+
+    private val listeners = CopyOnWriteArrayList<TransferListener>()
+    private var connection: ResilientHttpConnection? = null
+    private var dataSpec: DataSpec? = null
+
+    override fun addTransferListener(transferListener: TransferListener) {
+        listeners += transferListener
+    }
+
+    override fun open(dataSpec: DataSpec): Long {
+        close()
+        this.dataSpec = dataSpec
+        val opened = engine.open(
+            url = dataSpec.uri.toString(),
+            position = dataSpec.position,
+            requestedLength = dataSpec.length,
+        )
+        connection = opened
+        val spec = dataSpec
+        for (listener in listeners) listener.onTransferInitializing(this, spec, true)
+        for (listener in listeners) listener.onTransferStart(this, spec, true)
+        return opened.length
+    }
+
+    override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        val opened = connection ?: return -1
+        val read = opened.read(buffer, offset, length)
+        if (read > 0) {
+            val spec = dataSpec
+            if (spec != null) {
+                for (listener in listeners) listener.onBytesTransferred(this, spec, true, read)
+            }
+        }
+        return read
+    }
+
+    override fun getUri(): Uri? = connection?.url?.let { Uri.parse(it) } ?: dataSpec?.uri
+
+    override fun getResponseHeaders(): Map<String, List<String>> =
+        connection?.responseHeaders ?: emptyMap()
+
+    override fun close() {
+        val opened = connection
+        connection = null
+        engine.cancel()
+        if (opened != null) {
+            try {
+                opened.close()
+            } finally {
+                val spec = dataSpec
+                if (spec != null) {
+                    for (listener in listeners) listener.onTransferEnd(this, spec, true)
+                }
+            }
+        }
+    }
+
+    /** One resilient data source per Media3 load. */
+    class Factory(
+        private val engineFactory: () -> ResilientHttpEngine,
+    ) : DataSource.Factory {
+        override fun createDataSource(): DataSource = ResilientDataSource(engineFactory())
+    }
+}

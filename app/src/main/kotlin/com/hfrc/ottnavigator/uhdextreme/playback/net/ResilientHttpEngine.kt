@@ -1,0 +1,268 @@
+package com.hfrc.ottnavigator.uhdextreme.playback.net
+
+import com.hfrc.ottnavigator.uhdextreme.net.XtreamClient
+import java.io.Closeable
+import java.io.IOException
+import java.io.InputStream
+
+/**
+ * The resilient HTTP engine used by the playback data source.
+ *
+ * One call to [open] performs the complete request attempt sequence:
+ *
+ * - 2xx -> returns a [ResilientHttpConnection]; Range requests are honoured and a server that
+ *   ignores Range is byte-skipped to the requested position;
+ * - **403** -> [UrlResilienceHooks.onForbidden] may rotate the URL/token; if it returns null the
+ *   failure is raised. This hook is the only place a credential refresh can enter; the engine
+ *   itself knows no credentials;
+ * - **404** -> [UrlResilienceHooks.onNotFound] may return a re-resolved URL; otherwise it fails;
+ * - **other 4xx** -> fails immediately (no retry);
+ * - **5xx/timeout/network** -> retried with [HttpRetryPolicy] (exponential backoff + jitter from
+ *   `Mechanics.Buffering.*`, ceiling included);
+ * - one live connection when a [SingleConnectionLimiter] is shared (`max_connections = 1`): the
+ *   permit is held from open until close.
+ *
+ * Cancellation is cooperative: [cancel] (called by the data source on close) stops a backoff
+ * sleep, closes the in-flight socket and makes further attempts fail immediately. No URL, header
+ * or credential is ever logged by this class.
+ */
+class ResilientHttpEngine(
+    private val opener: HttpConnectionOpener = UrlConnectionHttpOpener(),
+    private val policy: HttpRetryPolicy = HttpRetryPolicy(),
+    private val hooks: UrlResilienceHooks = UrlResilienceHooks.NONE,
+    private val limiter: SingleConnectionLimiter? = null,
+    private val connectTimeoutMs: Int = XtreamClient.DEFAULT_CONNECT_TIMEOUT_MS,
+    private val readTimeoutMs: Int = XtreamClient.DEFAULT_READ_TIMEOUT_MS,
+    private val userAgent: String = DEFAULT_USER_AGENT,
+) {
+    @Volatile
+    private var cancelled: Boolean = false
+
+    /** Stop retries and interrupt a backoff sleep; called on data-source close. */
+    fun cancel() {
+        cancelled = true
+    }
+
+    fun open(url: String, position: Long, requestedLength: Long): ResilientHttpConnection {
+        var currentUrl = url
+        var retries = 0
+        while (true) {
+            throwIfCancelled()
+            val acquired = limiter?.acquire(connectTimeoutMs.toLong()) ?: true
+            if (!acquired) {
+                throw ResilientHttpException(
+                    HttpFailure(HttpFailureKind.TIMEOUT, detail = "connection slot timeout"),
+                )
+            }
+            var slotHeld = true
+            var connection: HttpConnection? = null
+            fun releaseSlot() {
+                if (slotHeld) {
+                    slotHeld = false
+                    limiter?.release()
+                }
+            }
+            try {
+                connection = opener.open(
+                    url = currentUrl,
+                    headers = requestHeaders(position, requestedLength),
+                    connectTimeoutMs = connectTimeoutMs,
+                    readTimeoutMs = readTimeoutMs,
+                )
+                val status = connection.statusCode
+                if (status in 200..299) {
+                    val skip = if (status == 200) position.coerceAtLeast(0L) else 0L
+                    val length = wireLength(connection, requestedLength, skip)
+                    return ResilientHttpConnection(
+                        connection = connection,
+                        url = currentUrl,
+                        length = length,
+                        skipBytes = skip,
+                        limiter = limiter,
+                    )
+                }
+                val failure = HttpFailureClassifier.fromStatus(status)
+                try {
+                    connection.close()
+                } catch (ignored: IOException) {
+                    // Closing a failed response is best effort.
+                }
+                connection = null
+                releaseSlot()
+                when (failure.kind) {
+                    HttpFailureKind.FORBIDDEN -> {
+                        val next = hooks.onForbidden?.resolve(currentUrl, retries)
+                        if (next != null && retries < policy.maxRetries) {
+                            currentUrl = next
+                            retries++
+                            continue
+                        }
+                        throw ResilientHttpException(failure)
+                    }
+                    HttpFailureKind.NOT_FOUND -> {
+                        val next = hooks.onNotFound?.resolve(currentUrl, retries)
+                        if (next != null && retries < policy.maxRetries) {
+                            currentUrl = next
+                            retries++
+                            continue
+                        }
+                        throw ResilientHttpException(failure)
+                    }
+                    HttpFailureKind.SERVER_ERROR -> {
+                        if (retries < policy.maxRetries) {
+                            sleepBackoff(retries)
+                            retries++
+                            continue
+                        }
+                        throw ResilientHttpException(failure)
+                    }
+                    else -> throw ResilientHttpException(failure)
+                }
+            } catch (e: ResilientHttpException) {
+                try {
+                    connection?.close()
+                } catch (ignored: IOException) {
+                    // Best effort.
+                }
+                releaseSlot()
+                throw e
+            } catch (e: IOException) {
+                try {
+                    connection?.close()
+                } catch (ignored: IOException) {
+                    // Best effort.
+                }
+                releaseSlot()
+                val failure = HttpFailureClassifier.fromException(e)
+                if (policy.shouldRetry(failure) && retries < policy.maxRetries) {
+                    sleepBackoff(retries)
+                    retries++
+                    continue
+                }
+                throw ResilientHttpException(failure, e)
+            }
+        }
+    }
+
+    private fun requestHeaders(position: Long, requestedLength: Long): Map<String, String> {
+        val headers = LinkedHashMap<String, String>()
+        headers["User-Agent"] = userAgent
+        headers["Accept"] = "*/*"
+        // The real panel/CDN in G3 closed every response; an explicit close keeps exactly one
+        // TCP connection and makes slot release deterministic.
+        headers["Connection"] = "close"
+        if (position > 0 || requestedLength >= 0) {
+            val end = if (requestedLength >= 0) (position + requestedLength - 1).toString() else ""
+            headers["Range"] = "bytes=" + position + "-" + end
+        }
+        return headers
+    }
+
+    private fun wireLength(connection: HttpConnection, requestedLength: Long, skip: Long): Long {
+        val available = when {
+            connection.contentRangeStart != null && connection.contentLength >= 0 -> connection.contentLength
+            connection.contentLength >= 0 -> (connection.contentLength - skip).coerceAtLeast(0L)
+            else -> -1L
+        }
+        return when {
+            requestedLength >= 0 -> if (available < 0) requestedLength else minOf(requestedLength, available)
+            else -> available
+        }
+    }
+
+    private fun sleepBackoff(retryIndex: Int) {
+        val delayMs = policy.delayMs(retryIndex)
+        val deadline = System.nanoTime() + delayMs * 1_000_000L
+        while (!cancelled && System.nanoTime() < deadline) {
+            val remainingMs = (deadline - System.nanoTime()) / 1_000_000L
+            if (remainingMs <= 0) break
+            try {
+                Thread.sleep(minOf(remainingMs, CANCEL_POLL_MS))
+            } catch (e: InterruptedException) {
+                Thread.currentThread().interrupt()
+                cancelled = true
+                break
+            }
+        }
+        throwIfCancelled()
+    }
+
+    private fun throwIfCancelled() {
+        if (cancelled) {
+            throw ResilientHttpException(HttpFailure(HttpFailureKind.UNEXPECTED, detail = "cancelled"))
+        }
+    }
+
+    companion object {
+        /** The CDN observed in G3 answered HTTP 461 to a bare curl UA and worked with an IPTV UA. */
+        const val DEFAULT_USER_AGENT: String = "okhttp/4.12.0"
+
+        /** Legacy Media3 length sentinel: -1 means "unknown", never an unbounded buffer. */
+        const val LENGTH_UNSET: Long = -1L
+
+        private const val CANCEL_POLL_MS: Long = 50L
+    }
+}
+
+/**
+ * One live HTTP body. The single-connection permit is released exactly once, on [close]; the
+ * caller (Media3) always closes a data source.
+ */
+class ResilientHttpConnection internal constructor(
+    private val connection: HttpConnection,
+    val url: String,
+    val length: Long,
+    private val skipBytes: Long,
+    private val limiter: SingleConnectionLimiter?,
+) : Closeable {
+
+    val responseHeaders: Map<String, List<String>>
+        get() = connection.responseHeaders
+
+    @Volatile
+    private var closed: Boolean = false
+    private var released: Boolean = false
+    private var skipRemaining: Long = skipBytes
+
+    fun read(buffer: ByteArray, offset: Int, length: Int): Int {
+        if (closed) throw IOException("data source is closed")
+        skipToPosition()
+        return connection.inputStream.read(buffer, offset, length)
+    }
+
+    private fun skipToPosition() {
+        if (skipRemaining <= 0L) return
+        val scratch = ByteArray(SKIP_BUFFER_BYTES)
+        while (skipRemaining > 0L) {
+            val requested = minOf(skipRemaining, scratch.size.toLong()).toInt()
+            val read = connection.inputStream.read(scratch, 0, requested)
+            if (read < 0) throw IOException("server ignored Range and sent fewer bytes than the position")
+            skipRemaining -= read
+        }
+    }
+
+    override fun close() {
+        if (!closed) {
+            closed = true
+            try {
+                connection.inputStream.close()
+            } catch (ignored: IOException) {
+                // Best effort.
+            } finally {
+                try {
+                    connection.close()
+                } catch (ignored: IOException) {
+                    // Best effort.
+                }
+            }
+        }
+        if (!released) {
+            released = true
+            limiter?.release()
+        }
+    }
+
+    private companion object {
+        const val SKIP_BUFFER_BYTES: Int = 8 * 1024
+    }
+}
