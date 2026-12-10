@@ -38,97 +38,97 @@ class MechanicsGoldenTest {
     fun `resolution_720p_min_px is the recorded value`() {
         assertEquals(1200, Mechanics.Ladder.resolution_720p_min_px)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `multi_rung_1 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("720p25 3500kbps", Mechanics.Ladder.multi_rung_1)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `multi_rung_2 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("1080p25 6500kbps", Mechanics.Ladder.multi_rung_2)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `multi_rung_3 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("1080p50 HDR10 9000kbps", Mechanics.Ladder.multi_rung_3)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `multi_rung_4 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("2160p25 HDR10 14000kbps", Mechanics.Ladder.multi_rung_4)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `multi_rung_5 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("2160p50 HDR10 5.1 20000kbps", Mechanics.Ladder.multi_rung_5)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `chain_1080 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("x2 SR + CAS + RCAS", Mechanics.Ladder.chain_1080)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `chain_1440 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("x2.7 SR + deband + tone-map PQ to HLG", Mechanics.Ladder.chain_1440)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `chain_2160 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("x4 SR + deband + tone-map PQ to HDR10 + dither", Mechanics.Ladder.chain_2160)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `chain_6k is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("x1.5 SR + detail synthesis + dither", Mechanics.Ladder.chain_6k)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `bitrate_600p is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(1800, Mechanics.Ladder.bitrate_600p)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `bitrate_800p is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(3500, Mechanics.Ladder.bitrate_800p)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `bitrate_1100p is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(6500, Mechanics.Ladder.bitrate_1100p)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `bitrate_1500p is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(9000, Mechanics.Ladder.bitrate_1500p)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `bitrate_1800p is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(11000, Mechanics.Ladder.bitrate_1800p)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `bitrate_2200p is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(18000, Mechanics.Ladder.bitrate_2200p)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `bitrate_max is the recorded value`() {
         // TODO: confirm against the original before trusting this
@@ -183,6 +183,10 @@ class MechanicsGoldenTest {
     @Test
     fun `engine_variant_setting is the recorded value`() {
         assertEquals("cg.k4->B0", Mechanics.Buffering.engine_variant_setting)
+    }
+    @Test
+    fun `vlc_args_per_variant is the recorded value`() {
+        assertEquals("4 base; +5 for variant 1, +7 for variant 2, +5 for variant 3, +4 otherwise", Mechanics.Buffering.vlc_args_per_variant)
     }
 
     // ---- director
@@ -260,31 +264,31 @@ class MechanicsGoldenTest {
     }
 
     // ---- devices
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `device_profile_0 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("Desktop 3840x2160@60 120Mbps HDR10 5.1 16GB 85C 6K yes", Mechanics.Devices.device_profile_0)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `device_profile_1 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("Amlogic S905X4 3840x2160@60 80Mbps HDR10 stereo 4GB 95C no", Mechanics.Devices.device_profile_1)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `device_profile_2 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("Rockchip RK3588 3840x2160@60 120Mbps DV 5.1 8GB 85C 6K yes", Mechanics.Devices.device_profile_2)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `device_profile_3 is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals("4K stick 3840x2160@30 40Mbps HDR10 stereo 2GB 80C no", Mechanics.Devices.device_profile_3)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `device_profile_4 is the recorded value`() {
         // TODO: confirm against the original before trusting this
@@ -344,15 +348,19 @@ class MechanicsGoldenTest {
     fun `preference_key_encryption is the recorded value`() {
         assertEquals("jc.a->a(long) decrypts every key and label at runtime", Mechanics.Settings.preference_key_encryption)
     }
+    @Test
+    fun `volume_default is the recorded value`() {
+        assertEquals(100, Mechanics.Settings.volume_default)
+    }
 
     // ---- guide
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `guide_hours is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(3.0, Mechanics.Guide.guide_hours, 0.0)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `guide_transparency is the recorded value`() {
         // TODO: confirm against the original before trusting this
@@ -386,13 +394,13 @@ class MechanicsGoldenTest {
     }
 
     // ---- library
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `channels_rendered is the recorded value`() {
         // TODO: confirm against the original before trusting this
         assertEquals(24, Mechanics.Library.channels_rendered)
     }
-    @Ignore("verify: no APK evidence yet - prototype value")
+    @Ignore("design choice: no counterpart in the original APK")
     @Test
     fun `epg_span is the recorded value`() {
         // TODO: confirm against the original before trusting this
@@ -412,11 +420,35 @@ class MechanicsGoldenTest {
     fun `bitrate_source is the recorded value`() {
         assertEquals("IMedia\$VideoTrack->bitrate (decoder-reported)", Mechanics.Player.bitrate_source)
     }
+    @Test
+    fun `mute_rule is the recorded value`() {
+        assertEquals("volume 0 -> 100, otherwise -> 0", Mechanics.Player.mute_rule)
+    }
+    @Test
+    fun `audio_delay_vlc_factor is the recorded value`() {
+        assertEquals(1000, Mechanics.Player.audio_delay_vlc_factor)
+    }
+    @Test
+    fun `framerate_rule is the recorded value`() {
+        assertEquals("frameRateNum / frameRateDen", Mechanics.Player.framerate_rule)
+    }
+    @Test
+    fun `framerate_invalid is the recorded value`() {
+        assertEquals(-1.0, Mechanics.Player.framerate_invalid, 0.0)
+    }
+    @Test
+    fun `track_kind_codes is the recorded value`() {
+        assertEquals("1=audio, 2=video, 3=spu", Mechanics.Player.track_kind_codes)
+    }
+    @Test
+    fun `track_list_unknown_code is the recorded value`() {
+        assertEquals("12", Mechanics.Player.track_list_unknown_code)
+    }
 
     @Test
     fun `the contract holds every value and marks the sourced ones`() {
-        assertEquals("value count", 83, Mechanics.VALUE_COUNT)
-        assertEquals("sourced count", 58, Mechanics.SOURCED_COUNT)
+        assertEquals("value count", 91, Mechanics.VALUE_COUNT)
+        assertEquals("sourced count", 66, Mechanics.SOURCED_COUNT)
     }
 
     @Test

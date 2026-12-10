@@ -27,7 +27,7 @@ class ArchitectureTest {
         val decls = Regex("const val (\\w+):")
             .findAll(mechanicsFile().readText())
             .map { it.groupValues[1] }.toList()
-        assertEquals("declaration count", 85, decls.size)
+        assertEquals("declaration count", 93, decls.size)
         assertEquals("duplicate names", decls.size, decls.distinct().size)
     }
 
@@ -35,7 +35,7 @@ class ArchitectureTest {
     fun `no mechanics number is repeated outside the contract`() {
         val offenders = mutableListOf<String>()
         val mech = mechanicsFile().canonicalFile
-        val literals = listOf("5000", "3400", "2400", "1700", "1200", "1800", "3500", "6500", "9000", "11000", "18000", "24000", "60", "12", "3", "6", "4", "3", "800", "0.85", "1.4", "1.0", "20", "78", "0.55", "6", "0.9", "40", "20", "4", "1.5", "0.6", "30", "0.85", "2", "500", "5", "3.0", "0.35", "50", "2", "120", "24", "5", "8", "1000", "275")
+        val literals = listOf("5000", "3400", "2400", "1700", "1200", "1800", "3500", "6500", "9000", "11000", "18000", "24000", "60", "12", "3", "6", "4", "3", "800", "0.85", "1.4", "1.0", "20", "78", "0.55", "6", "0.9", "40", "20", "4", "1.5", "0.6", "30", "0.85", "2", "500", "5", "3.0", "0.35", "50", "2", "120", "24", "5", "8", "1000", "275", "100", "1000", "-1.0")
         root.walkTopDown().filter { it.isFile && it.name.endsWith(".kt") }
             .filter { it.canonicalFile != mech }.forEach { f ->
                 val text = f.readText()

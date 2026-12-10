@@ -70,7 +70,7 @@ need checking against the original.
 | `merge_categories` | `Mechanics.Settings.merge_categories` | `merge_categories is the recorded value` | `ev_f987c7c9` |
 | `guide_hours` | `Mechanics.Guide.guide_hours` | `guide_hours is the recorded value` | **unconfirmed** (prototype) |
 | `guide_transparency` | `Mechanics.Guide.guide_transparency` | `guide_transparency is the recorded value` | **unconfirmed** (prototype) |
-| `audio_delay_step` | `Mechanics.Settings.audio_delay_step` | `audio_delay_step is the recorded value` | `ev_a473bf9b` |
+| `audio_delay_step` | `Mechanics.Settings.audio_delay_step` | `audio_delay_step is the recorded value` | `ev_2f4b5998` |
 | `supersample` | `Mechanics.Look.supersample` | `supersample is the recorded value` | designed (render.S) |
 | `screenshot_frames` | `Mechanics.Look.screenshot_frames` | `screenshot_frames is the recorded value` | task requirement |
 | `window_default` | `Mechanics.Look.window_default` | `window_default is the recorded value` | designed |
@@ -79,17 +79,25 @@ need checking against the original.
 | `accent_blue` | `Mechanics.Look.accent_blue` | `accent_blue is the recorded value` | designed |
 | `channels_rendered` | `Mechanics.Library.channels_rendered` | `channels_rendered is the recorded value` | **unconfirmed** (prototype) |
 | `epg_span` | `Mechanics.Library.epg_span` | `epg_span is the recorded value` | **unconfirmed** (prototype) |
-| `cache_options_ms` | `Mechanics.Buffering.cache_options_ms` | `cache_options_ms is the recorded value` | `ev_ad7ca2ee` |
-| `cache_option_count` | `Mechanics.Buffering.cache_option_count` | `cache_option_count is the recorded value` | `ev_ad7ca2ee` |
-| `cache_setting` | `Mechanics.Buffering.cache_setting` | `cache_setting is the recorded value` | `ev_a473bf9b` |
-| `engine_variant_setting` | `Mechanics.Buffering.engine_variant_setting` | `engine_variant_setting is the recorded value` | `ev_a473bf9b` |
-| `audio_delay_units` | `Mechanics.Settings.audio_delay_units` | `audio_delay_units is the recorded value` | `ev_a473bf9b` |
+| `cache_options_ms` | `Mechanics.Buffering.cache_options_ms` | `cache_options_ms is the recorded value` | `ev_7c4aeaeb` |
+| `cache_option_count` | `Mechanics.Buffering.cache_option_count` | `cache_option_count is the recorded value` | `ev_7c4aeaeb` |
+| `cache_setting` | `Mechanics.Buffering.cache_setting` | `cache_setting is the recorded value` | `ev_2f4b5998` |
+| `engine_variant_setting` | `Mechanics.Buffering.engine_variant_setting` | `engine_variant_setting is the recorded value` | `ev_2f4b5998` |
+| `audio_delay_units` | `Mechanics.Settings.audio_delay_units` | `audio_delay_units is the recorded value` | `ev_2f4b5998` |
 | `hud_style_count` | `Mechanics.Settings.hud_style_count` | `hud_style_count is the recorded value` | `ev_60e7ccbc` |
 | `hud_layout_ids` | `Mechanics.Settings.hud_layout_ids` | `hud_layout_ids is the recorded value` | `ev_60e7ccbc` |
 | `hud_refresh_throttle_ms` | `Mechanics.Player.hud_refresh_throttle_ms` | `hud_refresh_throttle_ms is the recorded value` | `ev_20f929a9` |
-| `mute_volume` | `Mechanics.Player.mute_volume` | `mute_volume is the recorded value` | `ev_a473bf9b` |
-| `bitrate_source` | `Mechanics.Player.bitrate_source` | `bitrate_source is the recorded value` | `ev_a473bf9b` |
+| `mute_volume` | `Mechanics.Player.mute_volume` | `mute_volume is the recorded value` | `ev_2f4b5998` |
+| `bitrate_source` | `Mechanics.Player.bitrate_source` | `bitrate_source is the recorded value` | `ev_2f4b5998` |
 | `settings_count` | `Mechanics.Settings.settings_count` | `settings_count is the recorded value` | `ev_656ca790` |
 | `preference_key_encryption` | `Mechanics.Settings.preference_key_encryption` | `preference_key_encryption is the recorded value` | `ev_a730ba18` |
+| `volume_default` | `Mechanics.Settings.volume_default` | `volume_default is the recorded value` | `ev_e316ad24` |
+| `mute_rule` | `Mechanics.Player.mute_rule` | `mute_rule is the recorded value` | `ev_2f4b5998` |
+| `audio_delay_vlc_factor` | `Mechanics.Player.audio_delay_vlc_factor` | `audio_delay_vlc_factor is the recorded value` | `ev_2f4b5998` |
+| `framerate_rule` | `Mechanics.Player.framerate_rule` | `framerate_rule is the recorded value` | `ev_2f4b5998` |
+| `framerate_invalid` | `Mechanics.Player.framerate_invalid` | `framerate_invalid is the recorded value` | `ev_2f4b5998` |
+| `vlc_args_per_variant` | `Mechanics.Buffering.vlc_args_per_variant` | `vlc_args_per_variant is the recorded value` | `ev_139d1d65` |
+| `track_kind_codes` | `Mechanics.Player.track_kind_codes` | `track_kind_codes is the recorded value` | `ev_2f4b5998` |
+| `track_list_unknown_code` | `Mechanics.Player.track_list_unknown_code` | `track_list_unknown_code is the recorded value` | `ev_2f4b5998` |
 
-Totals: 83 values, 58 sourced, 25 unconfirmed.
+Totals: 91 values, 66 sourced, 25 unconfirmed.

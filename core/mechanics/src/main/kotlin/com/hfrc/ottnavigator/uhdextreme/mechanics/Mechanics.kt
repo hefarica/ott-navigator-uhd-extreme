@@ -11,10 +11,10 @@ package com.hfrc.ottnavigator.uhdextreme.mechanics
  */
 object Mechanics {
     /** How many values the contract holds. */
-    const val VALUE_COUNT: Int = 83
+    const val VALUE_COUNT: Int = 91
 
     /** How many of them are backed by a recorded source. */
-    const val SOURCED_COUNT: Int = 58
+    const val SOURCED_COUNT: Int = 66
 
     object Ladder {
         /** designed (core.Variant.key) (field order) */
@@ -88,6 +88,8 @@ object Mechanics {
         const val cache_setting: String = "cg.k4->f3604e0"
         /** APK dex ng.a-><init> (preference) */
         const val engine_variant_setting: String = "cg.k4->B0"
+        /** APK dex ag.a->b(...) offsets 0x0078..0x01d1 (options) */
+        const val vlc_args_per_variant: String = "4 base; +5 for variant 1, +7 for variant 2, +5 for variant 3, +4 otherwise"
 
         /** The cache menu as numbers, split from [cache_options_ms]. */
         val CACHE_OPTIONS_MS: LongArray =
@@ -163,7 +165,7 @@ object Mechanics {
         const val merge_categories: Boolean = false
         /** APK dex ng.a.<init>: setAudioDelay(ms * 1000) (ms) */
         const val audio_delay_step: Int = 50
-        /** APK dex ng.a-><init>: setAudioDelay(ms*1000), d() = getAudioDelay()/1000 (units) */
+        /** APK dex ng.a->C(J)V: setAudioDelay(ms*1000); ng.a->d()J: getAudioDelay()/1000 (units) */
         const val audio_delay_units: String = "ms in, microseconds inside VLC"
         /** APK dex PlayerHud->c: cases 1,2,3,4,5|6,7|8 (styles) */
         const val hud_style_count: Int = 8
@@ -173,6 +175,8 @@ object Mechanics {
         const val settings_count: Int = 275
         /** APK dex cg.k4-><clinit> (method) */
         const val preference_key_encryption: String = "jc.a->a(long) decrypts every key and label at runtime"
+        /** APK dex og.e1->h()I: const/16 0x64 at offset 0x0007, returned when nothing is stored (volume) */
+        const val volume_default: Int = 100
     }
 
     object Guide {
@@ -207,9 +211,21 @@ object Mechanics {
     object Player {
         /** APK dex PlayerHud->d 0x0006 const-wide/16 0x3e8 (applies only while Log/z0->j is set) (ms) */
         const val hud_refresh_throttle_ms: Int = 1000
-        /** APK dex ng.a-><init> (volume) */
+        /** APK dex ng.a->G()V offsets 0x0000..0x000b: volume==0 -> 100, otherwise -> 0 (volume) */
         const val mute_volume: String = "100/0"
         /** APK dex ng.a->F() (source) */
         const val bitrate_source: String = "IMedia\$VideoTrack->bitrate (decoder-reported)"
+        /** APK dex ng.a->G()V offsets 0x0000..0x000b (rule) */
+        const val mute_rule: String = "volume 0 -> 100, otherwise -> 0"
+        /** APK dex ng.a->C(J)V: setAudioDelay(ms * 1000) (x) */
+        const val audio_delay_vlc_factor: Int = 1000
+        /** APK dex ng.a->g()D (rule) */
+        const val framerate_rule: String = "frameRateNum / frameRateDen"
+        /** APK dex ng.a->g()D: returns -1.0 when either frame-rate field is <= 0 (fps sentinel) */
+        const val framerate_invalid: Double = -1.0
+        /** APK dex ng.a->B(II)V offsets 0x0000..0x0017 (codes) */
+        const val track_kind_codes: String = "1=audio, 2=video, 3=spu"
+        /** APK dex ng.a->j(I): const/4 v11, 0xc (code) */
+        const val track_list_unknown_code: String = "12"
     }
 }
