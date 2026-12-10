@@ -16,7 +16,6 @@ import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
-import androidx.media3.datasource.DefaultHttpDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
@@ -29,10 +28,16 @@ import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import com.hfrc.ottnavigator.uhdextreme.compat.AudioEncoding
-import com.hfrc.ottnavigator.uhdextreme.compat.BudgetPolicy
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
 import com.hfrc.ottnavigator.uhdextreme.compat.ThermalStatus
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
+import com.hfrc.ottnavigator.uhdextreme.playback.net.ForbiddenUrlResolver
+import com.hfrc.ottnavigator.uhdextreme.playback.net.HttpRetryPolicy
+import com.hfrc.ottnavigator.uhdextreme.playback.net.NotFoundUrlResolver
+import com.hfrc.ottnavigator.uhdextreme.playback.net.ResilientDataSource
+import com.hfrc.ottnavigator.uhdextreme.playback.net.ResilientHttpEngine
+import com.hfrc.ottnavigator.uhdextreme.playback.net.SingleConnectionLimiter
+import com.hfrc.ottnavigator.uhdextreme.playback.net.UrlResilienceHooks
 import com.hfrc.ottnavigator.uhdextreme.player.PlayerState
 import com.hfrc.ottnavigator.uhdextreme.player.StreamFormat
 import com.hfrc.ottnavigator.uhdextreme.qoe.Media3PlayerQoeListener
@@ -67,12 +72,17 @@ class PlaybackController(
      * dispatcher; no QoE failure can surface as a player error.
      */
     private val qoe: QoePlayerObserver? = null,
+    /** Panel `max_connections` (G3 observed 1): playback HTTP is serialized through one slot. */
+    private val maxConnections: Int = 1,
+    /** Optional 403 URL/token rotation hook. Null = fail explicitly, never guess a URL. */
+    private val forbiddenUrlResolver: ForbiddenUrlResolver? = null,
+    /** Optional 404 re-resolve hook. Null = fail explicitly. */
+    private val notFoundUrlResolver: NotFoundUrlResolver? = null,
 ) {
 
     private val mainHandler = Handler(Looper.getMainLooper())
 
     private val presets: List<QualityPreset> = QualityPresets.forProfile(profile)
-    private val bufferPlan = BudgetPolicy.bufferPlan(profile.budget, TARGET_BITRATE_BPS)
 
     private var channels: List<TestChannel> = FixtureChannels.fixture30()
     private var zap = ZapModel(channels, presets)
@@ -94,15 +104,34 @@ class PlaybackController(
     private var currentFormat: StreamFormat = StreamFormat.UNKNOWN
     private var currentChannel: TestChannel? = null
 
-    private val httpDataSourceFactory: DataSource.Factory =
-        DefaultHttpDataSource.Factory()
-            .setAllowCrossProtocolRedirects(true)
-            .setUserAgent(USER_AGENT)
+    private val connectionLimiter = SingleConnectionLimiter(maxConnections)
+    private val resilienceHooks = UrlResilienceHooks(
+        onForbidden = forbiddenUrlResolver,
+        onNotFound = notFoundUrlResolver,
+    )
+
+    /**
+     * Playback HTTP goes through the resilient engine: classification of 403/404/4xx/5xx/timeout,
+     * backoff+jitter from Mechanics, URL hooks and the shared single-connection permit.
+     */
+    private val resilientDataSourceFactory: DataSource.Factory = ResilientDataSource.Factory {
+        ResilientHttpEngine(
+            policy = HttpRetryPolicy(),
+            hooks = resilienceHooks,
+            limiter = connectionLimiter,
+        )
+    }
 
     private val dataSourceFactory: DataSource.Factory =
-        DefaultDataSource.Factory(context, httpDataSourceFactory)
+        DefaultDataSource.Factory(context, resilientDataSourceFactory)
 
     private val trackSelector = DefaultTrackSelector(context)
+
+    /**
+     * Serializes source and quality switches on the main thread; rapid zaps coalesce to the latest
+     * request, so two ExoPlayer mutations (and two connections) are never in flight together.
+     */
+    private val switchQueue = SerialSwitchQueue { runnable -> mainHandler.post(runnable) }
 
     val exoPlayer: ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
         .setTrackSelector(trackSelector)
@@ -250,12 +279,14 @@ class PlaybackController(
 
     /** PROG_BLUE: cycle the fixed quality presets and re-constrain the video track. */
     fun cycleQuality() {
-        val rung = governor.cycleManual()
-        applyPreset(rung)
-        qoe?.onVariantChanged(presets[rung].label, 0, "manual")
-        lastSwitch = "quality " + presets[rung].label
-        Log.i(TAG_SWITCH, "switch result=quality rung=" + rung + " preset=" + presets[rung].label)
-        publish()
+        switchQueue.submit("quality@" + SystemClock.elapsedRealtime()) {
+            val rung = governor.cycleManual()
+            applyPreset(rung)
+            qoe?.onVariantChanged(presets[rung].label, 0, "manual")
+            lastSwitch = "quality " + presets[rung].label
+            Log.i(TAG_SWITCH, "switch result=quality rung=" + rung + " preset=" + presets[rung].label)
+            publish()
+        }
     }
 
     /** One digit of direct channel entry. */
@@ -326,14 +357,30 @@ class PlaybackController(
         renderedFirstFrame = false
         errorMessage = null
         retryCount = 0
+        // The placeholder is published before the switch runs; the actual ExoPlayer mutation is
+        // serialized so a rapid zap can never overlap two sources/connections.
+        publish()
+        switchQueue.submit("play:" + reason + "@" + SystemClock.elapsedRealtime()) {
+            applyPlayback(url, format, reason)
+        }
+    }
+
+    private fun applyPlayback(url: String, format: StreamFormat, reason: String) {
         try {
+            // Release the previous source and its HTTP connection before opening the next one.
+            // With max_connections = 1 the resilient limiter would otherwise wait on the old slot.
+            try {
+                exoPlayer.stop()
+            } catch (ignored: Throwable) {
+                // Stopping an idle player is not an error.
+            }
             exoPlayer.setMediaSource(buildMediaSource(url, format))
             exoPlayer.prepare()
             exoPlayer.play()
             lastSwitch = "requested " + reason
             Log.i(
                 TAG_SWITCH,
-                "switch result=requested reason=" + reason + " format=" + format.name + " url=" + url,
+                "switch result=requested reason=" + reason + " format=" + format.name,
             )
         } catch (t: Throwable) {
             errorMessage = "start failed: " + t.javaClass.simpleName
@@ -366,19 +413,16 @@ class PlaybackController(
     }
 
     private fun buildLoadControl(): DefaultLoadControl {
-        val plan = BudgetPolicy.bufferPlan(profile.budget, TARGET_BITRATE_BPS)
-        val minBufferMs = Mechanics.Budget.target_buffer_seconds_floor * MILLIS_PER_SECOND
-        val maxBufferMs = plan.targetBufferSeconds * MILLIS_PER_SECOND
-        val bufferForPlaybackMs = plan.panicBufferSeconds * MILLIS_PER_SECOND
+        val plan = PlaybackBufferPlan.forProfile(profile.budget, TARGET_BITRATE_BPS)
         return DefaultLoadControl.Builder()
             .setBufferDurationsMs(
-                minBufferMs,
-                maxBufferMs,
-                bufferForPlaybackMs,
-                bufferForPlaybackMs,
+                plan.minBufferMs,
+                plan.maxBufferMs,
+                plan.bufferForPlaybackMs,
+                plan.bufferForPlaybackAfterRebufferMs,
             )
             // Explicit positive byte count from BudgetPolicy: never -1 on a 2 GB box.
-            .setTargetBufferBytes(plan.targetBufferBytes.toInt())
+            .setTargetBufferBytes(plan.targetBufferBytes)
             .build()
     }
 

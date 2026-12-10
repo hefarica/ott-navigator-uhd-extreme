@@ -29,6 +29,8 @@ data class IngestUiState(
     val encryptionAvailable: Boolean = false,
     val encryptionError: String? = null,
     val savedCredential: Boolean = false,
+    /** `max_connections` from the panel `user_info`, used to serialize playback HTTP. */
+    val maxConnections: Int = 1,
 )
 
 /** A playback request the existing player path can start; no second player is created. */

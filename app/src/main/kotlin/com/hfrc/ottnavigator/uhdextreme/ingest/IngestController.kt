@@ -93,6 +93,7 @@ class IngestController(
                 epgListings = emptyList()
                 val label = account.serverInfo.url + ":" + account.serverInfo.port +
                     " · " + account.userInfo.status + " · auth " + account.userInfo.auth
+                val panelConnections = account.userInfo.maxConnections.toIntOrNull()?.coerceAtLeast(1) ?: 1
                 setState(
                     state.copy(
                         loading = false,
@@ -105,6 +106,7 @@ class IngestController(
                         selectedStream = null,
                         epgListings = emptyList(),
                         savedCredential = true,
+                        maxConnections = panelConnections,
                         status = "connected: " + categories.size + " categories, " + streams.size + " channels",
                     ),
                 )

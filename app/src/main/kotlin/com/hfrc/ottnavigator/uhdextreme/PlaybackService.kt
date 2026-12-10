@@ -67,6 +67,7 @@ class PlaybackService : Service() {
             announcedPassthrough = resolved.facts.audio.usablePassthrough,
             onSnapshot = { snapshot -> onPlaybackSnapshot(snapshot) },
             qoe = qoe.newObserver(),
+            maxConnections = AppGraph.ingestController.current().maxConnections,
         )
         AppGraph.controller = controller
         AppGraph.debugCommandHandler = { command -> handleDebugCommand(command) }
