@@ -1,0 +1,59 @@
+
+> Task :app:signingReport
+Variant: baseDebug
+Config: debug
+Store: C:\Users\HFRC\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: D5:DC:5C:53:88:59:9A:F3:4D:F3:A7:48:25:19:6C:B6
+SHA1: 2E:17:E9:AC:9A:34:BD:73:8D:A9:D5:D1:0A:78:85:43:D1:03:CB:07
+SHA-256: 19:35:B4:40:70:FA:A3:A5:93:86:EB:E3:C8:3A:EE:DF:5B:83:4D:4B:0B:D4:BE:D0:C2:56:43:9A:DC:08:FA:F2
+Valid until: s�bado, 10 de junio de 2056
+----------
+Variant: fullDebug
+Config: debug
+Store: C:\Users\HFRC\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: D5:DC:5C:53:88:59:9A:F3:4D:F3:A7:48:25:19:6C:B6
+SHA1: 2E:17:E9:AC:9A:34:BD:73:8D:A9:D5:D1:0A:78:85:43:D1:03:CB:07
+SHA-256: 19:35:B4:40:70:FA:A3:A5:93:86:EB:E3:C8:3A:EE:DF:5B:83:4D:4B:0B:D4:BE:D0:C2:56:43:9A:DC:08:FA:F2
+Valid until: s�bado, 10 de junio de 2056
+----------
+Variant: baseRelease
+Config: release
+Store: C:\Users\HFRC\.uhd\release.keystore
+Alias: uhdextreme
+MD5: B3:E0:62:10:56:7D:99:67:20:67:B3:5E:9C:FA:80:00
+SHA1: DF:A8:92:69:F7:70:7D:55:DB:68:97:28:8C:4A:2D:39:59:51:A6:33
+SHA-256: E1:88:5E:A2:3D:AD:50:0F:A0:FC:09:60:D7:E4:3D:16:A3:8A:B7:76:D2:EF:F2:8E:39:0E:C2:3B:FC:9D:40:29
+Valid until: lunes, 27 de abril de 2054
+----------
+Variant: fullRelease
+Config: release
+Store: C:\Users\HFRC\.uhd\release.keystore
+Alias: uhdextreme
+MD5: B3:E0:62:10:56:7D:99:67:20:67:B3:5E:9C:FA:80:00
+SHA1: DF:A8:92:69:F7:70:7D:55:DB:68:97:28:8C:4A:2D:39:59:51:A6:33
+SHA-256: E1:88:5E:A2:3D:AD:50:0F:A0:FC:09:60:D7:E4:3D:16:A3:8A:B7:76:D2:EF:F2:8E:39:0E:C2:3B:FC:9D:40:29
+Valid until: lunes, 27 de abril de 2054
+----------
+Variant: baseDebugAndroidTest
+Config: debug
+Store: C:\Users\HFRC\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: D5:DC:5C:53:88:59:9A:F3:4D:F3:A7:48:25:19:6C:B6
+SHA1: 2E:17:E9:AC:9A:34:BD:73:8D:A9:D5:D1:0A:78:85:43:D1:03:CB:07
+SHA-256: 19:35:B4:40:70:FA:A3:A5:93:86:EB:E3:C8:3A:EE:DF:5B:83:4D:4B:0B:D4:BE:D0:C2:56:43:9A:DC:08:FA:F2
+Valid until: s�bado, 10 de junio de 2056
+----------
+Variant: fullDebugAndroidTest
+Config: debug
+Store: C:\Users\HFRC\.android\debug.keystore
+Alias: AndroidDebugKey
+MD5: D5:DC:5C:53:88:59:9A:F3:4D:F3:A7:48:25:19:6C:B6
+SHA1: 2E:17:E9:AC:9A:34:BD:73:8D:A9:D5:D1:0A:78:85:43:D1:03:CB:07
+SHA-256: 19:35:B4:40:70:FA:A3:A5:93:86:EB:E3:C8:3A:EE:DF:5B:83:4D:4B:0B:D4:BE:D0:C2:56:43:9A:DC:08:FA:F2
+Valid until: s�bado, 10 de junio de 2056
+----------
+
+BUILD SUCCESSFUL in 31s
+1 actionable task: 1 executed
