@@ -237,34 +237,34 @@ persistencia de sesión tras reinicio = INDETERMINADAS** (dispositivo pendiente)
 Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11; commit
 `g3: post-cooldown host retry`. No se commitean credenciales.
 
-## 12. Rebuild de APK (2026-12-11, HEAD 4b0a6f6 + live ENDED recovery)
+## 12. Rebuild de APK (2026-12-11, HEAD 3197863 + ENDED + redirect HLS)
 
 Build completo de las 4 variantes sobre el árbol actual (G4 + startup t50 + ABR t52 +
 sidecar metadata t54 + playlist externo JWT t55 + fix datasource `14e55a5` + shapes/HTTP/
-auto-login `13275e9` + **auto-recovery tras ENDED `4b0a6f6`**), con el wrapper serializado:
+auto-login `13275e9` + auto-recovery ENDED `4b0a6f6` + **redirect 302 con headers `3197863`**),
+con el wrapper serializado:
 
 `pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBaseDebug :app:assembleFullDebug :app:assembleBaseRelease :app:assembleFullRelease"`
 
-Resultado: **BUILD SUCCESSFUL in 6m 7s, exit 0**, 636 tareas. APK (las 3 ABI de un
+Resultado: **BUILD SUCCESSFUL in 6m 9s, exit 0**, 636 tareas. APK (las 3 ABI de un
 flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 
 | flavour | variante | bytes | sha256 |
 |---|---|---:|---|
-| base | debug | 12.560.401 | `F1D7E9AAD4211E9D9DD9ED28DE1D3BE26192F0EBE318511A3350998D2AF88958` |
-| full | debug | 15.797.546 | `B37A735182CA4E2CE459E4D31A0E7D1A9E53C95E73C6D6CFC5EBB6CC66221DCE` |
-| base | release **firmada** | 2.150.176 | `BEFB5BA36A4ECDB99914E19D7D1DBA56ABB789AA89AF6CFFA2B5C789E97E85C0` |
-| full | release **firmada** | 2.150.162 | `8A97FF0A84FECF477F13E17036872DDAB5ACEC2A253A65496B543E24BFA8B455` |
+| base | debug | 12.560.401 | `3261BD44CBFEF40CF523A8285F8456BE409EF55378B883D064587928436982EA` |
+| full | debug | 15.797.546 | `BF41D062178E79F5F02E37F6EBE0CAFD8E4617677F7C52EE3CC7C5AE9720C1E8` |
+| base | release **firmada** | 2.150.772 | `75D012ECE0183BFAE5301677943B510B8055D4833567B9E64F3771C9EEC57374` |
+| full | release **firmada** | 2.150.776 | `448E063545317E319BA095BFC232C0B94C7936CC20D0A7F12827E849A565046E` |
 
 - `dist/`: `app-{base,full}-<abi>-release-signed.apk` (3 ABI cada uno).
 - `apksigner verify` → **exit 0** en los 6 release; certificado `e1885ea2…c9d4029` (mismo keystore de G7-a).
 - `audit_no_gms.ps1` → **AUDIT PASS** (6 debug APK, 2 escaneados, 13 dex/APK; 254 fuentes, 1 allowlist).
-- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.150.176 B = **2,05 MiB** ≤ 45 MiB.
+- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.150.772 B = **2,05 MiB** ≤ 45 MiB.
 - Los hashes de §10 (G1: base 11.883.928 B / full 11.893.303 B) quedan **históricos**.
-- **Panel real en emulador**: login 737/26.525 con auto-login persistente; sesión TS **>30 min**
-  (`04:32→05:03`) con un `ENDED` del proveedor a los 14 min recuperado por
-  `live_ended_retry_1`, buffer ~30 s, RSS 128–217 MB, **dropped 0**, 0 crashes. Primer `PLAYING`
-  ~6,2 s (no <4 s). **Xiaomi/Fire TV físico**: INDETERMINADOS; M3U8 real, 2 h y zap 50 sin
-  ejecutar. No se reclama PASS de dispositivo.
+- **Panel real en emulador**: login 737/26.525 persistente; TS **>30 min** con ENDED recuperado;
+  HLS real **10 min** tras el fix de redirect (buffer 22–35 s, RSS 133–155 MB, dropped 0);
+  corte de red 10 s superado sin error. Primer `PLAYING` ~6,2 s (no <4 s). **Xiaomi/Fire TV
+  físico**: INDETERMINADOS; 2 h y zap 50 sin ejecutar. No se reclama PASS de dispositivo.
 
 ## 11. ABR dual-EWMA (t52)
 
