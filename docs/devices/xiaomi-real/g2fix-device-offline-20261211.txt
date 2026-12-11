@@ -1,0 +1,31 @@
+G2-fix device availability — Xiaomi real target 192.168.1.2:5555
+Window: 2026-12-11 00:46–00:52 America/Bogota
+Host: Windows, adb from Android platform-tools
+
+--- adb devices -l ---
+List of devices attached
+(no device lines; the previous "192.168.1.2:5555 offline" transport disappeared after adb kill-server)
+
+--- ICMP ---
+ping 192.168.1.2 -> Success (2/2 replies)
+
+--- TCP probes (3 s connect timeout) ---
+192.168.1.2:5555  connect=False connected=False
+192.168.1.2:43201 connect=False connected=False
+192.168.1.2:5037  connect=False connected=False
+192.168.1.2:8080  connect=False connected=False
+
+--- adb connect attempts ---
+adb kill-server; adb start-server (daemon started successfully)
+attempt 1: adb connect 192.168.1.2:5555 -> timeout (12 s)
+attempt 2: timeout
+attempt 3: timeout
+attempt 4: timeout
+attempt 5: timeout
+adb devices -l after attempts: empty
+
+CONCLUSION
+The TV answers ICMP but ADB is not listening (standby or USB/network debugging disabled).
+No install, no am start -W cold-start sample and no crash/ANR/screenshot evidence could be
+collected in this window. Cold-start after t50 is INDETERMINATE; no G2 PASS is claimed.
+The exact resume procedure is in docs/G2_STARTUP_FIX.md §8.
