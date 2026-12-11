@@ -15,10 +15,11 @@ import java.util.concurrent.CopyOnWriteArrayList
  * are forwarded for Media3 statistics; the class keeps no password, header list or URL in a log.
  */
 class ResilientDataSource(
-    private val engine: ResilientHttpEngine,
+    private val engineFactory: () -> ResilientHttpEngine,
 ) : DataSource {
 
     private val listeners = CopyOnWriteArrayList<TransferListener>()
+    private var engine: ResilientHttpEngine? = null
     private var connection: ResilientHttpConnection? = null
     private var dataSpec: DataSpec? = null
 
@@ -29,7 +30,12 @@ class ResilientDataSource(
     override fun open(dataSpec: DataSpec): Long {
         close()
         this.dataSpec = dataSpec
-        val opened = engine.open(
+        // Media3 reuses the same DataSource instance across load retries. A cancelled engine is
+        // terminal, so every open gets a fresh one; reusing it would fail with "cancelled" and
+        // trap live playback in a retry loop.
+        val current = engineFactory()
+        engine = current
+        val opened = current.open(
             url = dataSpec.uri.toString(),
             position = dataSpec.position,
             requestedLength = dataSpec.length,
@@ -61,7 +67,9 @@ class ResilientDataSource(
     override fun close() {
         val opened = connection
         connection = null
-        engine.cancel()
+        val current = engine
+        engine = null
+        current?.cancel()
         if (opened != null) {
             try {
                 opened.close()
@@ -74,10 +82,10 @@ class ResilientDataSource(
         }
     }
 
-    /** One resilient data source per Media3 load. */
+    /** One resilient data source per Media3 load; the engine is created per open. */
     class Factory(
         private val engineFactory: () -> ResilientHttpEngine,
     ) : DataSource.Factory {
-        override fun createDataSource(): DataSource = ResilientDataSource(engineFactory())
+        override fun createDataSource(): DataSource = ResilientDataSource(engineFactory)
     }
 }
