@@ -1,0 +1,52 @@
+{
+  "status": "PASS_INTEGRITY_ONLY",
+  "original_sha256": "f1526d7bd13526bceb9640c2de8900bdeaf9cdcdec9877f1a8cc2d1b6c0b55bc",
+  "normalized_sha256": "fa84cc7639304f380bd1c7d5810bb4ad8286a6127844a3b7a9ca8715dde16265",
+  "original_unchanged": true,
+  "viewport_corrections": [
+    {
+      "ev_id": "REA1761-preparacion-46_volver",
+      "before": 1,
+      "after": 2,
+      "scope": "setup"
+    },
+    {
+      "ev_id": "REA1761-preparacion-48_volver",
+      "before": 1,
+      "after": 3,
+      "scope": "setup"
+    },
+    {
+      "ev_id": "REA1761-preparacion-50_volver_indice",
+      "before": 1,
+      "after": 4,
+      "scope": "setup"
+    }
+  ],
+  "captures": 37,
+  "settings_viewports": 23,
+  "settings_pages": 16,
+  "section_routes": [
+    "datos-del-proveedor",
+    "indice",
+    "proveedor"
+  ],
+  "raw_interactive_node_observations": 256,
+  "logical_group_lower_bound": 160,
+  "logical_group_upper_bound": 174,
+  "non_atomic_pairs_over_3s": [
+    {
+      "ev_id": "REA1761-datos-del-proveedor-47_procesamiento",
+      "seconds": 7.276971
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-49_red",
+      "seconds": 10.879215
+    },
+    {
+      "ev_id": "REA1761-preparacion-50_volver_indice",
+      "seconds": 39.473181
+    }
+  ],
+  "note": "Do not count index as one of twelve sections. Groups not unique global functions; no effect or visual parity. Long capture-pair lag flagged for review."
+}

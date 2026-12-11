@@ -1,0 +1,45 @@
+{
+  "schema_version": 1,
+  "scope": "provisional XML evidence-presence and heuristic classification; not effect, not unique global functions, not a closed inventory",
+  "gate": "OPEN",
+  "manifest_sha256": "fa84cc7639304f380bd1c7d5810bb4ad8286a6127844a3b7a9ca8715dde16265",
+  "capture_count": 37,
+  "counts": {
+    "settings_pages": 16,
+    "settings_sections": 3,
+    "settings_viewports": 23,
+    "visible_interactive_node_observations": 256,
+    "interaction_groups_lower_bound": 160,
+    "interaction_groups_upper_bound": 174,
+    "function_control_rows": 137,
+    "menu_navigation_rows": 10,
+    "catalogued_control_rows": 147,
+    "header_rows": 10,
+    "container_rows": 18,
+    "ambiguous_control_identity_rows": 16,
+    "inventory_presence_tests": 147,
+    "registry_entries": 285,
+    "distinct_keys": 285,
+    "keys_with_proven_control_mapping": 0,
+    "internal_in_captured_scope": 285,
+    "controls_with_proven_key_mapping": 0,
+    "unreviewed_generic_control_rows": 125
+  },
+  "previous_presence_ids_preserved": 17,
+  "new_presence_ids": 130,
+  "tests": {
+    "run": 147,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "existing_review_scope": "Read-only semantic classification of two captured settings pages; no UI actions or effects tested.",
+  "primary_sections_visited_partial": 2,
+  "index_excluded_from_primary_sections": true,
+  "notes": [
+    "No defaults or effects promoted to PASS.",
+    "Generic rows retain UNKNOWN type; labels are not proof of key mappings.",
+    "Existing inventory not overwritten.",
+    "Numeric choices may count as separate interactive rows; do not equate rows to preferences."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "schema_version": 1,
+  "record_kind": "RETROSPECTIVE_EXECUTION_PROVENANCE",
+  "created_at_utc": "2026-12-11T20:32:40.892256+00:00",
+  "original_receipt": {
+    "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-receipt-v2.json",
+    "sha256": "7d31e5a8a2a054b6681ba4cc7a19ff0435079e2d2fe54ea1608b1e457dfe4da6"
+  },
+  "observed_run": {
+    "pid": 26020,
+    "command": "python -X utf8 C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-v2-build.py",
+    "shell": "powershell.exe",
+    "exit_code": 0,
+    "exit_evidence": "Remote Desktop Commander read_process_output: Process completed with exit code 0 (runtime: 2.16s)",
+    "tool_reported_runtime_seconds": 2.16,
+    "process_started_at_utc": null,
+    "process_finished_at_utc": null,
+    "missing_wall_clock_reason": "The original start_process/read_process_output results did not expose absolute process start/end timestamps. They are not inferred by subtracting durations.",
+    "embedded_file_markers": {
+      "proof_created_at_utc": "2026-12-11T20:26:47.614197+00:00",
+      "receipt_created_at_utc": "2026-12-11T20:26:47.662420+00:00",
+      "generator_elapsed_before_final_receipt_seconds": 1.719
+    },
+    "file_marker_limit": "These timestamps were written inside output files during the run; they are not exact process start/end timestamps."
+  },
+  "generator": {
+    "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-v2-build.py",
+    "sha256": "568eba620a91437e32e85a844d1ae3aea8999f288e681b7c97da86199d00a40c"
+  },
+  "diagnostic": {
+    "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-v2-diagnose.py",
+    "sha256": "2c3bffa4d6fb9bd4c7776fc9488c648c083d3ec13d61c712f508fd3eaf4d00fb",
+    "command": "python -X utf8 C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-v2-diagnose.py",
+    "observed_pid": 14524,
+    "observed_status": "finished execution",
+    "exit_code_not_separately_recorded": null,
+    "role_in_generator": "Generator hashes this script for provenance; it does not execute it or read its diagnostic JSON output."
+  },
+  "import_chain": [
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-resolve.py",
+      "sha256": "6755553c9da24e4341b2eb17e0d5967b6c29b783543b8ce6989bcd28db874171",
+      "role": "Read/imported through runpy or in-memory exec by v2; __main__ sections are not run",
+      "hash_provenance": "Current read matches the earlier immutable v1 receipt"
+    },
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-model.py",
+      "sha256": "d95fd88d681f85b1feb0757ed8dd83a21debc1f4c1b12cfdf521d4e62dfcc923",
+      "role": "Read/imported through runpy or in-memory exec by v2; __main__ sections are not run",
+      "hash_provenance": "Current read matches the earlier immutable v1 receipt"
+    },
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-map-xrefs.py",
+      "sha256": "76b459a69cb1e5c372bb6717c2e99e7e8b45bcecc28156f2d76fa00deb310845",
+      "role": "Read/imported through runpy or in-memory exec by v2; __main__ sections are not run",
+      "hash_provenance": "Current read matches the earlier immutable v1 receipt"
+    },
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\tools\\decode_k4.py",
+      "sha256": "ec83a3d2d62af58508a59c98b909f23308ff36ea8e1e6abeaa67f12f0aa923f5",
+      "role": "Imported DEX parser/Extractor; no APK or JNI execution",
+      "hash_provenance": "Frozen input checked by original v2 run"
+    }
+  ],
+  "auxiliary_data": [
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-map-catalog.json",
+      "sha256_captured_now": "5bff07b3a6858db5489662a4b82354ba1a4b5859c0e18c9377a48131aade324a",
+      "role": "Loaded by settings-map-xrefs.py for its key catalog; required by both generator and diagnostic import chains",
+      "hash_at_original_run": "NOT_SEPARATELY_RECORDED"
+    },
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-candidates.json",
+      "sha256_captured_now": "15f3cdc308f30fefe7b98d2cac6797c041c547153c0983b3ebf294eb8aad23a8",
+      "role": "Read only by diagnostic to locate codec_exo_amf; not read by v2 generator",
+      "hash_at_original_run": "NOT_SEPARATELY_RECORDED"
+    }
+  ],
+  "other_required_inputs": {
+    "apk": "official-standalone.apk (outside repository)",
+    "registry": "docs/KEYS_1761.tsv",
+    "labels": "docs/LABELS_ES_EN.tsv",
+    "v1_outputs": "Four v1 settings-bindings outputs listed in original receipt",
+    "hash_check_only": "tools/extract_labels_1761.py is read for its frozen SHA; it is not executed",
+    "coordination_metadata": "AGENTS.md, docs/coordination/COORDINATION.md, docs/coordination/DEEPSEEK-REQUEST.md and shared RESOURCE-LEASES.json; exact original paths/hashes are in receipt.coordination_context.read_files"
+  },
+  "portability": {
+    "standalone": false,
+    "hardcoded_roots": [
+      "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source",
+      "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211",
+      "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion"
+    ],
+    "dependency_type": "Python standard library plus the local scripts/data above. No Android SDK/JDK, network, provider, ADB or Gradle invocation is required for the v2 generator.",
+    "interpreter_observed_now": {
+      "executable": "C:\\Users\\HFRC\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+      "version": "3.12.10 (tags/v3.12.10:0cc8128, Apr  8 2025, 12:21:36) [MSC v.1943 64 bit (AMD64)]"
+    },
+    "original_run_interpreter_version": "Not separately logged in run 26020",
+    "reproduction_notes": [
+      "The generator refuses to overwrite existing v2 outputs.",
+      "Do not rerun in the frozen source directory; use an isolated copy and adapt absolute roots in those copies, preserving and recording their new hashes.",
+      "Exact output bytes depend on current UTC timestamps and the coordination metadata snapshot. Semantic mappings can be compared; byte-identical output is not expected after a fresh run.",
+      "The auxiliary catalog can be regenerated from frozen KEYS/LABELS using settings-map-catalog.py in an isolated copy; that regeneration is not performed here."
+    ]
+  },
+  "verification_now": {
+    "original_four_v2_outputs_unchanged": {
+      "settings-bindings-proof-v2.json": "37600d75d10d24e52155e0cb04170f5e1faab44096ebe64810fef0d3629cd6d3",
+      "settings-bindings-proposal-v2.tsv": "53a83cb08aae22447c8bf846fb84a924e0ea17d243bc0ebd1b3541adf14c446d",
+      "settings-bindings-report-v2.md": "bc17ec677f4695c22690dc44f0040f15cff2c70c0226b302bb62300c8b2f5bda",
+      "settings-bindings-receipt-v2.json": "7d31e5a8a2a054b6681ba4cc7a19ff0435079e2d2fe54ea1608b1e457dfe4da6"
+    },
+    "analysis_reexecuted": false,
+    "original_files_modified": false
+  }
+}

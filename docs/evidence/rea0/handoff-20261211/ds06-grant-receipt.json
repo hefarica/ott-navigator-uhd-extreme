@@ -1,0 +1,14 @@
+{
+  "apk_sha256": "632dfe4fbc56204b508176b30c6e9fb08477f8c9a3ec82eca93ca88723814c27",
+  "apk_bytes": 2516487,
+  "apksigner_exit": 0,
+  "v1": true,
+  "v2": true,
+  "cert_sha256": "e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029",
+  "scope": "identity and signature only; apksigner checked by coordinator before grant; v1 META-INF warning reported; no install/capture; tests reported by agent, not rerun",
+  "lease_sha256": "13554acb266b3204828b78340c1f28c7ba3f39f5d3f7c9b22425e96dafef6dd9",
+  "ds06_ack": "NOT_OBSERVED",
+  "order_sha256": "bdfbeaeb9eb28e39e47df87daa4c75c6f28b5935fd32e1b56a30e301deaf38ba",
+  "source_report_sha256": "b736ad47a158f28fc08fe2a425967a7cd0df11bc3b6f346f8181a43d4bdeaaa2",
+  "gate": "OPEN"
+}

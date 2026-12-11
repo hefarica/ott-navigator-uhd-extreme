@@ -1,0 +1,166 @@
+{
+  "started_at_utc": "2026-12-11T22:47:18.379367+00:00",
+  "grant_basis": "USER_DIRECT",
+  "user_confirmation": "ya está todo listo, adelante",
+  "scope": "ott33 UI for local REA; no new provider stream",
+  "steps": [
+    {
+      "command": [
+        "git",
+        "status",
+        "--short"
+      ],
+      "exit_code": 0,
+      "stdout": "M tools/capture_1761.py\n?? docs/REA-PHASE0-AUDIT-20261211.md\n?? tools/__pycache__/\n?? tools/rea_capture_io.py\n?? tools/test_capture_io.py",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "exit_code": 0,
+      "stdout": "c60d3e1ee8c909906df255ba989bf18eb1994ea7",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "emu",
+        "avd",
+        "name"
+      ],
+      "exit_code": 0,
+      "stdout": "ott33\r\r\nOK",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "getprop",
+        "sys.boot_completed"
+      ],
+      "exit_code": 0,
+      "stdout": "1",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "getprop",
+        "ro.product.cpu.abilist"
+      ],
+      "exit_code": 0,
+      "stdout": "x86_64",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "getprop",
+        "ro.build.version.sdk"
+      ],
+      "exit_code": 0,
+      "stdout": "33",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "pm",
+        "path",
+        "studio.scillarium.ottnavigator"
+      ],
+      "exit_code": 0,
+      "stdout": "package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "sha256sum",
+        "/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk"
+      ],
+      "exit_code": 0,
+      "stdout": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570  /data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "pidof",
+        "studio.scillarium.ottnavigator"
+      ],
+      "exit_code": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "pidof",
+        "com.hfrc.ottnavigator.uhdextreme"
+      ],
+      "exit_code": 0,
+      "stdout": "14679",
+      "stderr": ""
+    }
+  ],
+  "resource_lease": {
+    "before_sha256": "7749324f339a2a3d8433aea12ec350cacbc7e174acb5c5f7b159a778219029c6",
+    "after_sha256": "463f193f79b3f5884378039f508dcd5f434ed1a405b16276e33ddad084335e1a",
+    "backup": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\resource-leases-before-user-direct-20261211T224718Z.json",
+    "grant_recorded_at_utc": "2026-12-11T22:47:18.387955+00:00",
+    "ack_received": false
+  },
+  "reviewed_channel_receipt": {
+    "sha256": "91ad9041d989afa60c6999198027a84e957f1084e2aebd3f988617ce6fad31fa",
+    "bytes": 204,
+    "content": {
+      "at_utc": "2026-12-11T20:19:22.659892+00:00",
+      "operation": "documented session/list; no credentials supplied",
+      "prompt_sent": false,
+      "http_status": 401,
+      "response_body_discarded": true
+    }
+  },
+  "identity_matches": true,
+  "original_package_paths": [
+    "/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk"
+  ],
+  "installed_apk_matches": true,
+  "focused_components": [],
+  "fixture_http": {
+    "status": 200,
+    "bytes": 840,
+    "sha256": "592c61a944a7ee4fe90bdb3189a08b1aa7d35ac8c9c46bddd2aeead700bc0c61",
+    "expected_match": true
+  },
+  "ui_actions": 0,
+  "provider_requests": 0,
+  "finished_at_utc": "2026-12-11T22:47:24.434684+00:00"
+}

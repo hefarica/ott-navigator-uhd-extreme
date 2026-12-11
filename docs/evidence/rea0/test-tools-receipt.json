@@ -1,0 +1,46 @@
+{
+  "recorded_at_utc": "2026-12-11T08:13:29.255601+00:00",
+  "kind": "observed_command_outputs_and_preserved_JUnit",
+  "python_suites": [
+    {
+      "command": "python -X utf8 -m unittest discover -s tools -p test_audit_pages.py -v",
+      "process_pid": 36400,
+      "tests": 21,
+      "failures": 0,
+      "exit_code": 0
+    },
+    {
+      "command": "python -X utf8 -m unittest discover -s tools -p test_*inventory.py -v",
+      "process_pid": 15816,
+      "tests": 9,
+      "failures": 0,
+      "exit_code": 0
+    }
+  ],
+  "tool_sha256": {
+    "audit_pages.py": "2e1c7fc62269c21b00fdef81c492b18354bb5e574fbdf4df2c9bf669132c5204",
+    "test_audit_pages.py": "88b056e996d15c5f86ba855907ebc3a5c3a014f6ece7f6a4f8ac4a3840854fd8",
+    "reconcile_inventory.py": "695aa44416bfe45d36afe51c9eca7560de30b7b8723e4c6a420d17a7d7d7d945",
+    "test_reconcile_inventory.py": "c14df77ae94eb30a98cb117ddb1a403a848ac079dcc320843dc86e0706cc6c3f"
+  },
+  "preserved_feature_inventory_junit": [
+    {
+      "file": "TEST-com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest.xml",
+      "tests": "14",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "timestamp": "2026-12-11T06:57:28",
+      "sha256": "49f81ae2c4ea3b3e73ef92be9e3865f85be2d213e8537a6d0e6f03790fa79f7d"
+    }
+  ],
+  "feature_source_sha256": {
+    "FeatureInventoryTest.kt": {
+      "core\\mechanics\\src\\test\\kotlin\\com\\hfrc\\ottnavigator\\uhdextreme\\mechanics\\FeatureInventoryTest.kt": "156d09e690cc0ec9c73d607f00d1cfb5e3020d9681c5114bb0b028c69264c285"
+    },
+    "FeatureInventory.kt": {
+      "core\\mechanics\\src\\test\\kotlin\\com\\hfrc\\ottnavigator\\uhdextreme\\mechanics\\FeatureInventory.kt": "e829b262fe987def7c3919e5156a7b3a487a728dc3e46e7846b6215c6d0e309f"
+    }
+  },
+  "scope": "Python parser/tool contracts plus prior same-session 14-case prototype inventory; no APK effect certification"
+}

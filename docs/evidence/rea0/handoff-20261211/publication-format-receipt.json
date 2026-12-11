@@ -1,0 +1,7 @@
+{
+  "source_sha256": "dc72434170a37ddce233c896ba2c42b657c4f3aff578359bcfddaec98fe54dbf",
+  "published_report_sha256": "7cfa852f2b1d2418f33c6553f71eed3ae4660ad86bdbd66b7d1f0c79678e6970",
+  "operation": "remove surplus blank lines at EOF from documentary copy only",
+  "source_preserved": true,
+  "path": "docs/coordination/deepseek/DS-03-HOME-LAYOUT.md"
+}

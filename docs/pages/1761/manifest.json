@@ -1,0 +1,4901 @@
+{
+  "schema_version": 1,
+  "apk": {
+    "package": "studio.scillarium.ottnavigator",
+    "version_name": "1.7.6.1",
+    "sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570"
+  },
+  "session_id": "rea0-20261211-ott33-1761",
+  "captures": [
+    {
+      "ev_id": "REA1761-setup-03_original_inicio",
+      "section": "setup",
+      "page_id": "original_inicio",
+      "viewport": 1,
+      "xml": "setup/03_original_inicio.xml",
+      "png": "setup/03_original_inicio.png",
+      "xml_sha256": "fd65e60905b5b115a2dcb09c50bc4a381a920c81dc79e3623c4afc607ef62542",
+      "png_sha256": "efaa6439a03a8827555d0594387bd04a15dccbc1d00c3e7f511c8d8df4deecef",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:39:42.305741+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true,
+      "capture_method": "historical fixed-path setup capture, successful dump command; never settings"
+    },
+    {
+      "ev_id": "REA1761-setup-04_playlist",
+      "section": "setup",
+      "page_id": "playlist",
+      "viewport": 1,
+      "xml": "setup/04_playlist.xml",
+      "png": "setup/04_playlist.png",
+      "xml_sha256": "5c550971e79738943fc09646ef076aabda27072362ba9fffd32d82698f33a201",
+      "png_sha256": "a267657e5a19ce94b99dc53e0d03245bdfcc2bb41b2e980a8d0071a2b8198679",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:40:57.614139+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "1000",
+            "340"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true,
+      "capture_method": "historical fixed-path setup capture, successful dump command; never settings"
+    },
+    {
+      "ev_id": "REA1761-setup-05_playlist_es",
+      "section": "setup",
+      "page_id": "playlist_es",
+      "viewport": 1,
+      "xml": "setup/05_playlist_es.xml",
+      "png": "setup/05_playlist_es.png",
+      "xml_sha256": "5c476daf8742be2b0ed39674757db238c8fedc7db3ea50e3619d5c351731acbc",
+      "png_sha256": "3df84636e5947523ff8d6f3214fe36b60875fff2b4e551424666a616681ebf6d",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:41:49.921421+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true,
+      "capture_method": "historical fixed-path setup capture, successful dump command; never settings"
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "section": "proveedor",
+      "page_id": "anadir",
+      "viewport": 1,
+      "xml": "proveedor/01_anadir.xml",
+      "png": "proveedor/01_anadir.png",
+      "xml_sha256": "ceaff01ed577a601e2f837f5ed9a529f78d34d05a5cca24df6b8d6202ae614e5",
+      "png_sha256": "8da2d9bc4c42e7320be13aabbd3ab223b630469ddc9b3ef3806469245db97964",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:56:51.470431+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "am",
+            "start",
+            "-W",
+            "-n",
+            "studio.scillarium.ottnavigator/.MainActivity"
+          ],
+          "returncode": 0,
+          "stdout": "Starting: Intent { cmp=studio.scillarium.ottnavigator/.MainActivity }\r\nStatus: ok\r\nLaunchState: WARM\r\nActivity: studio.scillarium.ottnavigator/.MainActivity\r\nTotalTime: 8392\r\nWaitTime: 8472\r\nComplete",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1796975787887391400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1796975787887391400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1796975787887391400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1796975787887391400.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1796975787887391400.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true,
+      "original_ev_id": "REA1761-setup-09_original_estable",
+      "original_scope": "setup",
+      "scope_review_reason": "Pagina Anadir proveedor observada durante onboarding; no se afirma recorrido completo de la seccion",
+      "original_xml": "setup/09_original_estable.xml",
+      "original_png": "setup/09_original_estable.png"
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "section": "datos-del-proveedor",
+      "page_id": "xtream_codes",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/01_xtream_codes.xml",
+      "png": "datos-del-proveedor/01_xtream_codes.png",
+      "xml_sha256": "140d0ec1139e187fef4a05f3ce7a4eac7d40f461a26809356a2297138787d053",
+      "png_sha256": "a9be759ffa8745ed6b9a8cc2a6485422e537b0c086e286df3572d8f4d6929983",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T08:00:20.196072+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "1000",
+            "145"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1796976016353177300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1796976016353177300.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1796976016353177300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1796976016353177300.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1796976016353177300.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true,
+      "original_ev_id": "REA1761-setup-10_playlist_local",
+      "original_scope": "setup",
+      "scope_review_reason": "Formulario Xtream Codes observado sin credenciales; al volver se observo el indice de Ajustes",
+      "original_xml": "setup/10_playlist_local.xml",
+      "original_png": "setup/10_playlist_local.png"
+    },
+    {
+      "ev_id": "REA1761-setup-11_proveedores",
+      "section": "setup",
+      "page_id": "proveedores",
+      "viewport": 1,
+      "xml": "setup/11_proveedores.xml",
+      "png": "setup/11_proveedores.png",
+      "xml_sha256": "2843ab485f9e81860efc8b8ea2eaaed1c8a6543cf3a120b46f4cc74a1e9aacd9",
+      "png_sha256": "701fdc675813bf98154d5b6eee05808b97abf7f0d1e15af048b2670c013a6bfd",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T08:02:43.740448+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "4"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1796976144504259500.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1796976144504259500.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1796976144504259500.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1796976144504259500.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1796976144504259500.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-20_inicio",
+      "section": "preparacion",
+      "page_id": "reanudacion",
+      "viewport": 1,
+      "xml": "preparacion/20_inicio.xml",
+      "png": "preparacion/20_inicio.png",
+      "xml_sha256": "ceaff01ed577a601e2f837f5ed9a529f78d34d05a5cca24df6b8d6202ae614e5",
+      "png_sha256": "3b76386f542ea481b5a333a26a2b1c8cf13b0f77148cbb9295d16bac27f1bec3",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T22:53:03.955569+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "am",
+            "start",
+            "-W",
+            "-n",
+            "studio.scillarium.ottnavigator/.MainActivity"
+          ],
+          "returncode": 0,
+          "stdout": "Starting: Intent { cmp=studio.scillarium.ottnavigator/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: studio.scillarium.ottnavigator/.MainActivity\r\nTotalTime: 2989\r\nWaitTime: 3058\r\nComplete",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797029579574212700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797029579574212700.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797029579574212700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T22:53:03.358214+00:00",
+        "png_read_at": "2026-12-11T22:53:03.952574+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797029579574212700.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797029579574212700.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-21_lista",
+      "section": "datos-del-proveedor",
+      "page_id": "m3u",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/21_lista.xml",
+      "png": "datos-del-proveedor/21_lista.png",
+      "xml_sha256": "856798ad8721474fcb169032e3e40ad275c8a390bff6dd2e3ff69c77c9557f1d",
+      "png_sha256": "9ca42277f479c4fff49c8d449de4ce1f39eb70f0f19819d4c89512d246fdbca5",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T22:55:31.718164+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_DPAD_CENTER"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797029728003433900.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797029728003433900.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797029728003433900.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T22:55:31.328008+00:00",
+        "png_read_at": "2026-12-11T22:55:31.715160+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797029728003433900.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797029728003433900.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-22_url_local",
+      "section": "datos-del-proveedor",
+      "page_id": "m3u",
+      "viewport": 2,
+      "xml": "datos-del-proveedor/22_url_local.xml",
+      "png": "datos-del-proveedor/22_url_local.png",
+      "xml_sha256": "6403d228a9d3ddcd06920815068c4dc37126923597af3d79558898a15f6491c2",
+      "png_sha256": "85c3078076a6b4dd385d524c4cac5b8f3438eb935c48830a322ebb9caef257f0",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T22:56:45.085727+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797029795063384400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797029795063384400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797029795063384400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "640",
+            "135"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "text",
+            "[TEXT_INPUT_REDACTED]"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797029801830556300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797029801830556300.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797029801830556300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "",
+        "resource_id": "studio.scillarium.ottnavigator:id/entry",
+        "bounds": "[464,115][816,156]",
+        "before_xml": "datos-del-proveedor/22_url_local.before.xml",
+        "before_sha256": "856798ad8721474fcb169032e3e40ad275c8a390bff6dd2e3ff69c77c9557f1d",
+        "device_path": "/sdcard/rea-1797029795063384400.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797029795063384400.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797029795063384400.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T22:56:44.305747+00:00",
+        "png_read_at": "2026-12-11T22:56:45.082186+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797029801830556300.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797029801830556300.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-23_aplicar",
+      "section": "preparacion",
+      "page_id": "importacion",
+      "viewport": 1,
+      "xml": "preparacion/23_aplicar.xml",
+      "png": "preparacion/23_aplicar.png",
+      "xml_sha256": "c7e9387f63a12beabd3e8759b127e10814daea3ff27cfbed4c931c57fc3702f1",
+      "png_sha256": "c9c3615e4d7032814a0216b9f185763d20b1c271217bb9408bb1f324f79a9cbd",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T22:58:05.253079+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797029875055421800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797029875055421800.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797029875055421800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "507",
+            "192"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797029881567013000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797029881567013000.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797029881567013000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "APLICAR",
+        "resource_id": "studio.scillarium.ottnavigator:id/btn_apply",
+        "bounds": "[464,168][550,217]",
+        "before_xml": "preparacion/23_aplicar.before.xml",
+        "before_sha256": "6403d228a9d3ddcd06920815068c4dc37126923597af3d79558898a15f6491c2",
+        "device_path": "/sdcard/rea-1797029875055421800.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797029875055421800.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797029875055421800.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T22:58:04.577639+00:00",
+        "png_read_at": "2026-12-11T22:58:05.247007+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797029881567013000.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797029881567013000.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-24_confirmacion",
+      "section": "datos-del-proveedor",
+      "page_id": "generico",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/24_confirmacion.xml",
+      "png": "datos-del-proveedor/24_confirmacion.png",
+      "xml_sha256": "c7e9387f63a12beabd3e8759b127e10814daea3ff27cfbed4c931c57fc3702f1",
+      "png_sha256": "e32ccf5cb7bd3bb7c5d7a2d81c4f86e755a9fb7e8b115c9e5c4e1adcb474eae7",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T22:59:28.642003+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797029965266022600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797029965266022600.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797029965266022600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T22:59:27.617912+00:00",
+        "png_read_at": "2026-12-11T22:59:28.632686+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797029965266022600.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797029965266022600.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-25_conectar",
+      "section": "preparacion",
+      "page_id": "carga_local",
+      "viewport": 1,
+      "xml": "preparacion/25_conectar.xml",
+      "png": "preparacion/25_conectar.png",
+      "xml_sha256": "99f0e5874fe57efb8a43d055332399a36d24250b61e49cccbbf7192b2fe938ce",
+      "png_sha256": "2029a493b75a252d2c4a165858c92b84c93fc359d7987d1b1cd63d60d5a0792a",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:02:05.255452+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030110750105000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030110750105000.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030110750105000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "512",
+            "498"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030121630009700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030121630009700.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030121630009700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Conectar",
+        "resource_id": "studio.scillarium.ottnavigator:id/apply_button",
+        "bounds": "[452,474][572,522]",
+        "before_xml": "preparacion/25_conectar.before.xml",
+        "before_sha256": "c7e9387f63a12beabd3e8759b127e10814daea3ff27cfbed4c931c57fc3702f1",
+        "device_path": "/sdcard/rea-1797030110750105000.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030110750105000.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030110750105000.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:02:04.360924+00:00",
+        "png_read_at": "2026-12-11T23:02:05.250952+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030121630009700.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030121630009700.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-26_cerrar_importacion",
+      "section": "preparacion",
+      "page_id": "inicio_con_lista",
+      "viewport": 1,
+      "xml": "preparacion/26_cerrar_importacion.xml",
+      "png": "preparacion/26_cerrar_importacion.png",
+      "xml_sha256": "152fe2902ae7d269ace552e836c5ba5de3eaedd2b558f5ca7ea32405aacb5747",
+      "png_sha256": "f5e080bfdcbceca556244f3da6074155f41467b46e1eba1bac2619b4ca5996ce",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:03:25.826043+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030196899846200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030196899846200.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030196899846200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "576",
+            "497"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030202246878700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030202246878700.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030202246878700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Cerrar",
+        "resource_id": "studio.scillarium.ottnavigator:id/load_btn_close",
+        "bounds": "[516,473][636,521]",
+        "before_xml": "preparacion/26_cerrar_importacion.before.xml",
+        "before_sha256": "99f0e5874fe57efb8a43d055332399a36d24250b61e49cccbbf7192b2fe938ce",
+        "device_path": "/sdcard/rea-1797030196899846200.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030196899846200.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030196899846200.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:03:24.680286+00:00",
+        "png_read_at": "2026-12-11T23:03:25.822515+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030202246878700.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030202246878700.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-27_inicio",
+      "section": "preparacion",
+      "page_id": "inicio",
+      "viewport": 1,
+      "xml": "preparacion/27_inicio.xml",
+      "png": "preparacion/27_inicio.png",
+      "xml_sha256": "762c5c3b304ca08e6b7e07a19f0bf60214a3bbcd7e1b4530e7d5b9485cc8aea9",
+      "png_sha256": "100654e3064c387fa5e7be1500bb50481a92beccac22e14425d98f1ddcf51999",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:03:54.557563+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030231060925300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030231060925300.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030231060925300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:03:53.760272+00:00",
+        "png_read_at": "2026-12-11T23:03:54.552019+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030231060925300.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030231060925300.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-indice-28_indice",
+      "section": "indice",
+      "page_id": "ajustes",
+      "viewport": 1,
+      "xml": "indice/28_indice.xml",
+      "png": "indice/28_indice.png",
+      "xml_sha256": "69861c688895c8b3b4108b187d1b5c808c7ddd5a3eb800d30be6f976bb225c1c",
+      "png_sha256": "150bb54d1c44608bfee027c29c53fe2df1f774dff195795372a95eb023dadb73",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:04:24.265678+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030257139611400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030257139611400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030257139611400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "752",
+            "787"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030261380616000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030261380616000.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030261380616000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Ajustes",
+        "resource_id": "studio.scillarium.ottnavigator:id/item_title",
+        "bounds": "[710,768][794,806]",
+        "before_xml": "indice/28_indice.before.xml",
+        "before_sha256": "53c3e38f93083a119cd85a5a07fbdd969497dff6e1e468fbffec64264690327a",
+        "device_path": "/sdcard/rea-1797030257139611400.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030257139611400.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030257139611400.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:04:23.622008+00:00",
+        "png_read_at": "2026-12-11T23:04:24.261124+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030261380616000.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030261380616000.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-proveedor-29_proveedor",
+      "section": "proveedor",
+      "page_id": "lista",
+      "viewport": 1,
+      "xml": "proveedor/29_proveedor.xml",
+      "png": "proveedor/29_proveedor.png",
+      "xml_sha256": "e2990dd78db95f22c0538d08f2d31cd7e1ad1b66ec12feb20e19b6604b435e86",
+      "png_sha256": "c72ce0f0fd0e03f78cbe458468baa93c1cbd4f7c7de7b9546bd4222bea167bb1",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:05:57.811657+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030350810610400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030350810610400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030350810610400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "70"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030354935885600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030354935885600.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030354935885600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Proveedor",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,60][1214,81]",
+        "before_xml": "proveedor/29_proveedor.before.xml",
+        "before_sha256": "69861c688895c8b3b4108b187d1b5c808c7ddd5a3eb800d30be6f976bb225c1c",
+        "device_path": "/sdcard/rea-1797030350810610400.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030350810610400.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030350810610400.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:05:57.123007+00:00",
+        "png_read_at": "2026-12-11T23:05:57.807170+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030354935885600.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030354935885600.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-proveedor-30_detalle",
+      "section": "proveedor",
+      "page_id": "detalle",
+      "viewport": 1,
+      "xml": "proveedor/30_detalle.xml",
+      "png": "proveedor/30_detalle.png",
+      "xml_sha256": "7c81546eda73432f45313888ef3e00ff1d48560675aea4b3685692bb9fd6e80e",
+      "png_sha256": "595ed351697901d091b2ecc2229f2df6b39d305ca051b7fda2e9302bca75ea63",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:06:17.658347+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030370915668900.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030370915668900.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030370915668900.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "1008",
+            "123"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030374815429100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030374815429100.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030374815429100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "1 10.0.2.2",
+        "resource_id": "studio.scillarium.ottnavigator:id/provider_item_title",
+        "bounds": "[757,113][1259,134]",
+        "before_xml": "proveedor/30_detalle.before.xml",
+        "before_sha256": "e2990dd78db95f22c0538d08f2d31cd7e1ad1b66ec12feb20e19b6604b435e86",
+        "device_path": "/sdcard/rea-1797030370915668900.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030370915668900.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030370915668900.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:06:17.040578+00:00",
+        "png_read_at": "2026-12-11T23:06:17.654313+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030374815429100.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030374815429100.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-proveedor-31_propiedades",
+      "section": "proveedor",
+      "page_id": "propiedades",
+      "viewport": 1,
+      "xml": "proveedor/31_propiedades.xml",
+      "png": "proveedor/31_propiedades.png",
+      "xml_sha256": "7c1e848b9c615e72cee18393b12f37bbc79fa65dada7bf62a5b96ad51497719c",
+      "png_sha256": "e3acddfafe93d26935c1168d6e8cea0900cdce40cf8352c91a0937fdcfb751f4",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:06:35.066117+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030387786085000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030387786085000.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030387786085000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "1003",
+            "115"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030392118010800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030392118010800.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030392118010800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Propiedades del proveedor",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,105][1254,126]",
+        "before_xml": "proveedor/31_propiedades.before.xml",
+        "before_sha256": "7c81546eda73432f45313888ef3e00ff1d48560675aea4b3685692bb9fd6e80e",
+        "device_path": "/sdcard/rea-1797030387786085000.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030387786085000.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030387786085000.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:06:34.527241+00:00",
+        "png_read_at": "2026-12-11T23:06:35.062113+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030392118010800.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030392118010800.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-proveedor-32_propiedades_vp02",
+      "section": "proveedor",
+      "page_id": "propiedades",
+      "viewport": 2,
+      "xml": "proveedor/32_propiedades_vp02.xml",
+      "png": "proveedor/32_propiedades_vp02.png",
+      "xml_sha256": "3721cc623ab73714bd7fe3bd94addbaf9fa94ff0d9352f66b0cd941a9bbff38a",
+      "png_sha256": "67e64ded109dc202c1619e5e256a2ad3c931b2b05bac557d1cc57b86f48894f7",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:07:14.287882+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030431067006100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030431067006100.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030431067006100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:07:13.377076+00:00",
+        "png_read_at": "2026-12-11T23:07:14.283850+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030431067006100.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030431067006100.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-proveedor-33_conexiones",
+      "section": "proveedor",
+      "page_id": "conexiones_maximas",
+      "viewport": 1,
+      "xml": "proveedor/33_conexiones.xml",
+      "png": "proveedor/33_conexiones.png",
+      "xml_sha256": "95e3babab2aa26d587540dde9f24ff5761bb471a9f3569a9287f35aeb0d42266",
+      "png_sha256": "8caa9f585828261d174548ca64e6e6b68dab16949b07ea20f94bb08a1898d4e4",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:07:49.557326+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030453370479000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030453370479000.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030453370479000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "1003",
+            "851"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030459001018600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030459001018600.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030459001018600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Conexiones máximas permitidas",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,841][1254,862]",
+        "before_xml": "proveedor/33_conexiones.before.xml",
+        "before_sha256": "3721cc623ab73714bd7fe3bd94addbaf9fa94ff0d9352f66b0cd941a9bbff38a",
+        "device_path": "/sdcard/rea-1797030453370479000.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030453370479000.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030453370479000.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:07:47.350685+00:00",
+        "png_read_at": "2026-12-11T23:07:49.553815+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030459001018600.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030459001018600.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-proveedor-34_conexiones_vp02",
+      "section": "proveedor",
+      "page_id": "conexiones_maximas",
+      "viewport": 2,
+      "xml": "proveedor/34_conexiones_vp02.xml",
+      "png": "proveedor/34_conexiones_vp02.png",
+      "xml_sha256": "7718bf3ce8c7c5673f5ddca4ed37a73b0044b22675f024d0fd53d517d5ae2d09",
+      "png_sha256": "cfb6cb076ee0242c72b75697d02f0fab11432e34834befa4099636a3b5795f17",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:08:25.004605+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030500705392400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030500705392400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030500705392400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:08:23.302771+00:00",
+        "png_read_at": "2026-12-11T23:08:25.000079+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030500705392400.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030500705392400.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-proveedor-35_cancelar_conexiones",
+      "section": "proveedor",
+      "page_id": "propiedades",
+      "viewport": 3,
+      "xml": "proveedor/35_cancelar_conexiones.xml",
+      "png": "proveedor/35_cancelar_conexiones.png",
+      "xml_sha256": "7c1e848b9c615e72cee18393b12f37bbc79fa65dada7bf62a5b96ad51497719c",
+      "png_sha256": "2cb2cfe375a6b75f2b1fd44ead5a70148b5a36936e332f0b7a5b5937a92a6f65",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:11:35.330824+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030692642718700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030692642718700.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030692642718700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:11:34.835633+00:00",
+        "png_read_at": "2026-12-11T23:11:35.326814+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030692642718700.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030692642718700.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-36_retorno",
+      "section": "preparacion",
+      "page_id": "retorno_ajustes",
+      "viewport": 1,
+      "xml": "preparacion/36_retorno.xml",
+      "png": "preparacion/36_retorno.png",
+      "xml_sha256": "dd321d421d70446fc3fb4d22bdae6dfa00c0baf80991383b4fadc80cd66a9378",
+      "png_sha256": "37568fc11ad14b83d0d70047f82205938b5e43ab59204f7a85edc52203010185",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:11:56.176968+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030713285456600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030713285456600.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030713285456600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:11:55.436247+00:00",
+        "png_read_at": "2026-12-11T23:11:56.173435+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030713285456600.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030713285456600.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-indice-37_indice",
+      "section": "indice",
+      "page_id": "ajustes",
+      "viewport": 2,
+      "xml": "indice/37_indice.xml",
+      "png": "indice/37_indice.png",
+      "xml_sha256": "69861c688895c8b3b4108b187d1b5c808c7ddd5a3eb800d30be6f976bb225c1c",
+      "png_sha256": "87c60b225e36619c82c0d30c8065c1e8bb7d5f913da6bc167394b765f23c9471",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:12:35.729406+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030742437157700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030742437157700.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030742437157700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "752",
+            "787"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030752941919700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030752941919700.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030752941919700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Ajustes",
+        "resource_id": "studio.scillarium.ottnavigator:id/item_title",
+        "bounds": "[710,768][794,806]",
+        "before_xml": "indice/37_indice.before.xml",
+        "before_sha256": "f9b06651d9d94a2d21633297b1d346e8b9849b81d0ad58ea61213d090f648646",
+        "device_path": "/sdcard/rea-1797030742437157700.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030742437157700.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030742437157700.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:12:35.133694+00:00",
+        "png_read_at": "2026-12-11T23:12:35.722884+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030752941919700.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030752941919700.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-38_datos",
+      "section": "datos-del-proveedor",
+      "page_id": "ajustes",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/38_datos.xml",
+      "png": "datos-del-proveedor/38_datos.png",
+      "xml_sha256": "adcbdb78eb5bd34e0b4501201840dfec51b9a652973390d483e79aff0d9e76d9",
+      "png_sha256": "c277042cc4d8ab7717b95d84a7b6d0e492c1965ded2cf4c1e44db0c3a60c704a",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:13:01.563114+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030759745312100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030759745312100.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030759745312100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "115"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030764010813400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030764010813400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030764010813400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Datos del proveedor",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,105][1214,126]",
+        "before_xml": "datos-del-proveedor/38_datos.before.xml",
+        "before_sha256": "69861c688895c8b3b4108b187d1b5c808c7ddd5a3eb800d30be6f976bb225c1c",
+        "device_path": "/sdcard/rea-1797030759745312100.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030759745312100.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030759745312100.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:12:58.811594+00:00",
+        "png_read_at": "2026-12-11T23:13:01.559595+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030764010813400.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030764010813400.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-39_gestion",
+      "section": "datos-del-proveedor",
+      "page_id": "gestion_canales",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/39_gestion.xml",
+      "png": "datos-del-proveedor/39_gestion.png",
+      "xml_sha256": "daf55068282f9b5e53d6958261b3d42f541cb1a27150c9c5685c261a02687eb1",
+      "png_sha256": "b3f7d3c0e4b93ce90ad5e5d1e5949939e2f92c1bf06bb48cc0a9fc55914fc9a2",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:13:21.923727+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030787992838300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030787992838300.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030787992838300.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "70"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030791843583600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030791843583600.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030791843583600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Gestionar canales",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,60][1214,81]",
+        "before_xml": "datos-del-proveedor/39_gestion.before.xml",
+        "before_sha256": "adcbdb78eb5bd34e0b4501201840dfec51b9a652973390d483e79aff0d9e76d9",
+        "device_path": "/sdcard/rea-1797030787992838300.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030787992838300.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030787992838300.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:13:20.723990+00:00",
+        "png_read_at": "2026-12-11T23:13:21.920727+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030791843583600.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030791843583600.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-40_categorias",
+      "section": "datos-del-proveedor",
+      "page_id": "categorias",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/40_categorias.xml",
+      "png": "datos-del-proveedor/40_categorias.png",
+      "xml_sha256": "2aaa06f72a3c75945c915961f50c07c22155945b26eab77d5c6733f3b61c0dbd",
+      "png_sha256": "4351c1698657817e57b8a3114b1a675a8549cf7e645fc3940fced9d7b19e376d",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:13:42.493938+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030809870780900.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030809870780900.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030809870780900.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "70"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030814102380000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030814102380000.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030814102380000.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Categorías",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[712,60][1254,81]",
+        "before_xml": "datos-del-proveedor/40_categorias.before.xml",
+        "before_sha256": "daf55068282f9b5e53d6958261b3d42f541cb1a27150c9c5685c261a02687eb1",
+        "device_path": "/sdcard/rea-1797030809870780900.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030809870780900.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030809870780900.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:13:41.638411+00:00",
+        "png_read_at": "2026-12-11T23:13:42.490939+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030814102380000.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030814102380000.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-41_volver",
+      "section": "preparacion",
+      "page_id": "navegacion",
+      "viewport": 1,
+      "xml": "preparacion/41_volver.xml",
+      "png": "preparacion/41_volver.png",
+      "xml_sha256": "daf55068282f9b5e53d6958261b3d42f541cb1a27150c9c5685c261a02687eb1",
+      "png_sha256": "6e7e94dfa71adae10aa012549e65564fb12cc37f14fb423095ce18e89cf95f43",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:14:05.544017+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030842812976100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030842812976100.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030842812976100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:14:04.991312+00:00",
+        "png_read_at": "2026-12-11T23:14:05.540503+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030842812976100.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030842812976100.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-42_canales",
+      "section": "datos-del-proveedor",
+      "page_id": "canales",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/42_canales.xml",
+      "png": "datos-del-proveedor/42_canales.png",
+      "xml_sha256": "c18c984ef513df8516457ab9aac8e9bd2b03b4a83d71adc0e17d1ec9ed53726d",
+      "png_sha256": "ea4b87280b9169fec581044753d9f9cd6a3350ed42d1569f3a8d2b697377d200",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:14:22.001122+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030849644979800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030849644979800.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030849644979800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "115"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030853646106600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030853646106600.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030853646106600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Canales",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[712,105][1254,126]",
+        "before_xml": "datos-del-proveedor/42_canales.before.xml",
+        "before_sha256": "daf55068282f9b5e53d6958261b3d42f541cb1a27150c9c5685c261a02687eb1",
+        "device_path": "/sdcard/rea-1797030849644979800.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030849644979800.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030849644979800.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:14:20.906595+00:00",
+        "png_read_at": "2026-12-11T23:14:21.998134+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030853646106600.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030853646106600.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-43_volver_datos",
+      "section": "datos-del-proveedor",
+      "page_id": "ajustes",
+      "viewport": 2,
+      "xml": "datos-del-proveedor/43_volver_datos.xml",
+      "png": "datos-del-proveedor/43_volver_datos.png",
+      "xml_sha256": "adcbdb78eb5bd34e0b4501201840dfec51b9a652973390d483e79aff0d9e76d9",
+      "png_sha256": "811408b4c27d98e2105d823e2f80c823d02502d8ccb89d017ed48697c90493fd",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:14:33.267548+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030870482176700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030870482176700.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030870482176700.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:14:32.685162+00:00",
+        "png_read_at": "2026-12-11T23:14:33.264000+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030870482176700.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030870482176700.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-44_actualizacion",
+      "section": "datos-del-proveedor",
+      "page_id": "actualizacion",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/44_actualizacion.xml",
+      "png": "datos-del-proveedor/44_actualizacion.png",
+      "xml_sha256": "1136e613d0c6d55fcc69ff3a3d2b7751b9d25d88f4d871a6ca0b99fc96c8539a",
+      "png_sha256": "b039e0098166f3355c25b44f3dd8d14fc936065f891ebb662e801d78545719d9",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:14:49.019907+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030882153018400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030882153018400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030882153018400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "137"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030886149882400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030886149882400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030886149882400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Actualización de listas",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,127][1214,148]",
+        "before_xml": "datos-del-proveedor/44_actualizacion.before.xml",
+        "before_sha256": "adcbdb78eb5bd34e0b4501201840dfec51b9a652973390d483e79aff0d9e76d9",
+        "device_path": "/sdcard/rea-1797030882153018400.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030882153018400.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030882153018400.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:14:48.438838+00:00",
+        "png_read_at": "2026-12-11T23:14:49.017390+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030886149882400.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030886149882400.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-45_actualizacion_vp02",
+      "section": "datos-del-proveedor",
+      "page_id": "actualizacion",
+      "viewport": 2,
+      "xml": "datos-del-proveedor/45_actualizacion_vp02.xml",
+      "png": "datos-del-proveedor/45_actualizacion_vp02.png",
+      "xml_sha256": "8e0d7efc79edebb9e04fd9548a0137fc5dca3418c8d8bc5041b1af9df8cc2305",
+      "png_sha256": "e38737333588f6bfee88895d9c1ab7766a6af1c7b0603eed92bbce92d0e2cac6",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:15:17.301708+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN",
+            "KEYCODE_DPAD_DOWN"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030914025406200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030914025406200.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030914025406200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:15:16.300354+00:00",
+        "png_read_at": "2026-12-11T23:15:17.297710+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030914025406200.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030914025406200.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-46_volver",
+      "section": "preparacion",
+      "page_id": "navegacion",
+      "viewport": 2,
+      "xml": "preparacion/46_volver.xml",
+      "png": "preparacion/46_volver.png",
+      "xml_sha256": "112ccb4d966e44e5f401b85971f262beea4b26ae833bfa7020babb50673c8bc9",
+      "png_sha256": "66710818543a72107281b456c8d236693e6605968610002becf43e63081ed977",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:15:37.829655+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030934561501600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030934561501600.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030934561501600.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:15:36.801935+00:00",
+        "png_read_at": "2026-12-11T23:15:37.824601+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030934561501600.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030934561501600.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-47_procesamiento",
+      "section": "datos-del-proveedor",
+      "page_id": "procesamiento",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/47_procesamiento.xml",
+      "png": "datos-del-proveedor/47_procesamiento.png",
+      "xml_sha256": "477bc3100722a3b28b0554cb889bb068da7ea6d01268ca3236d3a99468e7a39a",
+      "png_sha256": "e538b2ff3b4eb766e95e8b973fdf7b2e8b7070da55cb58e0f0ecd34190e8a013",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:16:03.180180+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030940796862400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030940796862400.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030940796862400.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "182"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030945365335100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030945365335100.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030945365335100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Procesamiento de canales",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,172][1214,193]",
+        "before_xml": "datos-del-proveedor/47_procesamiento.before.xml",
+        "before_sha256": "112ccb4d966e44e5f401b85971f262beea4b26ae833bfa7020babb50673c8bc9",
+        "device_path": "/sdcard/rea-1797030940796862400.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797030940796862400.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030940796862400.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:15:55.899681+00:00",
+        "png_read_at": "2026-12-11T23:16:03.176652+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030945365335100.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030945365335100.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-48_volver",
+      "section": "preparacion",
+      "page_id": "navegacion",
+      "viewport": 3,
+      "xml": "preparacion/48_volver.xml",
+      "png": "preparacion/48_volver.png",
+      "xml_sha256": "de70099bfbb5907846cbb327cfdd0806200cf5dbca28e039482577f4a8e9a473",
+      "png_sha256": "b3b443e1b0231adeae2081bb070a682a24d53d96bcd8e76dd7d9cd40782b897a",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:16:36.957587+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797030994170776200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797030994170776200.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797030994170776200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:16:36.330597+00:00",
+        "png_read_at": "2026-12-11T23:16:36.952477+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797030994170776200.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797030994170776200.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-49_red",
+      "section": "datos-del-proveedor",
+      "page_id": "red",
+      "viewport": 1,
+      "xml": "datos-del-proveedor/49_red.xml",
+      "png": "datos-del-proveedor/49_red.png",
+      "xml_sha256": "304211328f20e18156ded901b632c635638a390fa825a01242c7ca5b1a1224bc",
+      "png_sha256": "729b5190c8bde4719bbdbdb557a4664cb190440ca5669e25f3d69fa2e974942d",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:17:03.660398+00:00",
+      "scope": "settings",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797031001302163800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797031001302163800.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797031001302163800.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "983",
+            "249"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797031005283673100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797031005283673100.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797031005283673100.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": {
+        "text": "Red",
+        "resource_id": "studio.scillarium.ottnavigator:id/bottom_sheet_item_text",
+        "bounds": "[752,239][1214,260]",
+        "before_xml": "datos-del-proveedor/49_red.before.xml",
+        "before_sha256": "de70099bfbb5907846cbb327cfdd0806200cf5dbca28e039482577f4a8e9a473",
+        "device_path": "/sdcard/rea-1797031001302163800.xml",
+        "xml_capture": {
+          "device_path": "/sdcard/rea-1797031001302163800.xml",
+          "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797031001302163800.xml",
+          "dump_returncode": 0,
+          "unique_path": true
+        }
+      },
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:16:52.772032+00:00",
+        "png_read_at": "2026-12-11T23:17:03.651247+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797031005283673100.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797031005283673100.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    },
+    {
+      "ev_id": "REA1761-preparacion-50_volver_indice",
+      "section": "preparacion",
+      "page_id": "navegacion",
+      "viewport": 4,
+      "xml": "preparacion/50_volver_indice.xml",
+      "png": "preparacion/50_volver_indice.png",
+      "xml_sha256": "058a74eb11cdac6ef4f2fe835a2c56c34f473bcc6794062ce3baf3a04be36d5f",
+      "png_sha256": "83b82bdc1e273467812efc05c1eb943c23499b52f4de0c387525fc130bf471ce",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T23:17:57.891693+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "keyevent",
+            "KEYCODE_BACK"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1797031034805529200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1797031034805529200.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1797031034805529200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "capture_pairing": {
+        "method": "fresh_xml_then_screenshot_non_atomic",
+        "xml_read_at": "2026-12-11T23:17:18.415120+00:00",
+        "png_read_at": "2026-12-11T23:17:57.888301+00:00"
+      },
+      "collector_sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8",
+      "collector_helpers_sha256": {
+        "rea_capture_io.py": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+      },
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1797031034805529200.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1797031034805529200.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "studio.scillarium.ottnavigator"
+      ],
+      "target_present": true
+    }
+  ],
+  "incidents": [
+    {
+      "ev_id": "REA1761-setup-01_welcome",
+      "section": "setup",
+      "page_id": "welcome",
+      "viewport": 1,
+      "xml": "setup/01_welcome.xml",
+      "png": "setup/01_welcome.png",
+      "xml_sha256": "81e6ad20e63cf30599a2753503930d264a98b36888b60697e7e2c7260cf65b97",
+      "png_sha256": "e439fc83ef69504ab79125f23dff7b4948f7bdfe4ea9811d6486cf646215c002",
+      "screen": {
+        "width": 2560,
+        "height": 1800
+      },
+      "captured_at": "2026-12-11T07:37:14.060832+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "android"
+      ],
+      "target_present": false,
+      "incident_type": "SYSTEM_ANR",
+      "reason": "Not a page of the target original APK; excluded from settings/control counts"
+    },
+    {
+      "ev_id": "REA1761-setup-02_welcome",
+      "section": "setup",
+      "page_id": "welcome",
+      "viewport": 1,
+      "xml": "setup/02_welcome.xml",
+      "png": "setup/02_welcome.png",
+      "xml_sha256": "266fa650b5d0fb02ad9d1aee9757400071af42fbd1edc626086cce6693532ecf",
+      "png_sha256": "18037e161a10d3eab4a64e656d2adc02dbef1a996f386908258d9b8257d3200c",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:38:17.958697+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "com.hfrc.ottnavigator.uhdextreme"
+      ],
+      "target_present": false,
+      "incident_type": "OTHER_APP_FOREGROUND",
+      "reason": "Not a page of the target original APK; excluded from settings/control counts"
+    },
+    {
+      "ev_id": "REA1761-setup-06_playlist_url",
+      "section": "setup",
+      "page_id": "playlist_url",
+      "viewport": 1,
+      "xml": "setup/06_playlist_url.xml",
+      "png": "setup/06_playlist_url.png",
+      "xml_sha256": "55603dc35d1a8e5f53a212c36f06274903c06fd96479d83cf755df5cf0d290b7",
+      "png_sha256": "5ee482c0dbb0d0054f8f71b07abde2d53d6b652864aaf363adb93ae7279cf593",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:42:40.284815+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "tap",
+            "640",
+            "315"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "input",
+            "text",
+            "http://10.0.2.2:18761/rea0.m3u"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "android"
+      ],
+      "target_present": false,
+      "incident_type": "SYSTEM_ANR",
+      "reason": "Not a page of the target original APK; excluded from settings/control counts"
+    },
+    {
+      "ev_id": "REA1761-setup-07_after_anr",
+      "section": "setup",
+      "page_id": "after_anr",
+      "viewport": 1,
+      "xml": "setup/07_after_anr.xml",
+      "png": "setup/07_after_anr.png",
+      "xml_sha256": "8eb87e2aeabb058c6b7d3a62534690510cadbf8d83b0eb1ef9a76029d0a9a01c",
+      "png_sha256": "521a5915140987cfcc0b6ff226ef78628c340ef34a0ed1b7caf0ff33017dae5b",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:46:57.954488+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "com.hfrc.ottnavigator.uhdextreme"
+      ],
+      "target_present": false,
+      "incident_type": "OTHER_APP_FOREGROUND",
+      "reason": "Not a page of the target original APK; excluded from settings/control counts"
+    },
+    {
+      "ev_id": "REA1761-setup-08_inicio_reinicio",
+      "section": "setup",
+      "page_id": "inicio_reinicio",
+      "viewport": 1,
+      "xml": "setup/08_inicio_reinicio.xml",
+      "png": "setup/08_inicio_reinicio.png",
+      "xml_sha256": "8eb87e2aeabb058c6b7d3a62534690510cadbf8d83b0eb1ef9a76029d0a9a01c",
+      "png_sha256": "3bd2b7759740106c040779eaa8420f2bea4b54285d7ff270a330857714f9c0de",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T07:51:22.418750+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-ui.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-ui.xml",
+          "stderr": ""
+        }
+      ],
+      "observed_packages": [
+        "com.hfrc.ottnavigator.uhdextreme"
+      ],
+      "target_present": false,
+      "incident_type": "OTHER_APP_FOREGROUND",
+      "reason": "Not a page of the target original APK; excluded from settings/control counts"
+    },
+    {
+      "ev_id": "REA1761-setup-12_estado_actual",
+      "section": "setup",
+      "page_id": "estado_actual",
+      "viewport": 1,
+      "xml": "setup/12_estado_actual.xml",
+      "png": "setup/12_estado_actual.png",
+      "xml_sha256": "9c580ce6c2d0511e193dc803830ddae498bffdf1d1d55fe5571bf190a9b9e726",
+      "png_sha256": "c7ae242661e36d955a152c3ac1dc6521a5aa84a22cf51156b5c42a86873a9edb",
+      "screen": {
+        "width": 1280,
+        "height": 900
+      },
+      "captured_at": "2026-12-11T08:05:55.832705+00:00",
+      "scope": "setup",
+      "events": [
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "emu",
+            "avd",
+            "name"
+          ],
+          "returncode": 0,
+          "stdout": "ott33\r\r\nOK",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "getprop",
+            "sys.boot_completed"
+          ],
+          "returncode": 0,
+          "stdout": "1",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "uiautomator",
+            "dump",
+            "/sdcard/rea-1796976339163313200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "UI hierchary dumped to: /sdcard/rea-1796976339163313200.xml",
+          "stderr": ""
+        },
+        {
+          "command": [
+            "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+            "-s",
+            "emulator-5568",
+            "shell",
+            "rm",
+            "/sdcard/rea-1796976339163313200.xml"
+          ],
+          "returncode": 0,
+          "stdout": "",
+          "stderr": ""
+        }
+      ],
+      "selection": null,
+      "collector_sha256": "a87915da176e119a51374a22e6134682adf16cba2f4c5fbf8358f5a9461208ef",
+      "xml_capture": {
+        "device_path": "/sdcard/rea-1796976339163313200.xml",
+        "dump_stdout": "UI hierchary dumped to: /sdcard/rea-1796976339163313200.xml",
+        "dump_returncode": 0,
+        "unique_path": true
+      },
+      "observed_packages": [
+        "com.android.settings"
+      ],
+      "target_present": false,
+      "incident_type": "OTHER_APP_FOREGROUND",
+      "reason": "Interfaz compartida; usuario confirmo otra prueba; excluida del inventario original"
+    }
+  ],
+  "integrity_review_utc": "2026-12-11T07:59:14.000131+00:00",
+  "runtime_status": "PARTIAL_BLOCKED_SHARED_EMULATOR",
+  "runtime_limitation": "User confirmed another test is controlling ott33; no more ADB actions by this audit until exclusive access"
+}

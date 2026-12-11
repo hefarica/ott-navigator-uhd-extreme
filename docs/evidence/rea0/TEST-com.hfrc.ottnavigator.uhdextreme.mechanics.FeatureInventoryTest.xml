@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" tests="14" skipped="0" failures="0" errors="0" timestamp="2026-12-11T06:57:28" hostname="LAPTOP-A80AL617" time="0.06">
+  <properties/>
+  <testcase name="no screen is listed twice" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.024"/>
+  <testcase name="every default really has the type it claims" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.012"/>
+  <testcase name="every screen has a name the launcher accepts" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.001"/>
+  <testcase name="the settings sections are present and in order" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.001"/>
+  <testcase name="every setting type is one we know how to validate" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.01"/>
+  <testcase name="the inventory covers more rows than settings, because actions are rows too" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.007"/>
+  <testcase name="every setting has a default, so none starts undefined" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.001"/>
+  <testcase name="every setting from the prototype is in the inventory" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.0"/>
+  <testcase name="every setting name is lower snake case" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.002"/>
+  <testcase name="the five screens are present and in the order the baseline recorded" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.001"/>
+  <testcase name="the rows add up to the number the baseline counted" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.0"/>
+  <testcase name="no section is empty, so no submenu is a dead end" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.0"/>
+  <testcase name="no setting is declared twice" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.0"/>
+  <testcase name="no two rows in a section share a label" classname="com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest" time="0.0"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

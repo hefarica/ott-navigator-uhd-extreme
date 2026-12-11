@@ -1,0 +1,191 @@
+{
+  "recorded_at": "2026-12-11T08:27:41.196862+00:00",
+  "scope": "Offline XML/static verification; no ADB and no functional effects tested",
+  "commands": [
+    {
+      "name": "audit-unit-tests",
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_audit_pages.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.563,
+      "log": "docs/evidence/rea0/audit-unit-tests.txt",
+      "log_sha256": "ff41084d713838c06676fa171152b7128d79c5aab06c5118b31eda43da0fc345",
+      "tests": 21
+    },
+    {
+      "name": "reconcile-unit-tests",
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tools",
+        "-p",
+        "test_reconcile_inventory.py",
+        "-v"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.219,
+      "log": "docs/evidence/rea0/reconcile-unit-tests.txt",
+      "log_sha256": "8a983b649ea60393077846d32a93a60f8b2b4465ca8c39790dc685063f826282",
+      "tests": 12
+    },
+    {
+      "name": "collector-compile",
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "-m",
+        "py_compile",
+        "tools/capture_1761.py"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.125,
+      "log": "docs/evidence/rea0/collector-compile.txt",
+      "log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "tests": null
+    },
+    {
+      "name": "collector-help",
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/capture_1761.py",
+        "--help"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.125,
+      "log": "docs/evidence/rea0/collector-help.txt",
+      "log_sha256": "3d21774be436c151d6b4873bda2cc42791123fdfd22e70f23a203560150bd3f7",
+      "tests": null
+    },
+    {
+      "name": "pages-generated",
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/audit_pages.py",
+        "docs/pages/1761/manifest.json",
+        "--out",
+        "docs"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.187,
+      "log": "docs/evidence/rea0/pages-generated.txt",
+      "log_sha256": "23b74465dabc1cb0167448ae9c6c5ad7b604c37343b5edbdcfa87b0d81b61318",
+      "tests": null
+    },
+    {
+      "name": "inventory-reconciled",
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/reconcile_inventory.py",
+        "--metrics",
+        "docs/pages-metrics.json",
+        "--labels",
+        "docs/LABELS_ES_EN.tsv",
+        "--keys",
+        "docs/KEYS_1761.tsv",
+        "--review",
+        "docs/rea-review.json",
+        "--out",
+        "docs"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.235,
+      "log": "docs/evidence/rea0/inventory-reconciled.txt",
+      "log_sha256": "25ffa44d8ece943b2c29f681dbb4680b7259a7c20bfef71053f8f8d134b72147",
+      "tests": null
+    },
+    {
+      "name": "inventory-presence-tests",
+      "argv": [
+        "python",
+        "-X",
+        "utf8",
+        "tools/audit_pages.py",
+        "docs/pages/1761/manifest.json",
+        "--out",
+        "docs",
+        "--inventory",
+        "docs/rea-runtime-inventory.json"
+      ],
+      "exit_code": 0,
+      "elapsed_s": 0.203,
+      "log": "docs/evidence/rea0/inventory-presence-tests.txt",
+      "log_sha256": "911d346e7c258e6993c111f803dafc7961b143033d412e7a908f37932c0f789f",
+      "tests": 17
+    }
+  ],
+  "inventory_counts": {
+    "settings_pages": 2,
+    "settings_sections": 2,
+    "settings_viewports": 2,
+    "visible_interactive_node_observations": 20,
+    "interaction_groups_lower_bound": 20,
+    "interaction_groups_upper_bound": 20,
+    "function_control_rows": 7,
+    "menu_navigation_rows": 10,
+    "catalogued_control_rows": 17,
+    "header_rows": 3,
+    "container_rows": 1,
+    "ambiguous_control_identity_rows": 0,
+    "inventory_presence_tests": 17,
+    "registry_entries": 285,
+    "distinct_keys": 285,
+    "keys_with_proven_control_mapping": 0,
+    "internal_in_captured_scope": 285,
+    "controls_with_proven_key_mapping": 0,
+    "unreviewed_generic_control_rows": 0
+  },
+  "gate": "OPEN",
+  "hashes": {
+    "tools/audit_pages.py": "e07c1ddbe932209b48d82f271afde9fdc9c1c39862c6162bfcfa6b9387679ad2",
+    "tools/reconcile_inventory.py": "1401924cb9bab85d94375893dbd9d712080d31ce2f2ef4b5d23dad9fc5043651",
+    "tools/test_audit_pages.py": "88b056e996d15c5f86ba855907ebc3a5c3a014f6ece7f6a4f8ac4a3840854fd8",
+    "tools/test_reconcile_inventory.py": "3299390a4a6bf39ade626a67d2cd2d3b90d513631a4eb4f4f47601b6e2c61d00",
+    "tools/capture_1761.py": "0f130485ca421220e9a2f1cdc266bba095b92108745390872f45771d9cc73eec",
+    "docs/rea-review.json": "d2d7154f67671820761998eaf5bebe0ab9b9a91ddc024977c01286b14f802adf",
+    "docs/KEYS_1761.tsv": "34dd95acb846aa0b4ca6c367ab13fe796945c02c3bd35b03e39c21331c222abb",
+    "docs/LABELS_ES_EN.tsv": "e3fd358d0dd80af4acd28f395e10074ce5d79ab8d47bf61968086932e8040221",
+    "docs/pages/1761/manifest.json": "435420701a0a3bd01d1b5c4e0f2d62ac922e1f3e76e082f7fe9b54b401242371"
+  },
+  "existing_kotlin_junit": {
+    "path": "docs/evidence/rea0/TEST-com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest.xml",
+    "sha256": "49f81ae2c4ea3b3e73ef92be9e3865f85be2d213e8537a6d0e6f03790fa79f7d",
+    "attributes": {
+      "name": "com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest",
+      "tests": "14",
+      "skipped": "0",
+      "failures": "0",
+      "errors": "0",
+      "timestamp": "2026-12-11T06:57:28",
+      "hostname": "LAPTOP-A80AL617",
+      "time": "0.06"
+    },
+    "scope": "Existing same-session Gradle execution; Kotlin sources unchanged"
+  },
+  "kotlin_blobs": {
+    "core/mechanics/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/mechanics/FeatureInventoryTest.kt": "1a306a6410572e91cf46946d13b8f30ff98d54f6",
+    "core/mechanics/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/mechanics/FeatureInventory.kt": "b877b18e3953efb959d8c2f5c99d9fd1d59da031"
+  }
+}

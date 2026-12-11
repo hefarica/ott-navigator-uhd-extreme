@@ -1,0 +1,9 @@
+#EXTM3U url-tvg="http://10.0.2.2:18761/v2-20261211T203000Z/epg.xml" vod_library="http://10.0.2.2:18761/v2-20261211T203000Z/vod.m3u" max-conn="1"
+#EXTINF:-1 tvg-id="rea-v2-hls" group-title="REA local v2",REA v2 HLS sintético (12 s)
+http://10.0.2.2:18761/v2-20261211T203000Z/hls_fmp4/index.m3u8
+#EXTINF:-1 tvg-id="rea-v2-dash" group-title="REA local v2",REA v2 DASH dos períodos (32 s)
+http://10.0.2.2:18761/v2-20261211T203000Z/dash/manifest.mpd
+#EXTINF:-1 tvg-id="rea-v2-event" group-title="REA eventos" event-start="2026-12-11T20:00:00Z" event-end="2026-12-11T22:00:00Z" expires="2026-12-12T20:30:00Z",REA v2 Evento con HLS corto
+http://10.0.2.2:18761/v2-20261211T203000Z/ll_short/index.m3u8
+#EXTINF:-1 tvg-id="rea-v2-radio" group-title="REA radio" type="radio",REA v2 Radio sintética
+http://10.0.2.2:18761/v2-20261211T203000Z/radio.mp3

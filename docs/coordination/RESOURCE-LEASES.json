@@ -1,0 +1,76 @@
+{
+    "schema_version":  1,
+    "coordination_id":  "REA0-COORD-20261211-01",
+    "phase":  "REA-0",
+    "gate":  "OPEN",
+    "coordinator":  "ChatGPT/root",
+    "operative_state_writer":  "ChatGPT/root",
+    "deepseek_shared_delivery_directory":  "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\deepseek",
+    "operative_state_path":  "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\RESOURCE-LEASES.json",
+    "ack_received":  true,
+    "resources":  {
+                      "ott33":  {
+                                    "serial":  "emulator-5568",
+                                    "state":  "RESERVED",
+                                    "reported_operator":  "DeepSeek (DS-01 ACK verificado; DS-06 autorización activa)",
+                                    "confirmed_owner":  "DeepSeek",
+                                    "requested_owner":  "DeepSeek",
+                                    "grant_requires":  "Preflight identidad/aislamiento del proveedor. ACK-DS06 lo escribe DeepSeek al inicio; no requiere nuevo permiso del coordinador.",
+                                    "automatic_takeover":  false,
+                                    "grant_basis":  "COORDINATOR_EXPLICIT_DS06_AFTER_VERIFIED_DS01",
+                                    "grant_recorded_at_utc":  "2026-12-12T03:06:42.0194014Z",
+                                    "user_confirmation":  "ya está todo listo, adelante",
+                                    "runtime_preflight":  "REVALIDATE_BEFORE_ACTION",
+                                    "scope":  "DS-06: prueba visual acotada de candidato firmado, luego recorrido original DS-04.1, solo emulator-5568, fixtures locales, sin proveedor"
+                                },
+                      "provider":  {
+                                       "max_connections":  1,
+                                       "state":  "UNKNOWN",
+                                       "confirmed_owner":  null,
+                                       "new_streams_allowed":  false,
+                                       "grant_requires":  "Reserva explícita y cierre efectivo de la sesión anterior"
+                                   },
+                      "gradle":  {
+                                     "state":  "USE_EXISTING_EXCLUSIVE_LOCK",
+                                     "wrapper":  "scripts/gradle_locked.ps1",
+                                     "ui_or_provider_reserved_by_this_lock":  false
+                                 },
+                      "rea_evidence":  {
+                                           "state":  "ASSIGNED",
+                                           "owner":  "ChatGPT/root",
+                                           "deepseek_delivery_directory":  "docs/coordination/deepseek/"
+                                       }
+                  },
+    "notice":  "Única fuente operativa: este archivo absoluto, no la instantánea Git. DeepSeek autorizado DS-06, DS-01 ACK real, DS-04 ACK pendiente no bloquea. Registrar ACK-DS06 propio y preflight al iniciar. Proveedor UNKNOWN, nuevas conexiones prohibidas. ChatGPT no opera ott33.",
+    "instructions_commit":  "bdd900bd654641058d211ddd97ad2c44ee3f2c27",
+    "repo_delivery_url":  "https://github.com/hefarica/ott-navigator-uhd-extreme/pull/1#issuecomment-7619611024",
+    "delivery_checked_at_utc":  "2026-12-11T16:05:40.658819+00:00",
+    "direct_channel_probe":  "HTTP 401 at 2026-12-11T20:19:22.659892Z; no prompt sent",
+    "latest_checkpoint":  "98f0131d1366c060994132762de8e4f23e88c3ed",
+    "latest_review_url":  "https://github.com/hefarica/ott-navigator-uhd-extreme/blob/c60d3e1ee8c909906df255ba989bf18eb1994ea7/docs/coordination/SOAK-REVIEW-20261211.md",
+    "latest_review_message":  "https://github.com/hefarica/ott-navigator-uhd-extreme/pull/1#issuecomment-7626592055",
+    "latest_continuation_url":  "https://github.com/hefarica/ott-navigator-uhd-extreme/blob/98f0131d1366c060994132762de8e4f23e88c3ed/docs/coordination/DS04-DS05-PUBLICATION.md",
+    "latest_continuation_message":  "https://github.com/hefarica/ott-navigator-uhd-extreme/pull/1#issuecomment-7637692913",
+    "ds04":  {
+                 "order":  "DEEPSEEK-DS04-ORDEN.md",
+                 "ack":  "ACK-DS04.json",
+                 "ack_received":  false,
+                 "coordinator_capture_service":  "PID 5164 STOPPED exit 0",
+                 "assigned_at_utc":  "2026-12-12T02:33:20.6239663Z",
+                 "ack_ds01_sha256":  "4625582173B669530AA6F15545021D3972EF7A440FF31A4D41355B829355448A",
+                 "order_sha256":  "766698DAD3E3A941ECF6E7FF3357879CECFAB76F80E1CF81651CAF6A9436013A"
+             },
+    "ds06":  {
+                 "grant":  "ACTIVE",
+                 "order":  "DEEPSEEK-DS06-ORDEN.md",
+                 "order_sha256":  "BDFBEAEB9EB28E39E47DF87DAA4C75C6F28B5935FD32E1B56A30E301DEAF38BA",
+                 "ack":  "ACK-DS06.json",
+                 "ack_received":  false,
+                 "assigned_at_utc":  "2026-12-12T03:06:42.0194014Z",
+                 "apk_sha256":  "632DFE4FBC56204B508176B30C6E9FB08477F8C9A3EC82ECA93CA88723814C27",
+                 "apk_bytes":  2516487,
+                 "execution":  "AUTHORIZED_NOT_RUN",
+                 "first_task":  "VISUAL_SMOKE_THEN_RESUME_ORIGINAL",
+                 "no_new_coordinator_approval_required":  true
+             }
+}

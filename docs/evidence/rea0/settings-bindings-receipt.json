@@ -1,0 +1,74 @@
+{
+  "created_at_utc": "2026-12-11T11:46:09.385843+00:00",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "frozen_inputs_sha256": {
+    "tools/decode_k4.py": "ec83a3d2d62af58508a59c98b909f23308ff36ea8e1e6abeaa67f12f0aa923f5",
+    "tools/extract_labels_1761.py": "563f5b6035596e3d7f67215f5b4a1cefbdea226cf2b9e4c5b6d9bf27c1531f9f",
+    "docs/KEYS_1761.tsv": "34dd95acb846aa0b4ca6c367ab13fe796945c02c3bd35b03e39c21331c222abb",
+    "docs/LABELS_ES_EN.tsv": "e3fd358d0dd80af4acd28f395e10074ce5d79ab8d47bf61968086932e8040221"
+  },
+  "scripts_sha256": {
+    "settings-map-catalog.py": "6c2a6dcf591064a240dccde95450146c5e325d65827d78f4aa50dc9415348384",
+    "settings-map-xrefs.py": "76b459a69cb1e5c372bb6717c2e99e7e8b45bcecc28156f2d76fa00deb310845",
+    "settings-map-allrefs.py": "8e15442bcc4095b541a31a8f95cdb449425f8689304ac1ab1d3348a1f2acc978",
+    "settings-bindings-model.py": "d95fd88d681f85b1feb0757ed8dd83a21debc1f4c1b12cfdf521d4e62dfcc923",
+    "settings-bindings-resolve.py": "6755553c9da24e4341b2eb17e0d5967b6c29b783543b8ce6989bcd28db874171",
+    "settings-ui-consumers.py": "18d2602c1a53827dee7b27304779dc2190c335726d1821381a1a91a36b11c7c0",
+    "package-settings-bindings.py": "d07110561a20818f4510146ccdce2c8657410482a581275bea5e0b464291732d"
+  },
+  "outputs": {
+    "settings-bindings-proof.json": {
+      "sha256": "7a108ea448e9b30ddd500cbd5cc97a9591713555fca47f62fb306e0ec0fca6da",
+      "bytes": 205882
+    },
+    "settings-bindings-proposal.tsv": {
+      "sha256": "263c9d99f4e7270ebad1dcc0816404791e6128c6586e481fdce6333bfccc185e",
+      "bytes": 8030
+    },
+    "settings-bindings-report.md": {
+      "sha256": "20f2d3d97e10bcddb2dd1fb9b4dfac628f3f819bf1a9950076a1d7c8f2420ca3",
+      "bytes": 6777
+    }
+  },
+  "checks": {
+    "binding_rows": 27,
+    "unique_keys": 26,
+    "all_dependencies_dominate": true,
+    "all_constructor_masks_preserve_arguments": true,
+    "all_callbacks_single_return_resource": true,
+    "constructor_bytes_asserted": true,
+    "frozen_hashes_preserved": true,
+    "runtime_controls_verified": 0
+  },
+  "unresolved": [
+    {
+      "key": "codec_exo_amf",
+      "callback": {
+        "class": "Lq4;",
+        "created_at": 224,
+        "constructor": [
+          "Lq4;",
+          "<init>",
+          "(I)V"
+        ],
+        "args": [
+          21
+        ],
+        "ctor_pc": 226,
+        "ctor_dependencies": [
+          142,
+          224
+        ]
+      },
+      "reason": {
+        "error": "unresolved label",
+        "issues": [],
+        "return_count": 2,
+        "ids": []
+      }
+    }
+  ],
+  "not_in_selected_builders": [
+    "studio_cdc"
+  ]
+}
