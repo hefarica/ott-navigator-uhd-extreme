@@ -55,6 +55,7 @@ class IngestSettingsStore(context: Context) {
         prefs = resolved
         encryptionAvailable = available
         encryptionError = error
+        com.hfrc.ottnavigator.uhdextreme.StartupTrace.mark("ingest_store_created")
     }
 
     fun load(): SavedIngest? {

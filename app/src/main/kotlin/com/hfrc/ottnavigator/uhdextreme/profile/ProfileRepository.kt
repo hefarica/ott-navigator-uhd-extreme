@@ -2,6 +2,7 @@ package com.hfrc.ottnavigator.uhdextreme.profile
 
 import android.content.Context
 import android.os.Build
+import com.hfrc.ottnavigator.uhdextreme.StartupTrace
 import com.hfrc.ottnavigator.uhdextreme.compat.CompatibilityPolicy
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceFacts
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
@@ -11,7 +12,6 @@ import com.hfrc.ottnavigator.uhdextreme.compat.ProfileLoad
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
 import com.hfrc.ottnavigator.uhdextreme.probe.AndroidCapabilityProbe
 import com.hfrc.ottnavigator.uhdextreme.probe.ProbeResult
-
 /**
  * The resolved profile and the evidence behind it, as the UI and the service consume it.
  *
@@ -54,7 +54,9 @@ data class ResolvedProfile(
 class ProfileRepository(context: Context) {
 
     private val probe = AndroidCapabilityProbe(context)
-    private val store = EncryptedProfileStoreImpl(context)
+    private val store = EncryptedProfileStoreImpl(context).also {
+        StartupTrace.mark("profile_store_created")
+    }
 
     /** Resolve the profile for this launch. Never throws: a failed probe yields the fallback. */
     fun resolve(): ResolvedProfile {
@@ -64,8 +66,10 @@ class ProfileRepository(context: Context) {
         } catch (t: Throwable) {
             ProfileLoad.Absent
         }
+        StartupTrace.mark("profile_cache_loaded")
         val probeResult: ProbeResult = try {
-            probe.probe()
+            StartupTrace.mark("probe_begin")
+            probe.probe().also { StartupTrace.mark("probe_end") }
         } catch (t: Throwable) {
             failedProbe(t)
         }

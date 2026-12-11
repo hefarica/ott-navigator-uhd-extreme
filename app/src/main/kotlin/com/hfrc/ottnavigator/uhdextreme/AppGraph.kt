@@ -3,6 +3,7 @@ package com.hfrc.ottnavigator.uhdextreme
 import android.content.Context
 import android.content.pm.ApplicationInfo
 import android.os.StatFs
+import android.util.Log
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestController
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestSettingsStore
@@ -41,15 +42,29 @@ object AppGraph {
     lateinit var settingsStore: SettingsStore
         private set
 
-    lateinit var profileRepository: ProfileRepository
-        private set
+    /**
+     * Heavy objects are created lazily, off the first-frame path (G2 cold-start fix):
+     * the encrypted profile store + probe repository on the probe worker, and the encrypted
+     * ingest settings store on a background warm thread after the first frame. Constructing
+     * `EncryptedSharedPreferences`/`MasterKey` on the main thread was a measurable startup cost.
+     */
+    val profileRepository: ProfileRepository by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        ProfileRepository(appContext)
+    }
 
     /** Secure panel settings + the ingestion client controller for the Live/EPG tab. */
-    lateinit var ingestStore: IngestSettingsStore
-        private set
+    val ingestStore: IngestSettingsStore by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        IngestSettingsStore(appContext)
+    }
 
-    lateinit var ingestController: IngestController
-        private set
+    val ingestController: IngestController by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
+        IngestController(ingestStore) { newState -> ui.ingest = newState }.also { controller ->
+            ui.ingest = controller.loadSaved()
+        }
+    }
+
+    @Volatile
+    private var ingestWarmStarted: Boolean = false
 
     var settings: SettingsModel? = null
         private set
@@ -74,10 +89,34 @@ object AppGraph {
         if (::appContext.isInitialized) return
         appContext = context.applicationContext
         settingsStore = SettingsStore(appContext)
-        profileRepository = ProfileRepository(appContext)
-        ingestStore = IngestSettingsStore(appContext)
-        ingestController = IngestController(ingestStore) { newState -> ui.ingest = newState }
-        ui.ingest = ingestController.loadSaved()
+        // Deliberately no ProfileRepository / IngestSettingsStore here: both create an
+        // EncryptedSharedPreferences + MasterKey, which is keystore/prefs I/O on the main thread.
+        // The probe worker creates the profile repository and the ingest warm thread creates the
+        // ingestion store, both after the UI exists.
+    }
+
+    /**
+     * Create the encrypted ingest store/controller off the main thread and load any saved panel.
+     * Called after the first frame; safe to call more than once. A failure only leaves the
+     * Live/EPG tab in its default state, never blocks startup.
+     */
+    fun warmIngestAsync() {
+        if (ingestWarmStarted) return
+        ingestWarmStarted = true
+        Thread {
+            try {
+                StartupTrace.mark("ingest_warm_start")
+                // Accessing the lazy property performs the encrypted store creation + loadSaved.
+                @Suppress("UNUSED_VARIABLE")
+                val warm = ingestController
+                StartupTrace.mark("ingest_warm_done")
+            } catch (t: Throwable) {
+                Log.w(StartupTrace.TAG, "ingest warm failed: " + t.javaClass.simpleName)
+            }
+        }.apply {
+            name = "uhd-ingest-warm"
+            isDaemon = true
+        }.start()
     }
 
     /**
@@ -112,7 +151,13 @@ object AppGraph {
         ui.probing = false
         ui.settingsRevision++
         settingsStore.writeDebugSnapshot(model.snapshotJson(result.profile))
-        ui.selfCheck = SelfCheck.summaryIfDebug(isDebuggable)
+        // SelfCheck is debug-only and CPU-bound: the activity runs it after the first frame and
+        // publishes the summary here. It no longer runs on the main thread inside this method.
+    }
+
+    /** Publish the deferred debug self-check summary (called after the first frame). */
+    fun applySelfCheck(summary: String?) {
+        ui.selfCheck = summary
     }
 
     /** Record a failed probe (the repository already resolves to the conservative profile). */

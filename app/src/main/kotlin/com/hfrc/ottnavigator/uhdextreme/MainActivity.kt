@@ -43,6 +43,7 @@ class MainActivity : ComponentActivity() {
 
     private var bound = false
     private var probeRunning = false
+    private var selfCheckStarted = false
     private var pendingUrl: String? = null
     private var pendingChannels: String? = null
     private var pendingFormat: String? = null
@@ -50,6 +51,7 @@ class MainActivity : ComponentActivity() {
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
+            StartupTrace.mark("service_connected")
             val local = binder as? PlaybackService.LocalBinder ?: return
             val controller = local.controller()
             if (controller == null) {
@@ -141,14 +143,72 @@ class MainActivity : ComponentActivity() {
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
+        StartupTrace.mark("activity_oncreate_start")
         super.onCreate(savedInstanceState)
+        // Cheap by design (G2-fix): context + plain SharedPreferences only. Encrypted stores, the
+        // probe and the ingest controller are created later on background workers.
         AppGraph.initialize(applicationContext)
+        StartupTrace.mark("app_graph_initialize")
         readLauncherExtras(intent)
         setContent {
             UhdApp(state = AppGraph.ui, actions = actions)
         }
-        requestNotificationPermissionIfNeeded()
-        startProbe()
+        StartupTrace.mark("set_content")
+        // After the first drawn frame: warm the encrypted ingest store/controller and run the
+        // debug SelfCheck off the main thread. Neither work is needed to paint the first UI.
+        afterFirstDrawnFrame {
+            StartupTrace.mark("first_frame_posted")
+            // The probe is heavy (codec/audio enumeration) and the LAW makes it authoritative
+            // for every capability. It starts only after the first frame is visible, so it
+            // cannot compete with the launch draw; all profile-gated actions remain disabled
+            // until it resolves. No synthetic unprobed profile is applied.
+            startProbe()
+            AppGraph.warmIngestAsync()
+            startDeferredSelfCheck()
+        }
+    }
+
+    /**
+     * Runs [block] once, after the decor view has completed its first draw.
+     *
+     * `postOnAnimation` is not enough: its callback runs in the next frame's animation phase,
+     * which can precede the first traversal. An `OnDrawListener` fires during the draw and the
+     * nested `post` therefore lands after the frame, so the probe can never delay first paint.
+     */
+    private fun afterFirstDrawnFrame(block: () -> Unit) {
+        val decor = window.decorView
+        val observer = decor.viewTreeObserver
+        val fired = java.util.concurrent.atomic.AtomicBoolean(false)
+        observer.addOnDrawListener(object : android.view.ViewTreeObserver.OnDrawListener {
+            override fun onDraw() {
+                if (!fired.compareAndSet(false, true)) return
+                decor.post {
+                    if (observer.isAlive) observer.removeOnDrawListener(this)
+                    block()
+                }
+            }
+        })
+    }
+
+    /**
+     * Debug-only CPU work (60+ invariants) that used to run on the main thread as part of
+     * `applyResolved`. It now runs on a daemon thread and publishes only the short summary.
+     */
+    private fun startDeferredSelfCheck() {
+        if (selfCheckStarted || !AppGraph.isDebuggable) return
+        selfCheckStarted = true
+        Thread {
+            val summary = try {
+                SelfCheck.summaryIfDebug(true)
+            } catch (t: Throwable) {
+                "self-check unavailable: " + t.javaClass.simpleName
+            }
+            StartupTrace.mark("self_check_done")
+            runOnUiThread { AppGraph.applySelfCheck(summary) }
+        }.apply {
+            name = "uhd-selfcheck"
+            isDaemon = true
+        }.start()
     }
 
     override fun onNewIntent(intent: Intent) {
@@ -226,13 +286,16 @@ class MainActivity : ComponentActivity() {
         AppGraph.ui.probing = true
         AppGraph.ui.probeError = null
         val startedAt = SystemClock.elapsedRealtime()
+        StartupTrace.mark("probe_start")
         Thread {
             val result = try {
+                // First access creates the encrypted profile store + probe on this worker.
                 AppGraph.profileRepository.resolve()
             } catch (t: Throwable) {
                 null
             }
             val elapsed = SystemClock.elapsedRealtime() - startedAt
+            StartupTrace.mark("probe_resolved")
             runOnUiThread {
                 probeRunning = false
                 if (result == null) {
@@ -242,6 +305,7 @@ class MainActivity : ComponentActivity() {
                 } else {
                     AppGraph.ui.probeDurationMs = elapsed
                     AppGraph.applyResolved(result)
+                    StartupTrace.mark("profile_applied")
                     maybeAutoStart()
                 }
             }
@@ -345,6 +409,10 @@ class MainActivity : ComponentActivity() {
             AppGraph.ui.message = "device profile is not resolved yet"
             return
         }
+        // The POST_NOTIFICATIONS prompt is a playback-time concern, not a launch concern:
+        // requesting it in onCreate delayed/overlaid the cold-start measurement on API 33+.
+        requestNotificationPermissionIfNeeded()
+        StartupTrace.mark("service_start_requested")
         val intent = Intent(this, PlaybackService::class.java)
         try {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {

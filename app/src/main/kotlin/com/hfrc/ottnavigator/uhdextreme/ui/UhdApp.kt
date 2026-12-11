@@ -21,6 +21,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.ui.PlayerView
 import com.hfrc.ottnavigator.uhdextreme.AppGraph
+import com.hfrc.ottnavigator.uhdextreme.StartupTrace
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
@@ -74,6 +76,9 @@ fun UhdApp(state: AppUiState, actions: UiActions) {
     var tab by remember { mutableStateOf(0) }
     val firstTabFocus = remember { FocusRequester() }
     LaunchedEffect(Unit) {
+        // The first Compose frame is the user-visible launch boundary; `am start -W` TotalTime
+        // and this mark are the two halves of the cold-start measurement.
+        withFrameNanos { StartupTrace.mark("compose_first_frame") }
         try {
             firstTabFocus.requestFocus()
         } catch (t: Throwable) {
@@ -215,19 +220,25 @@ private fun PlayerScreen(state: AppUiState, actions: UiActions) {
                 .fillMaxWidth()
                 .background(Color.Black),
         ) {
-            AndroidView(
-                factory = { context ->
-                    PlayerView(context).apply {
-                        useController = false
-                        setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
-                        setKeepContentOnPlayerReset(true)
-                    }
-                },
-                update = { view ->
-                    view.player = if (connected || controller != null) AppGraph.controller?.exoPlayer else null
-                },
-                modifier = Modifier.fillMaxSize(),
-            )
+            // G2-fix: do not inflate Media3's PlayerView on the first frame. Before the service
+            // is bound there is nothing to render, and PlayerView inflation was pure startup
+            // cost. The overlay below already paints the placeholder.
+            val surfaceReady = connected || controller != null || snapshot.active
+            if (surfaceReady) {
+                AndroidView(
+                    factory = { context ->
+                        PlayerView(context).apply {
+                            useController = false
+                            setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+                            setKeepContentOnPlayerReset(true)
+                        }
+                    },
+                    update = { view ->
+                        view.player = if (connected || controller != null) AppGraph.controller?.exoPlayer else null
+                    },
+                    modifier = Modifier.fillMaxSize(),
+                )
+            }
             if (!snapshot.renderedFirstFrame) {
                 Column(
                     modifier = Modifier

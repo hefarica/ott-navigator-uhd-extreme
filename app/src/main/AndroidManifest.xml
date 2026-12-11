@@ -43,6 +43,7 @@
         banner: real 320x180 PNG at res/drawable-xhdpi/tv_banner.png (Fire TV / Leanback row art).
     -->
     <application
+        android:name=".UhdApplication"
         android:allowBackup="false"
         android:banner="@drawable/tv_banner"
         android:label="@string/app_name"

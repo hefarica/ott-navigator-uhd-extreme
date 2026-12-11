@@ -49,6 +49,7 @@ class PlaybackService : Service() {
 
     override fun onCreate() {
         super.onCreate()
+        StartupTrace.mark("service_oncreate")
         createNotificationChannel()
         val resolved = AppGraph.resolved
         if (resolved == null) {
