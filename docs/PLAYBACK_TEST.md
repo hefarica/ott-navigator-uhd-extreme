@@ -126,14 +126,17 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
   `docs/devices/evidence/emulator-ui-zap50.xml`; screenshot:
   `docs/devices/evidence/emulator-quality20.png`.
 
-## Soak largo >3 h en emulador (2026-12-11) — duración sí, dropped NO
+## Soak largo >3 h en emulador (2026-12-11) — duración registrada, dropped INDETERMINADO
 
 - Proceso `13767` desde `07:04:19` hasta `10:53:34` (**≈3 h 49 min**) en PLAYING, con buffer
   **24–31 s**, RSS **146–156 MB**, thermal `NONE`, **0 crashes/ANR** de la app.
-- **`droppedFrames` acumulado 12.819** (la UI no expone el denominador; a 30 fps serían ~3 %,
-  por encima del 0,5 % exigido). La sesión de 30 min anterior, antes de 50 zaps + 20 cambios de
-  calidad, había medido dropped 0; el desgaste aparece en la sesión larga estresada.
-- **No se declara "perfecto"**: duración >2 h y RSS/crash OK, pero dropped fuera de umbral.
-  Es emulador, no stick; no sustituye G6.
-- CSV: `docs/devices/evidence/emulator-2h-soak-20261211.csv`; UI:
-  `docs/devices/evidence/emulator-ui-3h.xml`.
+- `droppedFrames` acumulado 12.819, PERO la repetición limpia posterior (proceso `14679`,
+  10:56–11:06) recibió **5 `channel_up` externos en 5 s** (`10:58:50–55`, canales 2→6,
+  HLS/TS alternos) y el player quedó BUFFERING. Ese input no es de la app; **el dropped de la
+  sesión larga no se puede atribuir a la app: INDETERMINADO, no FAIL**.
+- Por tanto: duración >2 h y estabilidad básica registradas, pero el criterio
+  `dropped <0,5 %` queda **INDETERMINADO** hasta una sesión aislada (segundo AVD sin
+  interacción o stick físico).
+- CSV: `docs/devices/evidence/emulator-2h-soak-20261211.csv` (sesión larga) y
+  `docs/devices/evidence/emulator-clean-ucl-10min-20261211.csv` (contaminada); UI:
+  `emulator-ui-3h.xml`, `emulator-ui-external-input.xml`.
