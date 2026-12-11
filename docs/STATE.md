@@ -261,3 +261,22 @@ flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 - Los hashes de §10 (G1: base 11.883.928 B / full 11.893.303 B) quedan **históricos**.
 - **INDETERMINADO**: instalación/arranque/reproducción con este APK en el Xiaomi (ADB offline);
   no se reclama PASS de dispositivo.
+
+## 11. ABR dual-EWMA (t52)
+
+- `PlaybackController` ya no usa el `DefaultBandwidthMeter` implícito: recibe
+  `DualEwmaBandwidthMeter` (hls.js `EwmaBandWidthEstimator`: fast 3 s, slow 9 s, default
+  500 000 bps, `min(fast,slow)`, filtro de muestras <50 ms) mediante
+  `ExoPlayer.Builder.setBandwidthMeter`.
+- `AdaptiveTrackSelection.Factory` configurado con `bandwidthFraction=0.95`,
+  `minDurationForQualityIncreaseMs=10 000`, `maxDurationForQualityDecreaseMs=25 000`.
+  `abrBandWidthUpFactor=0.7` **no existe 1:1** en Media3: el helper
+  `AbrCalibration.upgradeVetoed` documenta la regla hls.js, pero no se cablea al selector; el
+  mapeo es parcial (ver [ABR_CALIBRATION.md](ABR_CALIBRATION.md)).
+- La implementación es local y testeada (**96 tests/0 fallos**, 18 nuevos) y el APK base compila;
+  el comportamiento ABR en dispositivo sigue **INDETERMINADO** (Xiaomi ADB offline). No se reclama
+  PASS. Logs `UHDABR meter=…` / `UHDABR estimate_bps=…` quedan para la validación real.
+- Archivos: `playback/net/{Ewma,DualEwmaEstimator,DualEwmaBandwidthMeter}.kt`,
+  `playback/AbrCalibration.kt`, tests de `playback/{AbrCalibrationTest,...}` y
+  [ABR_CALIBRATION.md](ABR_CALIBRATION.md).
+

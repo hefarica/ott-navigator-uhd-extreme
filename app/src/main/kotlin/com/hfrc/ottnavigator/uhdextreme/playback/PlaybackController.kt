@@ -26,6 +26,7 @@ import androidx.media3.exoplayer.audio.DefaultAudioSink
 import androidx.media3.exoplayer.hls.HlsMediaSource
 import androidx.media3.exoplayer.source.MediaSource
 import androidx.media3.exoplayer.source.ProgressiveMediaSource
+import androidx.media3.exoplayer.trackselection.AdaptiveTrackSelection
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import com.hfrc.ottnavigator.uhdextreme.compat.AudioEncoding
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
@@ -125,7 +126,23 @@ class PlaybackController(
     private val dataSourceFactory: DataSource.Factory =
         DefaultDataSource.Factory(context, resilientDataSourceFactory)
 
-    private val trackSelector = DefaultTrackSelector(context)
+    /**
+     * ABR: the hls.js dual-EWMA meter is passed to ExoPlayer, and the Media3
+     * `AdaptiveTrackSelection` factory receives the conservative thresholds (95% bandwidth
+     * fraction, 10 s upgrade delay, 25 s downgrade delay). The exact hls.js
+     * `abrBandWidthUpFactor=0.7` has no 1:1 Media3 switch; see docs/ABR_CALIBRATION.md.
+     */
+    private val abrPlan: AbrPlan = AbrCalibration.plan()
+
+    private val trackSelector = DefaultTrackSelector(
+        context,
+        AdaptiveTrackSelection.Factory(
+            AbrCalibration.MIN_DURATION_FOR_QUALITY_INCREASE_MS,
+            AbrCalibration.MAX_DURATION_FOR_QUALITY_DECREASE_MS,
+            AdaptiveTrackSelection.DEFAULT_MIN_DURATION_TO_RETAIN_AFTER_DISCARD_MS,
+            AbrCalibration.BANDWIDTH_FRACTION,
+        ),
+    )
 
     /**
      * Serializes source and quality switches on the main thread; rapid zaps coalesce to the latest
@@ -134,6 +151,7 @@ class PlaybackController(
     private val switchQueue = SerialSwitchQueue { runnable -> mainHandler.post(runnable) }
 
     val exoPlayer: ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
+        .setBandwidthMeter(abrPlan.meter)
         .setTrackSelector(trackSelector)
         .setLoadControl(buildLoadControl())
         .setWakeMode(WAKE_MODE)
@@ -165,6 +183,12 @@ class PlaybackController(
     }
 
     init {
+        // Device-visible ABR evidence: no URL/credential, only the calibration in force.
+        Log.i(
+            "UHDABR",
+            "meter=dual-ewma fast=3s slow=9s default=500000 bandwidthFraction=0.95 " +
+                "minIncreaseMs=10000 maxDecreaseMs=25000",
+        )
         exoPlayer.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 publish()
@@ -481,6 +505,9 @@ class PlaybackController(
         )
         lastStatsLine = json
         Log.i(TAG_STATS, json)
+        // Separate line so a device validation can compare the hls.js-style EWMA estimate with
+        // the selected video format without changing the UHDSTATS JSON contract.
+        Log.i("UHDABR", "estimate_bps=" + abrPlan.meter.bitrateEstimate + " rung=" + governor.rung)
     }
 
     private fun bufferMs(): Long = try {
