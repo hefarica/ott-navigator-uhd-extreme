@@ -141,13 +141,20 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
   `docs/devices/evidence/emulator-clean-ucl-10min-20261211.csv` (contaminada); UI:
   `emulator-ui-3h.xml`, `emulator-ui-external-input.xml`.
 
-### Intento de AVD aislado (fallido, 2026-12-11)
+### Intentos de AVD aislado (2026-12-11)
 
-- `avdmanager` creó `uhd-isolated` desde `system-images;android-33;google_apis;x86_64`;
-  el emulador exigió **7.372,80 MB** de userdata con **6,95 GB** libres.
-- Se intentó `disk.dataPartition.size=2G`, `-partition-size 2000`, `-data` con imagen
-  `userdata` de 2 GB y `-no-window`; el QEMU headless no completó el boot (`bind: not
-  connected`, adb offline).
-- AVD, imagen y procesos aislados eliminados; disco restaurado a **6,95 GB**. Sin sesión
-  aislada no se puede re-medir dropped/2 h sin interferencia.
+- Primer intento: el AVD exigió **7.372,80 MB** de userdata con **6,95 GB** libres;
+  `dataPartition.size=2G`, `-partition-size 2000`, `-data` de 2 GB y `-no-window` no
+  completaron el boot (`bind: not connected`, adb offline).
+- Segundo intento: se liberaron caché Gradle y `build/` (**disco 9,90 GB**) y el AVD
+  **sí arrancó**, headless y con ventana. Se instaló el debug APK y se lanzó el HLS real por
+  extra de test: `UHDSWITCH requested format=HLS`, pero quedó en **BUFFERING** (buffer
+  creciendo 5–15 s, **dropped 0**, RSS ~80 MB), sin llegar a PLAYING.
+- Causa probable: **dos emuladores compitiendo** en el mismo host y AVD de **2 GB** (el
+  sistema reporta `TWO_GB`); el emulador principal sí reproduce. No es una muestra válida de
+  G4.
+- AVD y procesos eliminados; disco recuperado a **9,89 GB**. Se borraron caché Gradle y
+  `build/` (los APK quedan en `dist/`); un build local futuro requiere re-descarga.
+- **Conclusión**: sin host exclusivo (un solo emulador) o stick físico, dropped/2 h siguen
+  **INDETERMINADOS**; no se marca PASS.
 
