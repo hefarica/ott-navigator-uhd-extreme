@@ -1,0 +1,23 @@
+app=com.hfrc.ottnavigator.uhdextreme
+version=0.1.0-phase1-base
+sdk=33
+device=Google sdk_gphone64_x86_64
+time=2026-12-11T06:39:02.373-05:00
+thread=main
+---
+java.lang.RuntimeException: Unable to start receiver com.hfrc.ottnavigator.uhdextreme.debug.DebugCommandReceiver: java.lang.IllegalStateException: intentional crash-reporting test
+	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4316)
+	at android.app.ActivityThread.-$$Nest$mhandleReceiver(Unknown Source:0)
+	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:2153)
+	at android.os.Handler.dispatchMessage(Handler.java:106)
+	at android.os.Looper.loopOnce(Looper.java:201)
+	at android.os.Looper.loop(Looper.java:288)
+	at android.app.ActivityThread.main(ActivityThread.java:7924)
+	at java.lang.reflect.Method.invoke(Native Method)
+	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+Caused by: java.lang.IllegalStateException: intentional crash-reporting test
+	at com.hfrc.ottnavigator.uhdextreme.debug.DebugCommandReceiver.handleCommand(DebugCommandReceiver.kt:53)
+	at com.hfrc.ottnavigator.uhdextreme.debug.DebugCommandReceiver.onReceive(DebugCommandReceiver.kt:34)
+	at android.app.ActivityThread.handleReceiver(ActivityThread.java:4307)
+	... 9 more

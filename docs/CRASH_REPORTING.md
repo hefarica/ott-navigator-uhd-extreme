@@ -33,3 +33,11 @@ local para G6/G7.
 - No captura ANR nativos del sistema ni crashes fuera del proceso de la app (p. ej. crashes de
   MediaCodec que el player ya convierte en `PlaybackException`).
 - No hay rotación automática: los reportes se acumulan hasta que el usuario los borra.
+## Ejecución verificada (2026-12-11, emulador API33)
+
+- Comando debug `crash` en el receiver => excepción no capturada intencional.
+- `UHDCRASH: crash report written to crash-1796989142400.txt`; el proceso murió (esperado).
+- Archivo: `app` / `version` / `sdk=33` / `device=Google sdk_gphone64_x86_64` / `thread=main` + stack; sin credenciales.
+- Evidencia copiada a `docs/devices/evidence/emulator-crash-report-20261211.txt`.
+- El comando `crash` es **solo debug** (receiver no existe en release).
+

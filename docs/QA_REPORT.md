@@ -15,14 +15,14 @@ de reanudación.
 | **G4 primer frame / 30 min** | **TS 30 MIN OK; M3U8 10 MIN OK; primer frame FAIL; 2 h pendiente** | Panel real en emulador: TS **>30 min** (`04:32→05:03`) con un `ENDED` recuperado (`live_ended_retry_1`, fix `4b0a6f6`), buffer ~30 s, RSS 128–217 MB, dropped 0; **HLS real 10 min** tras el fix de redirect (`3197863`), buffer 22–35 s, RSS 133–155 MB, dropped 0, dos micro-BUFFERING recuperados. **Primer `PLAYING` ~6,2 s → no <4 s**. **No ejecutado**: 2 h, zap 50, sticks físicos. CSVs en [PLAYBACK_TEST.md](PLAYBACK_TEST.md). |
 | **G5 zapping / calidad** | **PARCIAL (50 zaps OK; 20 cambios de variante pendientes)** | 50 `stream_id` reales cambiados por el receiver debug, serializados, `max_connections=1`: **50/50 switches**, 0 errores 403/404/timeout, 0 crashes, sesión intacta, canal final PLAYING. **No ejecutado**: 20 cambios de variante, verificación visual por zap y sticks físicos. IDR exacto no expuesto por Media3 1.8.1 (documentado). |
 | **G6 agresión / 2 h** | **PARCIAL (corte de red OK; 403/404/timeout y 2 h pendientes)** | **Corte de red 10 s** durante HLS real: siguió PLAYING, buffer ~30→27→34 s, sin diálogo/error/crash. Reintentos 5xx/timeout y refresh 401/403 están testeados con loopback; 403/404 reales forzados y 2 h en cada stick **no ejecutados**. |
-| **G7 cierre / endurecimiento** | **PARCIAL** | APK release **firmada y verificada** con `apksigner` (6 APK, cert `e1885ea2…`), `dist/` actualizado; CI GitHub Actions añadido y **ejecutado en verde**: run [`48736116655`](https://github.com/hefarica/ott-navigator-uhd-extreme/actions/runs/48736116655), jobs *Android build + unit tests* y *PHP contract/metadata/EPG* en `success` (2026-12-11T07:24–07:27Z); `docs/QA_REPORT.md` y README de instalación; 26 `@Ignore` documentados como ESTIMADO en `docs/UNRESOLVED.md`. **Falta**: crash reporting estructurado y toda la verificación en dispositivo/2 h. |
+| **G7 cierre / endurecimiento** | **PARCIAL (CI + crash reporting OK; device/2 h pendientes)** | APK release firmada y verificada (6 APK, cert `e1885ea2…`); CI GitHub Actions ejecutado en verde (runs `48749755779`/`48758367236`, retry ante 429); **crash reporting local ejecutado**: `UHDCRASH` escribió `files/crashes/crash-*.txt` con stack redactado y test JVM 3/3 (`docs/CRASH_REPORTING.md`); 26 `@Ignore` como ESTIMADO (`docs/UNRESOLVED.md`). **Falta**: 2 h en sticks y confirmación de esos 26 valores contra el original. |
 
-## APK de referencia (HEAD `3197863`, fixes panel + datasource + ENDED + redirect)
+## APK de referencia (HEAD `586bad9`, fixes panel + datasource + ENDED + redirect + crash)
 
 | Variante | Bytes | sha256 |
 |---|---:|---|
-| base release firmada | 2.150.772 | `75D012ECE0183BFAE5301677943B510B8055D4833567B9E64F3771C9EEC57374` |
-| full release firmada | 2.150.776 | `448E063545317E319BA095BFC232C0B94C7936CC20D0A7F12827E849A565046E` |
+| base release firmada | 2.152.543 | `0D39ADB77CD6F93F532B4707ADF62F4C21F68499A8E392E53F9D02B0CD901011` |
+| full release firmada | 2.152.548 | `BB90BA0932A7869570667633BA460A42E24024EB25A620454113F95F4B72DF64` |
 
 `apksigner verify` exit 0; `audit_no_gms` PASS; size gate 2,05 MiB/ABI. Detalle en
 `ACCEPTANCE.md` §7 y `STATE.md` §12.
