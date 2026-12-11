@@ -106,6 +106,8 @@ class PlaybackController(
     private var errorMessage: String? = null
     private var retryCount = 0
     private var liveReloads = 0
+    private var endedRetries = 0
+    private var playingSinceMs = 0L
     private var currentUrl: String? = null
     private var currentFormat: StreamFormat = StreamFormat.UNKNOWN
     private var currentChannel: TestChannel? = null
@@ -201,10 +203,12 @@ class PlaybackController(
         )
         exoPlayer.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
+                if (playbackState == Player.STATE_ENDED) handleLiveEnded()
                 publish()
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
+                if (isPlaying) playingSinceMs = SystemClock.elapsedRealtime()
                 publish()
             }
 
@@ -394,6 +398,7 @@ class PlaybackController(
         renderedFirstFrame = false
         errorMessage = null
         retryCount = 0
+        if (!reason.startsWith("live_ended_retry")) endedRetries = 0
         // The placeholder is published before the switch runs; the actual ExoPlayer mutation is
         // serialized so a rapid zap can never overlap two sources/connections.
         publish()
@@ -473,6 +478,37 @@ class PlaybackController(
         } catch (t: Throwable) {
             Log.w(TAG_SWITCH, "switch result=preset_failed preset=" + preset.label)
         }
+    }
+
+    /**
+     * A live Xtream stream can reach ENDED when the provider closes the socket (observed after
+     * ~12 min on the reference panel). Restart only live URLs, with a bounded retry budget and
+     * backoff; VOD and catch-up stay ENDED. The long-playback guard resets the budget after a
+     * genuinely long session so a later provider reset gets a fresh retry.
+     */
+    private fun handleLiveEnded() {
+        if (!active || released) return
+        val url = currentUrl ?: return
+        val now = SystemClock.elapsedRealtime()
+        if (playingSinceMs > 0 && now - playingSinceMs > LONG_PLAY_MS) endedRetries = 0
+        if (!LiveRecoveryPolicy.shouldRestartAfterEnded(url, endedRetries, Mechanics.Buffering.retry_times)) {
+            if (url.contains("/live/")) {
+                errorMessage = "live stream ended"
+                lastSwitch = "ended final"
+                Log.w(TAG_SWITCH, "switch result=ended final retries=" + endedRetries)
+            }
+            return
+        }
+        endedRetries++
+        val delay = Mechanics.Buffering.quick_switch.toLong() * endedRetries
+        lastSwitch = "live ended retry " + endedRetries
+        Log.i(TAG_SWITCH, "switch result=live_ended_retry count=" + endedRetries)
+        mainHandler.postDelayed({
+            if (active && !released) {
+                startPlayback(url, currentFormat, "live_ended_retry_" + endedRetries)
+            }
+        }, delay)
+        publish()
     }
 
     private fun handlePlayerError(error: PlaybackException) {
@@ -656,6 +692,9 @@ class PlaybackController(
 
         /** The contract cadence: at least one UHDSTATS line per second while playing. */
         const val STATS_INTERVAL_MS: Long = 1000L
+
+        /** A live session longer than this resets the ENDED retry budget (provider reset). */
+        const val LONG_PLAY_MS: Long = 60_000L
 
         /** The mechanics watchdog interval is the thermal sampling cadence. */
         val THERMAL_INTERVAL_MS: Long = Mechanics.Thermal.watchdog_interval_ms.toLong()

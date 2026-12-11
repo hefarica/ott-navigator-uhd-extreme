@@ -25,4 +25,14 @@ object LiveRecoveryPolicy {
             httpStatus == 404 &&
             retryCount >= maxRetries &&
             liveReloads < MAX_LIVE_RELOADS
+
+    /**
+     * A live Xtream URL can reach STATE_ENDED when the provider closes/resets the stream.
+     * VOD (`/movie/`), series and catch-up (`timeshift`) must stay ENDED; only live URLs get a
+     * bounded restart. The caller owns the retry counter and the backoff.
+     */
+    fun shouldRestartAfterEnded(url: String, attempts: Int, maxAttempts: Int): Boolean =
+        attempts < maxAttempts &&
+            url.contains("/live/") &&
+            !url.contains("timeshift", ignoreCase = true)
 }
