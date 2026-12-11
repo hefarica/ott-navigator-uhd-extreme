@@ -159,6 +159,16 @@ La app no incluye artefacto GMS, no lo pide en runtime y el arranque no depende 
 
 ## 8. Comando exacto para completar la medición (una vez online)
 
+El camino de una sola orden (conecta, instala, mide 5 arranques, guarda fases/crash/ANR/
+screenshot y calcula el veredicto):
+
+```powershell
+pwsh -NoProfile -File app/port/scripts/device/measure_cold_start.ps1
+```
+
+Sale con código 0 si mediana <2500 ms y máximo ≤3000 ms; 1 si el gate falla (con la distribución
+guardada); 2 si el dispositivo/APK no está disponible (INDETERMINADO). El equivalente manual:
+
 ```powershell
 # 1) Despertar/ADB en el TV y conectar
 adb connect 192.168.1.2:5555
@@ -198,6 +208,8 @@ adb connect 192.168.1.2:5555
 
 - Antes: `docs/devices/xiaomi-real/g2bis-coldstart-20261210T142636.txt`.
 - Después: pendiente; no existe fichero de muestra nueva porque no hubo dispositivo.
+- Script reproducible: `scripts/device/measure_cold_start.ps1` (una orden; escribe
+  `docs/devices/xiaomi-real/g2fix-coldstart-<timestamp>.txt` y `.png`).
 
 ## 10. Archivos cambiados por t50
 
@@ -210,6 +222,7 @@ adb connect 192.168.1.2:5555
   primer frame, selfcheck diferido, permiso al reproducir).
 - `app/src/main/kotlin/.../ui/UhdApp.kt` (marca de primer frame, PlayerView lazy).
 - `app/src/main/kotlin/.../PlaybackService.kt` (marca de service onCreate).
+- `scripts/device/measure_cold_start.ps1` (medición reproducible de 5 cold starts).
 - `docs/G2_STARTUP_FIX.md` (este documento).
 
 Commit: `g2: cold start under 2.5s` (o la serie indicada en el reporte de t50) y push a
