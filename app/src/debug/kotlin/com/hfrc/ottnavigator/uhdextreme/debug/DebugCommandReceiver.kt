@@ -84,6 +84,7 @@ class DebugCommandReceiver : BroadcastReceiver() {
                 }
             }
             is TestHooks.DebugCommand.Crash -> Unit
+            is TestHooks.DebugCommand.Quality -> Unit
         }
     }
 

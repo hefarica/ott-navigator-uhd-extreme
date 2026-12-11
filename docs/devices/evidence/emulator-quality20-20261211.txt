@@ -1,0 +1,21 @@
+quality20 debug-command start 2026-12-11T07:05:45.4258789-05:00
+1 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+2 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+3 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+4 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+5 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+6 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+7 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+8 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+9 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+10 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+11 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+12 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+13 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+14 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+15 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+16 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+17 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+18 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+19 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0
+20 Broadcasting: Intent { act=com.hfrc.ottnavigator.uhdextreme.DEBUG_COMMAND flg=0x400000 cmp=com.hfrc.ottnavigator.uhdextreme/.debug.DebugCommandReceiver (has extras) } Broadcast completed: result=0

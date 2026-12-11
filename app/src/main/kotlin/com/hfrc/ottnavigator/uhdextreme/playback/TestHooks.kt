@@ -32,6 +32,9 @@ object TestHooks {
     /** Debug-only: intentionally throw so the local crash reporter can be verified. */
     const val CMD_CRASH: String = "crash"
 
+    /** Debug-only: cycle the fixed quality presets (the PROG_BLUE key equivalent). */
+    const val CMD_QUALITY: String = "quality"
+
     /**
      * Map the broadcast `format` extra. `ts` is the progressive MPEG-TS fixture, `hls` the
      * playlist; anything else is rejected rather than guessed.
@@ -74,6 +77,9 @@ object TestHooks {
 
         /** `cmd=crash`: debug-only uncaught exception for the crash-reporting test. */
         object Crash : DebugCommand()
+
+        /** `cmd=quality`: cycle the fixed quality presets for the test harness. */
+        object Quality : DebugCommand()
     }
 
     /**
@@ -90,6 +96,7 @@ object TestHooks {
             CMD_ZAP -> DebugCommand.Zap
             CMD_QUIT -> DebugCommand.Quit
             CMD_CRASH -> DebugCommand.Crash
+            CMD_QUALITY -> DebugCommand.Quality
             else -> null
         }
     }

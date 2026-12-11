@@ -113,8 +113,15 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
 - Resultado: **50/50 `UHDSWITCH requested reason=url format=MPEG_TS`**, **0** errores 403/404/
   timeout, **0** crashes, proceso vivo; sesión de panel intacta (`connected: 737/26.525`).
 - Tras estabilizar, el canal final volvió a **PLAYING** (buffer ~19 s, RSS 145 MB, dropped 0).
-- **No verificado**: 20 cambios de variante, captura visual por cada zap (no hay screenshot
-  individual), 50 zaps en los sticks físicos.
-- Log: `docs/devices/evidence/emulator-zap50-20261211.txt`; IDs:
+- **20 cambios de calidad/variante**: comando debug `quality` (equivalente a PROG_BLUE) 20
+  veces sobre el canal real; **20/20 `UHDSWITCH switch result=quality`** alternando
+  `rung=0 ceiling 1920x1080@30` y `rung=1 720p`; el stream siguió **PLAYING** (buffer ~30 s,
+  RSS 137 MB, dropped 0), sin crash. No se capturó pantalla por cada cambio ni se midió audio;
+  no es conmutación de variante HLS con IDR (Media3 1.8.1 no expone IDR).
+- **No verificado**: captura visual/audio por cambio individual y los 50 zaps + 20 cambios en
+  los sticks físicos.
+- Log: `docs/devices/evidence/emulator-zap50-20261211.txt` y
+  `docs/devices/evidence/emulator-quality20-20261211.txt`; IDs:
   `docs/devices/evidence/real-zap50-channels.txt`; UI:
-  `docs/devices/evidence/emulator-ui-zap50.xml`.
+  `docs/devices/evidence/emulator-ui-zap50.xml`; screenshot:
+  `docs/devices/evidence/emulator-quality20.png`.

@@ -139,6 +139,7 @@ class PlaybackService : Service() {
                 stopSelf()
             }
             is TestHooks.DebugCommand.Crash -> Unit
+            is TestHooks.DebugCommand.Quality -> controller?.cycleQuality()
         }
     }
 
