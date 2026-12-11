@@ -1,0 +1,1714 @@
+resource_id	resource_name	default_text	es_text	origin
+0x7f130000	abc_action_bar_home_description	Navigate home	Ir a inicio	RECURSO
+0x7f130001	abc_action_bar_up_description	Navigate up	Desplazarse hacia arriba	RECURSO
+0x7f130002	abc_action_menu_overflow_description	More options	Más opciones	RECURSO
+0x7f130003	abc_action_mode_done	Done	Hecho	RECURSO
+0x7f130004	abc_activity_chooser_view_see_all	See all	Ver todo	RECURSO
+0x7f130005	abc_activitychooserview_choose_application	Choose an app	Seleccionar una aplicación	RECURSO
+0x7f130006	abc_capital_off	OFF	DESACTIVADO	RECURSO
+0x7f130007	abc_capital_on	ON	ACTIVADO	RECURSO
+0x7f130008	abc_menu_alt_shortcut_label	Alt+	Alt +	RECURSO
+0x7f130009	abc_menu_ctrl_shortcut_label	Ctrl+	Ctrl +	RECURSO
+0x7f13000a	abc_menu_delete_shortcut_label	delete	Suprimir	RECURSO
+0x7f13000b	abc_menu_enter_shortcut_label	enter	Intro	RECURSO
+0x7f13000c	abc_menu_function_shortcut_label	Function+	Función +	RECURSO
+0x7f13000d	abc_menu_meta_shortcut_label	Meta+	Meta +	RECURSO
+0x7f13000e	abc_menu_shift_shortcut_label	Shift+	Mayús +	RECURSO
+0x7f13000f	abc_menu_space_shortcut_label	space	Espacio	RECURSO
+0x7f130010	abc_menu_sym_shortcut_label	Sym+	Sym +	RECURSO
+0x7f130011	abc_prepend_shortcut_label	Menu+	Menú +	RECURSO
+0x7f130012	abc_search_hint	Search…	Buscar…	RECURSO
+0x7f130013	abc_searchview_description_clear	Clear query	Borrar consulta	RECURSO
+0x7f130014	abc_searchview_description_query	Search query	Consulta de búsqueda	RECURSO
+0x7f130015	abc_searchview_description_search	Search	Buscar	RECURSO
+0x7f130016	abc_searchview_description_submit	Submit query	Enviar consulta	RECURSO
+0x7f130017	abc_searchview_description_voice	Voice search	Búsqueda por voz	RECURSO
+0x7f130018	abc_shareactionprovider_share_with	Share with	Compartir con	RECURSO
+0x7f130019	abc_shareactionprovider_share_with_application	Share with %s	Compartir con %s	RECURSO
+0x7f13001a	abc_toolbar_collapse_description	Collapse	Ocultar	RECURSO
+0x7f13001b	about_app	About app	Acerca de la aplicación	RECURSO
+0x7f13001c	acc_can_no_buy_premium	Your account cannot purchase premium. You should contact the person who gave this account to you.	Su cuenta no puede comprar premium. Debe contactar con la persona que le dio esta cuenta.	RECURSO
+0x7f130020	accent_text_color	Accent text color	Color del texto de acento	RECURSO
+0x7f130021	access_restricted	access restricted	acceso restringido	RECURSO
+0x7f130022	action_can_not_undo_continue	This action cannot be undone, do you wish to continue?	Esta acción no se puede deshacer, ¿desea continuar?	RECURSO
+0x7f130023	action_complete	Action complete	Acción completada	RECURSO
+0x7f130024	action_lock_screen	block screen controls	bloquear controles de pantalla	RECURSO
+0x7f130025	action_with_multiple_channels	Action with multiple channels in the category	Acción con varios canales de la categoría	RECURSO
+0x7f130026	activate_by_id_number	Activate by ID number	Activar por número de ID	RECURSO
+0x7f130027	add_new_item	Add new list item	Añadir nuevo elemento	RECURSO
+0x7f130028	add_temp_stream_link	Add temporary link to a stream to the library	Añadir enlace temporal a un flujo a la biblioteca	RECURSO
+0x7f130029	afr_mode_scale	screen resolution should be changed	debe cambiarse la resolución de pantalla	RECURSO
+0x7f13002a	ag_sdk_cbg_root	MIIFZDCCA0ygAwIBAgIIYsLLTehAXpYwDQYJKoZIhvcNAQELBQAwUDELMAkGA1UE BhMCQ04xDzANBgNVBAoMBkh1YXdlaTETMBEGA1UECwwKSHVhd2VpIENCRzEbMBkG A1UEAwwSSHVhd2VpIENCRyBSb290IENBMB4XDTE3MDgyMTEwNTYyN1oXDTQyMDgx NTEwNTYyN1owUDELMAkGA1UEBhMCQ04xDzANBgNVBAoMBkh1YXdlaTETMBEGA1UE CwwKSHVhd2VpIENCRzEbMBkGA1UEAwwSSHVhd2VpIENCRyBSb290IENBMIICIjAN BgkqhkiG9w0BAQEFAAOCAg8AMIICCgKCAgEA1OyKm3Ig/6eibB7Uz2o93UqGk2M7 84WdfF8mvffvu218d61G5M3Px54E3kefUTk5Ky1ywHvw7Rp9KDuYv7ktaHkk+yr5 9Ihseu3a7iM/C6SnMSGt+LfB/Bcob9Abw95EigXQ4yQddX9hbNrin3AwZw8wMjEI SYYDo5GuYDL0NbAiYg2Y5GpfYIqRzoi6GqDz+evLrsl20kJeCEPgJZN4Jg00Iq9k ++EKOZ5Jc/Zx22ZUgKpdwKABkvzshEgG6WWUPB+gosOiLv++inu/9blDpEzQZhjZ 9WVHpURHDK1YlCvubVAMhDpnbqNHZ0AxlPletdoyugrH/OLKl5inhMXNj3Re7Hl8 WsBWLUKp6sXFf0dvSFzqnr2jkhicS+K2IYZnjghC9cOBRO8fnkonh0EBt0evjUIK r5ClbCKioBX8JU+d4ldtWOpp2FlxeFTLreDJ5ZBU4//bQpTwYMt7gwMK+MO5Wtok Ux3UF98Z6GdUgbl6nBjBe82c7oIQXhHGHPnURQO7DDPgyVnNOnTPIkmiHJh/e3vk VhiZNHFCCLTip6GoJVrLxwb9i4q+d0thw4doxVJ5NB9OfDMV64/ybJgpf7m3Ld2y E0gsf1prrRlDFDXjlYyqqpf1l9Y0u3ctXo7UpXMgbyDEpUQhq3a7txZQO/17luTD oA6Tz1ADavvBwHkCAwEAAaNCMEAwDgYDVR0PAQH/BAQDAgEGMA8GA1UdEwEB/wQF MAMBAf8wHQYDVR0OBBYEFKrE03lH6G4ja+/wqWwicz16GWmhMA0GCSqGSIb3DQEB CwUAA4ICAQC1d3TMB+VHZdGrWJbfaBShFNiCTN/MceSHOpzBn6JumQP4N7mxCOwd RSsGKQxV2NPH7LTXWNhUvUw5Sek96FWx/+Oa7jsj3WNAVtmS3zKpCQ5iGb08WIRO cFnx3oUQ5rcO8r/lUk7Q2cN0E+rF4xsdQrH9k2cd3kAXZXBjfxfKPJTdPy1XnZR/ h8H5EwEK5DWjSzK1wKd3G/Fxdm3E23pcr4FZgdYdOlFSiqW2TJ3Qe6lF4GOKOOyd WHkpu54ieTsqoYcuMKnKMjT2SLNNgv9Gu5ipaG8Olz6g9C7Htp943lmK/1Vtnhgg pL3rDTsFX/+ehk7OtxuNzRMD9lXUtEfok7f8XB0dcL4ZjnEhDmp5QZqC1kMubHQt QnTauEiv0YkSGOwJAUZpK1PIff5GgxXYfaHfBC6Op4q02ppl5Q3URl7XIjYLjvs9 t4S9xPe8tb6416V2fe1dZ62vOXMMKHkZjVihh+IceYpJYHuyfKoYJyahLOQXZykG K5iPAEEtq3HPfMVF43RKHOwfhrAH5KwelUA/0EkcR4Gzth1MKEqojdnYNemkkSy7 aNPPT4LEm5R7sV6vG1CjwbgvQrWCgc4nMb8ngdfnVF7Ydqjqi9SAqUzIk4+Uf0ZY +6RY5IcHdCaiPaWIE1xURQ8B0DRUURsQwXdjZhgLN/DKJpCl5aCCxg==		RECURSO
+0x7f13002b	allow_bad_ssl	Allow invalid SSL certificates	Permitir certificados SSL no válidos	RECURSO
+0x7f13002c	allow_changing_system_cat_order	Allow changing order of system categories	Permitir cambiar el orden de las categorías del sistema	RECURSO
+0x7f13002d	allow_using_on_demand_epg_loading_while_navigating	Allow using on-demand EPG loading during list navigation	Permitir la carga de EPG bajo demanda durante la navegación por la lista	RECURSO
+0x7f13002e	also_allow_in_recommendations	Also allow in recommendations	Permitir también en recomendaciones	RECURSO
+0x7f13002f	always	always	siempre	RECURSO
+0x7f130030	androidx_startup	androidx.startup		RECURSO
+0x7f130031	animations	Animations	Animaciones	RECURSO
+0x7f130032	app_internal_storage	App internal storage	Almacenamiento interno de la aplicación	RECURSO
+0x7f130034	append_user_source	Append user-provided source	Añadir fuente proporcionada por el usuario	RECURSO
+0x7f130035	applies_to_category_of_item	Applies only to the category of the element	Se aplica solo a la categoría del elemento	RECURSO
+0x7f130036	applies_to_every_category	Applies to every category, all elements joined	Se aplica a todas las categorías, todos los elementos combinados	RECURSO
+0x7f130037	applies_to_final_ch_list	Applies to final list of channels	Se aplica a la lista final de canales	RECURSO
+0x7f130038	applies_to_provider_loded	Applies to provider being loaded	Se aplica al proveedor que se está cargando	RECURSO
+0x7f130039	applovin_agree_message	"Please press ""Continue"" if you choose to start using our app."	"Por favor, presione ""Continuar"" si elige comenzar a usar nuestra aplicación."	RECURSO
+0x7f13003a	applovin_alt_privacy_policy_text		Política de Privacidad	RECURSO
+0x7f13003b	applovin_continue_button_text	Continue	Continuar	RECURSO
+0x7f13003c	applovin_creative_debugger_disabled_text	Enable the Creative Debugger SDK settings in order to view recent ads.		RECURSO
+0x7f13003d	applovin_creative_debugger_no_ads_text	No recently displayed ads found.		RECURSO
+0x7f13003e	applovin_list_item_image_description	Displays more info about the list item.		RECURSO
+0x7f13003f	applovin_mediation_debugger_no_axon_events_text	Track Axon events and see them here by using AppLovinEventService.trackEvent(...).		RECURSO
+0x7f130040	applovin_pp_and_tos_title	To use %s you must agree to our Terms & Conditions and affirm you have reviewed our Privacy Policy	Para usar %s debe aceptar nuestros Términos y Condiciones Y afirmar que ha revisado nuestra Políza de Privacidad.	RECURSO
+0x7f130041	applovin_pp_title	To use %s you must affirm that you have reviewed and acknowledged our Privacy Policy.	Para usar %s, debe afirmar que ha revisado y aceptado nuestra Políza de Privacidad.	RECURSO
+0x7f130042	applovin_privacy_policy_text	Privacy Policy	Políza de Privacidad	RECURSO
+0x7f130043	applovin_terms_of_service_text	Terms & Conditions	Términos y Condiciones	RECURSO
+0x7f130044	applovin_terms_of_use_text	Terms of Use	Términos de Uso	RECURSO
+0x7f130045	arch_ask_leave_ask	Do you wish to stop currently playing archive video?	¿Desea detener el vídeo archivado que se está reproduciendo?	RECURSO
+0x7f130046	arch_ask_leave_cfg	Ask when leaving playback of archived video	Preguntar al salir de la reproducción de vídeo archivado	RECURSO
+0x7f130047	archive_auto_seek_no	Start from the beginning	Empezar desde el principio	RECURSO
+0x7f130048	archive_card_continue	Continue %s	Continuar %s	RECURSO
+0x7f130049	archive_card_first	First airing	Primera emisión	RECURSO
+0x7f13004a	archive_card_follow	Follow	Seguir	RECURSO
+0x7f13004b	archive_card_kept	Days kept: %d	Días guardados: %d	RECURSO
+0x7f13004c	archive_card_later	Watch later	Ver más tarde	RECURSO
+0x7f13004d	archive_card_latest	Latest airing	Última emisión	RECURSO
+0x7f13004e	archive_card_leaves_today	leaves today	sale hoy	RECURSO
+0x7f13004f	archive_card_left	Left: %s	Quedan: %s	RECURSO
+0x7f130050	archive_card_watched	watched	visto	RECURSO
+0x7f130051	archive_filter_mine	My channels	Mis canales	RECURSO
+0x7f130052	archive_filter_years	Year	Año	RECURSO
+0x7f130053	archive_hint_channels	Past programs of each channel with catch-up	Programas pasados de cada canal con catchup	RECURSO
+0x7f130054	archive_hint_evening	Yesterday from 18:00 to midnight on your favorite and most watched channels	Ayer de 18:00 a medianoche en sus canales favoritos y más vistos	RECURSO
+0x7f130055	archive_hint_expiring	Movies that leave the archive within a day	Películas que salen del archivo en un día	RECURSO
+0x7f130056	archive_hint_following	Programs you follow: the Follow button on a program's card adds one	Programas que sigue: el botón Seguir en la ficha de un programa añade uno	RECURSO
+0x7f130057	archive_hint_fresh	New episodes of the programs you watch or follow	Nuevos episodios de los programas que ve o sigue	RECURSO
+0x7f130058	archive_hint_more	Movies and series of a genre you watch, not seen yet	Películas y series de un género que ve, aún no vistas	RECURSO
+0x7f130059	archive_home_evening	Yesterday evening on your channels	Ayer por la tarde en sus canales	RECURSO
+0x7f13005a	archive_home_fresh	New episodes of what you watch	Nuevos episodios de lo que ve	RECURSO
+0x7f13005b	archive_kind_movie	movie	película	RECURSO
+0x7f13005c	archive_list_all	Everything	Todo	RECURSO
+0x7f13005d	archive_list_channels	Channels	Canales	RECURSO
+0x7f13005e	archive_list_empty	Nothing can be played here now	Ahora no se puede reproducir nada aquí	RECURSO
+0x7f13005f	archive_list_episodic	Series and shows	Series y programas	RECURSO
+0x7f130060	archive_list_evening	Yesterday evening	Ayer por la tarde	RECURSO
+0x7f130061	archive_list_expiring	Expiring soon	Caducan pronto	RECURSO
+0x7f130062	archive_list_following	Following	Siguiendo	RECURSO
+0x7f130063	archive_list_fresh	New episodes	Nuevos episodios	RECURSO
+0x7f130064	archive_list_later	Watch later	Ver más tarde	RECURSO
+0x7f130065	archive_list_more	More: %s	Más: %s	RECURSO
+0x7f130066	archive_list_other	One-offs	Únicos	RECURSO
+0x7f130067	archive_preparing	The programs are being prepared	Los programas se están preparando	RECURSO
+0x7f130068	archive_sort_name	By name	Por nombre	RECURSO
+0x7f130069	archive_sort_recent	Aired last	Emitidos recientemente	RECURSO
+0x7f13006a	archive_tab_from_tv	From TV	De la TV	RECURSO
+0x7f13006b	archive_tile_airings	Airings: %d	Emisiones: %d	RECURSO
+0x7f13006c	archive_tile_left	Left: %s	Quedan: %s	RECURSO
+0x7f13006d	archive_tile_new	New	Nuevo	RECURSO
+0x7f13006e	archive_tile_programmes	Programs: %d	Programas: %d	RECURSO
+0x7f13006f	archive_years_before	Before %d	Antes de %d	RECURSO
+0x7f130070	ask_add_pwd_to_protect_data	Do you wish to add a password to protect the data?	¿Desea añadir una contraseña para proteger los datos?	RECURSO
+0x7f130071	assume_long_buffering_as_error	Assume long buffering being a channel error	Considerar el búfer prolongado como error de canal	RECURSO
+0x7f130072	atv_row_media_favorites	Favorites of the media library	Favoritos de la biblioteca multimedia	RECURSO
+0x7f130073	atv_row_play_next	Continue watching in Play Next	Continuar viendo en Play Next	RECURSO
+0x7f130074	atv_row_recent_channels	Recent channels	Canales recientes	RECURSO
+0x7f130075	audio_unsupported	None of the audio tracks are playable by this device	Ninguna de las pistas de audio se puede reproducir en este dispositivo	RECURSO
+0x7f130076	auto_delete_backup_after_restore	Delete backup data immediately after restore (only allow restoring once)	Eliminar los datos de copia de seguridad inmediatamente después de restaurar (solo permitir restaurar una vez)	RECURSO
+0x7f130077	auto_detected	auto detected	detección automática	RECURSO
+0x7f130078	auto_number_fav_channels	Assign automatic numbers for favorite channels	Asignar numeración automática a los canales favoritos	RECURSO
+0x7f130079	auto_select_vtrack_by_resolution	Automatic video track selection basing on resolution	Selección automática de pista de vídeo según la resolución	RECURSO
+0x7f13007a	auto_start_this_ch_on_start	Auto-start playback of this channel on app start	Iniciar automáticamente la reproducción de este canal al abrir la aplicación	RECURSO
+0x7f13007b	background_audio_channel	Playback	Reproducción	RECURSO
+0x7f13007c	background_audio_pause	Pause	Pausar	RECURSO
+0x7f13007d	background_audio_play	Play	Reproducir	RECURSO
+0x7f13007e	background_audio_stop	Stop	Detener	RECURSO
+0x7f13007f	background_color	Background color	Color de fondo	RECURSO
+0x7f130091	black_screen_on_ch_switch	Show black screen while switching a channel	Mostrar pantalla negra al cambiar de canal	RECURSO
+0x7f130092	blacklist_afr_modes	Exclude these screen modes from auto-switch	Excluir estos modos de pantalla del cambio automático	RECURSO
+0x7f130096	bottomsheet_action_expand_halfway	Expand halfway	Desplegar hasta la mitad	RECURSO
+0x7f130098	browse_description_header_live	Live channels	Canales en directo	RECURSO
+0x7f130099	browse_description_series_number	episode	episodio	RECURSO
+0x7f13009a	browse_dirs_on_device	Browse directories on device	Explorar directorios en el dispositivo	RECURSO
+0x7f13009b	btn_add_provider	Add provider	Añadir proveedor	RECURSO
+0x7f13009c	btn_backup_data	Backup current configuration	Hacer copia de seguridad de la configuración actual	RECURSO
+0x7f13009d	btn_backup_info	Backup is stored by a key. Write it down as soon as the backup is complete. There is no guarantee how long the backup will be available.	La copia de seguridad se almacena mediante una clave. Anótela en cuanto se complete la copia. No hay garantía de cuánto tiempo estará disponible la copia.	RECURSO
+0x7f13009e	btn_backup_load	Load a previously made configuration backup	Cargar una copia de seguridad de la configuración hecha previamente	RECURSO
+0x7f13009f	btn_close	Close	Cerrar	RECURSO
+0x7f1300a0	btn_ignore	Ignore	Ignorar	RECURSO
+0x7f1300a1	btn_login	Log in	Iniciar sesión	RECURSO
+0x7f1300a2	btn_provider_activate	Activate	Activar	RECURSO
+0x7f1300a3	btn_provider_attr_epg	EPG source	Fuente EPG	RECURSO
+0x7f1300a4	btn_provider_attrs	Provider properties	Propiedades del proveedor	RECURSO
+0x7f1300a5	btn_provider_deactivate	Disable	Desactivar	RECURSO
+0x7f1300a6	btn_provider_delete	Delete	Eliminar	RECURSO
+0x7f1300a7	btn_provider_edit	Edit	Editar	RECURSO
+0x7f1300a8	btn_register	Sign up	Registrarse	RECURSO
+0x7f1300a9	btn_search	Search	Buscar	RECURSO
+0x7f1300aa	btn_seek	Seek	Buscar	RECURSO
+0x7f1300ab	buffer_size_no	No playback buffer. Uses less memory and recommended if watching proxied content.	Sin búfer de reproducción. Usa menos memoria y se recomienda si se ve contenido con proxy.	RECURSO
+0x7f1300ac	buffer_size_p1	Increased buffer size	Tamaño de búfer aumentado	RECURSO
+0x7f1300ad	buffer_size_p2	Large buffer size	Tamaño de búfer grande	RECURSO
+0x7f1300ae	buffer_size_p3	Huge buffer size	Tamaño de búfer enorme	RECURSO
+0x7f1300b0	by_default	by default	por defecto	RECURSO
+0x7f1300b1	call_notification_answer_action	Answer	Responder	RECURSO
+0x7f1300b2	call_notification_answer_video_action	Video	Vídeo	RECURSO
+0x7f1300b3	call_notification_decline_action	Decline	Rechazar	RECURSO
+0x7f1300b4	call_notification_hang_up_action	Hang Up	Colgar	RECURSO
+0x7f1300b5	call_notification_incoming_text	Incoming call	Llamada entrante	RECURSO
+0x7f1300b6	call_notification_ongoing_text	Ongoing call	Llamada en curso	RECURSO
+0x7f1300b7	call_notification_screening_text	Screening an incoming call	Filtrando una llamada entrante	RECURSO
+0x7f1300b8	can_not_be_edited	Editing this element is prohibited	No se permite editar este elemento	RECURSO
+0x7f1300b9	cast	Cast	Reparto	RECURSO
+0x7f1300ba	cast_ad_label	Ad	Anuncio	RECURSO
+0x7f1300bb	cast_casting_to_device	Casting to %1$s	Enviando a %1$s	RECURSO
+0x7f1300bc	cast_closed_captions	Closed captions	Subtítulos	RECURSO
+0x7f1300bd	cast_closed_captions_unavailable	Closed captions unavailable	Subtítulos no disponibles	RECURSO
+0x7f1300bf	cast_disconnect	Disconnect	Desconectar	RECURSO
+0x7f1300c1	cast_expanded_controller_ad_image_description	Image displayed while the cast receiver is playing an ad	Imagen que se muestra mientras el receptor de Google Cast reproduce un anuncio	RECURSO
+0x7f1300c2	cast_expanded_controller_ad_in_progress	Ad in progress…	Anuncio en curso…	RECURSO
+0x7f1300c3	cast_expanded_controller_background_image	Album art	Portada del álbum	RECURSO
+0x7f1300c4	cast_expanded_controller_live_head_description	Current position is at the head of the live stream	La posición actual es anterior a la transmisión en directo	RECURSO
+0x7f1300c5	cast_expanded_controller_live_stream_indicator	Live stream	Streaming en directo	RECURSO
+0x7f1300c6	cast_expanded_controller_loading	Loading…	Cargando…	RECURSO
+0x7f1300c7	cast_expanded_controller_skip_ad_label	Skip Ad	Saltar anuncio	RECURSO
+0x7f1300c8	cast_expanded_controller_skip_ad_text	You can skip ad in %1$d…	Podrás saltar el anuncio en %1$d…	RECURSO
+0x7f1300c9	cast_forward	Forward	Avanzar	RECURSO
+0x7f1300ca	cast_forward_10	Forward ten seconds	Avanzar 10 segundos	RECURSO
+0x7f1300cb	cast_forward_30	Forward thirty seconds	Avanzar 30 segundos	RECURSO
+0x7f1300cd	cast_invalid_stream_duration_text	--:--		RECURSO
+0x7f1300ce	cast_invalid_stream_position_text	--:--		RECURSO
+0x7f1300cf	cast_live_label	LIVE	EN DIRECTO	RECURSO
+0x7f1300d0	cast_mute	Mute	Silenciar	RECURSO
+0x7f1300d3	cast_notification_default_channel_name	Cast	Enviar	RECURSO
+0x7f1300d5	cast_pause	Pause	Pausar	RECURSO
+0x7f1300d6	cast_play	Play	Reproducir	RECURSO
+0x7f1300d7	cast_rewind	Rewind	Rebobinar	RECURSO
+0x7f1300d8	cast_rewind_10	Rewind ten seconds	Rebobinar 10 segundos	RECURSO
+0x7f1300d9	cast_rewind_30	Rewind thirty seconds	Rebobinar 30 segundos	RECURSO
+0x7f1300da	cast_seek_bar	Playback seek control	Control para buscar posición de reproducción	RECURSO
+0x7f1300db	cast_skip_next	Skip to next item	Saltar al siguiente elemento	RECURSO
+0x7f1300dc	cast_skip_prev	Skip to previous item	Saltar al elemento anterior	RECURSO
+0x7f1300dd	cast_stop	Stop	Detener	RECURSO
+0x7f1300de	cast_stop_live_stream	Stop live stream	Detener streaming en directo	RECURSO
+0x7f1300df	cast_tracks_chooser_dialog_audio	Audio	Audio	RECURSO
+0x7f1300e0	cast_tracks_chooser_dialog_cancel	Cancel	Cancelar	RECURSO
+0x7f1300e1	cast_tracks_chooser_dialog_closed_captions	Closed Captions	Subtítulos	RECURSO
+0x7f1300e2	cast_tracks_chooser_dialog_default_track_name	Track %1$d	Pista %1$d	RECURSO
+0x7f1300e3	cast_tracks_chooser_dialog_none	None	Ninguna	RECURSO
+0x7f1300e4	cast_tracks_chooser_dialog_ok	OK	Aceptar	RECURSO
+0x7f1300e5	cast_tracks_chooser_dialog_subtitles	Subtitles	Subtítulos	RECURSO
+0x7f1300e6	cast_unmute	Unmute	Activar sonido	RECURSO
+0x7f1300e7	cat_manage_start_this_cat_on	Start from this category	Iniciar desde esta categoría	RECURSO
+0x7f1300e8	cat_sort_mode	Sort categories by	Ordenar categorías por	RECURSO
+0x7f1300e9	cat_vr_continue	Continue watching	Continuar viendo	RECURSO
+0x7f1300ea	categories_visibility	Show or hide categories	Mostrar u ocultar categorías	RECURSO
+0x7f1300eb	category_all_channels	All channels	Todos los canales	RECURSO
+0x7f1300ec	category_by_categories	Filter by categories	Filtrar por categorías	RECURSO
+0x7f1300ed	category_by_favorite	Favorite	Favoritos	RECURSO
+0x7f1300ee	category_by_unsorted	Everything	Todo	RECURSO
+0x7f1300ef	category_fav_channels	Favorite channels	Canales favoritos	RECURSO
+0x7f1300f0	category_movies	All movies	Todas las películas	RECURSO
+0x7f1300f1	category_recent_channels	Recent	Recientes	RECURSO
+0x7f1300f2	category_recently_added	Recently added	Añadidos recientemente	RECURSO
+0x7f1300f3	cfg_afr_fractional_twins	Treat 59.94 Hz as 60 Hz	Tratar 59,94 Hz como 60 Hz	RECURSO
+0x7f1300f4	cfg_afr_more	More frame rate options	Más opciones de tasa de fotogramas	RECURSO
+0x7f1300f5	cfg_afr_section	Frame rate	Tasa de fotogramas	RECURSO
+0x7f1300f6	cfg_arch_unp	Automatically reopen archive when unpausing live stream	Reabrir automáticamente el archivo al reanudar el flujo en directo	RECURSO
+0x7f1300f7	cfg_auto_start_system_pip	Automatically enter system picture-in-picture mode when switching from player to home screen	Entrar automáticamente en el modo imagen en imagen del sistema al cambiar del reproductor a la pantalla de inicio	RECURSO
+0x7f1300f8	cfg_background_audio	Sound with the screen off	Sonido con la pantalla apagada	RECURSO
+0x7f1300f9	cfg_background_audio_desc	A channel, a video or a radio station goes on playing when the screen is turned off; a notification with its controls is shown while it plays	Un canal, un vídeo o una emisora de radio sigue reproduciéndose cuando se apaga la pantalla; mientras se reproduce se muestra una notificación con sus controles	RECURSO
+0x7f1300fa	cfg_ban_bad_channels_qs	Remove broken channels from quick switch	Eliminar canales rotos del cambio rápido	RECURSO
+0x7f1300fb	cfg_cat_recent	Recent channels category	Categoría de canales recientes	RECURSO
+0x7f1300fc	cfg_cc_style	Subtitle style	Estilo de subtítulos	RECURSO
+0x7f1300fd	cfg_ch_icons_dir	Directory with channel icons	Directorio con iconos de canales	RECURSO
+0x7f1300fe	cfg_ch_more_epg	Show channel name larger than EPG	Mostrar el nombre del canal más grande que el EPG	RECURSO
+0x7f1300ff	cfg_ch_remove_dups	Remove duplicate channels (with the same name)	Eliminar canales duplicados (con el mismo nombre)	RECURSO
+0x7f130100	cfg_channel_manager	Manage channels	Gestionar canales	RECURSO
+0x7f130101	cfg_channel_manager_categories	Categories	Categorías	RECURSO
+0x7f130102	cfg_channel_manager_channels	Channels	Canales	RECURSO
+0x7f130103	cfg_channel_manager_filters	Filters	Filtros	RECURSO
+0x7f130104	cfg_child_categories	Show channel categories	Mostrar categorías de canales	RECURSO
+0x7f130105	cfg_child_mode	Child mode	Modo infantil	RECURSO
+0x7f130106	cfg_child_mode_number	Code to exit a child mode (4 digits)	Código para salir del modo infantil (4 dígitos)	RECURSO
+0x7f130107	cfg_codec_details_title	Setup codecs preferences	Configurar preferencias de códecs	RECURSO
+0x7f130108	cfg_codec_exo_compat	compatibility mode	modo de compatibilidad	RECURSO
+0x7f130109	cfg_codec_exo_max	best match	mejor coincidencia	RECURSO
+0x7f13010a	cfg_codec_exo_q	Hardware codec quality	Calidad del códec de hardware	RECURSO
+0x7f13010b	cfg_codec_system	system video view	vista de vídeo del sistema	RECURSO
+0x7f13010c	cfg_codec_vlc_q	VLC codec quality	Calidad del códec VLC	RECURSO
+0x7f13010d	cfg_enable_resolution_fix	Enable resolution fix	Activar corrección de resolución	RECURSO
+0x7f13010e	cfg_enter_child_mode	Enter child mode	Entrar en modo infantil	RECURSO
+0x7f13010f	cfg_exit_child_mode	Exit child mode	Salir del modo infantil	RECURSO
+0x7f130110	cfg_ext_app_on_home	Show external application on home screen	Mostrar aplicación externa en la pantalla de inicio	RECURSO
+0x7f130111	cfg_ext_player_auto	System default player	Reproductor predeterminado del sistema	RECURSO
+0x7f130112	cfg_ext_player_chooser	Choose manually every time	Elegir manualmente cada vez	RECURSO
+0x7f130113	cfg_external_services	External services integration	Integración con servicios externos	RECURSO
+0x7f130114	cfg_fine_tune_volume	Manual audio volume fine-tune (limited by system volume)	Ajuste manual fino del volumen de audio (limitado por el volumen del sistema)	RECURSO
+0x7f130115	cfg_focus_glow	Light moving over the selected item	Luz en movimiento sobre el elemento seleccionado	RECURSO
+0x7f130116	cfg_freq_epg	TV guide: update every	EPG: actualizar cada	RECURSO
+0x7f130117	cfg_freq_live	Channel list: update every	Lista de canales: actualizar cada	RECURSO
+0x7f130118	cfg_freq_vod	Media library: update every	Biblioteca multimedia: actualizar cada	RECURSO
+0x7f130119	cfg_home_start	Start and exit	Inicio y salida	RECURSO
+0x7f13011a	cfg_ign_last_codec	do not remember last codec used to play a channel	no recordar el último códec usado para reproducir un canal	RECURSO
+0x7f13011b	cfg_list_ch_no_country	Remove country from channel name	Eliminar el país del nombre del canal	RECURSO
+0x7f13011c	cfg_list_desc_allow	Allow description to be shown on lists	Permitir mostrar la descripción en las listas	RECURSO
+0x7f13011d	cfg_list_pos_on_screen	Lists position on screen	Posición de las listas en pantalla	RECURSO
+0x7f13011e	cfg_list_size_on_screen	Lists size on screen	Tamaño de las listas en pantalla	RECURSO
+0x7f13011f	cfg_logo_from_epg	Icon from EPG	Icono desde EPG	RECURSO
+0x7f130120	cfg_logo_from_file	Icon from local directory	Icono del directorio local	RECURSO
+0x7f130121	cfg_logo_from_provider	Icon from provider	Icono del proveedor	RECURSO
+0x7f130122	cfg_logo_prefer	Preferred source of channel icons	Fuente preferida de iconos de canal	RECURSO
+0x7f130123	cfg_network	Network	Red	RECURSO
+0x7f130124	cfg_next_n_desc	How many next tv-shows to display in channel description	Cuántos programas siguientes mostrar en la descripción del canal	RECURSO
+0x7f130125	cfg_no_categories	Use plain channels list (with no categories)	Usar lista de canales simple (sin categorías)	RECURSO
+0x7f130126	cfg_no_hints	Do not show hints	No mostrar sugerencias	RECURSO
+0x7f130127	cfg_no_teleguide	Generate virtual epg record when no tv-program available	Generar registro EPG virtual cuando no haya programa disponible	RECURSO
+0x7f130128	cfg_offer_to_seek_to_last_pos	Offer to seek to the last viewed position	Ofrecer ir a la última posición vista	RECURSO
+0x7f130129	cfg_pinch	Two fingers	Dos dedos	RECURSO
+0x7f13012a	cfg_pinch_in	Pinch together	Juntar	RECURSO
+0x7f13012b	cfg_pinch_out	Spread apart	Separar	RECURSO
+0x7f13012c	cfg_pla_act_ui_brightness	Change screen brightness (touch)	Cambiar brillo de pantalla (táctil)	RECURSO
+0x7f13012d	cfg_pla_act_ui_volume	Change audio volume (touch)	Cambiar volumen de audio (táctil)	RECURSO
+0x7f13012e	cfg_pla_hud_settings	Player interface	Interfaz del reproductor	RECURSO
+0x7f13012f	cfg_play_action_2live	Switch to live broadcast of the current channel	Cambiar a la emisión en directo del canal actual	RECURSO
+0x7f130130	cfg_play_action_btn_blue	Action for Blue button	Acción para el botón azul	RECURSO
+0x7f130131	cfg_play_action_btn_green	Action for Green button	Acción para el botón verde	RECURSO
+0x7f130132	cfg_play_action_btn_red	Action for Red button	Acción para el botón rojo	RECURSO
+0x7f130133	cfg_play_action_btn_yellow	Action for Yellow button	Acción para el botón amarillo	RECURSO
+0x7f130134	cfg_play_action_ch_list	open channel list	abrir lista de canales	RECURSO
+0x7f130135	cfg_play_action_last	switch to last played channel	cambiar al último canal reproducido	RECURSO
+0x7f130136	cfg_play_action_menu	open menu	abrir menú	RECURSO
+0x7f130137	cfg_play_action_mseek	Starts video seeking view	abre la vista de búsqueda de vídeo	RECURSO
+0x7f130138	cfg_play_action_mute	mute sound	silenciar sonido	RECURSO
+0x7f130139	cfg_play_action_next	switch to next channel	cambiar al canal siguiente	RECURSO
+0x7f13013a	cfg_play_action_pp	pause or resume play	pausar o reanudar la reproducción	RECURSO
+0x7f13013b	cfg_play_action_prev	switch to previous channel	cambiar al canal anterior	RECURSO
+0x7f13013c	cfg_play_action_sys_pip	Enter system PiP mode	Entrar en modo PiP del sistema	RECURSO
+0x7f13013d	cfg_play_action_timeshift_now	open archived tv-show from current time	abrir programa archivado desde la hora actual	RECURSO
+0x7f13013e	cfg_play_action_timeshift_start	open archived tv-show from beginning	abrir programa archivado desde el principio	RECURSO
+0x7f13013f	cfg_play_action_timetable	open timetable	abrir programación	RECURSO
+0x7f130140	cfg_play_action_title	Setup remote controller	Configurar el mando a distancia	RECURSO
+0x7f130141	cfg_play_action_unbind	do not process (keep system behavior)	no procesar (mantener comportamiento del sistema)	RECURSO
+0x7f130142	cfg_play_action_vol_d	decrease volume	bajar volumen	RECURSO
+0x7f130143	cfg_play_action_vol_u	increase volume	subir volumen	RECURSO
+0x7f130144	cfg_play_action_vsearch	voice search	búsqueda por voz	RECURSO
+0x7f130145	cfg_play_deny_buffer	Do not show buffering status	No mostrar el estado de búfer	RECURSO
+0x7f130146	cfg_play_deny_hud_on_update	Do not popup heads-up-display on a broadcast update	No mostrar la visualización de información al actualizarse una emisión	RECURSO
+0x7f130147	cfg_play_deny_status	Do not show stream status	No mostrar el estado del flujo	RECURSO
+0x7f130148	cfg_player_back	Back from the player	Atrás desde el reproductor	RECURSO
+0x7f130149	cfg_player_back_pip	Picture-in-picture	Imagen en imagen	RECURSO
+0x7f13014a	cfg_player_back_stop	Stop playback	Detener la reproducción	RECURSO
+0x7f13014b	cfg_player_clock_bl	bottom left corner	esquina inferior izquierda	RECURSO
+0x7f13014c	cfg_player_clock_br	bottom right corner	esquina inferior derecha	RECURSO
+0x7f13014d	cfg_player_clock_tl	top left corner	esquina superior izquierda	RECURSO
+0x7f13014e	cfg_player_clock_tr	top right corner	esquina superior derecha	RECURSO
+0x7f13014f	cfg_player_hide_menu	Timeout to hide menu	Tiempo para ocultar el menú	RECURSO
+0x7f130150	cfg_player_hud_1	Top and bottom	Arriba y abajo	RECURSO
+0x7f130151	cfg_player_hud_bar	Bar	Barra	RECURSO
+0x7f130152	cfg_player_hud_compact	Compact	Compacto	RECURSO
+0x7f130153	cfg_player_hud_large	Large	Grande	RECURSO
+0x7f130154	cfg_player_hud_line	Line	Línea	RECURSO
+0x7f130155	cfg_player_hud_plate	Plate	Placa	RECURSO
+0x7f130156	cfg_player_hud_unified	Unified	Unificado	RECURSO
+0x7f130157	cfg_prev_n_desc	How many previous tv-shows to display in channel description	Cuántos programas anteriores mostrar en la descripción del canal	RECURSO
+0x7f130158	cfg_prov_categories_merge	Categories from different providers	Categorías de distintos proveedores	RECURSO
+0x7f130159	cfg_prov_categories_merge_append	Append provider name to category name	Añadir el nombre del proveedor al nombre de la categoría	RECURSO
+0x7f13015a	cfg_prov_categories_merge_mix	Merge categories if name matches	Combinar categorías si el nombre coincide	RECURSO
+0x7f13015b	cfg_prov_categories_merge_prepend	Prepend category with provider name	Anteponer el nombre del proveedor a la categoría	RECURSO
+0x7f13015c	cfg_prov_channel_name	Show provider name in channel name when using multiple providers	Mostrar el nombre del proveedor en el nombre del canal al usar varios proveedores	RECURSO
+0x7f13015d	cfg_prov_hide_empty_events	Hide empty event channels	Ocultar canales de eventos vacíos	RECURSO
+0x7f13015e	cfg_prov_remove_sd	Remove SD channels	Eliminar canales SD	RECURSO
+0x7f13015f	cfg_prov_remove_sd_hd	Remove SD channels if higher quality detected	Eliminar canales SD si se detecta mayor calidad	RECURSO
+0x7f130160	cfg_prov_remove_tz	Remove channels from different timezone	Eliminar canales de otra zona horaria	RECURSO
+0x7f130161	cfg_prov_settings_desc	Affects data loading from provider	Afecta a la carga de datos del proveedor	RECURSO
+0x7f130162	cfg_section_access	Access and parental control	Acceso y control parental	RECURSO
+0x7f130163	cfg_section_backup	Backup and restore	Copia de seguridad y restauración	RECURSO
+0x7f130164	cfg_section_channel_processing	Channel processing	Procesamiento de canales	RECURSO
+0x7f130165	cfg_section_control	Controls	Controles	RECURSO
+0x7f130166	cfg_section_desc	Item description	Descripción del elemento	RECURSO
+0x7f130167	cfg_section_general	General	General	RECURSO
+0x7f130168	cfg_section_interface	Interface	Interfaz	RECURSO
+0x7f130169	cfg_section_lists	Lists settings	Ajustes de listas	RECURSO
+0x7f13016a	cfg_section_picture	Picture	Imagen	RECURSO
+0x7f13016b	cfg_section_playback	Playback	Reproducción	RECURSO
+0x7f13016c	cfg_section_player_errors	Network and errors	Red y errores	RECURSO
+0x7f13016d	cfg_section_provider_data	Provider data	Datos del proveedor	RECURSO
+0x7f13016e	cfg_section_sound_subs	Sound and subtitles	Sonido y subtítulos	RECURSO
+0x7f13016f	cfg_section_time	Time	Hora	RECURSO
+0x7f130170	cfg_section_updates	List updates	Actualización de listas	RECURSO
+0x7f130171	cfg_set_content_restricted_code	Access code for adult content (4 digits)	Código de acceso para contenido para adultos (4 dígitos)	RECURSO
+0x7f130172	cfg_set_restricted_code	Set code for restricted content (4 digits)	Establecer código para contenido restringido (4 dígitos)	RECURSO
+0x7f130173	cfg_show_ch_numbers	Show channel numbers	Mostrar números de canal	RECURSO
+0x7f130174	cfg_stream_q	Show stream quality	Mostrar calidad del flujo	RECURSO
+0x7f130175	cfg_stream_tech	Stream technology (if available)	Tecnología de flujo (si está disponible)	RECURSO
+0x7f130176	cfg_studio_maximize_size	Dimensions of maximized window	Dimensiones de la ventana maximizada	RECURSO
+0x7f130177	cfg_sys_settings	System settings	Ajustes del sistema	RECURSO
+0x7f130178	cfg_t_adult_cat	18+ category	Categoría 18+	RECURSO
+0x7f130179	cfg_t_afr_res	Screen resolution with AFR	Resolución de pantalla con AFR	RECURSO
+0x7f13017a	cfg_t_buttons_bottom	Buttons at the bottom	Botones en la parte inferior	RECURSO
+0x7f13017b	cfg_t_buttons_left	Buttons on the left	Botones a la izquierda	RECURSO
+0x7f13017c	cfg_t_channel_logos	Channel logos	Logotipos de canales	RECURSO
+0x7f13017d	cfg_t_clock	Clock in the player	Reloj en el reproductor	RECURSO
+0x7f13017e	cfg_t_clock_large	Large clock	Reloj grande	RECURSO
+0x7f13017f	cfg_t_clock_seconds	Show seconds	Mostrar segundos	RECURSO
+0x7f130180	cfg_t_codec	Codec	Códec	RECURSO
+0x7f130181	cfg_t_desc_details	Details in the description (channel, year, age, duration)	Detalles en la descripción (canal, año, edad, duración)	RECURSO
+0x7f130182	cfg_t_dup_channels	Duplicate channels	Canales duplicados	RECURSO
+0x7f130183	cfg_t_extra_color	Extra color	Color adicional	RECURSO
+0x7f130184	cfg_t_global_search	Android TV global search	Búsqueda global de Android TV	RECURSO
+0x7f130185	cfg_t_guide_desc	Program description in the grid	Descripción del programa en la parrilla	RECURSO
+0x7f130186	cfg_t_guide_grid	TV guide grid	Cuadrícula de la EPG	RECURSO
+0x7f130187	cfg_t_hud_style	Player interface style	Estilo de la interfaz del reproductor	RECURSO
+0x7f130188	cfg_t_launcher_columns	Buttons per row	Botones por fila	RECURSO
+0x7f130189	cfg_t_list_type	List type	Tipo de lista	RECURSO
+0x7f13018a	cfg_t_list_view	List view	Vista de lista	RECURSO
+0x7f13018b	cfg_t_media_session	Playback control from outside (MediaSession)	Control de reproducción externo (MediaSession)	RECURSO
+0x7f13018c	cfg_t_nav_bar	Navigation bar (ᐊ ◯ □)	Barra de navegación (ᐊ ◯ □)	RECURSO
+0x7f13018d	cfg_t_no_wallpaper	No wallpaper	Sin fondo de pantalla	RECURSO
+0x7f13018e	cfg_t_pip_pos	Picture-in-picture position	Posición de la imagen en imagen	RECURSO
+0x7f13018f	cfg_t_pip_size	Picture-in-picture size	Tamaño de la imagen en imagen	RECURSO
+0x7f130190	cfg_t_preview_codec	Preview codec	Códec de la vista previa	RECURSO
+0x7f130191	cfg_t_prov_ch_delete	Delete channels whose name starts or ends with	Eliminar canales cuyo nombre empiece o termine por	RECURSO
+0x7f130192	cfg_t_prov_ch_rename	Rename channels by the start or end of the name	Renombrar canales por el inicio o el final del nombre	RECURSO
+0x7f130193	cfg_t_reset_all	Reset all settings	Restablecer todos los ajustes	RECURSO
+0x7f130194	cfg_t_reset_remote	Reset the remote buttons	Restablecer los botones del mando	RECURSO
+0x7f130195	cfg_t_row_current_show	Current program in the channel row	Programa actual en la fila del canal	RECURSO
+0x7f130196	cfg_t_seek_preview	Preview while seeking	Vista previa al desplazarse	RECURSO
+0x7f130197	cfg_t_show_subs	Show subtitles	Mostrar subtítulos	RECURSO
+0x7f130198	cfg_t_status_pos	Where to show the status (buffering, volume)	Dónde mostrar el estado (búfer, volumen)	RECURSO
+0x7f130199	cfg_t_sub_size	Subtitle size	Tamaño de los subtítulos	RECURSO
+0x7f13019a	cfg_t_system_shortcuts	System shortcuts on the home screen	Accesos directos del sistema en la pantalla de inicio	RECURSO
+0x7f13019b	cfg_t_text_colors	Text colors	Colores del texto	RECURSO
+0x7f13019c	cfg_t_tmdb_key	TMDB API key	Clave de API de TMDB	RECURSO
+0x7f13019d	cfg_t_update_channel	Update channel	Canal de actualización	RECURSO
+0x7f13019e	cfg_t_video_preview	Video preview	Vista previa del vídeo	RECURSO
+0x7f13019f	cfg_t_vod_buffer	Media library buffer size	Tamaño del búfer de la biblioteca multimedia	RECURSO
+0x7f1301a0	cfg_t_wallpaper_url	Wallpaper from a link	Fondo de pantalla desde un enlace	RECURSO
+0x7f1301a1	cfg_t_zoom	Zoom, %	Zoom, %	RECURSO
+0x7f1301a2	cfg_time_imp	Use 12-hour time format (am/pm)	Usar formato de 12 horas (am/pm)	RECURSO
+0x7f1301a3	cfg_time_shift_from_utc	Difference from system time	Diferencia con la hora del sistema	RECURSO
+0x7f1301a4	cfg_touch_control	Touch zones configuration	Configuración de zonas táctiles	RECURSO
+0x7f1301a5	cfg_trans_wind	Use transparent interface	Usar interfaz transparente	RECURSO
+0x7f1301a6	cfg_tv_guide_transparency	Background transparency	Transparencia del fondo	RECURSO
+0x7f1301a7	cfg_tvguide_large_preview	Show larger description with preview	Mostrar descripción más grande con vista previa	RECURSO
+0x7f1301a8	cfg_upd_channels	Channel lists	Listas de canales	RECURSO
+0x7f1301a9	cfg_update_network	Before updating	Antes de actualizar	RECURSO
+0x7f1301aa	cfg_update_now	Update now	Actualizar ahora	RECURSO
+0x7f1301ab	cfg_version_install	Version and installation number	Versión y número de instalación	RECURSO
+0x7f1301ac	cfg_video_cutout	Hide top and bottom lines of video (in pixels)	Ocultar las líneas superior e inferior del vídeo (en píxeles)	RECURSO
+0x7f1301ad	cfg_video_effect	Video effect	Efecto de vídeo	RECURSO
+0x7f1301ae	cfg_video_effect_grain	Film grain	Grano de película	RECURSO
+0x7f1301af	cfg_video_preview_sound	Enable sound in video preview in description	Activar sonido en la vista previa del vídeo en la descripción	RECURSO
+0x7f1301b0	cfg_video_retry	Times to retry loading the video when error occurred	Veces que reintentar la carga del vídeo cuando se produce un error	RECURSO
+0x7f1301b1	cfg_wallpaper_glow	Light moving over the wallpaper	Luz en movimiento sobre el fondo de pantalla	RECURSO
+0x7f1301b2	cfg_wallpaper_glow_bright	Bright	Brillante	RECURSO
+0x7f1301b3	cfg_wallpaper_glow_faint	Faint, slow	Tenue, lento	RECURSO
+0x7f1301b4	cfg_wallpaper_glow_normal	Normal	Normal	RECURSO
+0x7f1301b5	ch_man_allow_access	Allow access	Permitir acceso	RECURSO
+0x7f1301b6	ch_man_map_to_logo	Select channel logo	Seleccionar logo del canal	RECURSO
+0x7f1301b7	ch_man_restrict_access	Restrict access	Restringir acceso	RECURSO
+0x7f1301b8	ch_manage_child_on	Enable in child mode	Activar en modo infantil	RECURSO
+0x7f1301b9	ch_manage_rename	Rename	Renombrar	RECURSO
+0x7f1301ba	ch_manage_show	Show in the list	Mostrar en la lista	RECURSO
+0x7f1301bb	ch_manage_status_child	child	infantil	RECURSO
+0x7f1301bc	ch_manage_status_favorite	favorite	favorito	RECURSO
+0x7f1301bd	ch_manage_status_folded	in a folder	en una carpeta	RECURSO
+0x7f1301be	ch_manage_status_hidden	hidden	oculto	RECURSO
+0x7f1301bf	ch_manage_use_internal	Use internal player	Usar reproductor interno	RECURSO
+0x7f1301c0	ch_opt_change_number	Change number	Cambiar número	RECURSO
+0x7f1301c1	ch_restricted_unlock	Enter code to unlock access to restricted content	Introduzca el código para desbloquear el acceso al contenido restringido	RECURSO
+0x7f1301c2	change_category_type	Change category type	Cambiar tipo de categoría	RECURSO
+0x7f1301c3	change_codec_if_no_playback	If playback does not start you can try a different codec	Si la reproducción no se inicia, puede probar otro códec	RECURSO
+0x7f1301c4	change_image	Change image	Cambiar imagen	RECURSO
+0x7f1301c5	change_password	Change password	Cambiar contraseña	RECURSO
+0x7f1301c6	change_pip_place	Move on screen	Mover en pantalla	RECURSO
+0x7f1301c7	change_pip_size	Change size	Cambiar tamaño	RECURSO
+0x7f1301c8	change_priority	Change priority	Cambiar prioridad	RECURSO
+0x7f1301c9	channel_more_hide_desc	Remove from the list	Quitar de la lista	RECURSO
+0x7f1301ca	channel_move_cat	Change category	Cambiar categoría	RECURSO
+0x7f1301cb	channel_move_new_cat	Create new category	Crear nueva categoría	RECURSO
+0x7f1301cc	channels_processed	Channels processed	Canales procesados	RECURSO
+0x7f1301d0	check_faq	Check FAQ for the possible solutions for your issue.	Consulte las FAQ para ver posibles soluciones a su problema.	RECURSO
+0x7f1301d1	check_for_updates	Check for updates	Buscar actualizaciones	RECURSO
+0x7f1301d2	checklist_also_library	Apply to the media library too	Aplicar también a la biblioteca multimedia	RECURSO
+0x7f1301d3	checklist_groups_only	Groups only	Solo grupos	RECURSO
+0x7f1301d4	child_mode_unlock_cfg	Enter child code to unlock settings	Introduzca el código infantil para desbloquear los ajustes	RECURSO
+0x7f1301d5	choose_auto	Choose automatically	Elegir automáticamente	RECURSO
+0x7f1301d6	clear_custom_ch_order	Restore original channel order	Restaurar el orden original de canales	RECURSO
+0x7f1301d7	clear_data_not_currently_used	Delete data that is not currently used	Eliminar datos que no se usan actualmente	RECURSO
+0x7f1301d8	clear_downloaded_data	Clear downloaded data	Borrar datos descargados	RECURSO
+0x7f1301d9	clear_list	Clear the list	Vaciar la lista	RECURSO
+0x7f1301da	clear_modifications	Clear all modifications and restore original state	Borrar todas las modificaciones y restaurar el estado original	RECURSO
+0x7f1301dc	codecs_hardware	hardware codecs	códecs de hardware	RECURSO
+0x7f1301dd	column_1_view	Single column view	Vista de una sola columna	RECURSO
+0x7f1301de	common_google_play_services_enable_button	Enable	Activar	RECURSO
+0x7f1301df	common_google_play_services_enable_text	%1$s won't work unless you enable Google Play services.	%1$s no funcionará hasta que no habilites Servicios de Google Play.	RECURSO
+0x7f1301e0	common_google_play_services_enable_title	Enable Google Play services	Habilita Servicios de Google Play	RECURSO
+0x7f1301e1	common_google_play_services_install_button	Install	Instalar	RECURSO
+0x7f1301e2	common_google_play_services_install_text	%1$s won't run without Google Play services, which are missing from your device.	%1$s no se ejecutará si los Servicios de Google Play no están instalados en tu dispositivo.	RECURSO
+0x7f1301e3	common_google_play_services_install_title	Get Google Play services	Descargar Servicios de Google Play	RECURSO
+0x7f1301e4	common_google_play_services_notification_channel_name	Google Play services availability	Disponibilidad Servicios de Google Play	RECURSO
+0x7f1301e5	common_google_play_services_notification_ticker	Google Play services error	Error de Servicios de Google Play	RECURSO
+0x7f1301e6	common_google_play_services_unknown_issue	%1$s is having trouble with Google Play services. Please try again.	La aplicación %1$s tiene problemas con los Servicios de Google Play. Vuelve a intentarlo.	RECURSO
+0x7f1301e7	common_google_play_services_unsupported_text	%1$s won't run without Google Play services, which are not supported by your device.	No es posible ejecutar la aplicación %1$s sin los Servicios de Google Play, que no son compatibles con tu dispositivo.	RECURSO
+0x7f1301e8	common_google_play_services_update_button	Update	Actualizar	RECURSO
+0x7f1301e9	common_google_play_services_update_text	%1$s won't run unless you update Google Play services.	%1$s no funcionará hasta que no actualices Servicios de Google Play.	RECURSO
+0x7f1301ea	common_google_play_services_update_title	Update Google Play services	Actualiza Servicios de Google Play	RECURSO
+0x7f1301eb	common_google_play_services_updating_text	%1$s won't run without Google Play services, which are currently updating.	%1$s no se ejecutará hasta que finalice la actualización en curso de Servicios de Google Play.	RECURSO
+0x7f1301ec	common_google_play_services_wear_update_text	New version of Google Play services needed. It will update itself shortly.	Se necesita una nueva versión de Servicios de Google Play. Se actualizará en breve.	RECURSO
+0x7f1301ed	common_open_on_phone	Open on phone	Abrir en teléfono	RECURSO
+0x7f1301ee	common_signin_button_text	Sign in	Iniciar sesión	RECURSO
+0x7f1301ef	common_signin_button_text_long	Sign in with Google	Iniciar sesión con Google	RECURSO
+0x7f1301f0	compact_list	compact list	lista compacta	RECURSO
+0x7f1301f1	contact_dev	Contact developer	Contactar con el desarrollador	RECURSO
+0x7f1301f3	contact_your_provider	Contact your provider	Contacte con su proveedor	RECURSO
+0x7f1301f4	copied_clipboard	Copied to clipboard	Copiado al portapapeles	RECURSO
+0x7f1301f6	copy_settings_to_this_profile	Copy settings to current profile	Copiar ajustes al perfil actual	RECURSO
+0x7f1301f7	copy_toast_msg	Link copied to clipboard	Enlace copiado en el portapapeles	RECURSO
+0x7f1301f8	current_device	Currently used device	Dispositivo en uso actualmente	RECURSO
+0x7f1301f9	current_epg_info	Information about current broadcast	Información sobre la emisión actual	RECURSO
+0x7f1301fa	days	days	días	RECURSO
+0x7f1301fb	days_short	d	d	RECURSO
+0x7f1301fc	delay_before_acting	Delay before acting	Retardo antes de actuar	RECURSO
+0x7f1301fd	delay_before_retrying_video_on_error	Delay before retrying to reopen stream on error	Retardo antes de reintentar reabrir la transmisión tras un error	RECURSO
+0x7f1301fe	device_ask_never	No, don't ask again	No, no volver a preguntar	RECURSO
+0x7f1301ff	device_ask_touch_desc	Touch mode opens items with one tap and makes buttons easier to hit. The app restarts. You can change it later in Settings, System, Device type	El modo táctil abre los elementos con un toque y hace que los botones sean más fáciles de pulsar. La aplicación se reinicia. Puede cambiarlo más tarde en Ajustes, Sistema, Tipo de dispositivo	RECURSO
+0x7f130200	device_ask_touch_title	Looks like you use the touchscreen. Switch to touch mode?	Parece que usa la pantalla táctil. ¿Cambiar al modo táctil?	RECURSO
+0x7f130201	device_ask_touch_yes	Switch to touch mode	Cambiar al modo táctil	RECURSO
+0x7f130202	device_ask_tv_desc	TV mode shows where you are on the screen and lets the remote reach every button. The app restarts. You can change it later in Settings, System, Device type	El modo TV muestra dónde está en la pantalla y permite que el mando alcance todos los botones. La aplicación se reinicia. Puede cambiarlo más tarde en Ajustes, Sistema, Tipo de dispositivo	RECURSO
+0x7f130203	device_ask_tv_title	Looks like you use a remote. Switch to TV mode?	Parece que usa un mando. ¿Cambiar al modo TV?	RECURSO
+0x7f130204	device_ask_tv_yes	Switch to TV mode	Cambiar al modo TV	RECURSO
+0x7f130205	device_previous	Previous device detection	Detección de dispositivo anterior	RECURSO
+0x7f130206	device_previous_desc	Tell TVs, boxes, tablets and phones apart as earlier versions did, with their default settings. For a device the app now takes for the wrong kind	Distinguir televisores, decodificadores, tabletas y teléfonos como en versiones anteriores, con sus ajustes predeterminados. Para un dispositivo que la aplicación ahora toma por el tipo equivocado	RECURSO
+0x7f130207	device_type	Device type	Tipo de dispositivo	RECURSO
+0x7f130208	dirs_should_be_first	Directories should be listed first	Las carpetas deben aparecer primero	RECURSO
+0x7f130209	disable_expire_data	Do not show expiration status	No mostrar el estado de caducidad	RECURSO
+0x7f13020a	disable_other_entities	Disable other entities	Desactivar otras entidades	RECURSO
+0x7f13020b	disable_provider_epg	Disable provider EPG sources, using user-provided only	Desactivar las fuentes EPG del proveedor, usar solo las proporcionadas por el usuario	RECURSO
+0x7f13020c	disk_is_full	Storage is full. Clean up some space.	Almacenamiento lleno. Libere algo de espacio.	RECURSO
+0x7f13020d	displayed_value	displayed value	valor mostrado	RECURSO
+0x7f13020e	do_not_offer_any_more	Do not offer this anymore	No volver a ofrecer	RECURSO
+0x7f13020f	do_not_show	do not show	no mostrar	RECURSO
+0x7f130210	do_not_switch_to_dup_on_error	Do not switch to a different source on error automatically.	No cambiar automáticamente a otra fuente en caso de error.	RECURSO
+0x7f130211	double_tap	Double tap	Doble toque	RECURSO
+0x7f130212	download_to_cache_first	Download to cache folder before processing	Descargar a la carpeta de caché antes de procesar	RECURSO
+0x7f130213	drm_unsupported	DRM protection is not supported by this device	La protección DRM no es compatible con este dispositivo	RECURSO
+0x7f130214	duration_to_keep_access	Duration to keep access unlocked	Duración para mantener el acceso desbloqueado	RECURSO
+0x7f130215	editing_is_restricted	Your configuration prohibits managing channels	Su configuración prohíbe gestionar canales	RECURSO
+0x7f130216	email_address	Email address	Correo electrónico	RECURSO
+0x7f130217	enable	enable	activar	RECURSO
+0x7f130218	enable_doh	Use DNS over HTTPS	Usar DNS sobre HTTPS	RECURSO
+0x7f130219	enabled_modules	Enabled modules	Módulos activados	RECURSO
+0x7f13021a	ensure_vpn_on_start	App should ensure that system-configured VPN is connected on app start	La aplicación debe asegurarse de que la VPN configurada en el sistema esté conectada al iniciarse	RECURSO
+0x7f13021b	enter_manually	Enter manually	Introducir manualmente	RECURSO
+0x7f13021c	epg_hint_empty	No programs came from any source. Ask your IPTV provider for a working TV guide link.	No llegaron programas de ninguna fuente. Pida a su proveedor IPTV un enlace de EPG que funcione.	RECURSO
+0x7f13021d	epg_hint_no_sources	Your playlist has no TV guide source. Ask your IPTV provider for a TV guide link or add a source in the TV guide settings.	Su lista de reproducción no tiene fuente de EPG. Pida a su proveedor IPTV un enlace de EPG o añada una fuente en los ajustes de EPG.	RECURSO
+0x7f13021e	epg_hint_up_to_date	Updated at %s. Loading is not needed yet.	Actualizado el %s. Aún no es necesario cargar.	RECURSO
+0x7f13021f	epg_multi_threaded	Use multiple threads when updating EPG. Makes load faster but might impact app performance while updating.	Usar varios hilos al actualizar el EPG. Hace que la carga sea más rápida, pero podría afectar al rendimiento de la aplicación durante la actualización.	RECURSO
+0x7f130220	epg_warn_search_by_name_custom	Generic sources are only searched by channel names. If you have source made specially for your provider, then configure it in provider properties.	Las fuentes genéricas solo se buscan por nombre de canal. Si tiene una fuente hecha especialmente para su proveedor, configúrela en las propiedades del proveedor.	RECURSO
+0x7f130221	err_archive_is_shorter	Archive for this channel has shorter lifetime on your provider	El archivo de este canal tiene una vigencia más corta en su proveedor	RECURSO
+0x7f130222	err_need_newer_android	Newer Android version is required for this feature	Se requiere una versión de Android más reciente para esta función	RECURSO
+0x7f130223	err_need_provider	IPTV provider is required	Se requiere un proveedor IPTV	RECURSO
+0x7f130224	err_need_provider_text	You need to configure your IPTV provider. Open the settings and add your provider (or a playlist).	Debe configurar su proveedor IPTV. Abra los ajustes y añada su proveedor (o una lista de reproducción).	RECURSO
+0x7f130225	err_timeout	Provider source does not respond	La fuente del proveedor no responde	RECURSO
+0x7f130227	error_all_device_slots_used	Can not activate current device, since all premium slots are occupied. Purchase more slots, or remove devices that are no longer used.	No se puede activar el dispositivo actual, ya que todas las plazas premium están ocupadas. Compre más plazas o elimine los dispositivos que ya no use.	RECURSO
+0x7f130228	error_archive_not_supported_this_channel	Your provider does not provide archives for this channel	Su proveedor no ofrece archivos para este canal	RECURSO
+0x7f13022a	error_occurred	Error occurred	Se produjo un error	RECURSO
+0x7f13022b	error_require_file_permission_grant_and_try_again	Storage access is required. Provide an access and retry the operation	Se requiere acceso al almacenamiento. Conceda el acceso y reintente la operación	RECURSO
+0x7f13022c	error_search_nothing_found	Nothing matched your search query	Nada coincidió con su búsqueda	RECURSO
+0x7f13022d	error_stream_no_link	The provider gave no link to this stream	El proveedor no proporcionó ningún enlace para este flujo	RECURSO
+0x7f13022e	error_stream_not_reachable_forbidden	Access denied (incorrect key?). Contact your provider	Acceso denegado (¿clave incorrecta?). Contacte con su proveedor	RECURSO
+0x7f13022f	error_stream_not_reachable_no_connect	Stream not reachable (cannot connect). Contact your provider	Flujo no accesible (no se puede conectar). Contacte con su proveedor	RECURSO
+0x7f130230	error_stream_not_reachable_no_resource	Stream not reachable. Contact your provider	Flujo no accesible. Contacte con su proveedor	RECURSO
+0x7f130231	error_this_video_requires_external_player	This video requires external player for best experience	Este vídeo requiere un reproductor externo para una mejor experiencia	RECURSO
+0x7f130232	example	Example	Ejemplo	RECURSO
+0x7f130233	exit_on_back_press	Ensuring that the app is unloaded from memory, when back button is pressed	Asegurar que la aplicación se descargue de la memoria al pulsar el botón atrás	RECURSO
+0x7f130255	exo_item_list	%1$s, %2$s	%1$s, %2$s	RECURSO
+0x7f130259	exo_track_bitrate	%1$.2f Mbps	%1$.2f Mbps	RECURSO
+0x7f13025a	exo_track_mono	Mono	Mono	RECURSO
+0x7f13025b	exo_track_resolution	%1$d × %2$d	%1$d×%2$d	RECURSO
+0x7f13025c	exo_track_role_alternate	Alternate	Alternativa	RECURSO
+0x7f13025d	exo_track_role_closed_captions	CC	CC	RECURSO
+0x7f13025e	exo_track_role_commentary	Commentary	Comentarios	RECURSO
+0x7f13025f	exo_track_role_supplementary	Supplementary	Complementaria	RECURSO
+0x7f130260	exo_track_selection_auto	Auto	Automático	RECURSO
+0x7f130261	exo_track_selection_none	None	Ninguna	RECURSO
+0x7f130265	exo_track_stereo	Stereo	Estéreo	RECURSO
+0x7f130266	exo_track_surround	Surround sound	Sonido envolvente	RECURSO
+0x7f130267	exo_track_surround_5_point_1	5.1 surround sound	Sonido envolvente 5.1	RECURSO
+0x7f130268	exo_track_surround_7_point_1	7.1 surround sound	Sonido envolvente 7.1	RECURSO
+0x7f130269	exo_track_unknown	Unknown	Desconocido	RECURSO
+0x7f13026b	expiration	Expiration	Caducidad	RECURSO
+0x7f13026d	ext_player_copy_clipboard	Copy link to clipboard only	Copiar solo el enlace al portapapeles	RECURSO
+0x7f130270	fallback_menu_item_copy_link	Copy link	Copiar enlace	RECURSO
+0x7f130271	fallback_menu_item_open_in_browser	Open in browser	Abrir en el navegador	RECURSO
+0x7f130272	fallback_menu_item_share_link	Share link	Compartir enlace	RECURSO
+0x7f130273	favorites_go_top	Favorite list items should be listed first	Los elementos favoritos deben aparecer primero	RECURSO
+0x7f130274	feature_requires_premium	This feature requires premium	Esta función requiere premium	RECURSO
+0x7f130275	feature_requires_restart	App restart is required	Es necesario reiniciar la aplicación	RECURSO
+0x7f130276	field_name_of_tv_channel	Name of a TV channel	Nombre de un canal de TV	RECURSO
+0x7f130277	field_name_of_tv_show	Name of the current broadcast	Nombre de la emisión actual	RECURSO
+0x7f130278	file_on_a_device	File on the current device	Archivo en el dispositivo actual	RECURSO
+0x7f130279	files_were_imported	Files were imported	Se importaron archivos	RECURSO
+0x7f13027a	fine_tune_text_for_fields	Fine-tune text color for exact fields	Ajustar el color del texto para campos concretos	RECURSO
+0x7f13027b	finger_controller	Finger control widget	Widget de control con el dedo	RECURSO
+0x7f13027c	fold_ch_by	What to consider when merging	Qué considerar al fusionar	RECURSO
+0x7f13027d	fold_ch_pri_suffixes	Preferred name suffixes to be used when folding list of channels	Sufijos de nombre preferidos que se usarán al plegar la lista de canales	RECURSO
+0x7f13027e	fold_duplicate_channels	Fold duplicate channels to a single element	Combinar canales duplicados en un solo elemento	RECURSO
+0x7f13027f	font_size_gi	Giant (may hide some options)	Gigante (puede ocultar algunas opciones)	RECURSO
+0x7f130280	font_size_hg	Huge	Enorme	RECURSO
+0x7f130281	font_size_lr	Large	Grande	RECURSO
+0x7f130282	font_size_sm	Small	Pequeño	RECURSO
+0x7f130283	future_show_sheet_add_wl_title	Remind me to switch to the channel	Recordarme cambiar al canal	RECURSO
+0x7f130284	future_show_sheet_autoswitch_wl	Automatically switch to the channel when it will be live	Cambiar automáticamente al canal cuando esté en directo	RECURSO
+0x7f130285	future_show_sheet_search_none	This video was not found in your provider archives	Este vídeo no se encontró en los archivos de su proveedor	RECURSO
+0x7f130286	future_show_sheet_search_title	Search in archives	Buscar en archivos	RECURSO
+0x7f130287	genre	Genre	Género	RECURSO
+0x7f130288	group_categories_by_country	Enable folding categories, grouping them by virtual category, representing country	Activar agrupación de categorías por categoría virtual que representa el país	RECURSO
+0x7f130289	guide_now	Now	Ahora	RECURSO
+0x7f13028a	haid_complain_h5_server	https://css-complain-drcn.platform.dbankcloud.cn?lang=		RECURSO
+0x7f13028b	haid_h5_content_server	https://h5hosting.dbankcdn.com		RECURSO
+0x7f13028c	haid_h5_content_server_CN	https://h5hosting-drcn.dbankcdn.cn		RECURSO
+0x7f13028d	haid_h5_content_server_EU	https://h5hosting-dre.dbankcdn.com		RECURSO
+0x7f13028e	haid_h5_content_server_HK	https://h5hosting-dra.dbankcdn.com		RECURSO
+0x7f13028f	haid_h5_content_server_RU	https://h5hosting-drru.dbankcdn.ru		RECURSO
+0x7f130290	haid_privacy_center_path	/tool		RECURSO
+0x7f130291	haid_privacy_center_server	https://privacy.consumer.huawei.com		RECURSO
+0x7f130292	haid_third_ad_info	/cch5/PPS/ads/terms.htm?		RECURSO
+0x7f130293	hardware_codec_exo1	exo v1		RECURSO
+0x7f130294	has_updates_starting	Update is available and will start soon	Hay una actualización disponible y comenzará en breve	RECURSO
+0x7f130295	help_faq	Frequently asked questions	Preguntas frecuentes	RECURSO
+0x7f130296	hiad_account_list_scope	https://www.huawei.com/auth/account/accountlist		RECURSO
+0x7f130297	hiad_acd_server_sig	c4b192a8b96f22e4ceb77a0c7a7f94222d0932bcf123457cac4027084b6e5367b64db437a821dfbf5bbff9995f9e87f2d54d82cf4389d6841d47bbc5fecd72a8cd4d5e9b08c8bef2f1982888134f3989bd39427af117d8071c5e2016		RECURSO
+0x7f130298	hiad_adInfoPath	/cch5/PPS/ads/advertisement-information.htm?country=		RECURSO
+0x7f130299	hiad_adInfoPathTv	/cch5/PPS/ads/advertisement-information.htm?country=		RECURSO
+0x7f13029a	hiad_ad_experience_feedback	Give feedback on ad design	Proporciona tus comentarios sobre el diseño de este anuncio	RECURSO
+0x7f13029b	hiad_ad_label	AD	PUBLICIDAD	RECURSO
+0x7f13029c	hiad_ad_label_new	Ad	Anuncio	RECURSO
+0x7f13029d	hiad_adxServer	https://adx-drcn.op.dbankcloud.cn/result.ad		RECURSO
+0x7f13029e	hiad_adxServerFb	https://adx-drcn.op.dbankcloud.cn/result-fb.ad		RECURSO
+0x7f13029f	hiad_adxServerFbTv	https://adx.op.cp18.ott.cibntv.net/result-fb.ad		RECURSO
+0x7f1302a0	hiad_adxServerTv	https://adx.op.cp18.ott.cibntv.net/result.ad		RECURSO
+0x7f1302a1	hiad_analyticsServer	https://events-drcn.op.dbankcloud.cn/contserver/reportException/action		RECURSO
+0x7f1302a2	hiad_analyticsServerTv	https://events.op.cp18.ott.cibntv.net/contserver/reportException/action		RECURSO
+0x7f1302a3	hiad_appDataServer	https://events-drcn.op.dbankcloud.cn/contserver/reportAppData		RECURSO
+0x7f1302a4	hiad_appGallery	AppGallery	AppGallery	RECURSO
+0x7f1302a5	hiad_appInsListConfigServer	https://sdkserver-drcn.op.dbankcloud.cn/sdkserver/appInsListConfig		RECURSO
+0x7f1302a6	hiad_app_allow_continue_btn	Install	Instalar	RECURSO
+0x7f1302a7	hiad_app_allow_continue_install	Install this app?	¿Deseas instalar la aplicación?	RECURSO
+0x7f1302a8	hiad_app_allow_dont_remind_again	Don't show again	No volver a mostrar	RECURSO
+0x7f1302a9	hiad_app_allow_install_pure	This app has passed Huawei's security checks and will be installed via its installation service.	Esta aplicación ha superado las comprobaciones de seguridad de Huawei y se instalará a través de su servicio de instalación.	RECURSO
+0x7f1302aa	hiad_app_allow_install_pure_t	This app has passed AppGallery security checks. Installation service is provided by Huawei.	Esta aplicación ha superado los controles de seguridad de AppGallery. Huawei proporciona el servicio de instalación.	RECURSO
+0x7f1302ab	hiad_app_allow_permi	This app will be installed via Huawei's installation service.	Esta aplicación se instalará a través del servicio de instalación de Huawei.	RECURSO
+0x7f1302ac	hiad_app_allow_permi_t	App installation service is provided by Huawei.	Huawei proporciona el servicio de instalación de aplicaciones.	RECURSO
+0x7f1302ad	hiad_app_allow_pure_mode	This app has passed Huawei's security checks and is safe to install.	Esta aplicación ha superado las verificaciones de seguridad de Huawei y su instalación es segura.	RECURSO
+0x7f1302ae	hiad_app_allow_pure_mode_t	This app has passed AppGallery security checks.	Esta aplicación ha superado los controles de seguridad de AppGallery.	RECURSO
+0x7f1302af	hiad_app_detail_version	Version %1$s	Versión %1$s	RECURSO
+0x7f1302b0	hiad_app_installed	%1$s has been installed	Se ha instalado %1$s	RECURSO
+0x7f1302b1	hiad_app_open_notification	Installation complete. Touch to open.	Instalación finalizada. Pulse para abrir.	RECURSO
+0x7f1302b2	hiad_app_permission	Permissions	Permisos	RECURSO
+0x7f1302b3	hiad_app_preorder	Pre-order	Reservar	RECURSO
+0x7f1302b4	hiad_app_preordered	PRE-ORDERED	RESERVADO	RECURSO
+0x7f1302b5	hiad_auto_open_app_prompt_msg	%1$s has been installed and will open now.	Se ha instalado %1$s y se abrirá ahora.	RECURSO
+0x7f1302b6	hiad_auto_open_app_with_count_time	Open (%1$d)	Abrir (%1$d)	RECURSO
+0x7f1302b7	hiad_autoplay_mobile_network_tips	Auto-play using data	Reproducir automáticamente vídeos con datos móviles	RECURSO
+0x7f1302b8	hiad_back_skip_tv	Press Back to skip	Pulse Volver para omitir	RECURSO
+0x7f1302b9	hiad_calender_add	OK	Aceptar	RECURSO
+0x7f1302ba	hiad_calender_already_appoint	The event already exists.	Este evento ya existe	RECURSO
+0x7f1302bb	hiad_calender_appoint_dialog_message	Add this event to your calendar?	¿Añadir este evento al calendario?	RECURSO
+0x7f1302bc	hiad_calender_appoint_failed	Unable to add event.	No se ha podido añadir el evento	RECURSO
+0x7f1302bd	hiad_calender_appoint_success	Event added.	Evento añadido	RECURSO
+0x7f1302be	hiad_calender_cancel_dialog_message	Delete this event from your calendar?	¿Desea eliminar este evento del calendario?	RECURSO
+0x7f1302bf	hiad_calender_cancel_failed	Unable to delete event.	No se ha podido eliminar el evento	RECURSO
+0x7f1302c0	hiad_calender_cancel_success	Event deleted.	Evento eliminado	RECURSO
+0x7f1302c1	hiad_calender_delete	Delete	Eliminar	RECURSO
+0x7f1302c2	hiad_calender_description_new	This is used to generate calendar reminders or create events for promotional activities you are planning to participate in.	Se utiliza para generar recordatorios de calendarios o para crear eventos para actividades promocionales en las que usted esté pensando en participar.	RECURSO
+0x7f1302c3	hiad_calender_dialog	Note	Nota	RECURSO
+0x7f1302c4	hiad_calender_permission_appoint_message	This app requires the Calendar permission to create Calendar events. You can grant this permission in Settings.	Esta aplicación requiere el permiso de Calendario para crear eventos en Calendario. Acceda a Ajustes para otorgar este permiso.	RECURSO
+0x7f1302c5	hiad_calender_permission_cancel_message	This app requires the Calendar permission to delete Calendar events. You can grant this permission in Settings.	Esta aplicación requiere el permiso de Calendario para eliminar eventos en Calendario. Acceda a Ajustes para otorgar este permiso.	RECURSO
+0x7f1302c6	hiad_calender_permission_description	This is used to create Calendar reminders so you can set and receive reminders for events.	Se usa para crear recordatorios de Calendario para que usted pueda configurar y recibir recordatorios de eventos.	RECURSO
+0x7f1302c7	hiad_calender_permission_dialog	Permission required	Permiso requerido	RECURSO
+0x7f1302c8	hiad_calender_set	Settings	Ajustes	RECURSO
+0x7f1302c9	hiad_camera_permission_description	This is used for AR interactive services.	Se usa para ofrecer servicios interactivos de realidad aumentada.	RECURSO
+0x7f1302ca	hiad_choices_ad_closed	Ad hidden	Publicidad oculta	RECURSO
+0x7f1302cb	hiad_choices_ad_no_interest	Not interested	No me interesa	RECURSO
+0x7f1302cc	hiad_choices_hide	Hide ad	Ocultar publicidad	RECURSO
+0x7f1302cd	hiad_choices_whythisad	Why did I see this ad?	¿Por qué he visto esta publicidad?	RECURSO
+0x7f1302ce	hiad_click_card_to_learn_more	Touch the card to learn more	Pulsa la tarjeta para conocer más detalles	RECURSO
+0x7f1302cf	hiad_click_card_to_open	Touch the card to open %1$s	Pulsa la tarjeta para abrir %1$s	RECURSO
+0x7f1302d0	hiad_click_material	Touch content %1$s	Pulsa el contenido %1$s	RECURSO
+0x7f1302d1	hiad_click_material_open	Touch to open %1$s	Pulsa aquí para abrir %1$s	RECURSO
+0x7f1302d2	hiad_click_open	Open	Abrir	RECURSO
+0x7f1302d3	hiad_click_open_to	Touch to open %1$s	Pulsa aquí para abrir %1$s	RECURSO
+0x7f1302d4	hiad_click_to_learn_more	Touch to learn more	Pulsa para más información	RECURSO
+0x7f1302d5	hiad_click_to_open_harmony_service	Touch to open HarmonyOS service	Pulsa para acceder al servicio de HarmonyOS	RECURSO
+0x7f1302d6	hiad_click_to_open_quick_app	Touch to open quick app	Pulsa aquí para abrir esta Quick App	RECURSO
+0x7f1302d7	hiad_click_to_open_wechat_mini_spec	Touch to open mini program	Pulsa aquí para abrir el miniprograma	RECURSO
+0x7f1302d8	hiad_click_to_try_again	Retry	Reintentar	RECURSO
+0x7f1302d9	hiad_comment	Comment	Comentar	RECURSO
+0x7f1302da	hiad_comments_card_collapse	Show less	Mostrar menos	RECURSO
+0x7f1302db	hiad_comments_card_like	Like	Me gusta	RECURSO
+0x7f1302dc	hiad_comments_card_unfold	Show more	Mostrar más	RECURSO
+0x7f1302dd	hiad_configServer	https://sdkserver-drcn.op.dbankcloud.cn/sdkserver/query		RECURSO
+0x7f1302de	hiad_configServerTv	https://sdkserver.op.cp18.ott.cibntv.net/sdkserver/query		RECURSO
+0x7f1302df	hiad_confirm_download_app	Install this app?	¿Desea instalar la aplicación?	RECURSO
+0x7f1302e0	hiad_confirm_restore_app	Restore this app?	¿Restablecer esta aplicación?	RECURSO
+0x7f1302e1	hiad_consentConfigServer	https://sdkserver-drcn.op.dbankcloud.cn/sdkserver/consentlookup		RECURSO
+0x7f1302e2	hiad_consentSyncServer	https://events-drcn.op.dbankcloud.cn/contserver/syncConsent		RECURSO
+0x7f1302e3	hiad_consume_data_to_play_video	Using a mobile network will consume %1$s of data. Continue?	Si usa la red móvil, se consumirá/n %1$s de datos. ¿Continuar?	RECURSO
+0x7f1302e4	hiad_consume_data_to_play_video_no_data_size	Playback will use mobile data. Continue?	La reproducción consumirá datos móviles. ¿Continuar?	RECURSO
+0x7f1302e5	hiad_consuming_data_to_play_video	Using mobile connection. Watching will use %1$s of mobile data.	Está usando una conexión móvil. Para ver esto, utilizará %1$s de datos móviles.	RECURSO
+0x7f1302e6	hiad_content_server_sig	f23cfe93cccfba9eea8674d8e4d2525ccc952c207cea9ed135e3681d8f9a6a1842c9f59a9873347302c7b104701e3d5b5ffee2d5f45aec0f5e4c74bec69476109fe67e50de1bcefa		RECURSO
+0x7f1302e7	hiad_continue_browsing	Continue browsing	Continuar navegación	RECURSO
+0x7f1302e8	hiad_continue_download	Download	Descargar	RECURSO
+0x7f1302e9	hiad_continue_download_new	DOWNLOAD	DESCARGAR	RECURSO
+0x7f1302ea	hiad_continue_play	Play	Reproducir	RECURSO
+0x7f1302eb	hiad_continue_to_play	CONTINUE	CONTINUAR	RECURSO
+0x7f1302ec	hiad_copy_link	Copy link	Copiar vínculo	RECURSO
+0x7f1302ed	hiad_data_size_prompt	%1$s MB	%1$s MB	RECURSO
+0x7f1302ee	hiad_default_app_name	App	Aplicación	RECURSO
+0x7f1302ef	hiad_default_skip_text	Skip	Omitir	RECURSO
+0x7f1302f0	hiad_default_skip_text_time	Skip in %d	Saltar en %d	RECURSO
+0x7f1302f1	hiad_detail	Details	Detalles	RECURSO
+0x7f1302f2	hiad_detail_download_now	Download	Descargar	RECURSO
+0x7f1302f3	hiad_device_list_scope	https://www.huawei.com/auth/account/devicelist		RECURSO
+0x7f1302f4	hiad_dialog_accept	ALLOW	PERMITIR	RECURSO
+0x7f1302f5	hiad_dialog_allow	ALLOW	PERMITIR	RECURSO
+0x7f1302f6	hiad_dialog_allow_tmp	Allow only while in use	Permitir solo durante el uso	RECURSO
+0x7f1302f7	hiad_dialog_cancel	CANCEL	CANCELAR	RECURSO
+0x7f1302f8	hiad_dialog_close	OK	ACEPTAR	RECURSO
+0x7f1302f9	hiad_dialog_continue	DOWNLOAD	DESCARGAR	RECURSO
+0x7f1302fa	hiad_dialog_deny	Deny	Denegar	RECURSO
+0x7f1302fb	hiad_dialog_dismiss	GOT IT	ENTENDIDO	RECURSO
+0x7f1302fc	hiad_dialog_install_desc	Allow %1$s to install %2$s?	¿Permitir a %1$s instalar %2$s?	RECURSO
+0x7f1302fd	hiad_dialog_install_source	Source: %1$s	Fuente: %1$s	RECURSO
+0x7f1302fe	hiad_dialog_ok	ALLOW	PERMITIR	RECURSO
+0x7f1302ff	hiad_dialog_open	OPEN	ABRIR	RECURSO
+0x7f130300	hiad_dialog_reject	DENY	NO PERMITIR	RECURSO
+0x7f130301	hiad_dialog_title	Download using mobile data?	¿Descargar usando datos móviles?	RECURSO
+0x7f130302	hiad_dialog_title_tip	Note	Nota	RECURSO
+0x7f130303	hiad_download_app_via_mobile_data	Download using mobile data?	¿Descargar usando datos móviles?	RECURSO
+0x7f130304	hiad_download_download	INSTALL	INSTALAR	RECURSO
+0x7f130305	hiad_download_download_with_size	DOWNLOAD (%1$s)	DESCARGAR (%1$s)	RECURSO
+0x7f130306	hiad_download_downloading	Downloading	Descargando	RECURSO
+0x7f130307	hiad_download_failed_toast_content	An error occurred while downloading %1$s.	Error durante la descarga de %1$s	RECURSO
+0x7f130308	hiad_download_file_corrupted	File corrupted. Please download again.	Archivo dañado. Vuelva a descargar.	RECURSO
+0x7f130309	hiad_download_file_not_exist	File does not exist. Please try again.	El archivo no existe. Vuelva a intentarlo.	RECURSO
+0x7f13030a	hiad_download_install	INSTALL	INSTALAR	RECURSO
+0x7f13030b	hiad_download_installing	Installing	Instalando	RECURSO
+0x7f13030c	hiad_download_no_space	Insufficient storage. Free up some space and try again.	Memoria insuficiente. Libere espacio y vuelva a intentarlo.	RECURSO
+0x7f13030d	hiad_download_open	OPEN	ABRIR	RECURSO
+0x7f13030e	hiad_download_resume	CONTINUE	CONTINUAR	RECURSO
+0x7f13030f	hiad_download_retry_toast_content	An error occurred while downloading %1$s. Download will restart.	Error durante la descarga de %1$s. La descarga se reiniciará.	RECURSO
+0x7f130310	hiad_download_status_retry	Retry	Reintentar	RECURSO
+0x7f130311	hiad_download_use_mobile_network	You are currently not connected to Wi-Fi. Downloading now will use %1$s of mobile data. Download anyway?	Ahora no está conectado a Wi-Fi. Si inicia la descarga ahora, utilizará %1$s de datos móviles. ¿Descargar de todos modos?	RECURSO
+0x7f130312	hiad_download_use_mobile_network_zh	You are currently not connected to WLAN. Downloading now will use %1$s of mobile data.	Ahora no está conectado a WLAN. Si inicia ya la descarga, utilizará %1$s de datos móviles. ¿Descargar de todos modos?	RECURSO
+0x7f130313	hiad_eventServer	https://events-drcn.op.dbankcloud.cn/contserver/newcontent/action		RECURSO
+0x7f130314	hiad_eventServerTv	https://events.op.cp18.ott.cibntv.net/contserver/newcontent/action		RECURSO
+0x7f130315	hiad_exSplashConfig	https://sdkserver-drcn.op.dbankcloud.cn/sdkserver/exSplashConfig		RECURSO
+0x7f130316	hiad_fast_app_spec	%1$s quick app		RECURSO
+0x7f130317	hiad_feedback_complaint	Report this ad	Denunciar este anuncio	RECURSO
+0x7f130318	hiad_feedback_had_feedback	Thank you for your feedback.	Gracias por tus comentarios.	RECURSO
+0x7f130319	hiad_feedback_reduce_such_content	We'll recommend less content like this.	Recomendaremos menos contenido como este.	RECURSO
+0x7f13031a	hiad_feedback_think_of_this_ad	What did you think of this ad?	¿Qué opinas de este anuncio?	RECURSO
+0x7f13031b	hiad_focus_click	Touch %1$s	Pulsa %1$s	RECURSO
+0x7f13031c	hiad_go_to_settings	Settings	Ajustes	RECURSO
+0x7f13031d	hiad_harmony_service_spec	%1$s HarmonyOS service	%1$s el servicio de HarmonyOS	RECURSO
+0x7f13031e	hiad_installAuthServer	https://adx-drcn.op.dbankcloud.cn/installAuth		RECURSO
+0x7f13031f	hiad_install_completed	Done	Listo	RECURSO
+0x7f130320	hiad_installed_and_play_now	Installation complete.	Instalación finalizada.	RECURSO
+0x7f130321	hiad_installed_description	Installation successful. Touch to open.	Se ha instalado. Pulsa aquí para abrir.	RECURSO
+0x7f130322	hiad_installed_optimize_description	Installed	Se ha instalado	RECURSO
+0x7f130323	hiad_interception_landing_page	Unable to open %1$s app. You can keep browsing the web version.	No se puede abrir la aplicación %1$s. Puedes seguir consultando la versión web.	RECURSO
+0x7f130324	hiad_intro	Intro	Intro	RECURSO
+0x7f130325	hiad_introductory	Intro	Intro	RECURSO
+0x7f130326	hiad_jssdk_i18n	"{""adLabel"":""hiad_ad_label"",""download"":""hiad_download_download"",""resume"":""hiad_download_resume"",""installing"":""hiad_download_installing"",""install"":""hiad_download_install"",""open"":""hiad_download_open"",""whyThisAd"":""hiad_choices_whythisad"",""choicesHide"":""hiad_choices_hide"",""noInterest"":""hiad_choices_ad_no_interest"",""preOrder"":""hiad_app_preorder"",""preOrdered"":""hiad_app_preordered"",""thinkOfAd"":""hiad_feedback_think_of_this_ad"",""detail"":""hiad_detail"",""playVideoNoDataSize"":""hiad_consume_data_to_play_video_no_data_size"",""closeDialogClose"":""hiad_reward_close_dialog_close"",""commentsCardCollapse"":""hiad_comments_card_collapse"",""version"":""hiad_version"",""commentCardLike"":""hiad_comments_card_like"",""continuePlay"":""hiad_continue_play"",""videoPlayConsumedTraffic"":""hiad_video_play_consumed_traffic"",""autoplayMobileNetworkTips"":""hiad_autoplay_mobile_network_tips"",""share"":""hiad_share"",""videoCannotPlay"":""hiad_video_cannot_play"",""retry"":""hiad_download_status_retry"",""videoPlayInternetError"":""hiad_video_play_internet_error"",""commentsCardUnfold"":""hiad_comments_card_unfold"",""videoReplay"":""hiad_video_replay"",""comment"":""hiad_comment"",""permissions"":""hiad_permissions"",""privacy"":""hiad_privacy"",""intro"":""hiad_intro"",""continueBrowsing"":""hiad_continue_browsing"",""unsupportedFunction"":""hiad_unsupported_function"",""closeDialogContinue"":""hiad_reward_close_dialog_continue"",""clickOpen"":""hiad_click_open_to"",""learnMore"":""hiad_learn_more"",""swipeLeftClick"":""hiad_swipe_left_click"",""swipeRightClick"":""hiad_swipe_right_click"",""clickOpenWechatMiniSpec"":""hiad_click_to_open_wechat_mini_spec"",""clickOpenQuickApp"":""hiad_click_to_open_quick_app"",""clickOpenOHarmonyService"":""hiad_click_to_open_harmony_service"",""openTo"":""hiad_open_to"",""clickToLearnMore"":""hiad_click_to_learn_more"",""fastAppSpec"":""hiad_fast_app_spec"",""wechatMiniSpec"":""hiad_wechat_mini_spec"",""harmonyServiceSpec"":""hiad_harmony_service_spec"",""restore"":""hiad_download_install"",""restoreAndOpen"":""hiad_preinstall_restore_and_open"",""swipeLeftClickSplice"":""hiad_swipe_left_click_splice"",""swipeRightClickSplice"":""hiad_swipe_right_click_splice"",""focusClick"":""hiad_focus_click"",""wechatNative"":""hiad_share_wx"",""appGallery"":""hiad_appGallery"",""clickCardToOpen"":""hiad_click_card_to_open"",""clickCardToLearnMore"":""hiad_click_card_to_learn_more"",""clickOrWipeCard"":""hiad_wipe_or_click_card"",""jumpText"":""hiad_jump_desc""}"		RECURSO
+0x7f130327	hiad_jump_desc	View details or go to the app	Consulta detalles o accede a la aplicación	RECURSO
+0x7f130328	hiad_jump_to	to open %1$s		RECURSO
+0x7f130329	hiad_kitConfigServer	https://sdkserver-drcn.op.dbankcloud.cn/sdkserver/ppsKitConfig		RECURSO
+0x7f13032a	hiad_kitConfigServerTv	https://sdkserver.op.cp18.ott.cibntv.net/sdkserver/ppsKitConfig		RECURSO
+0x7f13032b	hiad_landing_page_open_app	This page wants to open %1$s.	Esta página desea abrir %1$s	RECURSO
+0x7f13032c	hiad_learn_more	to learn more	para conocer más detalles	RECURSO
+0x7f13032d	hiad_link_already_copied	Link copied.	Vínculo copiado	RECURSO
+0x7f13032e	hiad_loading_tips	Loading…	Cargando…	RECURSO
+0x7f13032f	hiad_loc_message	This is used to find nearby stores and services.	Esta acción permite encontrar tiendas y servicios cercanos.	RECURSO
+0x7f130330	hiad_loc_title	Allow access to this device's location?	¿Permitir el acceso a la ubicación de este dispositivo?	RECURSO
+0x7f130331	hiad_mobile_download_prompt	This download will use %1$s of mobile data.	Esta descarga utilizará %1$s de datos móviles.	RECURSO
+0x7f130332	hiad_multi_ads_title	Super hot game		RECURSO
+0x7f130333	hiad_net_error	Network connection error. Please try again.	Error de conexión de red. Vuelva a intentarlo.	RECURSO
+0x7f130334	hiad_network_disconnect_to_try	No Internet connection. Please connect and try again.	Sin conexión a Internet. Conéctese e inténtelo de nuevo.	RECURSO
+0x7f130335	hiad_network_error	Network connection error.	Error de conexión de red	RECURSO
+0x7f130336	hiad_network_no_available	No Internet connection. Please check your network settings.	Sin conexión a Internet. Verifique los ajustes de red.	RECURSO
+0x7f130337	hiad_no_calendar_permission_msg	Feature unavailable because Calendar permission hasn't been granted.	No se puede usar esta función porque no se ha otorgado el permiso de Calendario.	RECURSO
+0x7f130338	hiad_no_more_remind	Don't remind me again	No volver a recordar	RECURSO
+0x7f130339	hiad_non_wifi_download_prompt	No Wi-Fi connection. Downloading now will use your mobile data. Download?	Sin conexión Wi-Fi. Si descarga ahora, se consumirán datos móviles. ¿Descargar?	RECURSO
+0x7f13033a	hiad_non_wifi_download_prompt_zh	No WLAN connection. Downloading now will use your mobile data. Download?	Sin conexión WLAN. Si descarga ahora, se consumirán datos móviles. ¿Descargar?	RECURSO
+0x7f13033b	hiad_oaidPath	/cch5/PPS/ads/oaid-description.htm?country=		RECURSO
+0x7f13033c	hiad_oaidPathTv	/cch5/PPS/ads/oaid-description.htm?country=		RECURSO
+0x7f13033d	hiad_oaidServer	https://consumer.huawei.com/minisite/cloudservice/ads/oaid-description.htm?		RECURSO
+0x7f13033e	hiad_oaidServerTv	https://consumer.huawei.com/minisite/cloudservice/ads/oaid-description.htm?		RECURSO
+0x7f13033f	hiad_open_in_browser	Open in browser	Abrir en navegador	RECURSO
+0x7f130340	hiad_open_to	to open %1$s	para abrir %1$s	RECURSO
+0x7f130341	hiad_page_load_failed	Unable to load page. Please try again.	No se puede cargar la página. Reintente.	RECURSO
+0x7f130342	hiad_permissionServer	https://adx-drcn.op.dbankcloud.cn/queryPermission		RECURSO
+0x7f130343	hiad_permission_camera	This feature requires the Camera permission. Grant it in Settings.	Esta función requiere acceso al permiso de Cámara. Acceda a Ajustes para otorgarlo.	RECURSO
+0x7f130344	hiad_permission_dialog_title	%1$s requires the following permissions:	%1$s requiere los siguientes permisos:	RECURSO
+0x7f130345	hiad_permissions	Permissions	Permisos	RECURSO
+0x7f130346	hiad_phone_message	This is used to quickly fill in contact details.	Esta acción permite insertar datos de contacto rápidamente.	RECURSO
+0x7f130347	hiad_phone_num_title	Allow access to this device's phone number?	¿Permitir el acceso al número de teléfono de este dispositivo?	RECURSO
+0x7f130348	hiad_ppskit_config_server_sig	875f976b0cd6ff0f06cc3fdaaa7c6b7a078857d697b037a3ba94104298981b65b258f64e5d3e9896aaf225d6983636f53a9280aa290346fe1c6300321e3e117827e8f39f5704db4b		RECURSO
+0x7f130349	hiad_preinstall_cancel_restore	Cancel	Cancelar	RECURSO
+0x7f13034a	hiad_preinstall_restore	Restore	Restablecer	RECURSO
+0x7f13034b	hiad_preinstall_restore_and_open	Restore & open	Restablecer y abrir	RECURSO
+0x7f13034c	hiad_preorder_download	Pre-order	Reservar	RECURSO
+0x7f13034d	hiad_prepare_download	Wait for Wi-Fi	Esperar conexión Wi-Fi	RECURSO
+0x7f13034e	hiad_prepare_download_title	Download over mobile network?	¿Descargar mediante red móvil?	RECURSO
+0x7f13034f	hiad_prepare_download_zh	Wait for WLAN	Esperar WLAN	RECURSO
+0x7f130350	hiad_privacy	Privacy	Privacidad	RECURSO
+0x7f130351	hiad_privacyOverseaPath	/terms/scope/huawei/ads/privacy-statement.htm?code=		RECURSO
+0x7f130352	hiad_privacyOverseaPathTv	/terms/scope/huawei/ads/privacy-statement.htm?code=		RECURSO
+0x7f130353	hiad_privacyPath	/terms/scope/huawei/ads/privacy-statement.htm?code=		RECURSO
+0x7f130354	hiad_privacyPathTv	/terms/scope/huawei/ads/privacy-statement.htm?code=		RECURSO
+0x7f130355	hiad_privacyServer	https://consumer.huawei.com/minisite/cloudservice/ads/privacy-statement.htm?country=EU		RECURSO
+0x7f130356	hiad_privacyServerTv	https://consumer.huawei.com/minisite/cloudservice/ads/privacy-statement.htm?country=EU		RECURSO
+0x7f130357	hiad_privacyServer_host	https://legal.cloud.huawei.com		RECURSO
+0x7f130358	hiad_privacyServer_hostTv	https://legal.cloud.huawei.com		RECURSO
+0x7f130359	hiad_privacyThirdPath	/terms/scope/huawei/ads/cross-end-privacy-statement.htm?code=		RECURSO
+0x7f13035a	hiad_privacyThirdPathTv	/terms/scope/huawei/ads/cross-end-privacy-statement.htm?code=		RECURSO
+0x7f13035b	hiad_privacy_policy	Privacy	Privacidad	RECURSO
+0x7f13035c	hiad_refresh	Refresh	Actualizar	RECURSO
+0x7f13035d	hiad_release_time	Just now		RECURSO
+0x7f13035e	hiad_reminder_app_over_size	App larger than %1$d MB	La aplicación pesa más de %1$d MB	RECURSO
+0x7f13035f	hiad_reserve_success	Pre-order successful. App will be downloaded over WLAN once available.	Pedido anticipado realizado correctamente. La aplicación se descargará vía WLAN cuando esté disponible.	RECURSO
+0x7f130360	hiad_reward_abort_download	Cancel	Cancelar	RECURSO
+0x7f130361	hiad_reward_app_developer	Developer: %1$s	Desarrollador: %1$s	RECURSO
+0x7f130362	hiad_reward_app_version	Version %1$s	Versión %1$s	RECURSO
+0x7f130363	hiad_reward_awarded_success	Reward claimed	Premio solicitado	RECURSO
+0x7f130364	hiad_reward_close_dialog_close	Skip	Saltar	RECURSO
+0x7f130365	hiad_reward_close_dialog_continue	Keep watching	Ver anuncio	RECURSO
+0x7f130366	hiad_reward_close_dialog_message	Finish watching this ad to earn a reward.	Termine de ver el anuncio para ganar un premio.	RECURSO
+0x7f130367	hiad_setting_location_based_ad_new	Location-based Ads	Anuncios basados en la ubicación	RECURSO
+0x7f130368	hiad_share	Share	Compartir	RECURSO
+0x7f130369	hiad_share_app_not_install	%1$s is not installed.	%1$s no está instalada.	RECURSO
+0x7f13036a	hiad_share_more	More	Más	RECURSO
+0x7f13036b	hiad_share_qq	QQ	QQ	RECURSO
+0x7f13036c	hiad_share_qzone	Qzone	Qzone	RECURSO
+0x7f13036d	hiad_share_weibo	Weibo	Weibo	RECURSO
+0x7f13036e	hiad_share_welink	WeLink	WeLink	RECURSO
+0x7f13036f	hiad_share_wx	WeChat	WeChat	RECURSO
+0x7f130370	hiad_share_wx_moments	Moments	Momentos	RECURSO
+0x7f130371	hiad_splash_pro_desc	Touch to open the website/app	Pulse aquí para acceder al sitio web/la aplicación	RECURSO
+0x7f130372	hiad_start_ownload_failed_downloading	App is downloading.	La aplicación se está descargando	RECURSO
+0x7f130373	hiad_statisticsPath	/legal/ads/oaid-privacy-statement.htm?code=		RECURSO
+0x7f130374	hiad_statisticsServer	https://consumer.huawei.com/minisite/cloudservice/ads/oaid-privacy-statement.htm?		RECURSO
+0x7f130375	hiad_str_2	c6ee18251e4ffe1284e85c88de8cbc75449a6bf2f3152f490a1f59da8b3a4dad		RECURSO
+0x7f130376	hiad_str_3	128f6524591caab7d85fe2931e6c084e237d3d0b2631615893ec1161e75eb9ef		RECURSO
+0x7f130377	hiad_styleConfigServer	https://sdkserver-drcn.op.dbankcloud.cn/sdkserver/styleConfig		RECURSO
+0x7f130378	hiad_swipe_left_click	Swipe left or touch		RECURSO
+0x7f130379	hiad_swipe_left_click_splice	Swipe left or touch %1$s	Desliza el dedo hacia la izquierda o pulsa %1$s	RECURSO
+0x7f13037a	hiad_swipe_right_click	Swipe right or touch		RECURSO
+0x7f13037b	hiad_swipe_right_click_splice	Swipe right or touch %1$s	Desliza el dedo hacia la derecha o pulsa %1$s	RECURSO
+0x7f13037c	hiad_swipe_screen	Swipe	Deslizar	RECURSO
+0x7f13037d	hiad_swipe_screen_click	Swipe or touch		RECURSO
+0x7f13037e	hiad_third_party_page_hint	You are now browsing a third-party page.	Estás navegando en una página de terceros.	RECURSO
+0x7f13037f	hiad_tmsServer	https://consumer.huawei.com/minisite/cloudservice/ads/advertisement-information.htm?		RECURSO
+0x7f130380	hiad_tmsServerTv	https://consumer.huawei.com/minisite/cloudservice/ads/advertisement-information.htm?		RECURSO
+0x7f130381	hiad_touch_jump_to	Touch to open %1$s		RECURSO
+0x7f130382	hiad_trackPath	/cch5/PPS/ads/ad-track.htm?country=		RECURSO
+0x7f130383	hiad_twist_screen	Shake the phone	Agitar el teléfono	RECURSO
+0x7f130384	hiad_twist_screen_click	Shake or touch		RECURSO
+0x7f130385	hiad_unsupported_function	Feature currently not supported.	Actualmente no se admite esta función.	RECURSO
+0x7f130386	hiad_version	Version %s	Versión %s	RECURSO
+0x7f130387	hiad_video_cannot_play	Unable to play this video	No se puede reproducir este vídeo	RECURSO
+0x7f130388	hiad_video_play_consumed_traffic	Playback will use mobile data	La reproducción consumirá datos móviles	RECURSO
+0x7f130389	hiad_video_play_internet_error	Network error. Check your network settings.	Error de red. Compruebe los ajustes de red.	RECURSO
+0x7f13038a	hiad_video_replay	Replay	Volver a reproducir	RECURSO
+0x7f13038b	hiad_wechat_mini	WeChat mini program		RECURSO
+0x7f13038c	hiad_wechat_mini_spec	%1$s WeChat mini program		RECURSO
+0x7f13038d	hiad_whether_download	Download this app?	¿Descargar esta aplicación?	RECURSO
+0x7f13038e	hiad_wifi_loaded_already	Pre-loaded over Wi-Fi	Precargado con Wi-Fi	RECURSO
+0x7f13038f	hiad_wifi_loaded_already_zh	Preloaded	Precargada	RECURSO
+0x7f130390	hiad_wipe_or_click_card	Swipe on or tap the card		RECURSO
+0x7f130391	hide_advanced_features	Hide advanced features	Ocultar funciones avanzadas	RECURSO
+0x7f130393	hide_name_if_has_poster	Hide name if poster is available	Ocultar el nombre si hay póster disponible	RECURSO
+0x7f130394	hide_password	Do not show password when entering it	No mostrar la contraseña al introducirla	RECURSO
+0x7f130395	highest_rated	Top best ranked	Los mejor valorados	RECURSO
+0x7f130396	hint_auto_turn_off	You can configure automatic stream switching off after some idle time (useful when billed per-minute). Idle means no player actions used (for example: menu, seeking, pause, etc).	Puede configurar la desconexión automática del flujo tras un tiempo de inactividad (útil cuando se factura por minuto). Inactividad significa que no se usan acciones del reproductor (por ejemplo: menú, búsqueda, pausa, etc.).	RECURSO
+0x7f130397	hint_customizing	Did you know that almost every aspect of the app - menus, lists, colors are highly configurable?	¿Sabía que casi todos los aspectos de la aplicación - menús, listas, colores son altamente configurables?	RECURSO
+0x7f130398	hint_fav_sorting	Application sorts channels by watch frequency. Channels you marked as favorite will always be in the top. You may disable automatic sorting by enabling using a provider channel order, however favorites filter will not be available.	La aplicación ordena los canales por frecuencia de visualización. Los canales marcados como favoritos siempre estarán arriba. Puede desactivar la ordenación automática usando el orden de canales del proveedor, pero el filtro de favoritos no estará disponible.	RECURSO
+0x7f130399	hint_long_ok_menu	Long pressing OK button opens properties screen in most cases	Mantener pulsado el botón OK abre la pantalla de propiedades en la mayoría de los casos	RECURSO
+0x7f13039a	hint_right_archives	You can press RIGHT button while browsing live channels to open archives list	Puede pulsar el botón DERECHA mientras navega por los canales en directo para abrir la lista de archivos	RECURSO
+0x7f13039b	hint_setup_keys	You can configure your remote controller buttons to any preferable action	Puede configurar los botones de su mando a distancia para cualquier acción preferida	RECURSO
+0x7f13039c	hint_setup_touch	You can configure double taps and swipes in different screen regions to any preferable action	Puede configurar dobles toques y deslizamientos en diferentes regiones de la pantalla para cualquier acción preferida	RECURSO
+0x7f13039d	hint_themes	Did you know that the app has lots of visual themes and you can choose the one that suits you best?	¿Sabía que la aplicación tiene muchos temas visuales y puede elegir el que mejor se adapte a usted?	RECURSO
+0x7f13039e	hint_title	Hint	Sugerencia	RECURSO
+0x7f13039f	hint_video_codecs	If source is playing badly, you can try increasing buffer size in settings, switch to another stream decoder (hardware or software), or if anything fails, configure to use an external player for a playback.	Si la fuente se reproduce mal, puede intentar aumentar el tamaño del búfer en los ajustes, cambiar a otro decodificador de flujo (hardware o software) o, si todo falla, configurar el uso de un reproductor externo para la reproducción.	RECURSO
+0x7f1303a0	horizontal_gallery_view	Horizontal gallery view	Vista de galería horizontal	RECURSO
+0x7f1303a1	hours	hours	horas	RECURSO
+0x7f1303a2	hours_short	h	h	RECURSO
+0x7f1303a3	hud_short_bright	Brightness	Brillo	RECURSO
+0x7f1303a4	hud_short_seeking	Seeking	Buscando	RECURSO
+0x7f1303a5	hud_short_volume	Volume	Volumen	RECURSO
+0x7f1303a7	ignored_words	Ignored words	Palabras ignoradas	RECURSO
+0x7f1303a8	in_1_minute	in 1 minute	en 1 minuto	RECURSO
+0x7f1303a9	in_n_minutes	in 10 minutes	en 10 minutos	RECURSO
+0x7f1303aa	info_teleguide_loaded	Teleguide (EPG) loaded: records	Teleguía (EPG) cargada: registros	RECURSO
+0x7f1303ab	input_next_letter_of_the_search	Input next letter of the search line	Introduzca la siguiente letra de la búsqueda	RECURSO
+0x7f1303ac	internal_value	internal value	valor interno	RECURSO
+0x7f1303ad	invalid_domain	Domain is probably invalid. Check your input	El dominio probablemente no es válido. Compruebe lo que ha introducido	RECURSO
+0x7f1303ae	invert_selection	Invert selection	Invertir selección	RECURSO
+0x7f1303af	item_view_role_description	Tab	Pestaña	RECURSO
+0x7f1303b0	join_app_community	Join app community	Únase a la comunidad de la aplicación	RECURSO
+0x7f1303b1	keep_hud_while_in_menu	Keep heads-up-display while menu is on	Mantener la visualización de información mientras el menú está abierto	RECURSO
+0x7f1303b2	keywords_ad_checker	Advertisements		RECURSO
+0x7f1303b3	large_cards	Large cards	Tarjetas grandes	RECURSO
+0x7f1303b4	last_epg_load_ok	Last successful EPG loading info	Información de la última carga de EPG correcta	RECURSO
+0x7f1303b5	launcher_button	Launcher buttons	Botones del lanzador	RECURSO
+0x7f1303b6	launcher_mode	Launcher mode (do not exit app)	Modo launcher (no salir de la aplicación)	RECURSO
+0x7f1303b7	left_right_as_pgdown	Use left/right arrow buttons to scroll by pages	Usar los botones de flecha izquierda/derecha para desplazarse por páginas	RECURSO
+0x7f1303b8	less_animations	Less animations	Menos animaciones	RECURSO
+0x7f1303b9	list_num_columns	Number of columns	Número de columnas	RECURSO
+0x7f1303ba	list_view_side_by_side	Side-by-side	Lado a lado	RECURSO
+0x7f1303bb	load_btn_categories	Choose categories	Elegir categorías	RECURSO
+0x7f1303bc	load_btn_fix	Edit settings	Editar ajustes	RECURSO
+0x7f1303bd	load_btn_hide	Hide	Ocultar	RECURSO
+0x7f1303be	load_btn_log	Log	Registro	RECURSO
+0x7f1303bf	load_btn_reload	Reload now	Recargar ahora	RECURSO
+0x7f1303c0	load_btn_summary	Summary	Resumen	RECURSO
+0x7f1303c1	load_builtin_source	Built-in source %d	Fuente integrada %d	RECURSO
+0x7f1303c2	load_channels_count	Channels: %s	Canales: %s	RECURSO
+0x7f1303c3	load_from_downloads_folder	Load from Downloads folder	Cargar desde la carpeta Descargas	RECURSO
+0x7f1303c4	load_group_builtin	Built-in	Integrado	RECURSO
+0x7f1303c5	load_group_local	Local network	Red local	RECURSO
+0x7f1303c6	load_group_provider	From provider	Del proveedor	RECURSO
+0x7f1303c7	load_group_user	Added by you	Añadido por ti	RECURSO
+0x7f1303c8	load_problem_empty	Nothing was loaded	No se cargó nada	RECURSO
+0x7f1303c9	load_problem_error	Loading failed	Falló la carga	RECURSO
+0x7f1303ca	load_problem_from_cache	No response, the saved copy is used	Sin respuesta, se usa la copia guardada	RECURSO
+0x7f1303cb	load_problem_http	The server returned an error	El servidor devolvió un error	RECURSO
+0x7f1303cc	load_problem_no_channels	No channels for this source	No hay canales para esta fuente	RECURSO
+0x7f1303cd	load_problem_no_content	The provider returned no channels	El proveedor no devolvió canales	RECURSO
+0x7f1303ce	load_problem_no_data	The source contains no programs	La fuente no contiene programas	RECURSO
+0x7f1303cf	load_problem_no_login	Login or password is not filled in	Usuario o contraseña no rellenados	RECURSO
+0x7f1303d0	load_problem_no_match	No channel of the source matched the playlist	Ningún canal de la fuente coincidió con la lista de reproducción	RECURSO
+0x7f1303d1	load_problem_out_of_range	The programs are outdated or for other dates	Los programas están desactualizados o son de otras fechas	RECURSO
+0x7f1303d2	load_problem_partial_range	The programs do not cover the current time	Los programas no cubren la hora actual	RECURSO
+0x7f1303d3	load_problem_profile	Not allowed in the current user profile	No permitido en el perfil de usuario actual	RECURSO
+0x7f1303d4	load_problem_unavailable	The provider is unavailable	El proveedor no está disponible	RECURSO
+0x7f1303d5	load_problem_unreachable	The server cannot be reached	No se puede acceder al servidor	RECURSO
+0x7f1303d6	load_provider_says	Message from the provider: %s	Mensaje del proveedor: %s	RECURSO
+0x7f1303d7	load_queued	Waiting	En espera	RECURSO
+0x7f1303d8	load_side_network_text	Check the network connection of this device.	Revise la conexión de red de este dispositivo.	RECURSO
+0x7f1303d9	load_side_network_title	No internet connection	Sin conexión a internet	RECURSO
+0x7f1303da	load_side_provider_text	Contact your IPTV provider and show them this screen. The app cannot fix this.	Contacte con su proveedor IPTV y muéstrele esta pantalla. La aplicación no puede solucionarlo.	RECURSO
+0x7f1303db	load_side_provider_title	Problem on the provider's side	Problema del lado del proveedor	RECURSO
+0x7f1303dc	load_side_user_text	Check the addresses and login details you entered for the sources marked below.	Revise las direcciones y los datos de acceso que introdujo para las fuentes marcadas abajo.	RECURSO
+0x7f1303dd	load_side_user_title	Check the settings	Revise los ajustes	RECURSO
+0x7f1303de	load_state_disabled	Disabled	Deshabilitado	RECURSO
+0x7f1303df	load_state_done	Done	Listo	RECURSO
+0x7f1303e0	load_state_empty	Nothing loaded	Nada cargado	RECURSO
+0x7f1303e1	load_state_failed	Failed	Falló	RECURSO
+0x7f1303e2	load_state_no_sources	No sources	Sin fuentes	RECURSO
+0x7f1303e3	load_state_up_to_date	Up to date	Actualizado	RECURSO
+0x7f1303e4	load_tile_channels	Channels with TV guide	Canales con EPG	RECURSO
+0x7f1303e5	load_tile_items	Items	Elementos	RECURSO
+0x7f1303e6	load_tile_programmes	Programs	Programas	RECURSO
+0x7f1303e7	load_tile_sources	Sources	Fuentes	RECURSO
+0x7f1303e8	load_tile_until	Guide until	Guía hasta	RECURSO
+0x7f1303e9	loading_data	Loading data	Cargando datos	RECURSO
+0x7f1303ea	lock_editing	Lock editing (prohibit channel management)	Bloquear edición (prohibir la gestión de canales)	RECURSO
+0x7f1303eb	lock_immediately	Lock immediately	Bloquear ahora	RECURSO
+0x7f1303ec	lock_settings	Restrict access to app settings	Restringir el acceso a los ajustes de la aplicación	RECURSO
+0x7f1303ed	login_or_password_incorrect	Login or password is incorrect	Usuario o contraseña incorrectos	RECURSO
+0x7f1303ee	logo_pack_url	Logo pack URL	URL del paquete de logotipos	RECURSO
+0x7f1303ef	logout	Logout	Cerrar sesión	RECURSO
+0x7f1303f0	long_press	long pressing	pulsación larga	RECURSO
+0x7f1303f1	m3_exceed_max_badge_text_suffix	%1$s%2$s		RECURSO
+0x7f130402	map_channel_to_epg	Map channel to EPG	Asignar canal al EPG	RECURSO
+0x7f130403	map_channel_to_epg_after	Changes will be applied on next EPG teleguide reload.	Los cambios se aplicarán en la próxima recarga de la tele-guía EPG.	RECURSO
+0x7f130404	map_channel_to_epg_best	Best matches	Mejores coincidencias	RECURSO
+0x7f130405	mark_all_hidden	Mark all as hidden	Marcar todo como oculto	RECURSO
+0x7f130406	mark_all_viewed	Mark all as viewed	Marcar todo como visto	RECURSO
+0x7f130407	mark_all_visible	Mark all as visible	Marcar todo como visible	RECURSO
+0x7f130408	mass_hide_header	Show in the lists	Mostrar en las listas	RECURSO
+0x7f13041f	max_connections	Maximum allowed connections	Conexiones máximas permitidas	RECURSO
+0x7f130420	max_epg_history_to_keep	Max days to remember (restricts archive availability)	Máx. días a recordar (restringe la disponibilidad del archivo)	RECURSO
+0x7f130421	max_file_size	Maximum allowed playlist file size	Tamaño máximo permitido del archivo de lista de reproducción	RECURSO
+0x7f130422	max_results_to_show	Maximal count of results that should be shown	Cantidad máxima de resultados que se mostrarán	RECURSO
+0x7f130423	media_net_add_smb	Add a shared folder (SMB)	Añadir carpeta compartida (SMB)	RECURSO
+0x7f130424	media_net_add_webdav	Add a WebDAV folder	Añadir carpeta WebDAV	RECURSO
+0x7f130425	media_net_dlna_keep	Add it, keep both	Añadirlo, mantener ambos	RECURSO
+0x7f130426	media_net_dlna_skip	Add it, leave out the DLNA server	Añadirlo, omitir el servidor DLNA	RECURSO
+0x7f130427	media_net_dlna_twice	Its DLNA server %s is there: the same movies would be listed twice	Su servidor DLNA %s está ahí: las mismas películas se listarían dos veces	RECURSO
+0x7f130428	media_net_dlna_twice_title	This server is in the media library already	Este servidor ya está en la biblioteca multimedia	RECURSO
+0x7f130429	media_net_failed	Cannot open this folder. Check the address, login and password	No se puede abrir esta carpeta. Revise la dirección, el usuario y la contraseña	RECURSO
+0x7f13042a	media_net_failed_auth	The server did not accept the login or the password	El servidor no aceptó el usuario o la contraseña	RECURSO
+0x7f13042b	media_net_failed_certificate	Cannot make a secure connection to the server. Try the address with http:// instead of https://	No se puede establecer una conexión segura con el servidor. Pruebe la dirección con http:// en lugar de https://	RECURSO
+0x7f13042c	media_net_failed_missing	The server has no such folder. Check the path in the address	El servidor no tiene esa carpeta. Revise la ruta en la dirección	RECURSO
+0x7f13042d	media_net_failed_unreachable	The server does not answer. Check the address and that the computer or NAS is on	El servidor no responde. Revise la dirección y que el ordenador o NAS esté encendido	RECURSO
+0x7f13042e	media_net_file_gone	This file is not on the server any more. Reload the folder	Este archivo ya no está en el servidor. Actualice la carpeta	RECURSO
+0x7f13042f	media_net_find	Find servers on the network	Buscar servidores en la red	RECURSO
+0x7f130430	media_net_finding	Looking for servers on the network	Buscando servidores en la red	RECURSO
+0x7f130431	media_net_found_none	No servers found. Add one by its address	No se encontraron servidores. Añada uno por su dirección	RECURSO
+0x7f130432	media_net_found_title	Servers on the network	Servidores en la red	RECURSO
+0x7f130433	media_net_use_folder	Use this folder	Usar esta carpeta	RECURSO
+0x7f130434	media_tracks	Media tracks	Pistas multimedia	RECURSO
+0x7f130435	media_tracks_audio	Audio	Audio	RECURSO
+0x7f130436	media_tracks_source	Source	Fuente	RECURSO
+0x7f130437	media_tracks_sub	Subtitles	Subtítulos	RECURSO
+0x7f130438	media_tracks_video	Video	Vídeo	RECURSO
+0x7f130439	media_tunneling	Media track tunneling directly to output device	Túnel de pista multimedia directamente al dispositivo de salida	RECURSO
+0x7f13043a	menu_archive	Shows archive	Muestra el archivo	RECURSO
+0x7f13043b	menu_error_require_live_but_no_playlist_text	The configured provider or playlist cannot be reached. Please re-check the provider settings and if they seems OK, contact your IPTV provider.	No se puede acceder al proveedor o la lista de reproducción configurados. Vuelva a comprobar los ajustes del proveedor y, si parecen correctos, contacte con su proveedor IPTV.	RECURSO
+0x7f13043c	menu_error_require_live_but_no_playlist_title	Playlist with channels failed to load	No se pudo cargar la lista de reproducción con canales	RECURSO
+0x7f13043d	menu_error_require_provider_button	Configure provider	Configurar proveedor	RECURSO
+0x7f13043e	menu_exit	Exit	Salir	RECURSO
+0x7f13043f	menu_live	Live stream	Emisión en directo	RECURSO
+0x7f130440	menu_qs_keep_fav	Keep favorite channels shown from all providers	Mantener los canales favoritos visibles de todos los proveedores	RECURSO
+0x7f130441	menu_qs_provider	Switch provider	Cambiar de proveedor	RECURSO
+0x7f130442	menu_qs_provider_all	All active providers	Todos los proveedores activos	RECURSO
+0x7f130443	menu_qs_provider_cfg	Show quick switch between active providers	Mostrar cambio rápido entre proveedores activos	RECURSO
+0x7f130444	menu_qs_provider_multiple	Mark manually	Marcar manualmente	RECURSO
+0x7f130445	menu_search	Search	Buscar	RECURSO
+0x7f130446	menu_settings	Settings	Ajustes	RECURSO
+0x7f130447	menu_sports	Sports center	Centro deportivo	RECURSO
+0x7f130448	menu_suggest_premium	Ready to explore exciting premium features?	¿Listo para explorar emocionantes funciones premium?	RECURSO
+0x7f130449	menu_swap_pip_sound	Swap sound between main screen and PiP	Intercambiar el sonido entre la pantalla principal y PiP	RECURSO
+0x7f13044a	menu_tv_guide	TV Guide	Guía de TV	RECURSO
+0x7f13044c	merge_data	Merge data	Combinar datos	RECURSO
+0x7f13044d	millis_short	ms	ms	RECURSO
+0x7f13044e	minutes	minutes	minutos	RECURSO
+0x7f13044f	minutes_ago_10	10 minutes ago	Hace 10 minutos	RECURSO
+0x7f130450	minutes_short	m	m	RECURSO
+0x7f130452	mr_cast_button_connected	Cast. Connected	Enviar; conectado	RECURSO
+0x7f130453	mr_cast_button_connecting	Cast. Connecting	Enviar; conectando	RECURSO
+0x7f130454	mr_cast_button_disconnected	Cast. Disconnected	Enviar; desconectado	RECURSO
+0x7f130455	mr_cast_dialog_title_view_placeholder	No info available	No hay información disponible	RECURSO
+0x7f130456	mr_chooser_searching	Finding devices	Buscando dispositivos	RECURSO
+0x7f130457	mr_chooser_title	Cast to	Enviar a	RECURSO
+0x7f130458	mr_controller_album_art	Album art	Carátula del álbum	RECURSO
+0x7f130459	mr_controller_casting_screen	Casting screen	Enviando pantalla	RECURSO
+0x7f13045a	mr_controller_close_description	Close	Cerrar	RECURSO
+0x7f13045b	mr_controller_collapse_group	Collapse	Ocultar	RECURSO
+0x7f13045c	mr_controller_disconnect	Disconnect	Desconectar	RECURSO
+0x7f13045d	mr_controller_expand_group	Expand	Mostrar	RECURSO
+0x7f13045e	mr_controller_no_info_available	No info available	No hay información disponible	RECURSO
+0x7f13045f	mr_controller_no_media_selected	No media selected	No se ha seleccionado contenido	RECURSO
+0x7f130460	mr_controller_pause	Pause	Pausar	RECURSO
+0x7f130461	mr_controller_play	Play	Reproducir	RECURSO
+0x7f130462	mr_controller_stop	Stop	Detener	RECURSO
+0x7f130463	mr_controller_stop_casting	Stop casting	Detener envío	RECURSO
+0x7f130464	mr_controller_volume_slider	Volume slider	Control deslizante de volumen	RECURSO
+0x7f130465	mr_dialog_default_group_name	Group	Grupo	RECURSO
+0x7f130466	mr_dialog_groupable_header	Add a device	Añadir un dispositivo	RECURSO
+0x7f130467	mr_dialog_transferable_header	Play on a group	Reproducir en un grupo	RECURSO
+0x7f130469	mr_user_route_category_name	Devices	Dispositivos	RECURSO
+0x7f13046a	mtrl_badge_numberless_content_description	New notification	Notificación nueva	RECURSO
+0x7f13046b	mtrl_button_collapsed_content_description	Collapsed		RECURSO
+0x7f13046c	mtrl_button_expanded_content_description	Expanded		RECURSO
+0x7f13046d	mtrl_checkbox_button_icon_path_checked	M14,18.2 11.4,15.6 10,17 14,21 22,13 20.6,11.6z		RECURSO
+0x7f13046e	mtrl_checkbox_button_icon_path_group_name	icon		RECURSO
+0x7f13046f	mtrl_checkbox_button_icon_path_indeterminate	M13.4,15 11,15 11,17 13.4,17 21,17 21,15z		RECURSO
+0x7f130470	mtrl_checkbox_button_icon_path_name	icon path		RECURSO
+0x7f130471	mtrl_checkbox_button_path_checked	M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z		RECURSO
+0x7f130472	mtrl_checkbox_button_path_group_name	button		RECURSO
+0x7f130473	mtrl_checkbox_button_path_name	button path		RECURSO
+0x7f130474	mtrl_checkbox_button_path_unchecked	M23,7H9C7.9,7,7,7.9,7,9v14c0,1.1,0.9,2,2,2h14c1.1,0,2-0.9,2-2V9C25,7.9,24.1,7,23,7z M23,23H9V9h14V23z		RECURSO
+0x7f130475	mtrl_checkbox_state_description_checked	Checked	Marcada	RECURSO
+0x7f130476	mtrl_checkbox_state_description_indeterminate	Partially checked	Marcada parcialmente	RECURSO
+0x7f130477	mtrl_checkbox_state_description_unchecked	Not checked	Sin marcar	RECURSO
+0x7f130479	mtrl_exceed_max_badge_number_content_description	More than %1$d new notifications	Más de %1$d notificaciones nuevas	RECURSO
+0x7f13047a	mtrl_exceed_max_badge_number_suffix	%1$d%2$s		RECURSO
+0x7f13047b	mtrl_picker_a11y_next_month	Change to next month	Cambiar al mes siguiente	RECURSO
+0x7f13047c	mtrl_picker_a11y_prev_month	Change to previous month	Cambiar al mes anterior	RECURSO
+0x7f130480	mtrl_picker_cancel	Cancel	Cancelar	RECURSO
+0x7f130481	mtrl_picker_confirm	OK	Aceptar	RECURSO
+0x7f130485	mtrl_picker_day_of_week_column_header	%1$s	%1$s	RECURSO
+0x7f130486	mtrl_picker_end_date_description	End date %1$s	Fecha de finalización: %1$s	RECURSO
+0x7f13048b	mtrl_picker_navigate_to_current_year_description	Navigate to current year %1$d	Ir al año actual, %1$d	RECURSO
+0x7f13048c	mtrl_picker_navigate_to_year_description	Navigate to year %1$d	Ir al año %1$d	RECURSO
+0x7f130493	mtrl_picker_save	Save	Guardar	RECURSO
+0x7f130494	mtrl_picker_start_date_description	Start date %1$s	Fecha de inicio: %1$s	RECURSO
+0x7f13049b	mtrl_picker_today_description	Today %1$s	Hoy, %1$s	RECURSO
+0x7f13049c	mtrl_picker_toggle_to_calendar_input_mode	Switch to calendar input mode	Cambiar al modo de introducción Calendario	RECURSO
+0x7f13049d	mtrl_picker_toggle_to_day_selection	Switch to Calendar view	Cambiar a la vista de calendario	RECURSO
+0x7f13049e	mtrl_picker_toggle_to_text_input_mode	Switch to text input mode	Cambiar al modo de introducción Texto	RECURSO
+0x7f13049f	mtrl_picker_toggle_to_year_selection	Switch to year view	Cambiar a la vista de año	RECURSO
+0x7f1304a0	mtrl_picker_toggled_to_day_selection	Switched to Calendar view	Se ha cambiado a la vista de calendario	RECURSO
+0x7f1304a1	mtrl_picker_toggled_to_year_selection	Switched to year view	Se ha cambiado a la vista de año	RECURSO
+0x7f1304ae	never	never	nunca	RECURSO
+0x7f1304af	next_page	Next page	Página siguiente	RECURSO
+0x7f1304b0	night_mode	Night mode	Modo nocturno	RECURSO
+0x7f1304b1	no	No	No	RECURSO
+0x7f1304b2	no_browser_tips	Install a browser app first.	Instale una aplicación de navegación primero	RECURSO
+0x7f1304b3	no_network_connection	No network connection	Sin conexión de red	RECURSO
+0x7f1304b4	no_not_show_poster	Do not show poster image	No mostrar imagen del póster	RECURSO
+0x7f1304b5	no_teleguide	No EPG teleguide	Sin tele-guía EPG	RECURSO
+0x7f1304b6	no_updates_avail	Updates are not available	No hay actualizaciones disponibles	RECURSO
+0x7f1304b7	normalize_tv_show_name	Normalize TV show name	Normalizar el nombre del programa de TV	RECURSO
+0x7f1304b8	not_set	Not set	Sin establecer	RECURSO
+0x7f1304b9	not_supported_by_device	Not supported by your device	No compatible con su dispositivo	RECURSO
+0x7f1304ba	nothing_to_backup	No data to backup!	¡No hay datos para copia de seguridad!	RECURSO
+0x7f1304bb	notify_live_sheet_text	Switch to view the video	Cambiar para ver el vídeo	RECURSO
+0x7f1304bc	notify_live_sheet_title	A video you marked to watch later is now online	Un vídeo que marcó para ver más tarde ya está disponible	RECURSO
+0x7f1304bd	number_already_taken	This number is already occupied	Este número ya está ocupado	RECURSO
+0x7f1304be	on_bottom	below	abajo	RECURSO
+0x7f1304bf	on_top	above	arriba	RECURSO
+0x7f1304c0	only_1_active	Premium required to have several active providers at the same time	Se requiere premium para tener varios proveedores activos a la vez	RECURSO
+0x7f1304c1	only_manually_added	only manually added	solo añadidos manualmente	RECURSO
+0x7f1304c2	opacity	Opacity	Opacidad	RECURSO
+0x7f1304c3	opendevice_ad_info	Ad information	Información de anuncio	RECURSO
+0x7f1304c4	opendevice_ad_privacy_statement	Statement About Ads and Privacy	Declaración acerca de Anuncios y la privacidad	RECURSO
+0x7f1304c5	opendevice_all_advertisers	All advertisers	Todos los anunciantes	RECURSO
+0x7f1304c6	opendevice_bt_cancel	CANCEL	CANCELAR	RECURSO
+0x7f1304c7	opendevice_bt_reset	RESET	RESTABLECER	RECURSO
+0x7f1304c8	opendevice_directional_info	View ad targeting information	Ver información de destinatarios de anuncios	RECURSO
+0x7f1304c9	opendevice_directional_info_desc_tv	To view the advertising segmentation information that the Petal Ads platform uses to provide you with personalized ads, go to the Privacy center (%1$s) on your phone or another device.	Para ver la información de segmentación de publicidad que la plataforma Anuncios de Petal utiliza para proporcionarte anuncios personalizados, accede al Centro de privacidad (%1$s) en tu teléfono o en otro dispositivo.	RECURSO
+0x7f1304ca	opendevice_dlg_msg_ad_reset	A new Ad-ID will be randomly assigned.	Se asignará de manera aleatoria un nuevo ID de anuncio.	RECURSO
+0x7f1304cb	opendevice_dlg_title_reset_ad	Reset Ad-ID	Restablecer ID de anuncio	RECURSO
+0x7f1304cc	opendevice_here	here	aquí	RECURSO
+0x7f1304cd	opendevice_hw_ad_service	Ads and privacy	Anuncios y la privacidad	RECURSO
+0x7f1304ce	opendevice_hw_ad_service_new	Ads	Anuncios	RECURSO
+0x7f1304cf	opendevice_item_ad_reset_desc	You can opt out of receiving personalized ads that use your Ad-ID. If you opt out, you will still receive ads, but they may be less relevant to you. %1$s	Usted puede optar por no recibir anuncios personalizados que utilicen su ID de anuncios. Si lo hace, seguirá recibiendo anuncios, pero es posible que no le resulten de tanto interés. %1$s.	RECURSO
+0x7f1304d0	opendevice_item_collection_ad_desc_more_info	Learn more about data use and your rights	Obtenga más información sobre el uso de datos y sus derechos	RECURSO
+0x7f1304d1	opendevice_item_disable_collection_ad	Disable collection of Ad-ID statistics	No recopilar estadísticas de ID de anuncios	RECURSO
+0x7f1304d2	opendevice_item_disable_collection_ad_desc	We will collect information about your onscreen actions in these settings and about apps that use your Ad-ID in order to improve our services. For more information on how we use this data, touch %1$s.	Recopilaremos información acerca de sus acciones en la pantalla en estos ajustes y acerca de las aplicaciones que usan su ID de anuncios para mejorar nuestros servicios. Para obtener más información sobre cómo utilizamos estos datos, pulse %1$s.	RECURSO
+0x7f1304d3	opendevice_item_disable_collection_ad_desc_new	We will collect information about your onscreen actions in these settings and about apps that use your Ad-ID in order to improve our services.	Recopilaremos información acerca de sus acciones en la pantalla en estos ajustes y acerca de las aplicaciones que usan su ID de anuncio para mejorar nuestros servicios.	RECURSO
+0x7f1304d4	opendevice_item_more_settings	More information	Más información	RECURSO
+0x7f1304d5	opendevice_item_oaid_desc	Your Ad-ID (also known as an OAID) is a temporary device identifier used to provide you with personalized ads.	Su ID de anuncios (también OAID) es un identificador del dispositivo temporal usado para proporcionarle anuncios personalizados.	RECURSO
+0x7f1304d6	opendevice_item_reset_ad	Reset Ad-ID	Restablecer ID de anuncios	RECURSO
+0x7f1304d7	opendevice_item_reset_ad_des	You can opt out of receiving personalized ads that use your Ad-ID. If you opt out, you will still receive ads, but they may be less relevant to you. %1$s	Usted puede optar por no recibir anuncios personalizados que utilicen su ID de anuncios. Si lo hace, seguirá recibiendo anuncios, pero es posible que a usted no le interesen tanto.	RECURSO
+0x7f1304d8	opendevice_item_reset_ad_des_new	You can opt out of receiving personalized ads that use your Ad-ID. If you opt out, you will still receive ads, but they may be less relevant to you.	Usted puede optar por no recibir anuncios personalizados que utilicen su ID de anuncios. Si lo hace, seguirá recibiendo anuncios, pero es posible que no sean tan pertinentes para usted.	RECURSO
+0x7f1304d9	opendevice_item_your_oaid	Your OAID	Tu OAID	RECURSO
+0x7f1304da	opendevice_item_your_oaid_desc	Your Ad-ID (also known as an OAID) is a non-permanent device identifier used to provide you with personalized ads.	Su ID de anuncios (también OAID) es un identificador de dispositivo temporal usado para proporcionarle anuncios personalizados. Para obtener más información, pulse %1$s.	RECURSO
+0x7f1304db	opendevice_limit_ad_tracking	Disable personalized ads	Deshabilitar anuncios personalizados	RECURSO
+0x7f1304dc	opendevice_limit_ad_tracking_detail	Learn more	Más información	RECURSO
+0x7f1304dd	opendevice_limit_recommend	Smart Recommendations	Recomendaciones inteligentes	RECURSO
+0x7f1304de	opendevice_network_no_available	No Internet connection	Sin conexión a Internet	RECURSO
+0x7f1304df	opendevice_personalized_info_desc	"You can prevent apps from using this data to provide personalized ads by disabling ""Personalized ads"" in their settings. Once disabled, you'll still receive the same number of ads, but they'll be less relevant to you."	Puedes impedir que las aplicaciones utilicen estos datos para proporcionar anuncios personalizados deshabilitando “Anuncios personalizados” en sus ajustes. Una vez deshabilitada esta opción, seguirás recibiendo el mismo número de anuncios, pero te resultarán menos pertinentes.	RECURSO
+0x7f1304e0	opendevice_petal_info_desc_tv	HUAWEI Ads is an advertising service provided by Huawei Software Technologies Co., Ltd. via the Petal Ads platform. Your privacy is protected when using this service. For more information, refer to the following:	Anuncios de HUAWEI es un servicio de anuncios proporcionado por Huawei Software Technologies Co., Ltd. por medio de la plataforma Anuncios de Petal. Tu privacidad está protegida cuando utilizas este servicio. Para obtener más información, consulta lo siguiente:	RECURSO
+0x7f1304e1	opendevice_pps_privacy_allow_app_tracking	Allow all apps to track	Permitir que todas las aplicaciones hagan seguimiento	RECURSO
+0x7f1304e2	opendevice_pps_privacy_info_desc_more	Learn more	Conocer más	RECURSO
+0x7f1304e3	opendevice_pps_privacy_info_desc_tv	When enabled, all apps can access your advertising identifier (OAID). When disabled, only apps selected below are allowed access.	Cuando esta opción está habilitada, todas las aplicaciones pueden acceder a tu identificador de publicidad (OAID). Cuando esta opción está deshabilitada, solo las aplicaciones seleccionadas a continuación tienen permitido el acceso.	RECURSO
+0x7f1304e4	opendevice_pps_privacy_oaid_desc	Your Open Anonymous Device Identifier (OAID) is a non-permanent device identifier that allows app developers to track your activity and serve personalized content without revealing your personal data. If you have disabled tracking for all apps, a new OAID will be assigned the next time you allow an app to track your activity.	El identificador de dispositivo anónimo abierto (OAID) es un identificador del dispositivo no permanente que permite a los desarrolladores de aplicaciones hacer el seguimiento de tu actividad y proporcionar contenido personalizado sin que se revelen tus datos personales. Si has deshabilitado la opción de seguimiento para todas las aplicaciones, se te asignará un OAID nuevo la próxima vez que le permitas a una aplicación hacer el seguimiento de tu actividad.	RECURSO
+0x7f1304e5	opendevice_pps_privacy_petal_ads	HUAWEI Ads	Anuncios de HUAWEI	RECURSO
+0x7f1304e6	opendevice_pps_privacy_track_app_info	Apps that have asked to track your activity with your identifier will be shown here. Tracking activity is blocked for apps you deny access to.	Las aplicaciones que han solicitado realizar un seguimiento de tu actividad con tu identificador se mostrarán aquí. El seguimiento de la actividad está bloqueado para las aplicaciones a las que les deniegas el acceso.	RECURSO
+0x7f1304e7	opendevice_pps_privacy_view_oaid	View OAID	Ver OAID	RECURSO
+0x7f1304e8	opendevice_privacy_desc	Personalized advertising services recommend content you may be interested in. Your privacy will be protected at all times. For more details, please see the %1$s.	Los servicios de anuncios personalizados recomiendan contenido que posiblemente le interese. Su privacidad estará protegida en todo momento. Para obtener información detallada, consulte la %1$s.	RECURSO
+0x7f1304e9	opendevice_privacy_desc_new	Personalized advertising services recommend content that you may be interested in. Your privacy will be protected at all times. For more information, please see the following:	Los servicios de anuncios personalizados recomiendan contenido que posiblemente le interese. Su privacidad estará protegida en todo momento. Para obtener más información, consulte lo siguiente:	RECURSO
+0x7f1304ea	opendevice_privacy_oversea_desc	The Petal Ads platform provides advertising services for Huawei mobile services and third-party apps. If personalized ads are enabled, your personal data may be used to provide you with more relevant and useful ads. To learn more about how your data is used and about your rights, please refer to the %1$s.	La plataforma Anuncios de Petal proporciona servicios de publicidad de Huawei Mobile Services y de aplicaciones de terceros. Si se habilitan los anuncios personalizados, tus datos personales pueden utilizarse para proporcionarte anuncios más útiles y adecuados. Para saber más acerca de cómo se utilizan tus datos y sobre tus derechos, consulta la %1$s.	RECURSO
+0x7f1304eb	opendevice_privacy_oversea_desc_new	The Petal Ads platform provides advertising services for Huawei mobile services and third-party apps. If personalized ads are enabled, your personal data may be used to provide you with more relevant and useful ads. To learn more about how your data is used and about your rights, please refer to the following:	La plataforma de Anuncios de Petal proporciona servicios de publicidad para los servicios móviles de Huawei y para las aplicaciones de terceros. Si se habilitan los anuncios personalizados, es posible que tus datos personales se usen para proporcionarte anuncios útiles, que se adecúen más a tus intereses. Para conocer más acerca de cómo se utilizan tus datos y sobre tus derechos, consulta:	RECURSO
+0x7f1304ec	opendevice_recommend_ad_desc	Huawei provides you with ads that you might find useful while employing advanced technologies to ensure that your privacy is protected.	Huawei proporciona anuncios que te podrían parecer útiles y emplea tecnología avanzada para garantizar que tu privacidad esté protegida.	RECURSO
+0x7f1304ed	opendevice_recommend_desc	This feature uses federated learning technology to recommend products and services you may like.	Esta función usa tecnología de aprendizaje colaborativo para recomendar productos y servicios que podrían gustarte.	RECURSO
+0x7f1304ee	opendevice_setting_network	Network settings	Ajustes de red	RECURSO
+0x7f1304ef	opendevice_title_oaid	Device identifier	Identificador del dispositivo	RECURSO
+0x7f1304f0	opendevice_title_oaid_statement	About OAID	Acerca de OAID	RECURSO
+0x7f1304f1	opendevice_title_stattistics_statement	Statement About Ad-IDs and Privacy	Declaración acerca de ID de anuncios y la privacidad	RECURSO
+0x7f1304f2	opendevice_title_track	Manage app tracking	Gestionar seguimiento de aplicaciones	RECURSO
+0x7f1304f3	opendevice_view_ad_info	Ad information	Información de anuncios	RECURSO
+0x7f1304f4	other_backup_options	Other backup options	Otras opciones de copia de seguridad	RECURSO
+0x7f1304f5	parental_control	parental control	control parental	RECURSO
+0x7f1304f6	password	Password	Contraseña	RECURSO
+0x7f1304f7	password_does_not_match	Password does not match	La contraseña no coincide	RECURSO
+0x7f1304fd	pla_act_hud	show player interface with broadcast details	mostrar la interfaz del reproductor con los detalles de la emisión	RECURSO
+0x7f1304fe	pla_act_prop_broadcast	current broadcast properties	propiedades de la emisión actual	RECURSO
+0x7f1304ff	pla_act_prop_channel	channel properties	propiedades del canal	RECURSO
+0x7f130500	pla_act_quick_seek_back_20	seek backwards by 20 seconds	retroceder 20 segundos	RECURSO
+0x7f130501	pla_act_quick_seek_fwd_20	seek forward by 20 seconds	avanzar 20 segundos	RECURSO
+0x7f130502	pla_act_rec_list	list of recordings	lista de grabaciones	RECURSO
+0x7f130503	pla_act_rec_next	next program	programa siguiente	RECURSO
+0x7f130504	pla_act_rec_programme	this program	este programa	RECURSO
+0x7f130505	pla_item_next_show	Next program	Programa siguiente	RECURSO
+0x7f130506	pla_item_prev_show	Previous program	Programa anterior	RECURSO
+0x7f130507	pla_menu_in_row	Buttons in the row	Botones en la fila	RECURSO
+0x7f130508	pla_menu_item_visibility	Menu buttons visibility	Visibilidad de los botones del menú	RECURSO
+0x7f130509	pla_menu_type	Menu visual style	Estilo visual del menú	RECURSO
+0x7f13050a	pla_menu_type_builtin	In the interface	En la interfaz	RECURSO
+0x7f13050b	pla_menu_type_grid	grid	cuadrícula	RECURSO
+0x7f13050c	pla_menu_type_side	At the side	Al lado	RECURSO
+0x7f13050d	pla_sec_channel	Channel and program	Canal y programa	RECURSO
+0x7f13050e	pla_sec_go	Go to	Ir a	RECURSO
+0x7f13050f	pla_sec_playback	Playback	Reproducción	RECURSO
+0x7f130510	pla_timeshift_from_current	Start from the current moment	Comenzar desde el momento actual	RECURSO
+0x7f130511	place_in_other_category	Place into a different category	Colocar en otra categoría	RECURSO
+0x7f130512	place_pl_to_downloads	No valid playlist found in downloads	No se encontró ninguna lista de reproducción válida en las descargas	RECURSO
+0x7f130513	play_switch_codec	Switch codec	Cambiar códec	RECURSO
+0x7f130514	play_switch_codec_details	Load stream via different decoder	Cargar el flujo con otro decodificador	RECURSO
+0x7f130515	play_switch_codec_ext	Open in external player	Abrir en reproductor externo	RECURSO
+0x7f130516	play_switch_codec_hard	Use hardware codecs	Usar códecs de hardware	RECURSO
+0x7f130517	play_switch_codec_vlc	Use software VLC	Usar VLC por software	RECURSO
+0x7f130518	player_episode_details_season	season	temporada	RECURSO
+0x7f130519	player_episode_details_series	episode	episodio	RECURSO
+0x7f13051a	player_fullscreen	Full screen	Pantalla completa	RECURSO
+0x7f13051b	player_fullscreen_exit	Exit full screen	Salir de pantalla completa	RECURSO
+0x7f13051c	player_live_recent_archive	Resume playback of recently played archived video?	¿Reanudar la reproducción del vídeo archivado visto recientemente?	RECURSO
+0x7f13051d	player_live_recent_archive_archive	Resume playback	Reanudar reproducción	RECURSO
+0x7f13051e	player_live_recent_archive_live	Live stream	Flujo en directo	RECURSO
+0x7f13051f	player_local_host	127.0.0.1		RECURSO
+0x7f130520	player_menu_2live	Switch to live	Cambiar a directo	RECURSO
+0x7f130522	player_menu_aspect_ratio_title	Aspect ratio	Relación de aspecto	RECURSO
+0x7f130523	player_menu_favorite_off_details	Remove from favorites	Quitar de favoritos	RECURSO
+0x7f130524	player_menu_favorite_on_details	Add to favorites	Añadir a favoritos	RECURSO
+0x7f130525	player_menu_last_channel	Last channel	Último canal	RECURSO
+0x7f130526	player_menu_manage_ch	Manage channel	Gestionar canal	RECURSO
+0x7f130527	player_menu_manage_epg	Manage tv-show	Gestionar programa	RECURSO
+0x7f130528	player_menu_pip_on_details	Exit picture-in-picture mode	Salir del modo imagen en imagen	RECURSO
+0x7f130529	player_menu_pip_swap_details	Swap main channel and PiP one	Intercambiar el canal principal y el de PiP	RECURSO
+0x7f13052a	player_menu_pip_title	Picture-in-picture	Imagen en imagen	RECURSO
+0x7f13052b	player_menu_playback_parameters_speed	Playback speed	Velocidad de reproducción	RECURSO
+0x7f13052c	player_menu_playback_parameters_title	Parameters	Parámetros	RECURSO
+0x7f13052d	player_menu_select_channel_title	Another channel	Otro canal	RECURSO
+0x7f13052e	player_menu_set_pause_off_details	paused	en pausa	RECURSO
+0x7f13052f	player_menu_set_pause_off_title	Resume playback	Reanudar reproducción	RECURSO
+0x7f130530	player_menu_set_pause_on_details	playing	reproduciendo	RECURSO
+0x7f130531	player_menu_set_pause_on_title	Pause playback	Pausar reproducción	RECURSO
+0x7f130532	player_menu_show_timetable_title	Timetable	Programación	RECURSO
+0x7f130533	player_menu_timeshift	Timeshift	Timeshift	RECURSO
+0x7f130534	player_menu_timeshift_off_details	Back to live	Volver al directo	RECURSO
+0x7f130535	player_menu_timeshift_on_details	Restart video	Reiniciar vídeo	RECURSO
+0x7f130536	player_panel_cast	Play on TV	Reproducir en la TV	RECURSO
+0x7f130537	player_panel_favorite	Favorite	Favorito	RECURSO
+0x7f130538	player_panel_live	Live	En directo	RECURSO
+0x7f130539	player_panel_more	More	Más	RECURSO
+0x7f13053a	player_panel_next	Next	A continuación	RECURSO
+0x7f13053b	player_panel_record	Record	Grabar	RECURSO
+0x7f13053c	player_panel_recording	Recording	Grabando	RECURSO
+0x7f13053d	player_panel_start_over	Start over	Desde el inicio	RECURSO
+0x7f13053e	player_panel_tab_channels	Channels	Canales	RECURSO
+0x7f13053f	player_panel_tab_schedule	Schedule	Programación	RECURSO
+0x7f130540	player_press_to_cancel	Press OK to cancel	Pulse OK para cancelar	RECURSO
+0x7f130541	player_select_screen_main	Main screen	Pantalla principal	RECURSO
+0x7f130542	player_state_buffering	Buffering	Almacenando en búfer	RECURSO
+0x7f130543	player_state_no_media_ended	Stream not selected (ended)	Flujo no seleccionado (finalizado)	RECURSO
+0x7f130544	player_touch_to_cancel	Touch screen to cancel	Toque la pantalla para cancelar	RECURSO
+0x7f130545	player_warn_turn_off	Will turn off	Se apagará	RECURSO
+0x7f130547	pos_center_bottom	bottom center	abajo al centro	RECURSO
+0x7f130548	pos_center_center	center	centro	RECURSO
+0x7f130549	pos_center_left	center left	centro izquierda	RECURSO
+0x7f13054a	pos_center_right	center right	centro derecha	RECURSO
+0x7f13054b	pos_center_top	top center	arriba al centro	RECURSO
+0x7f13054c	pos_on_left	on the left side	en el lado izquierdo	RECURSO
+0x7f13054d	pos_on_right	on the right side	en el lado derecho	RECURSO
+0x7f13054e	pos_rearrange	Rearrange in the list	Reordenar en la lista	RECURSO
+0x7f13054f	prefer_cloud_storage	Using files is not recommended, since they are not a subject for backup and might be restricted in the future versions. Use hyperlinks or a cloud storage instead.	No se recomienda usar archivos, ya que no están sujetos a copia de seguridad y podrían restringirse en futuras versiones. Use hipervínculos o un almacenamiento en la nube en su lugar.	RECURSO
+0x7f130553	premium_fea_pre_vid	Show selected video preview in description	Mostrar la vista previa del vídeo seleccionado en la descripción	RECURSO
+0x7f130554	premium_fea_pre_vid_wp	Allow video preview to be shown while playing another video	Permitir mostrar la vista previa del vídeo mientras se reproduce otro vídeo	RECURSO
+0x7f130555	premium_note_dev	Subscribing to premium helps improving and supporting the app	Suscribirse a premium ayuda a mejorar y mantener la aplicación	RECURSO
+0x7f130556	press_back_once_more_to_exit	Press once more to exit	Pulse una vez más para salir	RECURSO
+0x7f130557	press_to_quick_jump_day	Press to jump to another day.	Pulse para saltar a otro día.	RECURSO
+0x7f130558	prev_category	Previous category	Categoría anterior	RECURSO
+0x7f13055a	profile_high_q	only quality matters	solo importa la calidad	RECURSO
+0x7f13055b	profile_middle_q	prefer quality over speed	preferir calidad sobre velocidad	RECURSO
+0x7f13055c	profile_speed_q	prefer speed	preferir velocidad	RECURSO
+0x7f13055d	prov_btn_help	Help	Ayuda	RECURSO
+0x7f13055e	prov_edit_attrs_count	%1$d of %2$d set	%1$d de %2$d definidos	RECURSO
+0x7f13055f	prov_edit_connect	Connect	Conectar	RECURSO
+0x7f130560	prov_edit_not_set	Not set	Sin definir	RECURSO
+0x7f130561	prov_edit_save	Save	Guardar	RECURSO
+0x7f130562	prov_edit_step	step %1$d of %2$d	paso %1$d de %2$d	RECURSO
+0x7f130563	prov_help_bug	Report a problem or bug	Informar de un problema o error	RECURSO
+0x7f130564	prov_help_contact_via_email	contact developer via email	contactar con el desarrollador por correo electrónico	RECURSO
+0x7f130565	prov_help_feature	Suggest a new feature	Sugerir una nueva función	RECURSO
+0x7f130566	prov_help_premium	Report problem with payments or premium	Informar de un problema con pagos o premium	RECURSO
+0x7f130567	prov_help_provide_more_info	Write your message to developer	Escriba su mensaje al desarrollador	RECURSO
+0x7f130568	prov_help_telegram	Join chat in Telegram	Unirse al chat en Telegram	RECURSO
+0x7f130569	prov_help_tpl	Report provider template issue	Informar de un problema con la plantilla del proveedor	RECURSO
+0x7f13056a	provider_connections_reached	Your provider does not allow that many connections.	Su proveedor no permite tantas conexiones.	RECURSO
+0x7f13056b	provider_field_login	Login	Usuario	RECURSO
+0x7f13056c	provider_field_name	Name	Nombre	RECURSO
+0x7f13056d	provider_field_pass	Password	Contraseña	RECURSO
+0x7f13056e	provider_field_server	Server	Servidor	RECURSO
+0x7f13056f	provider_field_token	Access token	Token de acceso	RECURSO
+0x7f130570	provider_field_url	URL address	Dirección URL	RECURSO
+0x7f130571	provider_generic	Generic provider or playlist	Proveedor o lista de reproducción genéricos	RECURSO
+0x7f130572	provider_generic_list_desc	Common templates nearby (language and region)	Plantillas comunes cercanas (idioma y región)	RECURSO
+0x7f130573	provider_generic_middleware	Generic middleware server	Servidor middleware genérico	RECURSO
+0x7f130574	provider_manual_update	Update only manually	Actualizar solo manualmente	RECURSO
+0x7f130575	provider_manual_update_hint	The downloaded playlist is kept on the device and is downloaded again only when you reload this provider	La lista de reproducción descargada se guarda en el dispositivo y solo se vuelve a descargar cuando actualiza este proveedor	RECURSO
+0x7f130576	provider_playlist	Playlist	Lista de reproducción	RECURSO
+0x7f130577	provider_playlist_file	Playlist from file	Lista de reproducción desde archivo	RECURSO
+0x7f130578	provider_reports_sub_expired	Your provider reports that your subscription has been expired.	Su proveedor informa de que su suscripción ha caducado.	RECURSO
+0x7f130579	provider_saved_copy_of	Saved copy: %s	Copia guardada: %s	RECURSO
+0x7f13057a	proxy_server	Proxy server	Servidor proxy	RECURSO
+0x7f13057b	quick_actions	Quick actions	Acciones rápidas	RECURSO
+0x7f13057c	radio_autostart	Yes (radio)	Sí (radio)	RECURSO
+0x7f13057d	radio_connecting	Connecting…	Conectando…	RECURSO
+0x7f13057e	radio_covers	Covers of the songs	Carátulas de las canciones	RECURSO
+0x7f13057f	radio_empty	No radio stations	No hay emisoras de radio	RECURSO
+0x7f130580	radio_empty_filter	Nothing here yet	Aún no hay nada aquí	RECURSO
+0x7f130581	radio_failed	The station does not answer	La emisora no responde	RECURSO
+0x7f130582	radio_favorite_off	Remove from favorites	Quitar de favoritos	RECURSO
+0x7f130583	radio_favorite_on	Add to favorites	Añadir a favoritos	RECURSO
+0x7f130584	radio_filter_all	All	Todas	RECURSO
+0x7f130585	radio_filter_favorites	Favorites	Favoritas	RECURSO
+0x7f130586	radio_filter_recent	Recent	Recientes	RECURSO
+0x7f130587	radio_find_song	Find the song	Buscar la canción	RECURSO
+0x7f130588	radio_find_song_qr	Scan it with your phone to find the song	Escanéelo con su teléfono para buscar la canción	RECURSO
+0x7f130589	radio_history	What played	Lo que sonó	RECURSO
+0x7f13058a	radio_history_empty	The station has not told the titles of its songs yet	La emisora aún no ha indicado los títulos de sus canciones	RECURSO
+0x7f13058b	radio_minutes	%d min	%d min	RECURSO
+0x7f13058c	radio_next	Next station	Emisora siguiente	RECURSO
+0x7f13058d	radio_not_answering	Not answering	No responde	RECURSO
+0x7f13058e	radio_pause	Pause	Pausa	RECURSO
+0x7f13058f	radio_paused	Paused	En pausa	RECURSO
+0x7f130590	radio_play	Play	Reproducir	RECURSO
+0x7f130591	radio_prev	Previous station	Emisora anterior	RECURSO
+0x7f130592	radio_retrying	No signal, trying again in %d s	Sin señal, reintentando en %d s	RECURSO
+0x7f130593	radio_sleep	Sleep timer	Temporizador de apagado	RECURSO
+0x7f130594	radio_sleep_in	Stops in %d min	Se detiene en %d min	RECURSO
+0x7f130595	radio_sleep_off	Off	Desactivado	RECURSO
+0x7f130596	radio_station_menu	Station menu	Menú de la emisora	RECURSO
+0x7f130597	radio_stations	Radio stations	Emisoras de radio	RECURSO
+0x7f130598	radio_volume	Station volume	Volumen de la emisora	RECURSO
+0x7f130599	radio_volume_as_is	As it is sent	Tal como se emite	RECURSO
+0x7f13059a	random_choice	random choice	elección aleatoria	RECURSO
+0x7f13059b	random_selection	Random selection	Selección aleatoria	RECURSO
+0x7f13059c	rec_group_count	Recordings: %d	Grabaciones: %d	RECURSO
+0x7f13059d	rec_list_empty	Nothing recorded yet	Aún no hay grabaciones	RECURSO
+0x7f13059e	rec_list_manage	Scheduled and storage	Programadas y almacenamiento	RECURSO
+0x7f13059f	rec_list_unwatched	Not watched	No vistos	RECURSO
+0x7f1305a0	recommend_disabling_item_description	We are suggesting to set list size to 100%, in order to occupy the whole screen	Sugerimos establecer el tamaño de la lista al 100% para ocupar toda la pantalla	RECURSO
+0x7f1305a1	record_activity_history	Record activity history	Registrar historial de actividad	RECURSO
+0x7f1305a2	recording_archive_queued	Will be saved from the archive	Se guardará desde el archivo	RECURSO
+0x7f1305a3	recording_at_time	At a set time	A una hora concreta	RECURSO
+0x7f1305a4	recording_auto_delete	Delete old recordings when space runs low	Eliminar grabaciones antiguas cuando falte espacio	RECURSO
+0x7f1305a5	recording_auto_delete_desc	The oldest finished recordings go first	Se eliminan primero las grabaciones finalizadas más antiguas	RECURSO
+0x7f1305a6	recording_busy	Recordings already take %1$d of the %2$d connections this provider allows. One more stream may be refused, or the provider may block the account.	Las grabaciones ya ocupan %1$d de las %2$d conexiones que permite este proveedor. Es posible que se rechace otro flujo o que el proveedor bloquee la cuenta.	RECURSO
+0x7f1305a7	recording_busy_anyway	Watch anyway	Ver de todos modos	RECURSO
+0x7f1305a8	recording_busy_stop	Stop the recording and watch	Detener la grabación y ver	RECURSO
+0x7f1305a9	recording_busy_watch	Watch the recorded channel	Ver el canal grabado	RECURSO
+0x7f1305aa	recording_cancel	Cancel recording	Cancelar grabación	RECURSO
+0x7f1305ab	recording_cancelled	Recording canceled	Grabación cancelada	RECURSO
+0x7f1305ac	recording_conflict	At this time %1$d streams of this provider would run at once, and it allows %2$d. Record anyway?	A esta hora se ejecutarían %1$d flujos de este proveedor a la vez, y permite %2$d. ¿Grabar de todos modos?	RECURSO
+0x7f1305ad	recording_conflict_title	Not enough connections	Conexiones insuficientes	RECURSO
+0x7f1305ae	recording_delete	Delete recording	Eliminar grabación	RECURSO
+0x7f1305af	recording_details	Details	Detalles	RECURSO
+0x7f1305b0	recording_exact_alarms	Start recordings on time	Iniciar grabaciones a tiempo	RECURSO
+0x7f1305b1	recording_exact_alarms_desc	Without this permission a scheduled recording may not start while the app is closed	Sin este permiso, una grabación programada podría no iniciarse con la aplicación cerrada	RECURSO
+0x7f1305b2	recording_gaps	Missing parts: %1$d, %2$s in total	Partes faltantes: %1$d, %2$s en total	RECURSO
+0x7f1305b3	recording_go_to_channel	Go to the channel	Ir al canal	RECURSO
+0x7f1305b4	recording_import	Find recordings in the folder	Buscar grabaciones en la carpeta	RECURSO
+0x7f1305b5	recording_import_desc	Made on another device or before reinstalling the app	Hechas en otro dispositivo o antes de reinstalar la aplicación	RECURSO
+0x7f1305b6	recording_imported	Recordings found: %d	Grabaciones encontradas: %d	RECURSO
+0x7f1305b7	recording_in_progress	Recording	Grabando	RECURSO
+0x7f1305b8	recording_keep_awake	Recording stops if the device is turned off or goes to sleep	La grabación se detiene si el dispositivo se apaga o entra en reposo	RECURSO
+0x7f1305b9	recording_keep_free	Keep free on the storage	Espacio libre a mantener en el almacenamiento	RECURSO
+0x7f1305ba	recording_low_power_standby	This device turns off the network in standby: a recording stops when it goes to sleep. Turn off only the TV, or change the energy mode in the system settings	Este dispositivo desactiva la red en modo de espera: la grabación se detiene cuando entra en reposo. Apague solo el televisor o cambie el modo de energía en los ajustes del sistema	RECURSO
+0x7f1305bb	recording_may_not_fit	The recording may not fit: about %1$s needed, %2$s free	Puede que la grabación no quepa: se necesitan unos %1$s y hay %2$s libres	RECURSO
+0x7f1305bc	recording_net_address	Folder address	Dirección de la carpeta	RECURSO
+0x7f1305bd	recording_net_checking	Checking the folder	Comprobando la carpeta	RECURSO
+0x7f1305be	recording_net_failed	Cannot write to this folder. Check the address, login and password	No se puede escribir en esta carpeta. Revise la dirección, el usuario y la contraseña	RECURSO
+0x7f1305bf	recording_net_login	Login (leave empty for guest access)	Usuario (dejar vacío para acceso como invitado)	RECURSO
+0x7f1305c0	recording_none_now	Nothing is being recorded	No se está grabando nada	RECURSO
+0x7f1305c1	recording_not_in_archive	The archive no longer keeps this program	El archivo ya no conserva este programa	RECURSO
+0x7f1305c2	recording_now	Recording now	Grabando ahora	RECURSO
+0x7f1305c3	recording_one_connection	Your provider allows one connection: while recording, other channels of this provider may not play	Su proveedor permite una conexión: mientras graba, es posible que otros canales de este proveedor no se reproduzcan	RECURSO
+0x7f1305c4	recording_pad_after	End later	Terminar después	RECURSO
+0x7f1305c5	recording_pad_before	Start earlier	Comenzar antes	RECURSO
+0x7f1305c6	recording_play	Play	Reproducir	RECURSO
+0x7f1305c7	recording_problem_channel_gone	The channel is no longer in the playlist	El canal ya no está en la lista de reproducción	RECURSO
+0x7f1305c8	recording_problem_drm	This channel is protected (DRM) and cannot be recorded	Este canal está protegido (DRM) y no se puede grabar	RECURSO
+0x7f1305c9	recording_problem_format	This stream format cannot be recorded yet	Este formato de flujo aún no se puede grabar	RECURSO
+0x7f1305ca	recording_problem_gaps	The stream broke off, some parts are missing	El flujo se cortó, faltan algunas partes	RECURSO
+0x7f1305cb	recording_problem_http	The provider refused the stream. Maybe the connection limit is reached	El proveedor rechazó el flujo. Puede que se haya alcanzado el límite de conexiones	RECURSO
+0x7f1305cc	recording_problem_interrupted	Interrupted: the app or the device was turned off	Interrumpida: la aplicación o el dispositivo se apagó	RECURSO
+0x7f1305cd	recording_problem_missed	The device was off or asleep at the start time	El dispositivo estaba apagado o en reposo a la hora de inicio	RECURSO
+0x7f1305ce	recording_problem_network	No data from the provider	No hay datos del proveedor	RECURSO
+0x7f1305cf	recording_problem_no_space	Not enough free space	No hay suficiente espacio libre	RECURSO
+0x7f1305d0	recording_problem_storage_unavailable	The recordings folder is not available. Is the drive connected?	La carpeta de grabaciones no está disponible. ¿Está conectada la unidad?	RECURSO
+0x7f1305d1	recording_problem_write	Cannot write the file	No se puede escribir el archivo	RECURSO
+0x7f1305d2	recording_record	Record	Grabar	RECURSO
+0x7f1305d3	recording_save_archive	Save from the archive	Guardar desde el archivo	RECURSO
+0x7f1305d4	recording_schedule	Record this program	Grabar este programa	RECURSO
+0x7f1305d5	recording_schedule_note	On some devices a scheduled recording may not start while the app is not running.	En algunos dispositivos, una grabación programada podría no iniciarse con la aplicación cerrada.	RECURSO
+0x7f1305d6	recording_scheduled	Recording scheduled	Grabación programada	RECURSO
+0x7f1305d7	recording_scheduled_soon	A recording starts soon	Una grabación comenzará pronto	RECURSO
+0x7f1305d8	recording_setup_title	Where to keep recordings	Dónde guardar las grabaciones	RECURSO
+0x7f1305d9	recording_sleep_seen	On this device a recording already broke off while the screen was off: keep the device on while it records	En este dispositivo una grabación ya se interrumpió con la pantalla apagada: mantenga el dispositivo encendido mientras graba	RECURSO
+0x7f1305da	recording_space	%1$s, %2$s free	%1$s, %2$s libres	RECURSO
+0x7f1305db	recording_started	Recording started	Grabación iniciada	RECURSO
+0x7f1305dc	recording_state_cancelled	Cancelled	Cancelada	RECURSO
+0x7f1305dd	recording_state_completed	Recorded	Grabada	RECURSO
+0x7f1305de	recording_state_downloading	Downloading	Descargando	RECURSO
+0x7f1305df	recording_state_failed	Not recorded	No grabada	RECURSO
+0x7f1305e0	recording_state_missed	Missed	Perdida	RECURSO
+0x7f1305e1	recording_state_partial	Partly recorded	Grabada parcialmente	RECURSO
+0x7f1305e2	recording_state_scheduled	Scheduled	Programada	RECURSO
+0x7f1305e3	recording_stop	Stop recording	Detener grabación	RECURSO
+0x7f1305e4	recording_storage_app_warning	Recordings in internal storage or on a USB drive are deleted if the app is uninstalled. A chosen folder keeps them.	Las grabaciones en el almacenamiento interno o en una unidad USB se eliminan si se desinstala la aplicación. Una carpeta elegida las conserva.	RECURSO
+0x7f1305e5	recording_storage_external	USB drive or SD card	Unidad USB o tarjeta SD	RECURSO
+0x7f1305e6	recording_storage_free	Free: %s	Libre: %s	RECURSO
+0x7f1305e7	recording_storage_internal	Internal storage	Almacenamiento interno	RECURSO
+0x7f1305e8	recording_storage_no_picker	This device has no folder picker: use internal storage or a USB drive	Este dispositivo no tiene selector de carpetas: use el almacenamiento interno o una unidad USB	RECURSO
+0x7f1305e9	recording_storage_not_set	Not selected	Sin seleccionar	RECURSO
+0x7f1305ea	recording_storage_off	Do not record	No grabar	RECURSO
+0x7f1305eb	recording_storage_pick_folder	Choose a folder	Elegir una carpeta	RECURSO
+0x7f1305ec	recording_storage_smb	Network folder (SMB)	Carpeta de red (SMB)	RECURSO
+0x7f1305ed	recording_storage_webdav	WebDAV folder	Carpeta WebDAV	RECURSO
+0x7f1305ee	recording_until_end	Until the end of the program	Hasta el final del programa	RECURSO
+0x7f1305ef	recording_watched_to	stopped at %s	detenido en %s	RECURSO
+0x7f1305f0	recordings	Recordings	Grabaciones	RECURSO
+0x7f1305f1	refresh_periodically	Refresh periodically	Actualizar periódicamente	RECURSO
+0x7f1305f2	release_date	Release date	Fecha de estreno	RECURSO
+0x7f1305f3	reload_data	Reload data	Recargar datos	RECURSO
+0x7f1305f4	reload_on_new_channels	Reload data when new video channels has been detected	Recargar datos cuando se detecten nuevos canales de vídeo	RECURSO
+0x7f1305f5	remote_in_archive	in the archive	en el archivo	RECURSO
+0x7f1305f6	remote_key_back	Back	Atrás	RECURSO
+0x7f1305f7	remote_key_backspace	Backspace	Retroceso	RECURSO
+0x7f1305f8	remote_key_down	Down	Abajo	RECURSO
+0x7f1305f9	remote_key_left	Left	Izquierda	RECURSO
+0x7f1305fa	remote_key_menu	Menu	Menú	RECURSO
+0x7f1305fb	remote_key_mute	Mute	Silencio	RECURSO
+0x7f1305fc	remote_key_play_pause	Play/Pause	Reproducir/Pausa	RECURSO
+0x7f1305fd	remote_key_right	Right	Derecha	RECURSO
+0x7f1305fe	remote_key_search	Search	Buscar	RECURSO
+0x7f1305ff	remote_key_up	Up	Arriba	RECURSO
+0x7f130600	remove	remove	eliminar	RECURSO
+0x7f130601	remove_some_provider_categories	Remove some categories from provider data	Eliminar algunas categorías de los datos del proveedor	RECURSO
+0x7f130602	rename_provider_categories	Rename categories from provider data	Renombrar categorías de los datos del proveedor	RECURSO
+0x7f130603	reopen_stream_if_paused_for_a_while	Reopen stream if paused for a while	Reabrir el flujo si se pausa un tiempo	RECURSO
+0x7f130604	replace_provider_order_abc	Replace provider channel order to order by alphabet	Reemplazar el orden de canales del proveedor por orden alfabético	RECURSO
+0x7f130605	req_pass_on_start	Require password when launching the app	Solicitar contraseña al iniciar la aplicación	RECURSO
+0x7f130606	restart	Restart	Reiniciar	RECURSO
+0x7f130607	restore_original_state	Restore to original state	Restaurar al estado original	RECURSO
+0x7f130608	restore_state	Restore state	Restaurar estado	RECURSO
+0x7f130609	retry	Retry	Reintentar	RECURSO
+0x7f13060a	reuse_cache_for_quick_start	Reuse cache for quick app start from the previous launch (can work incorrectly for some providers)	Reutilizar la caché para un inicio rápido de la aplicación desde el lanzamiento anterior (puede funcionar incorrectamente con algunos proveedores)	RECURSO
+0x7f13060b	reversed_direction	Reversed direction	Dirección inversa	RECURSO
+0x7f13060c	rewind_speed	Rewind speed	Velocidad de retroceso	RECURSO
+0x7f13060d	row_1_view	Single row view	Vista de una sola fila	RECURSO
+0x7f13060e	save_between_launch	save between launches	guardar entre inicios	RECURSO
+0x7f13060f	save_load_to_user_url	Use user-provided server for storing data	Usar un servidor proporcionado por el usuario para almacenar los datos	RECURSO
+0x7f130610	save_state	Save state	Guardar estado	RECURSO
+0x7f130611	screen_is_locked	Screen control is blocked	El control de pantalla está bloqueado	RECURSO
+0x7f130612	scroll_speed_for_desc	Scrolling speed for long description	Velocidad de desplazamiento para descripciones largas	RECURSO
+0x7f130613	search_authority	studio.scillarium.ottnavigator.search		RECURSO
+0x7f130614	search_bar	Search by channels or programs	Buscar por canales o programas	RECURSO
+0x7f130615	search_menu_title	Search	Buscar	RECURSO
+0x7f130619	seconds	seconds	segundos	RECURSO
+0x7f13061a	seconds_short	s	s	RECURSO
+0x7f13061b	select_all	Select all	Seleccionar todo	RECURSO
+0x7f13061c	select_another_media_source	Switch to another media source	Cambiar a otra fuente multimedia	RECURSO
+0x7f13061d	select_category	Select category	Seleccionar categoría	RECURSO
+0x7f13061e	select_from_gallery	Select from gallery	Seleccionar de la galería	RECURSO
+0x7f13061f	select_none	Clear selection	Borrar selección	RECURSO
+0x7f130620	select_player_to_use	Select player to use for playback	Seleccionar reproductor para la reproducción	RECURSO
+0x7f130621	select_preset	Select a preset	Seleccionar un preajuste	RECURSO
+0x7f130622	select_sort_order	Select sort order	Seleccionar orden	RECURSO
+0x7f130623	select_tags	Select tags	Seleccionar etiquetas	RECURSO
+0x7f130624	select_value_to_start_from	Select value to start from	Seleccione el valor desde el que empezar	RECURSO
+0x7f130625	select_what_should_be_imported	Select what should be imported	Seleccione qué se debe importar	RECURSO
+0x7f130626	selection_bitrate	Track selection by bitrate	Selección de pista por bitrate	RECURSO
+0x7f130627	selection_bitrate_highest	Prefer highest bitrate	Preferir el bitrate más alto	RECURSO
+0x7f130628	selection_bitrate_lowest	Prefer lowest bitrate	Preferir el bitrate más bajo	RECURSO
+0x7f130629	send_to_tv	Play on TV	Reproducir en TV	RECURSO
+0x7f13062a	send_to_tv_add	Add TV by address	Añadir TV por dirección	RECURSO
+0x7f13062b	send_to_tv_add_desc	When it is not found by itself: its IP address from the TV's network settings	Cuando no se encuentra por sí sola: su dirección IP en los ajustes de red de la TV	RECURSO
+0x7f13062c	send_to_tv_add_failed	No answer from %s. Check the address; the TV must be on, with sharing (DLNA) enabled in its settings	Sin respuesta de %s. Revise la dirección; la TV debe estar encendida, con el uso compartido (DLNA) activado en sus ajustes	RECURSO
+0x7f13062d	send_to_tv_confirm	If the TV asks, allow this device to connect	Si la TV lo solicita, permita que este dispositivo se conecte	RECURSO
+0x7f13062e	send_to_tv_devices	TVs in the network	TV en la red	RECURSO
+0x7f13062f	send_to_tv_err_format	This stream cannot be played on a TV (%s)	Este flujo no se puede reproducir en una TV (%s)	RECURSO
+0x7f130630	send_to_tv_err_no_answer	%s does not answer	%s no responde	RECURSO
+0x7f130631	send_to_tv_err_playback	%s could not play the stream	%s no pudo reproducir el flujo	RECURSO
+0x7f130632	send_to_tv_err_refused	%1$s refused the stream: %2$s	%1$s rechazó el flujo: %2$s	RECURSO
+0x7f130633	send_to_tv_here	Play on this device	Reproducir en este dispositivo	RECURSO
+0x7f130634	send_to_tv_next	Next episode on %s	Siguiente episodio en %s	RECURSO
+0x7f130635	send_to_tv_none	No TVs found. The TV must be on and connected to the same network as this device	No se encontraron TV. La TV debe estar encendida y conectada a la misma red que este dispositivo	RECURSO
+0x7f130636	send_to_tv_pause	Pause	Pausar	RECURSO
+0x7f130637	send_to_tv_paused	Paused on %s	En pausa en %s	RECURSO
+0x7f130638	send_to_tv_playing	Playing on %s	Reproduciendo en %s	RECURSO
+0x7f130639	send_to_tv_resume	Resume	Reanudar	RECURSO
+0x7f13063a	send_to_tv_search	Search again	Buscar de nuevo	RECURSO
+0x7f13063b	send_to_tv_searching	Looking for TVs in the network…	Buscando TV en la red…	RECURSO
+0x7f13063c	send_to_tv_sending	Sending to %s…	Enviando a %s…	RECURSO
+0x7f13063d	send_to_tv_stop	Stop playing on TV	Detener la reproducción en la TV	RECURSO
+0x7f13063e	send_to_tv_stopped	Stopped on %s	Detenido en %s	RECURSO
+0x7f13063f	send_to_tv_tap_here	Tap to play here	Toque para reproducir aquí	RECURSO
+0x7f130640	send_to_tv_via_phone	The video goes to the TV through this device: keep it on and on this Wi-Fi	El vídeo llega a la TV a través de este dispositivo: manténgalo encendido y en esta Wi-Fi	RECURSO
+0x7f130641	set_for_phone	Set recommended setup for phones	Aplicar configuración recomendada para teléfonos	RECURSO
+0x7f130642	set_scale_x	Set custom X-coordinate scaling	Establecer escalado personalizado de la coordenada X	RECURSO
+0x7f130643	setting_list_view1	simple list	lista simple	RECURSO
+0x7f130644	setting_list_view_title	How lists should be displayed	Cómo se deben mostrar las listas	RECURSO
+0x7f130645	settings_channel_sort_mode	Sort channels by	Ordenar canales por	RECURSO
+0x7f130646	settings_channel_sort_mode_freq	frequency (favorites first, then most frequent channels)	frecuencia (favoritos primero, luego los canales más frecuentes)	RECURSO
+0x7f130647	settings_channel_sort_mode_name	name (favorites first, then alphabetically)	nombre (favoritos primero, luego alfabéticamente)	RECURSO
+0x7f130648	settings_channel_sort_mode_numb	number (by channel number, can be changed)	número (por número de canal, se puede cambiar)	RECURSO
+0x7f130649	settings_channel_sort_mode_prov	order from provider playlist	orden de la lista de reproducción del proveedor	RECURSO
+0x7f13064a	settings_codec	Codecs settings	Ajustes de códecs	RECURSO
+0x7f13064b	settings_codec_auto	default codec for provider	códec predeterminado del proveedor	RECURSO
+0x7f13064c	settings_codec_external	Always use external player	Usar siempre un reproductor externo	RECURSO
+0x7f13064d	settings_codec_hard	Always use hardware codecs	Usar siempre códecs de hardware	RECURSO
+0x7f13064e	settings_codec_soft_vlc	Always use software VLC codecs	Usar siempre códecs de software VLC	RECURSO
+0x7f13064f	settings_epg	EPG teleguide	Tele-guía EPG	RECURSO
+0x7f130650	settings_extended	Extended settings	Ajustes extendidos	RECURSO
+0x7f130651	settings_extended_auto_start_last_channel	Automatically start last played channel	Iniciar automáticamente el último canal reproducido	RECURSO
+0x7f130652	settings_extended_hide_adult	Hide adult categories	Ocultar categorías para adultos	RECURSO
+0x7f130653	settings_external_player	External player	Reproductor externo	RECURSO
+0x7f130654	settings_font_style	Text size	Tamaño del texto	RECURSO
+0x7f130655	settings_live_quick_channel_switch_delay	Delay before quick-switching channels	Retardo antes del cambio rápido de canal	RECURSO
+0x7f130656	settings_media_library	Media library	Biblioteca multimedia	RECURSO
+0x7f130657	settings_media_library_dlna_address	Add a DLNA server manually	Añadir un servidor DLNA manualmente	RECURSO
+0x7f130658	settings_media_library_dlna_address_desc	Optional. Servers on your network are found automatically; enter an IP address only if yours is not found	Opcional. Los servidores de su red se encuentran automáticamente; introduzca una dirección IP solo si el suyo no se encuentra	RECURSO
+0x7f130659	settings_media_library_dlna_section	DLNA media servers	Servidores multimedia DLNA	RECURSO
+0x7f13065a	settings_media_library_dnla	Scan UPnP/DLNA sources in local network	Buscar fuentes UPnP/DLNA en la red local	RECURSO
+0x7f13065b	settings_media_library_net_desc	Movies and TV series from a NAS or a computer on your network (SMB, WebDAV)	Películas y series desde un NAS o un equipo de su red (SMB, WebDAV)	RECURSO
+0x7f13065c	settings_media_library_net_section	Network folders	Carpetas de red	RECURSO
+0x7f13065d	settings_palette_style	Color palette scheme	Esquema de paleta de colores	RECURSO
+0x7f13065e	settings_player	Player	Reproductor	RECURSO
+0x7f13065f	settings_player_auto_stop_live	Auto turn off broadcast in	Apagar emisión automáticamente en	RECURSO
+0x7f130660	settings_player_buffer_size	Broadcast buffer size	Tamaño del búfer de emisión	RECURSO
+0x7f130661	settings_player_hide_ui	Hide UI overlay in playback in	Ocultar la interfaz durante la reproducción en	RECURSO
+0x7f130662	settings_player_pip_codec	Picture-in-Picture codecs selection	Selección de códecs para imagen en imagen	RECURSO
+0x7f130663	settings_player_pip_position_bl	bottom left	abajo a la izquierda	RECURSO
+0x7f130664	settings_player_pip_position_br	bottom right	abajo a la derecha	RECURSO
+0x7f130665	settings_player_pip_position_tl	top left	arriba a la izquierda	RECURSO
+0x7f130666	settings_player_pip_position_tr	top right	arriba a la derecha	RECURSO
+0x7f130667	settings_player_resize_mode	Video scale mode	Modo de escala de vídeo	RECURSO
+0x7f130668	settings_player_resize_mode_cover	Fill the screen	Rellenar la pantalla	RECURSO
+0x7f130669	settings_player_resize_mode_fill	Stretch to screen	Estirar a pantalla	RECURSO
+0x7f13066a	settings_player_resize_mode_fit	Fit to screen	Ajustar a pantalla	RECURSO
+0x7f13066b	settings_player_resize_mode_force_16_9	Show as 16:9	Mostrar como 16:9	RECURSO
+0x7f13066c	settings_player_resize_mode_side_bars	Remove side bars	Quitar barras laterales	RECURSO
+0x7f13066d	settings_player_resize_mode_zoom	Fill the width	Rellenar el ancho	RECURSO
+0x7f13066e	settings_premium	Premium	Premium	RECURSO
+0x7f13066f	settings_premium_source_enabled	Premium enabled	Premium activado	RECURSO
+0x7f130670	settings_premium_source_purchase	Premium purchased	Premium comprado	RECURSO
+0x7f130671	settings_premium_source_subscription	Premium subscribed	Premium por suscripción	RECURSO
+0x7f130672	settings_premium_source_unknown	Premium not enabled	Premium no activado	RECURSO
+0x7f130673	settings_premium_toggle_btn_buy_add	Purchase	Comprar	RECURSO
+0x7f130675	settings_premium_toggle_btn_buy_no_ads	Buy no ads pack (also included in all Premium packs)	Comprar el paquete sin anuncios (también incluido en todos los paquetes Premium)	RECURSO
+0x7f130676	settings_premium_toggle_btn_buy_no_ads_desc	Disable ads forever by a single payment	Desactivar los anuncios para siempre con un único pago	RECURSO
+0x7f130679	settings_premium_toggle_btn_title	Enable premium features	Activar funciones premium	RECURSO
+0x7f13067a	settings_premium_toggles_try_afr	Auto-switch frame rate to match video	Cambiar automáticamente la tasa de fotogramas para igualar el vídeo	RECURSO
+0x7f13067b	settings_premium_toggles_try_afr_toast	Current display supported refresh rates	Frecuencias de refresco compatibles con la pantalla actual	RECURSO
+0x7f13067c	settings_provider	Provider	Proveedor	RECURSO
+0x7f13067d	settings_provider_select_apply	Apply	Aplicar	RECURSO
+0x7f13067e	settings_provider_select_error_live	contains no supported live channels. Check username/key/password/url.	no contiene canales en directo compatibles. Compruebe usuario/clave/contraseña/url.	RECURSO
+0x7f13067f	settings_provider_select_return	Return	Volver	RECURSO
+0x7f130680	settings_provider_select_status_error	Configuration error. Failed to load data	Error de configuración. No se pudieron cargar los datos	RECURSO
+0x7f130681	settings_provider_select_status_success	Setting applied successfully	Ajuste aplicado correctamente	RECURSO
+0x7f130682	settings_provider_select_type_intro1	NOTE: You need an OTT/IPTV provider in order to use this application.	NOTA: Necesita un proveedor OTT/IPTV para usar esta aplicación.	RECURSO
+0x7f130683	settings_provider_select_type_intro2	Application works with user-provided playlists only.	La aplicación funciona únicamente con listas de reproducción proporcionadas por el usuario.	RECURSO
+0x7f130684	settings_run_at_boot	Start application on device boot	Iniciar la aplicación al encender el dispositivo	RECURSO
+0x7f130685	settings_schedule_epg_reload	Reload EPG teleguide…	Recargar tele-guía EPG…	RECURSO
+0x7f130686	settings_show_clock_in_player_always	Show current time while watching video	Mostrar la hora actual mientras se ve el vídeo	RECURSO
+0x7f130687	settings_ui_language	App language	Idioma de la aplicación	RECURSO
+0x7f130688	settings_ui_screen_margins	Screen margins	Márgenes de pantalla	RECURSO
+0x7f130689	settings_visual	Visual style	Estilo visual	RECURSO
+0x7f13068a	show_archive_playback_marker	Show a marker if currently playing recorded video	Mostrar un marcador si se reproduce un vídeo grabado	RECURSO
+0x7f13068b	show_country_flags	Show country flags	Mostrar banderas de países	RECURSO
+0x7f13068c	show_dir_sep_from_videos	Show directories separately from videos	Mostrar directorios separados de los vídeos	RECURSO
+0x7f13068d	show_hidden_content	Show hidden content	Mostrar contenido oculto	RECURSO
+0x7f13068e	show_info_before_vod	Show info before launching video	Mostrar información antes de iniciar el vídeo	RECURSO
+0x7f13068f	show_installation_number	Show installation number	Mostrar número de instalación	RECURSO
+0x7f130690	show_ip_address	Show IP address	Mostrar dirección IP	RECURSO
+0x7f130691	show_menu_add_to_cont_watching	Continue watching later	Continuar viendo más tarde	RECURSO
+0x7f130692	show_on_main_screen	Enable showing this on main screen	Activar la visualización de esto en la pantalla principal	RECURSO
+0x7f130695	simplified_mode	Simplified mode	Modo simplificado	RECURSO
+0x7f130696	sleep_timer	Sleep timer	Temporizador de apagado	RECURSO
+0x7f130697	small_cards	Small cards	Tarjetas pequeñas	RECURSO
+0x7f130698	sort_order_abc	Alphabetical	Alfabético	RECURSO
+0x7f130699	sort_order_cba	Alphabetical (reversed)	Alfabético (inverso)	RECURSO
+0x7f13069a	sort_order_uploaded	Upload date	Fecha de subida	RECURSO
+0x7f13069b	sport_american_football	American football	Fútbol americano	RECURSO
+0x7f13069c	sport_baseball	Baseball	Béisbol	RECURSO
+0x7f13069d	sport_basketball	Basketball	Baloncesto	RECURSO
+0x7f13069e	sport_combat	Combat sports	Deportes de combate	RECURSO
+0x7f13069f	sport_cricket	Cricket	Críquet	RECURSO
+0x7f1306a0	sport_football	Football	Fútbol	RECURSO
+0x7f1306a1	sport_golf	Golf	Golf	RECURSO
+0x7f1306a2	sport_handball	Handball	Balonmano	RECURSO
+0x7f1306a3	sport_hockey	Hockey	Hockey	RECURSO
+0x7f1306a4	sport_motor	Motorsport	Deportes de motor	RECURSO
+0x7f1306a5	sport_other	Other	Otros	RECURSO
+0x7f1306a6	sport_rugby	Rugby	Rugby	RECURSO
+0x7f1306a7	sport_tennis	Tennis	Tenis	RECURSO
+0x7f1306a8	sport_volleyball	Volleyball	Voleibol	RECURSO
+0x7f1306a9	sport_winter	Winter sports	Deportes de invierno	RECURSO
+0x7f1306aa	sports_all	All	Todos	RECURSO
+0x7f1306ab	sports_empty	No live sport found in the TV guide	No se encontraron deportes en directo en la EPG	RECURSO
+0x7f1306ac	sports_later	Later today	Más tarde hoy	RECURSO
+0x7f1306ad	sports_live	LIVE	EN DIRECTO	RECURSO
+0x7f1306ae	sports_live_now	on now	ahora	RECURSO
+0x7f1306af	sports_looking	Looking for sport in the TV guide…	Buscando deportes en la EPG…	RECURSO
+0x7f1306b0	sports_module_desc	Live games and their channels, from the TV guide	Partidos en directo y sus canales, desde la EPG	RECURSO
+0x7f1306b1	sports_multiview	Watch all live in multiview	Ver todo en directo en multivista	RECURSO
+0x7f1306b2	sports_now	On now	Ahora	RECURSO
+0x7f1306b3	sports_repeat	repeat	repetición	RECURSO
+0x7f1306b4	sports_shifted	time-shifted	con desfase horario	RECURSO
+0x7f1306b5	sports_tomorrow	Tomorrow	Mañana	RECURSO
+0x7f1306b6	spread_btn_rate	Rate app with five stars	Valorar la aplicación con cinco estrellas	RECURSO
+0x7f1306b9	spread_title	Like the app? Spread the word!	¿Le gusta la aplicación? ¡Corra la voz!	RECURSO
+0x7f1306ba	ssl_certificate_issue_detected	SSL (HTTPS) certificate is invalid	El certificado SSL (HTTPS) no es válido	RECURSO
+0x7f1306bb	status_bar_notification_info_overflow	999+	999+	RECURSO
+0x7f1306be	streams_just_started	Streams just started	Emisiones recién iniciadas	RECURSO
+0x7f1306bf	studio_mode_add	Add screen	Añadir pantalla	RECURSO
+0x7f1306c0	studio_mode_maximize	Maximize	Maximizar	RECURSO
+0x7f1306c1	studio_mode_minimize	Minimize	Minimizar	RECURSO
+0x7f1306c2	studio_mode_open_in	Open in Studio Mode	Abrir en modo Studio	RECURSO
+0x7f1306c3	studio_mode_remove	Remove screen	Quitar pantalla	RECURSO
+0x7f1306c4	studio_mode_set_sound	Enable sound	Activar sonido	RECURSO
+0x7f1306c5	studio_mode_title	Studio mode	Modo Studio	RECURSO
+0x7f1306c6	subs_other_language	Other language	Otro idioma	RECURSO
+0x7f1306c7	subs_shift	Subtitle shift	Desplazamiento de subtítulos	RECURSO
+0x7f1306c8	subtitles_bottom_margin	Bottom margin	Margen inferior	RECURSO
+0x7f1306c9	suggest_better_prov_tpl	Seems that there is a better template for your provider	Parece que hay una plantilla mejor para su proveedor	RECURSO
+0x7f1306cb	support_1conn_provider	Enable support for provider that has only a single connection	Activar compatibilidad con proveedor de una sola conexión	RECURSO
+0x7f1306cc	swipe_horizontal	horizontal swipe	deslizamiento horizontal	RECURSO
+0x7f1306cd	swipe_vertical	vertical swipe	deslizamiento vertical	RECURSO
+0x7f1306ce	switch_audio_hw	Use hardware audio decoder	Usar decodificador de audio de hardware	RECURSO
+0x7f1306cf	switch_audio_sw	Use software audio decoder	Usar decodificador de audio de software	RECURSO
+0x7f1306d0	switch_instantly	switch instantly	cambiar al instante	RECURSO
+0x7f1306d1	text_bold	Bold text	Texto en negrita	RECURSO
+0x7f1306d2	text_color	Text color	Color del texto	RECURSO
+0x7f1306d3	text_is_case_sensitive	Text is case-sensitive	El texto distingue mayúsculas y minúsculas	RECURSO
+0x7f1306d4	text_narrow	Narrow text	Texto estrecho	RECURSO
+0x7f1306d5	text_normal	Regular text	Texto normal	RECURSO
+0x7f1306d6	text_shadow_sz	Text shadow size	Tamaño de sombra del texto	RECURSO
+0x7f1306d7	text_style	Text style	Estilo del texto	RECURSO
+0x7f1306d8	text_width_sz	Text width size	Grosor del texto	RECURSO
+0x7f1306d9	time_warp	Time warp	Desplazamiento temporal	RECURSO
+0x7f1306da	tiny_cards	Smallest cards	Tarjetas más pequeñas	RECURSO
+0x7f1306db	today	today	hoy	RECURSO
+0x7f1306dc	toggle_password_visibility	Toggle password visibility	Mostrar u ocultar la contraseña	RECURSO
+0x7f1306dd	tomorrow	tomorrow	mañana	RECURSO
+0x7f1306de	tracer_app_token	reOrM3cPAt68lbk10viUABdub9XY7ap4JuS7oX9w2CU1		RECURSO
+0x7f1306df	tracer_environment	release		RECURSO
+0x7f1306e0	tracer_mapping_uuid	a5da4b00-daf7-11f1-be6b-ecca6f235be2		RECURSO
+0x7f1306e1	track_language	Track language	Idioma de la pista	RECURSO
+0x7f1306e2	track_language_list	Comma-separated list of language codes	Lista de códigos de idioma separados por comas	RECURSO
+0x7f1306e3	trial_account	Trial Account	Cuenta de prueba	RECURSO
+0x7f1306e4	trial_play	Play now	Jugar ahora	RECURSO
+0x7f1306e5	trust_these_sources	Trust these sources	Confiar en estas fuentes	RECURSO
+0x7f1306e6	try_other_codecs	Try different codecs or external player	Pruebe otros códecs o un reproductor externo	RECURSO
+0x7f1306e7	try_pin_activation	Do you wish to use PIN activation?	¿Desea usar la activación por PIN?	RECURSO
+0x7f1306e8	unique_devices	unique devices	dispositivos únicos	RECURSO
+0x7f1306e9	unlock_premium	Unlock premium	Desbloquear premium	RECURSO
+0x7f1306ea	use2click_mode_in_preview	Start video preview only when clicked. Second click will start fullscreen channel playback.	Iniciar la vista previa del vídeo solo al hacer clic. El segundo clic iniciará la reproducción del canal en pantalla completa.	RECURSO
+0x7f1306eb	use_account_for_manage_premium	Create an account to manage your premium account	Cree una cuenta para gestionar su cuenta premium	RECURSO
+0x7f1306ec	use_always_if_possible	Should use always if possible	Debe usarse siempre que sea posible	RECURSO
+0x7f1306ed	use_cyclic_category_navigation	Enable cyclic navigation between categories	Activar navegación cíclica entre categorías	RECURSO
+0x7f1306ee	use_deep_search	Deep search (by actors, countries, etc)	Búsqueda profunda (por actores, países, etc.)	RECURSO
+0x7f1306ef	use_fixed_screen_res	Use fixed screen resolution	Usar resolución de pantalla fija	RECURSO
+0x7f1306f0	use_future_in_search	Use future records in search	Usar registros futuros en la búsqueda	RECURSO
+0x7f1306f1	use_jump_seek	Enable slower rewind method (provides more compatibility)	Activar método de rebobinado más lento (ofrece más compatibilidad)	RECURSO
+0x7f1306f2	use_local_ch_numbers	Use channel position in category as channel number	Usar la posición del canal en la categoría como número de canal	RECURSO
+0x7f1306f3	use_local_search	Use local search only	Usar solo búsqueda local	RECURSO
+0x7f1306f4	use_same_as_in_live	Use same value as for live streams	Usar el mismo valor que para los flujos en directo	RECURSO
+0x7f1306f5	use_spacing_between_elem	Use spacing between elements	Usar espaciado entre elementos	RECURSO
+0x7f1306f6	use_system_picker	Select using a picker provided by system	Seleccionar usando el selector del sistema	RECURSO
+0x7f1306f7	user_epg_sources	User-provided EPG sources	Fuentes EPG proporcionadas por el usuario	RECURSO
+0x7f1306f8	user_exp_level	User experience level	Nivel de experiencia del usuario	RECURSO
+0x7f1306f9	user_exp_mode_expert	Expert mode	Modo experto	RECURSO
+0x7f1306fa	user_exp_mode_normal	Normal mode	Modo normal	RECURSO
+0x7f1306fb	user_guide	User guide	Guía del usuario	RECURSO
+0x7f1306fc	user_profiles	User profiles	Perfiles de usuario	RECURSO
+0x7f1306fd	user_vod_sources	User-provided media library sources	Fuentes de biblioteca multimedia proporcionadas por el usuario	RECURSO
+0x7f130700	verify_net_before_update	Verify network availability before updating data from providers	Verificar la disponibilidad de la red antes de actualizar datos de los proveedores	RECURSO
+0x7f130701	vertical_gallery_view	Vertical gallery view	Vista de galería vertical	RECURSO
+0x7f130702	via_qr_code	Via QR code on your phone	Mediante código QR en su teléfono	RECURSO
+0x7f130703	video_unsupported	None of the video tracks are playable by this device	Ninguna de las pistas de vídeo se puede reproducir en este dispositivo	RECURSO
+0x7f130704	vod_card_back	Back	Atrás	RECURSO
+0x7f130705	vod_card_continue_episode	Continue %s	Continuar %s	RECURSO
+0x7f130706	vod_card_director	Director	Director	RECURSO
+0x7f130707	vod_card_episodes_count	Episodes: %d	Episodios: %d	RECURSO
+0x7f130708	vod_card_episodes_failed	Could not load the episodes	No se pudieron cargar los episodios	RECURSO
+0x7f130709	vod_card_favorite	Favorite	Favorito	RECURSO
+0x7f13070a	vod_card_favorite_on	In favorites	En favoritos	RECURSO
+0x7f13070b	vod_card_from_start	From the start	Desde el principio	RECURSO
+0x7f13070c	vod_card_more	More	Más	RECURSO
+0x7f13070d	vod_card_play	Play	Reproducir	RECURSO
+0x7f13070e	vod_card_play_episode	Play %s	Reproducir %s	RECURSO
+0x7f13070f	vod_card_resume	Resume	Reanudar	RECURSO
+0x7f130710	vod_card_resume_episode	Resume %s	Reanudar %s	RECURSO
+0x7f130711	vod_card_resume_left	Resume, %s left	Reanudar, quedan %s	RECURSO
+0x7f130712	vod_card_season_pick	Seasons	Temporadas	RECURSO
+0x7f130713	vod_card_similar	More like this	Más como esto	RECURSO
+0x7f130714	vod_card_similar_toggle	More like this	Más como esto	RECURSO
+0x7f130715	vod_card_watched	Watched	Visto	RECURSO
+0x7f130716	vod_catalog_all	All	Todo	RECURSO
+0x7f130717	vod_catalog_empty	Nothing here yet	Aún no hay nada aquí	RECURSO
+0x7f130718	vod_catalog_favorites_empty	No favorites yet. Open a movie or a series and choose Favorite to keep it here	Aún no hay favoritos. Abra una película o una serie y elija Favorito para guardarla aquí	RECURSO
+0x7f130719	vod_catalog_folders	Folders	Carpetas	RECURSO
+0x7f13071a	vod_catalog_genre	Genre	Género	RECURSO
+0x7f13071b	vod_catalog_jump	Find in this list	Buscar en esta lista	RECURSO
+0x7f13071c	vod_catalog_reset	Reset sorting and filter	Restablecer ordenación y filtro	RECURSO
+0x7f13071d	vod_catalog_seasons	Seasons: %d	Temporadas: %d	RECURSO
+0x7f13071e	vod_catalog_sort_filter	Sorting and filter	Ordenación y filtro	RECURSO
+0x7f13071f	vod_folder_movies	Movies	Películas	RECURSO
+0x7f130720	vod_folder_series	TV series	Series de TV	RECURSO
+0x7f130721	vod_folder_tv_show	TV shows	Programas de TV	RECURSO
+0x7f130722	vod_home_customize	Customize home	Personalizar inicio	RECURSO
+0x7f130723	vod_home_details	Details	Detalles	RECURSO
+0x7f130724	vod_home_left	%s left	Quedan %s	RECURSO
+0x7f130725	vod_home_move_down	Move down	Bajar	RECURSO
+0x7f130726	vod_home_move_up	Move up	Subir	RECURSO
+0x7f130727	vod_home_row_empty	Nothing to show now	Nada que mostrar ahora	RECURSO
+0x7f130728	vod_home_show	Show on the media library home	Mostrar en el inicio de la biblioteca multimedia	RECURSO
+0x7f130729	vod_home_show_all	Show all	Mostrar todo	RECURSO
+0x7f13072a	vod_look_classic	Classic: folders	Clásico: carpetas	RECURSO
+0x7f13072b	vod_look_new	New: tabs and home page	Nuevo: pestañas y página de inicio	RECURSO
+0x7f13072c	vod_look_title	Media library look	Aspecto de la biblioteca multimedia	RECURSO
+0x7f13072d	vod_menu_all_unwatched	Mark all episodes as not watched	Marcar todos los episodios como no vistos	RECURSO
+0x7f13072e	vod_menu_all_watched	Mark all episodes as watched	Marcar todos los episodios como vistos	RECURSO
+0x7f13072f	vod_menu_app_main_screen	Show on the main screen of the app	Mostrar en la pantalla principal de la aplicación	RECURSO
+0x7f130730	vod_menu_choose_player	Choose a player	Elegir un reproductor	RECURSO
+0x7f130731	vod_menu_clear_ask	Clear the Continue watching list?	¿Vaciar la lista Continuar viendo?	RECURSO
+0x7f130732	vod_menu_continue_remove	Remove from Continue watching	Quitar de Continuar viendo	RECURSO
+0x7f130733	vod_menu_done_continue	Added to Continue watching	Añadido a Continuar viendo	RECURSO
+0x7f130734	vod_menu_done_continue_removed	Removed from Continue watching	Quitado de Continuar viendo	RECURSO
+0x7f130735	vod_menu_done_favorite	Added to favorites	Añadido a favoritos	RECURSO
+0x7f130736	vod_menu_done_unfavorite	Removed from favorites	Eliminado de favoritos	RECURSO
+0x7f130737	vod_menu_done_unhidden	No longer hidden	Ya no está oculto	RECURSO
+0x7f130738	vod_menu_done_unwatched	Marked as not watched	Marcado como no visto	RECURSO
+0x7f130739	vod_menu_done_watched	Marked as watched	Marcado como visto	RECURSO
+0x7f13073a	vod_menu_go_to_series	Go to series	Ir a la serie	RECURSO
+0x7f13073b	vod_menu_hide	Hide	Ocultar	RECURSO
+0x7f13073c	vod_menu_hide_others	Hide other items	Ocultar otros elementos	RECURSO
+0x7f13073d	vod_menu_kind_episode	Episode	Episodio	RECURSO
+0x7f13073e	vod_menu_kind_folder	Folder	Carpeta	RECURSO
+0x7f13073f	vod_menu_kind_movie	Movie	Película	RECURSO
+0x7f130740	vod_menu_kind_season	Season	Temporada	RECURSO
+0x7f130741	vod_menu_kind_series	TV series	Serie de TV	RECURSO
+0x7f130742	vod_menu_open_folder	Open folder	Abrir carpeta	RECURSO
+0x7f130743	vod_menu_pin_replace	Which one to replace?	¿Cuál reemplazar?	RECURSO
+0x7f130744	vod_menu_providers	Providers: %d	Proveedores: %d	RECURSO
+0x7f130745	vod_menu_status_watched	watched	visto	RECURSO
+0x7f130746	vod_menu_undo	Undo	Deshacer	RECURSO
+0x7f130747	vod_menu_unwatched	Mark as not watched	Marcar como no visto	RECURSO
+0x7f130748	vod_menu_watched	Mark as watched	Marcar como visto	RECURSO
+0x7f130749	vod_play_about	Description	Descripción	RECURSO
+0x7f13074a	vod_play_audio_subs	Audio and subtitles	Audio y subtítulos	RECURSO
+0x7f13074b	vod_play_cancel	Cancel	Cancelar	RECURSO
+0x7f13074c	vod_play_ends_at	Ends at %s	Termina a las %s	RECURSO
+0x7f13074d	vod_play_episodes	Episodes	Episodios	RECURSO
+0x7f13074e	vod_play_more	More	Más	RECURSO
+0x7f13074f	vod_play_next_episode	Next episode	Episodio siguiente	RECURSO
+0x7f130750	vod_play_now	Play	Reproducir	RECURSO
+0x7f130751	vod_play_restart	Start over	Desde el principio	RECURSO
+0x7f130752	vod_play_stream_details	Stream details	Detalles del flujo	RECURSO
+0x7f130753	vod_play_subs_off	Off	Desactivados	RECURSO
+0x7f130754	vod_rec_because	Because you watched %s	Porque vio %s	RECURSO
+0x7f130755	vod_rec_category	More from %s	Más de %s	RECURSO
+0x7f130756	vod_rec_fresh	New for you	Novedades para usted	RECURSO
+0x7f130757	vod_rec_fresh_genre	New in %s	Novedades en %s	RECURSO
+0x7f130758	vod_rec_genre	More %s	Más %s	RECURSO
+0x7f130759	vod_rec_person	With %s	Con %s	RECURSO
+0x7f13075a	vod_rec_reset	Reset recommendations	Restablecer recomendaciones	RECURSO
+0x7f13075b	vod_rec_reset_ask	The personal rows of the media library are built on this device from what you watched. Forget it and start anew?	Las filas personales de la biblioteca multimedia se crean en este dispositivo a partir de lo que vio. ¿Olvidarlo y empezar de nuevo?	RECURSO
+0x7f13075c	vod_rec_reset_done	Recommendations were reset	Se restablecieron las recomendaciones	RECURSO
+0x7f13075d	vod_root_title_playlist	Custom playlist	Lista de reproducción personalizada	RECURSO
+0x7f13075e	vod_separate_entries	Movies and TV series as separate entries	Películas y series como entradas separadas	RECURSO
+0x7f13075f	vod_series_as_folders	Open series as folders	Abrir series como carpetas	RECURSO
+0x7f130760	vod_source_failed	%1$s does not play, switched to %2$s	%1$s no se reproduce, se cambió a %2$s	RECURSO
+0x7f130761	vod_tab_home	Home	Inicio	RECURSO
+0x7f130762	vp_audio_shift	Audio shift	Desplazamiento de audio	RECURSO
+0x7f130763	vp_audio_shift_desc	Sync audio with video	Sincronizar el audio con el vídeo	RECURSO
+0x7f130764	wait_for_network_live	Wait for the network connection to become live	Esperar a que la conexión de red esté activa	RECURSO
+0x7f130765	wallpaper	Background image (wallpaper)	Imagen de fondo (fondo de pantalla)	RECURSO
+0x7f130766	watch_trailer	Watch trailer	Ver tráiler	RECURSO
+0x7f130767	with_lower_priority	with lower priority	con menor prioridad	RECURSO
+0x7f130768	with_stats	Allow sending anonymous statistics to improve the app	Permitir el envío de estadísticas anónimas para mejorar la aplicación	RECURSO
+0x7f130769	xt_compact_card	Extra narrow cards	Tarjetas extra estrechas	RECURSO
+0x7f13076a	yes	Yes	Sí	RECURSO
+0x7f13076b	yesterday	yesterday	ayer	RECURSO

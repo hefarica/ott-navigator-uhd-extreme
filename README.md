@@ -1,5 +1,89 @@
 # OTT Navigator UHD Extreme — Android port
 
+Port Android en Kotlin con Media3, capa de compatibilidad, ingestión Xtream/M3U/XMLTV y módulos de calidad. Esta rama contiene el **checkpoint de auditoría REA-0**, sobre el padre solicitado 8d68e098.
+
+**Estado al 2026-12-11: REA-0 OPEN; 0/3 dispositivos certificados.** El estado verificable y sus límites están en [docs/STATE.md](docs/STATE.md). Las optimizaciones estáticas, los tests de contrato y la firma de un build histórico no certifican reproducción ni una APK del HEAD final.
+
+## Resultado del checkpoint
+
+| Área | Evidencia y alcance |
+|---|---|
+| Congelación y push | Tag audit-2026-12-11 sobre 35093d42; rama rea0-audit-20261211 y [PR #1](https://github.com/hefarica/ott-navigator-uhd-extreme/pull/1) en borrador. Un commit de fase 0. |
+| APK oficial de referencia | OTT 1.7.6.1 / 26110708, standalone del editor, firma verificada. 24.261.161 bytes; SHA-256 407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570. APK fuera de Git. |
+| ABI / laboratorio | arm64-v8a, armeabi-v7a y x86_64; 15 bibliotecas / 5 basenames. Instalado en ott33, API33, x86_64. |
+| Páginas y controles | 2 páginas observadas; 20 nodos XML con flags interactivos; 17 elementos catalogados, de los cuales 7 son controles/acciones y 10 menús/navegación. Cobertura incompleta de las 12 secciones. |
+| Claves y textos | 285 claves únicas; 1713 recursos de texto. Son conjuntos distintos de los controles visibles. |
+| Ampliación estática y fixtures | 95 definiciones vinculadas a 94 claves; 4 canales y una biblioteca VOD sintéticos, 47 comprobaciones HTTP locales. No añade controles runtime ni acredita efectos. |
+| Tests de esta sesión | FeatureInventoryTest 14/14 sin modificaciones; herramientas 33/33; 17/17 pruebas de presencia. Se añaden 8/8 pruebas del capturador; las suites anteriores conservan sus recibos y no se presentan como reejecutadas. No acreditan efectos. |
+| Delta 1.6.9.4 → 1.7.6.1 | 7 grupos con indicios estáticos y 2 no concluyentes; ninguna verificación funcional de esos grupos. |
+| Credenciales autorizadas | Host HTTP 200/auth=1, una petición, 0 streams. Login/persistencia dentro de la app y HTTPS: UNKNOWN. |
+| Runtime pendiente | El usuario concedió ott33 a ChatGPT/root mediante USER_DIRECT («ya está todo listo, adelante»). El recorrido está autorizado; quedan por acreditar su ejecución y los resultados por PNG/XML. La concesión no es un ACK de DeepSeek ni un PASS runtime. |
+
+El AVD se reinició a las 02:49:56 de Bogotá antes de conocer la concurrencia; cualquier ensayo continuo que atravesó ese instante quedó interrumpido. Las incidencias se conservan con PNG/XML y no suman controles del original.
+
+## Evidencia principal
+
+- [STATE](docs/STATE.md): resultado de cada paso, procedencia de APK, push y pendientes.
+- [Continuación REA-0](docs/REA-0-CONTINUATION-20261211.md): vínculos v2, capturador, fixtures y límites de las nuevas comprobaciones.
+- [REA_SOURCE](docs/REA_SOURCE.md): origen, tamaño, hashes, certificado y compatibilidad.
+- [PAGES_1761](docs/PAGES_1761.md): conteos derivados de XML y cobertura real.
+- [FEATURE_INVENTORY](docs/FEATURE_INVENTORY.md) y [SETTINGS_TREE_1761](docs/SETTINGS_TREE_1761.md): una fila por elemento observado, ev_id, procedencia, captura y XML.
+- [KEYS_METHOD_1761](docs/KEYS_METHOD_1761.md), [KEYS_1761.tsv](docs/KEYS_1761.tsv) y [LABELS_ES_EN.tsv](docs/LABELS_ES_EN.tsv): extracción determinista y textos.
+- [DELTA](docs/DELTA_1694_1761.md): nueve grupos y límites de la evidencia estática.
+- [QA reconciliation](docs/QA_RECONCILIATION_20261211.md): G0–G7, builds históricos y alcance real del CI.
+- [Reanudación](docs/REA_RESUME.md): pasos pendientes y comandos sin depender del catálogo real.
+
+## Verificación reproducible sin emulador
+
+Desde la raíz del repositorio, con Python 3.10 o posterior:
+
+~~~bash
+python -m unittest discover -s tools -p 'test_audit_pages.py' -v
+python -m unittest discover -s tools -p 'test_reconcile_inventory.py' -v
+python -m unittest discover -s tools -p 'test_capture_io.py' -v
+python tools/audit_pages.py docs/pages/1761/manifest.json --out docs
+python tools/reconcile_inventory.py --metrics docs/pages-metrics.json --labels docs/LABELS_ES_EN.tsv --keys docs/KEYS_1761.tsv --review docs/rea-review.json --out docs
+python tools/audit_pages.py docs/pages/1761/manifest.json --out docs --inventory docs/rea-runtime-inventory.json
+~~~
+
+El último comando ejecuta una prueba de **presencia de evidencia** por fila. Cambiar una etiqueta, perder un XML o invalidar un hash hace fallar el contrato; no sustituye una prueba del efecto de la función.
+
+El test Kotlin existente permanece intacto:
+
+~~~text
+:core:mechanics:test --tests com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest --offline --console=plain --no-daemon
+~~~
+
+Compilación y sabores: [BUILD.md](docs/BUILD.md). Usar las tareas con sabor base/full y el wrapper de serialización de Gradle del proyecto. No lanzar otro build o recorrido sobre un entorno ocupado por otra prueba.
+
+## Builds, CI y dispositivos
+
+La release firmada b7f9d54 es un antecedente; no certifica el HEAD auditado. Las fichas posteriores t55 apuntan a fuente fd7b24b y commit documental aaeef90; sus binarios no se revalidaron en este checkpoint. El CI 48736116655 está confirmado en success sobre 7db47bdd, con tests enumerados/base debug y sin artefactos publicados; no demuestra una release firmada ni pruebas de dispositivo.
+
+El Xiaomi real corregido documentado es MiTV-AFMU1, API34, AMLS905X5M, armeabi-v7a y 2 GB. El resultado histórico de cold start fue 0/5 bajo 2,5 s; no se reejecutó aquí. Primer PLAYING histórico de 21,5 s no cumple el objetivo y no es una medida de primer frame. Térmica, HTTPS, autenticación/persistencia de app y certificación de Xiaomi/Fire TV/genérico permanecen pendientes según STATE.
+
+El README anterior se conserva como [archivo histórico](docs/README_HISTORY_20261211.md). Sus afirmaciones sobre firma, CI, MISMATCH y ausencia de cambios desde master corresponden a cortes antiguos.
+
+## Secretos y límites
+
+Las credenciales, URLs autenticadas, keystores, tokens y APK permanecen fuera de Git. El recibo host contiene únicamente campos permitidos. Un HTTP 513 con cuerpo vacío se clasifica NO CONCLUYENTE y no demuestra credencial inválida.
+
+Fase 0 no modifica producción, tests Kotlin existentes ni los pins APE 689/692. La evidencia runtime incompleta mantiene abierto el gate y bloquea el avance de este plan a nuevos módulos.
+
+---
+
+## Coordinación con DeepSeek
+
+Por instrucción del usuario, ChatGPT/root coordina REA-0 y DeepSeek recibe las tareas DS-01 a DS-03. Leer [AGENTS.md](AGENTS.md) y [la asignación](docs/coordination/DEEPSEEK-REQUEST.md). El estado inicial HANDOFF_REQUESTED y la ausencia de ACK se conservan como antecedentes. En esta reanudación el usuario concedió ott33 a ChatGPT/root mediante USER_DIRECT; el recorrido no depende de fabricar ni esperar un ACK de DeepSeek. La concesión no acredita ejecución runtime ni cierre de conexiones del proveedor. Gate REA-0 OPEN; 0/3 dispositivos certificados.
+
+## Registro de desarrollo concurrente — alcance separado
+
+**Todo el contenido que sigue es el README heredado de `fix/playback` al corte `c74a93d3e3dd2b4212530f517d196a9cc44ed7ba`. Los datos de soak se conservan como declaraciones de ese árbol; no constituyen certificación de continuidad, ANR, porcentaje de frames descartados ni térmica en este checkpoint.** Se conserva con su redacción y sus resultados históricos para no borrar el trabajo concurrente. Sus referencias a «current», «today» o «this session» pertenecen a ese trabajo; no describen este checkpoint ni cierran REA-0. Para el estado verificable de la auditoría prevalece [docs/STATE.md](docs/STATE.md).
+
+La explicación de la fila G4 sobre input externo se conserva como afirmación del árbol concurrente. La [revisión de sus límites](docs/coordination/SOAK-LIMITS-E0-C74.md) no la adopta: las acciones de una repetición posterior no explican causalmente los descartes anteriores; continúan pendientes la correlación de contadores y el denominador de frames.
+
+# OTT Navigator UHD Extreme — Android port
+
 Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Android app
 (`:app`) with a probe-driven compatibility layer, Media3 playback and the Xtream/M3U/XMLTV
 ingestion path, plus 14 supporting library modules.

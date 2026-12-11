@@ -1,0 +1,672 @@
+{
+  "record_kind": "INDEPENDENT_SUPPLEMENTAL_DISPATCH_REVIEW",
+  "created_at_utc": "2026-12-11T20:39:04.134Z",
+  "reviewer": "qa_reconcile",
+  "scope": "Arithmetic and register-selection validation of exactly two supplied dispatch records against the frozen proof v2 priority traces read earlier in this session. No APK/DEX loaded or executed; no generator or scanner; no ADB/provider/Git; no changes to previous review or v2 artifacts.",
+  "supplement_bytes": 24800,
+  "supplement_sha256": "d05fe0dbb0ed8316315fdaeaf2344d3c7f906d343abc2e4c5dde90180bf73305",
+  "source_proof_v2_sha256": "37600d75d10d24e52155e0cb04170f5e1faab44096ebe64810fef0d3629cd6d3",
+  "prior_review_sha256": "62f13c7fd470a054167cf1f8e6ab05f5f778a85139296707f818821d5fd93044",
+  "records": [
+    {
+      "key": "codec_exo_amf",
+      "binding_id": "BIND-1761-028",
+      "variant": 21,
+      "constructor_parameter_register": 1,
+      "field": "Lq4;.b.I",
+      "load_receiver_register": 7,
+      "selector_register": 0,
+      "switch_pc": "0x7",
+      "payload_displacement": 529,
+      "payload_pc": "0x218",
+      "table_entries": 29,
+      "selected_index": 21,
+      "selected_relative": 189,
+      "selected_target": "0xc4",
+      "resource_pc": "0xc6",
+      "resource_id": "0x7f13010d",
+      "all_checks_passed": true
+    },
+    {
+      "key": "studio_cdc",
+      "binding_id": "BIND-1761-029",
+      "variant": 17,
+      "constructor_parameter_register": 1,
+      "field": "Lab0;.b.I",
+      "load_receiver_register": 13,
+      "selector_register": 0,
+      "switch_pc": "0x9",
+      "payload_displacement": 543,
+      "payload_pc": "0x228",
+      "table_entries": 29,
+      "selected_index": 17,
+      "selected_relative": 374,
+      "selected_target": "0x17f",
+      "resource_pc": "0x17f",
+      "resource_id": "0x7f13064a",
+      "all_checks_passed": true
+    }
+  ],
+  "checks_run": 154,
+  "checks_passed": 154,
+  "errors": [],
+  "limitation": "This closes the missing-dispatch-table check for these two stored priority traces only. It does not independently re-extract APK bytes, validate dispatch for all 95 mappings, or prove runtime visibility/default/effect.",
+  "checks": [
+    {
+      "label": "frozen_proof_sha",
+      "pass": true
+    },
+    {
+      "label": "two_priority_cases_only",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: proof mapping exists",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: binding ID",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: method",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: captured variant",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: variant field",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: variant store instruction vs proof",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: variant load instruction vs proof",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: builder/key",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: builder callback",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: all recorded builder instructions",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: iput/iget int opcodes",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: stored constructor integer register",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: constructor receiver register",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: stored/read same field index",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: callback receiver register",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: packed-switch opcode",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: loaded value is switch selector",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: switch to payload arithmetic",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: default fallthrough",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: payload identifier",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: complete 29-entry raw payload",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: first key",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 0",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 1",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 2",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 3",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 4",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 5",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 6",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 7",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 8",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 9",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 10",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 11",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 12",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 13",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 14",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 15",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 16",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 17",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 18",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 19",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 20",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 21",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 22",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 23",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 24",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 25",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 26",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 27",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: table entry 28",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: variant has an explicit table case",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: selected case arithmetic",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: selected target is first case instruction",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: complete selected trace matches proof",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: instructions byte base",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: selected target file offset",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0x0",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xc6",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xce",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xc4",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xc6",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xc9",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xcb",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xcd",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xce",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xd1",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xd2",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xd4",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xd7",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: file offset at 0xd8",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: resource literal vs proof",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: getString vs proof",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: suffix vs proof",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: callback constructor invoke shape",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: callback instance reaches constructor",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: captured literal reaches integer argument",
+      "pass": true
+    },
+    {
+      "label": "codec_exo_amf: captured argument matches variant",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: proof mapping exists",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: binding ID",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: method",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: captured variant",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: variant field",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: variant store instruction vs proof",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: variant load instruction vs proof",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: builder/key",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: builder callback",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: all recorded builder instructions",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: iput/iget int opcodes",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: stored constructor integer register",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: constructor receiver register",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: stored/read same field index",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: callback receiver register",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: packed-switch opcode",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: loaded value is switch selector",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: switch to payload arithmetic",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: default fallthrough",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: payload identifier",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: complete 29-entry raw payload",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: first key",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 0",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 1",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 2",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 3",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 4",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 5",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 6",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 7",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 8",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 9",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 10",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 11",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 12",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 13",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 14",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 15",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 16",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 17",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 18",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 19",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 20",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 21",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 22",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 23",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 24",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 25",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 26",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 27",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: table entry 28",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: variant has an explicit table case",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: selected case arithmetic",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: selected target is first case instruction",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: complete selected trace matches proof",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: instructions byte base",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: selected target file offset",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x0",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x17f",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x187",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x17f",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x182",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x184",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x186",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x187",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x18a",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: file offset at 0x18b",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: resource literal vs proof",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: getString vs proof",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: suffix vs proof",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: callback constructor invoke shape",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: callback instance reaches constructor",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: captured literal reaches integer argument",
+      "pass": true
+    },
+    {
+      "label": "studio_cdc: captured argument matches variant",
+      "pass": true
+    }
+  ]
+}

@@ -1,0 +1,227 @@
+{
+  "created_at_utc": "2026-12-11T20:31:46.887565+00:00",
+  "reviewer": "qa_reconcile",
+  "scope": "Independent offline cross-check of existing TSV/JSON/Markdown and manual inspection of the two recorded priority traces. No APK/DEX loaded, no generator or new scan, no ADB/provider/Git/Gradle, no input edits.",
+  "counts": {
+    "definitions": 95,
+    "unique_keys": 94,
+    "v1_rows": 27,
+    "new_rows": 68,
+    "unresolved": 8,
+    "registry_keys": 285,
+    "label_resources": 1713,
+    "outside_or_unresolved_keys": 191
+  },
+  "duplicate_key_definitions": {
+    "codec_exo_as": [
+      "BIND-1761-003",
+      "BIND-1761-016"
+    ]
+  },
+  "unresolved": [
+    {
+      "key": "ua",
+      "builder": [
+        "Lr70;",
+        "invoke",
+        "()Ljava/lang/Object;"
+      ],
+      "constructor_pc": "0x2de",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [],
+        "return_count": 1,
+        "ids": []
+      }
+    },
+    {
+      "key": "child-code",
+      "builder": [
+        "Lr70;",
+        "invoke",
+        "()Ljava/lang/Object;"
+      ],
+      "constructor_pc": "0x772",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [
+          "unsupported opcode 0x16 at 0x12"
+        ],
+        "return_count": 0,
+        "ids": []
+      }
+    },
+    {
+      "key": "api-tqa",
+      "builder": [
+        "Lra0;",
+        "<init>",
+        "(Z)V"
+      ],
+      "constructor_pc": "0x1e5",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [],
+        "return_count": 1,
+        "ids": []
+      }
+    },
+    {
+      "key": "mdalng",
+      "builder": [
+        "Lra0;",
+        "<init>",
+        "(Z)V"
+      ],
+      "constructor_pc": "0x2ef",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [],
+        "return_count": 4,
+        "ids": []
+      }
+    },
+    {
+      "key": "mdalngsub",
+      "builder": [
+        "Lra0;",
+        "<init>",
+        "(Z)V"
+      ],
+      "constructor_pc": "0x30f",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [],
+        "return_count": 4,
+        "ids": []
+      }
+    },
+    {
+      "key": "auto-sys-pip",
+      "builder": [
+        "Lra0;",
+        "<init>",
+        "(Z)V"
+      ],
+      "constructor_pc": "0x718",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [],
+        "return_count": 2,
+        "ids": []
+      }
+    },
+    {
+      "key": "ch-sort-fb",
+      "builder": [
+        "Lx80;",
+        "<init>",
+        "()V"
+      ],
+      "constructor_pc": "0x1b2",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [],
+        "return_count": 4,
+        "ids": []
+      }
+    },
+    {
+      "key": "desc-all",
+      "builder": [
+        "Lx80;",
+        "<init>",
+        "()V"
+      ],
+      "constructor_pc": "0x495",
+      "reason": {
+        "error": "unresolved label",
+        "issues": [
+          "unsupported opcode 0x16 at 0x12"
+        ],
+        "return_count": 0,
+        "ids": []
+      }
+    }
+  ],
+  "errors": [],
+  "checks_passed": true,
+  "inputs_unchanged": true,
+  "input_sha256": {
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-proof.json": "7a108ea448e9b30ddd500cbd5cc97a9591713555fca47f62fb306e0ec0fca6da",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-proposal.tsv": "263c9d99f4e7270ebad1dcc0816404791e6128c6586e481fdce6333bfccc185e",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-report.md": "20f2d3d97e10bcddb2dd1fb9b4dfac628f3f819bf1a9950076a1d7c8f2420ca3",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-receipt.json": "074ce7db9077ab2904c5950e5e9e76fef79567c913fec039c2ee232b0f505b7c",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-proof-v2.json": "37600d75d10d24e52155e0cb04170f5e1faab44096ebe64810fef0d3629cd6d3",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-proposal-v2.tsv": "53a83cb08aae22447c8bf846fb84a924e0ea17d243bc0ebd1b3541adf14c446d",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-report-v2.md": "bc17ec677f4695c22690dc44f0040f15cff2c70c0226b302bb62300c8b2f5bda",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-receipt-v2.json": "7d31e5a8a2a054b6681ba4cc7a19ff0435079e2d2fe54ea1608b1e457dfe4da6",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\tools\\decode_k4.py": "ec83a3d2d62af58508a59c98b909f23308ff36ea8e1e6abeaa67f12f0aa923f5",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\tools\\extract_labels_1761.py": "563f5b6035596e3d7f67215f5b4a1cefbdea226cf2b9e4c5b6d9bf27c1531f9f",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\docs\\KEYS_1761.tsv": "34dd95acb846aa0b4ca6c367ab13fe796945c02c3bd35b03e39c21331c222abb",
+    "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\docs\\LABELS_ES_EN.tsv": "e3fd358d0dd80af4acd28f395e10074ce5d79ab8d47bf61968086932e8040221"
+  },
+  "priority_flow_inspection": "RECORDED_SELECTED_TRACES_CONSISTENT",
+  "priority_details": [
+    {
+      "key": "codec_exo_amf",
+      "binding_id": "BIND-1761-028",
+      "builder": "Lh60;.<init>()V",
+      "constructor_pc": "0xf4",
+      "key_field": "Lyy3;.r0",
+      "key_load_pc": "0xe5",
+      "callback": "Lq4;(21)",
+      "title_register": 26,
+      "key_register": 31,
+      "mask_register": 41,
+      "mask": 16252797,
+      "mask_title_key_bits": 0,
+      "resource": "0x7f13010d/cfg_enable_resolution_fix",
+      "resource_const_pc": "0xc6",
+      "getString_pc": "0xce",
+      "getString_result_register": 8,
+      "literal_suffix": " (AmLogic)",
+      "literal_pc": "0xd2",
+      "concat_pc": "0xd4",
+      "concat_result_return_register": 8,
+      "return_pc": "0xd8",
+      "default_scope": "CONDITIONAL",
+      "default": "SDK_INT < 26 ? true : false",
+      "assessment": "Constructor arguments and recorded resource/getString/literal/concat/return register chain are coherent."
+    },
+    {
+      "key": "studio_cdc",
+      "binding_id": "BIND-1761-029",
+      "builder": "Lo4;.invoke()Ljava/lang/Object;",
+      "constructor_pc": "0x81",
+      "key_field": "Lyy3;.S3",
+      "key_load_pc": "0x4f",
+      "callback": "Lab0;(17)",
+      "title_register": 13,
+      "key_register": 18,
+      "mask_register": 28,
+      "mask": 16776557,
+      "mask_title_key_bits": 0,
+      "resource": "0x7f13064a/settings_codec",
+      "resource_const_pc": "0x17f",
+      "getString_pc": "0x187",
+      "getString_result_return_register": 14,
+      "return_pc": "0x18b",
+      "literal_suffix": "",
+      "default_scope": "STATIC",
+      "default": "auto",
+      "assessment": "Constructor arguments and recorded resource/getString/return register chain are coherent."
+    }
+  ],
+  "proof_review_limit": "The stored priority traces contain the packed-switch instruction but not its full target-table payload. This review verifies the selected recorded trace and argument/register consistency; it does not independently replay dispatch from DEX or prove runtime visibility, factory value or functional effect.",
+  "concat_pc_crosscheck_all_95": true,
+  "source_receipt": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\settings-bindings-independent-review-20261211T203019Z.json",
+  "source_receipt_sha256": "2b2461f560dd0eec2da4694f1844ba4b50cfe726c5f10925b38551ae860d292d",
+  "nonempty_suffixes": [
+    {
+      "binding_id": "BIND-1761-028",
+      "key": "codec_exo_amf",
+      "literal_suffix": " (AmLogic)"
+    }
+  ]
+}

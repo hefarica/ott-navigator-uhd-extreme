@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-11T07:49:56.102681+00:00",
+  "emulator_pid": 34600,
+  "command": [
+    "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\emulator\\emulator.exe",
+    "-avd",
+    "ott33",
+    "-port",
+    "5568",
+    "-no-snapshot",
+    "-gpu",
+    "swiftshader_indirect",
+    "-memory",
+    "2048",
+    "-cores",
+    "2",
+    "-no-boot-anim"
+  ],
+  "config_changes": {
+    "hw.lcd.width": "1280",
+    "hw.lcd.height": "900",
+    "hw.lcd.density": "160",
+    "hw.ramSize": "2048",
+    "hw.cpu.ncore": "2",
+    "disk.dataPartition.size": "6442450944"
+  },
+  "preserved_userdata": true,
+  "reason": "AVD auto-increased RAM to 4096MB at native 2560x1800; system ANRs; host private commit 7221MB",
+  "backup": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\ott33-config-before-native1280.ini"
+}

@@ -1,0 +1,1195 @@
+{
+  "created_at_utc": "2026-12-11T08:15:24.979450+00:00",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "apk_version": "1.7.6.1",
+  "apk_variant": "standalone official",
+  "apk_bytes": 24261161,
+  "scope": "Static presence in this APK only; neither runtime verification nor proof that a feature was absent in 1.6.9.4. No APK/JNI execution. No ADB interaction.",
+  "dex_sha256": {
+    "classes.dex": "84ced4d9220db8d05eeb541e9b06324ab513fb3cd8a177cd1c3a6446cd3cbc01",
+    "classes2.dex": "ff8452a9a61ce054b8bd98b477c026270f26f240ada52e52e18e9440a4eefde8",
+    "classes3.dex": "cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d",
+    "classes4.dex": "d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78"
+  },
+  "helper_scan": {
+    "helpers": 497,
+    "decoded_strings": 2482,
+    "errors": [],
+    "source_path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\delta-static-hits.json",
+    "source_sha256": "abc75bdd315e9adf1f54950dc63204e92d6a022352eba046dfb287a383a0f620",
+    "script_path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\delta-static-scan.py",
+    "script_sha256": "30df8d7d320ef984337d225dbff0bba99a06ed9110047b33ddd6966d68fbf776"
+  },
+  "native_members": [
+    "lib/arm64-v8a/libapplovin-native-crash-reporter.so",
+    "lib/arm64-v8a/libchelper.so",
+    "lib/arm64-v8a/libffmpegJNI.so",
+    "lib/arm64-v8a/librtmp-jni.so",
+    "lib/arm64-v8a/libzstd-jni-1.5.7-4.so",
+    "lib/armeabi-v7a/libapplovin-native-crash-reporter.so",
+    "lib/armeabi-v7a/libchelper.so",
+    "lib/armeabi-v7a/libffmpegJNI.so",
+    "lib/armeabi-v7a/librtmp-jni.so",
+    "lib/armeabi-v7a/libzstd-jni-1.5.7-4.so",
+    "lib/x86_64/libapplovin-native-crash-reporter.so",
+    "lib/x86_64/libchelper.so",
+    "lib/x86_64/libffmpegJNI.so",
+    "lib/x86_64/librtmp-jni.so",
+    "lib/x86_64/libzstd-jni-1.5.7-4.so"
+  ],
+  "native_libvlcjni_packaged": false,
+  "source_dumps": [
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\delta-classes.dex-selected.txt",
+      "sha256": "787ab54655eb78ec6b361450d6ce466d9721a76971d94c41a0d79de5f1a66102",
+      "command": "dexdump.exe -d classes.dex",
+      "selection": "Lak2;/Lyw0;"
+    },
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\delta-classes3.dex-selected.txt",
+      "sha256": "78f07c265eed3c22bdb784c80be71bbd85e68723d5b4644090b1176ea161161d",
+      "command": "dexdump.exe -d classes3.dex",
+      "selection": "Lpq4;/Lpq4$a;"
+    },
+    {
+      "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\delta-classes4.dex-selected.txt",
+      "sha256": "6371604494df75b29069c8884cfa73d9354690804798a2bd5806f00723e59730",
+      "command": "dexdump.exe -d classes4.dex",
+      "selection": "Le92;/Le92$b;/Lh10;"
+    }
+  ],
+  "proofs": {
+    "events_enum": {
+      "dex": "classes4.dex",
+      "method": "e92$b.<clinit>:()V",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "0fc52e",
+          "pc_hex": "032b",
+          "instruction": "const-string v47, \"EVENT_START\" // string@0304"
+        },
+        {
+          "file_offset_hex": "0fc532",
+          "pc_hex": "032d",
+          "instruction": "const-string v48, \"event-start\" // string@1d44"
+        },
+        {
+          "file_offset_hex": "0fc536",
+          "pc_hex": "032f",
+          "instruction": "const/16 v49, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "0fc53a",
+          "pc_hex": "0331",
+          "instruction": "const/16 v50, #int 46 // #2e"
+        },
+        {
+          "file_offset_hex": "0fc53e",
+          "pc_hex": "0333",
+          "instruction": "invoke-direct/range {v46, v47, v48, v49, v50, v51, v52}, Le92$b;.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V // method@0a05"
+        },
+        {
+          "file_offset_hex": "0fc544",
+          "pc_hex": "0336",
+          "instruction": "sput-object v46, Le92$b;.a0:Le92$b; // field@0748"
+        },
+        {
+          "file_offset_hex": "0fc548",
+          "pc_hex": "0338",
+          "instruction": "new-instance v47, Le92$b; // type@03b3"
+        },
+        {
+          "file_offset_hex": "0fc54c",
+          "pc_hex": "033a",
+          "instruction": "const/16 v53, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "0fc550",
+          "pc_hex": "033c",
+          "instruction": "const/16 v52, #int 6 // #6"
+        },
+        {
+          "file_offset_hex": "0fc554",
+          "pc_hex": "033e",
+          "instruction": "const-string v48, \"EVENT_END\" // string@0303"
+        },
+        {
+          "file_offset_hex": "0fc558",
+          "pc_hex": "0340",
+          "instruction": "const-string v49, \"event-end\" // string@1d43"
+        },
+        {
+          "file_offset_hex": "0fc55c",
+          "pc_hex": "0342",
+          "instruction": "const/16 v50, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "0fc560",
+          "pc_hex": "0344",
+          "instruction": "const/16 v51, #int 47 // #2f"
+        },
+        {
+          "file_offset_hex": "0fc564",
+          "pc_hex": "0346",
+          "instruction": "invoke-direct/range {v47, v48, v49, v50, v51, v52, v53}, Le92$b;.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V // method@0a05"
+        },
+        {
+          "file_offset_hex": "0fc56a",
+          "pc_hex": "0349",
+          "instruction": "sput-object v47, Le92$b;.b0:Le92$b; // field@074a"
+        },
+        {
+          "file_offset_hex": "0fc56e",
+          "pc_hex": "034b",
+          "instruction": "new-instance v48, Le92$b; // type@03b3"
+        },
+        {
+          "file_offset_hex": "0fc572",
+          "pc_hex": "034d",
+          "instruction": "const/16 v54, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "0fc576",
+          "pc_hex": "034f",
+          "instruction": "const/16 v53, #int 6 // #6"
+        },
+        {
+          "file_offset_hex": "0fc57a",
+          "pc_hex": "0351",
+          "instruction": "const-string v49, \"EXPIRES\" // string@0306"
+        },
+        {
+          "file_offset_hex": "0fc57e",
+          "pc_hex": "0353",
+          "instruction": "const-string v50, \"expires\" // string@1d63"
+        },
+        {
+          "file_offset_hex": "0fc582",
+          "pc_hex": "0355",
+          "instruction": "const/16 v51, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "0fc586",
+          "pc_hex": "0357",
+          "instruction": "const/16 v52, #int 48 // #30"
+        },
+        {
+          "file_offset_hex": "0fc58a",
+          "pc_hex": "0359",
+          "instruction": "invoke-direct/range {v48, v49, v50, v51, v52, v53, v54}, Le92$b;.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V // method@0a05"
+        },
+        {
+          "file_offset_hex": "0fc590",
+          "pc_hex": "035c",
+          "instruction": "sput-object v48, Le92$b;.c0:Le92$b; // field@074c"
+        }
+      ]
+    },
+    "events_json": {
+      "dex": "classes4.dex",
+      "method": "h10.invoke:(Ljava/lang/Object;)Ljava/lang/Object;",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "0ae37c",
+          "pc_hex": "0176",
+          "instruction": "const-string v14, \"event_start\" // string@1d47"
+        },
+        {
+          "file_offset_hex": "0ae380",
+          "pc_hex": "0178",
+          "instruction": "invoke-virtual {v3, v14}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@10c4"
+        },
+        {
+          "file_offset_hex": "0ae386",
+          "pc_hex": "017b",
+          "instruction": "move-result v14"
+        },
+        {
+          "file_offset_hex": "0ae388",
+          "pc_hex": "017c",
+          "instruction": "if-nez v14, 0180 // +0004"
+        },
+        {
+          "file_offset_hex": "0ae38c",
+          "pc_hex": "017e",
+          "instruction": "goto/16 0390 // +0212"
+        },
+        {
+          "file_offset_hex": "0ae390",
+          "pc_hex": "0180",
+          "instruction": "sget-object v14, Le92$b;.a0:Le92$b; // field@0748"
+        },
+        {
+          "file_offset_hex": "0ae394",
+          "pc_hex": "0182",
+          "instruction": "sget-object v0, Lv42;.a:Lo94; // field@2113"
+        },
+        {
+          "file_offset_hex": "0ae398",
+          "pc_hex": "0184",
+          "instruction": "iget-object v0, v4, Lj10;.b:Ljava/util/Set; // field@0dc3"
+        },
+        {
+          "file_offset_hex": "0ae39c",
+          "pc_hex": "0186",
+          "instruction": "invoke-static {v2, v3, v0}, Lv42;.c:(Landroid/util/JsonReader;Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String; // method@24d4"
+        },
+        {
+          "file_offset_hex": "0ae3a2",
+          "pc_hex": "0189",
+          "instruction": "move-result-object v0"
+        },
+        {
+          "file_offset_hex": "0ae3a4",
+          "pc_hex": "018a",
+          "instruction": "invoke-virtual {v6, v14, v0}, Ljava/util/HashMap;.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; // method@11c5"
+        },
+        {
+          "file_offset_hex": "0ae444",
+          "pc_hex": "01da",
+          "instruction": "const-string v14, \"event_end\" // string@1d45"
+        },
+        {
+          "file_offset_hex": "0ae448",
+          "pc_hex": "01dc",
+          "instruction": "invoke-virtual {v3, v14}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@10c4"
+        },
+        {
+          "file_offset_hex": "0ae44e",
+          "pc_hex": "01df",
+          "instruction": "move-result v14"
+        },
+        {
+          "file_offset_hex": "0ae450",
+          "pc_hex": "01e0",
+          "instruction": "if-nez v14, 01e4 // +0004"
+        },
+        {
+          "file_offset_hex": "0ae454",
+          "pc_hex": "01e2",
+          "instruction": "goto/16 0390 // +01ae"
+        },
+        {
+          "file_offset_hex": "0ae458",
+          "pc_hex": "01e4",
+          "instruction": "sget-object v14, Le92$b;.b0:Le92$b; // field@074a"
+        },
+        {
+          "file_offset_hex": "0ae45c",
+          "pc_hex": "01e6",
+          "instruction": "sget-object v0, Lv42;.a:Lo94; // field@2113"
+        },
+        {
+          "file_offset_hex": "0ae460",
+          "pc_hex": "01e8",
+          "instruction": "iget-object v0, v4, Lj10;.b:Ljava/util/Set; // field@0dc3"
+        },
+        {
+          "file_offset_hex": "0ae464",
+          "pc_hex": "01ea",
+          "instruction": "invoke-static {v2, v3, v0}, Lv42;.c:(Landroid/util/JsonReader;Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String; // method@24d4"
+        },
+        {
+          "file_offset_hex": "0ae46a",
+          "pc_hex": "01ed",
+          "instruction": "move-result-object v0"
+        },
+        {
+          "file_offset_hex": "0ae46c",
+          "pc_hex": "01ee",
+          "instruction": "invoke-virtual {v6, v14, v0}, Ljava/util/HashMap;.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; // method@11c5"
+        },
+        {
+          "file_offset_hex": "0ae744",
+          "pc_hex": "035a",
+          "instruction": "const-string v14, \"expires\" // string@1d63"
+        },
+        {
+          "file_offset_hex": "0ae748",
+          "pc_hex": "035c",
+          "instruction": "invoke-virtual {v3, v14}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@10c4"
+        },
+        {
+          "file_offset_hex": "0ae74e",
+          "pc_hex": "035f",
+          "instruction": "move-result v14"
+        },
+        {
+          "file_offset_hex": "0ae750",
+          "pc_hex": "0360",
+          "instruction": "if-nez v14, 0363 // +0003"
+        },
+        {
+          "file_offset_hex": "0ae754",
+          "pc_hex": "0362",
+          "instruction": "goto 0390 // +002e"
+        },
+        {
+          "file_offset_hex": "0ae756",
+          "pc_hex": "0363",
+          "instruction": "sget-object v14, Le92$b;.c0:Le92$b; // field@074c"
+        },
+        {
+          "file_offset_hex": "0ae75a",
+          "pc_hex": "0365",
+          "instruction": "sget-object v0, Lv42;.a:Lo94; // field@2113"
+        },
+        {
+          "file_offset_hex": "0ae75e",
+          "pc_hex": "0367",
+          "instruction": "iget-object v0, v4, Lj10;.b:Ljava/util/Set; // field@0dc3"
+        },
+        {
+          "file_offset_hex": "0ae762",
+          "pc_hex": "0369",
+          "instruction": "invoke-static {v2, v3, v0}, Lv42;.c:(Landroid/util/JsonReader;Ljava/lang/String;Ljava/util/Set;)Ljava/lang/String; // method@24d4"
+        },
+        {
+          "file_offset_hex": "0ae768",
+          "pc_hex": "036c",
+          "instruction": "move-result-object v0"
+        },
+        {
+          "file_offset_hex": "0ae76a",
+          "pc_hex": "036d",
+          "instruction": "invoke-virtual {v6, v14, v0}, Ljava/util/HashMap;.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; // method@11c5"
+        }
+      ]
+    },
+    "subfile_enum": {
+      "dex": "classes4.dex",
+      "method": "e92$b.<clinit>:()V",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "0fc20a",
+          "pc_hex": "0199",
+          "instruction": "const-string v30, \"subs\" // string@2949"
+        },
+        {
+          "file_offset_hex": "0fc20e",
+          "pc_hex": "019b",
+          "instruction": "const/16 v29, #int 2 // #2"
+        },
+        {
+          "file_offset_hex": "0fc212",
+          "pc_hex": "019d",
+          "instruction": "const-string v25, \"SUB_FILE\" // string@156e"
+        },
+        {
+          "file_offset_hex": "0fc216",
+          "pc_hex": "019f",
+          "instruction": "const/16 v27, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "0fc21a",
+          "pc_hex": "01a1",
+          "instruction": "const/16 v28, #int 24 // #18"
+        },
+        {
+          "file_offset_hex": "0fc21e",
+          "pc_hex": "01a3",
+          "instruction": "invoke-direct/range {v24, v25, v26, v27, v28, v29, v30}, Le92$b;.<init>:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;IILjava/lang/String;)V // method@0a05"
+        },
+        {
+          "file_offset_hex": "0fc224",
+          "pc_hex": "01a6",
+          "instruction": "sput-object v24, Le92$b;.E:Le92$b; // field@0732"
+        }
+      ]
+    },
+    "subfile_dispatch": {
+      "dex": "classes4.dex",
+      "method": "e92.a:(Ljava/lang/String;Ljava/util/EnumMap;)V",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "0fcd92",
+          "pc_hex": "005d",
+          "instruction": "const-string v0, \"#EXTVLCOPT:\" // string@006d"
+        },
+        {
+          "file_offset_hex": "0fcd96",
+          "pc_hex": "005f",
+          "instruction": "invoke-static {v6, v0, v1}, Lc74;.s0:(Ljava/lang/String;Ljava/lang/String;Z)Z // method@0727"
+        },
+        {
+          "file_offset_hex": "0fcd9c",
+          "pc_hex": "0062",
+          "instruction": "move-result v0"
+        },
+        {
+          "file_offset_hex": "0fcd9e",
+          "pc_hex": "0063",
+          "instruction": "if-eqz v0, 0069 // +0006"
+        },
+        {
+          "file_offset_hex": "0fcda2",
+          "pc_hex": "0065",
+          "instruction": "invoke-static {v6, v7}, Le92;.c:(Ljava/lang/String;Ljava/util/EnumMap;)V // method@0a12"
+        }
+      ]
+    },
+    "subfile_parser": {
+      "dex": "classes4.dex",
+      "method": "e92.c:(Ljava/lang/String;Ljava/util/EnumMap;)V",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "0fd100",
+          "pc_hex": "0000",
+          "instruction": "const/16 v0, #int 61 // #3d"
+        },
+        {
+          "file_offset_hex": "0fd104",
+          "pc_hex": "0002",
+          "instruction": "invoke-static {v4, v0}, Le74;.v0:(Ljava/lang/CharSequence;C)Z // method@09fa"
+        },
+        {
+          "file_offset_hex": "0fd10a",
+          "pc_hex": "0005",
+          "instruction": "move-result v1"
+        },
+        {
+          "file_offset_hex": "0fd10c",
+          "pc_hex": "0006",
+          "instruction": "if-nez v1, 0009 // +0003"
+        },
+        {
+          "file_offset_hex": "0fd110",
+          "pc_hex": "0008",
+          "instruction": "goto 002c // +0024"
+        },
+        {
+          "file_offset_hex": "0fd112",
+          "pc_hex": "0009",
+          "instruction": "const-string v1, \"#EXTVLCOPT:\" // string@006d"
+        },
+        {
+          "file_offset_hex": "0fd116",
+          "pc_hex": "000b",
+          "instruction": "invoke-static {v4, v1, v4}, Le74;.Z0:(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; // method@09ed"
+        },
+        {
+          "file_offset_hex": "0fd11c",
+          "pc_hex": "000e",
+          "instruction": "move-result-object v4"
+        },
+        {
+          "file_offset_hex": "0fd11e",
+          "pc_hex": "000f",
+          "instruction": "invoke-static {v4}, Le74;.g1:(Ljava/lang/CharSequence;)Ljava/lang/CharSequence; // method@09f3"
+        },
+        {
+          "file_offset_hex": "0fd124",
+          "pc_hex": "0012",
+          "instruction": "move-result-object v4"
+        },
+        {
+          "file_offset_hex": "0fd126",
+          "pc_hex": "0013",
+          "instruction": "invoke-virtual {v4}, Ljava/lang/Object;.toString:()Ljava/lang/String; // method@10b1"
+        },
+        {
+          "file_offset_hex": "0fd12c",
+          "pc_hex": "0016",
+          "instruction": "move-result-object v4"
+        },
+        {
+          "file_offset_hex": "0fd204",
+          "pc_hex": "0082",
+          "instruction": "const-string v1, \"sub-file\" // string@2940"
+        },
+        {
+          "file_offset_hex": "0fd208",
+          "pc_hex": "0084",
+          "instruction": "invoke-virtual {v0, v1}, Ljava/lang/String;.equals:(Ljava/lang/Object;)Z // method@10c4"
+        },
+        {
+          "file_offset_hex": "0fd20e",
+          "pc_hex": "0087",
+          "instruction": "move-result v0"
+        },
+        {
+          "file_offset_hex": "0fd210",
+          "pc_hex": "0088",
+          "instruction": "if-nez v0, 008d // +0005"
+        },
+        {
+          "file_offset_hex": "0fd214",
+          "pc_hex": "008a",
+          "instruction": "sget-object v4, Lpl4;.c:Lo94; // field@1714"
+        },
+        {
+          "file_offset_hex": "0fd218",
+          "pc_hex": "008c",
+          "instruction": "return-void"
+        },
+        {
+          "file_offset_hex": "0fd21a",
+          "pc_hex": "008d",
+          "instruction": "sget-object v0, Le92$b;.E:Le92$b; // field@0732"
+        },
+        {
+          "file_offset_hex": "0fd21e",
+          "pc_hex": "008f",
+          "instruction": "invoke-static {v4}, Lmg;.h0:(Ljava/lang/String;)Ljava/lang/String; // method@16cd"
+        },
+        {
+          "file_offset_hex": "0fd224",
+          "pc_hex": "0092",
+          "instruction": "move-result-object v4"
+        },
+        {
+          "file_offset_hex": "0fd226",
+          "pc_hex": "0093",
+          "instruction": "invoke-virtual {v5, v0, v4}, Ljava/util/EnumMap;.put:(Ljava/lang/Object;Ljava/lang/Object;)Ljava/lang/Object; // method@11ba"
+        }
+      ]
+    },
+    "dash_parser_1": {
+      "dex": "classes.dex",
+      "method": "ak2.g:(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Lzj2;",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "26b126",
+          "pc_hex": "00c7",
+          "instruction": "const-string v1, \"Period\" // string@605f"
+        },
+        {
+          "file_offset_hex": "26b12a",
+          "pc_hex": "00c9",
+          "instruction": "invoke-static {v0, v1}, La40;.E:(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Z // method@0023"
+        },
+        {
+          "file_offset_hex": "26b130",
+          "pc_hex": "00cc",
+          "instruction": "move-result v3"
+        },
+        {
+          "file_offset_hex": "26b132",
+          "pc_hex": "00cd",
+          "instruction": "if-eqz v3, 0084 // -0049"
+        },
+        {
+          "file_offset_hex": "26b136",
+          "pc_hex": "00cf",
+          "instruction": "if-nez v19, 0084 // -004b"
+        },
+        {
+          "file_offset_hex": "26b13a",
+          "pc_hex": "00d1",
+          "instruction": "const-string v3, \"id\" // string@a62e"
+        },
+        {
+          "file_offset_hex": "26b13e",
+          "pc_hex": "00d3",
+          "instruction": "const/4 v4, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "26b140",
+          "pc_hex": "00d4",
+          "instruction": "invoke-interface {v0, v4, v3}, Lorg/xmlpull/v1/XmlPullParser;.getAttributeValue:(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String; // method@e156"
+        },
+        {
+          "file_offset_hex": "26b146",
+          "pc_hex": "00d7",
+          "instruction": "const-string v4, \"start\" // string@ce2e"
+        },
+        {
+          "file_offset_hex": "26b14a",
+          "pc_hex": "00d9",
+          "instruction": "move-wide/from16 v26, v5"
+        },
+        {
+          "file_offset_hex": "26b14e",
+          "pc_hex": "00db",
+          "instruction": "invoke-static {v0, v4, v7, v8}, Lak2;.e:(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;J)J // method@0141"
+        },
+        {
+          "file_offset_hex": "26b154",
+          "pc_hex": "00de",
+          "instruction": "move-result-wide v4"
+        },
+        {
+          "file_offset_hex": "26b156",
+          "pc_hex": "00df",
+          "instruction": "const-string v6, \"duration\" // string@8da9"
+        },
+        {
+          "file_offset_hex": "26b15a",
+          "pc_hex": "00e1",
+          "instruction": "move-wide/from16 v28, v7"
+        },
+        {
+          "file_offset_hex": "26b15e",
+          "pc_hex": "00e3",
+          "instruction": "const-wide/16 v7, #int -1 // #ffff"
+        },
+        {
+          "file_offset_hex": "26b162",
+          "pc_hex": "00e5",
+          "instruction": "invoke-static {v0, v6, v7, v8}, Lak2;.e:(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;J)J // method@0141"
+        },
+        {
+          "file_offset_hex": "26ba34",
+          "pc_hex": "054e",
+          "instruction": "iget-wide v5, v2, Ld03;.a:J // field@74e7"
+        },
+        {
+          "file_offset_hex": "26ba38",
+          "pc_hex": "0550",
+          "instruction": "add-long v7, v5, v3"
+        },
+        {
+          "file_offset_hex": "26ba3c",
+          "pc_hex": "0552",
+          "instruction": "goto 054b // -0007"
+        },
+        {
+          "file_offset_hex": "26ba3e",
+          "pc_hex": "0553",
+          "instruction": "invoke-virtual {v6, v2}, Ljava/util/ArrayList;.add:(Ljava/lang/Object;)Z // method@cb32"
+        },
+        {
+          "file_offset_hex": "26ba7a",
+          "pc_hex": "0571",
+          "instruction": "const-string v1, \"MPD\" // string@5a93"
+        },
+        {
+          "file_offset_hex": "26ba7e",
+          "pc_hex": "0573",
+          "instruction": "invoke-static {v0, v1}, La40;.C:(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Z // method@0021"
+        },
+        {
+          "file_offset_hex": "26ba84",
+          "pc_hex": "0576",
+          "instruction": "move-result v1"
+        },
+        {
+          "file_offset_hex": "26ba86",
+          "pc_hex": "0577",
+          "instruction": "if-eqz v1, 05b6 // +003f"
+        },
+        {
+          "file_offset_hex": "26bad0",
+          "pc_hex": "059c",
+          "instruction": "new-instance v7, Lzj2; // type@2f43"
+        },
+        {
+          "file_offset_hex": "26bad4",
+          "pc_hex": "059e",
+          "instruction": "move-object/from16 v19, v6"
+        },
+        {
+          "file_offset_hex": "26bad8",
+          "pc_hex": "05a0",
+          "instruction": "move-wide/from16 v8, v17"
+        },
+        {
+          "file_offset_hex": "26badc",
+          "pc_hex": "05a2",
+          "instruction": "move-object/from16 v17, v20"
+        },
+        {
+          "file_offset_hex": "26bae0",
+          "pc_hex": "05a4",
+          "instruction": "move-object/from16 v18, v21"
+        },
+        {
+          "file_offset_hex": "26bae4",
+          "pc_hex": "05a6",
+          "instruction": "move/from16 v12, v34"
+        },
+        {
+          "file_offset_hex": "26bae8",
+          "pc_hex": "05a8",
+          "instruction": "move-wide/from16 v13, v39"
+        },
+        {
+          "file_offset_hex": "26baec",
+          "pc_hex": "05aa",
+          "instruction": "move-wide/from16 v15, v43"
+        },
+        {
+          "file_offset_hex": "26baf0",
+          "pc_hex": "05ac",
+          "instruction": "invoke-direct/range {v7, v8, v9, v10, v11, v12, v13, v14, v15, v16, v17, v18, v19}, Lzj2;.<init>:(JJZJJLab1;Ljava/lang/String;Ljava/util/ArrayList;)V // method@fe4c"
+        },
+        {
+          "file_offset_hex": "26baf6",
+          "pc_hex": "05af",
+          "instruction": "return-object v7"
+        },
+        {
+          "file_offset_hex": "26baf8",
+          "pc_hex": "05b0",
+          "instruction": "const-string v0, \"No periods found.\" // string@5d6d"
+        },
+        {
+          "file_offset_hex": "26bafc",
+          "pc_hex": "05b2",
+          "instruction": "invoke-static {v0}, Ln;.o:(Ljava/lang/String;)V // method@da63"
+        },
+        {
+          "file_offset_hex": "26bb36",
+          "pc_hex": "05cf",
+          "instruction": "goto/16 005d // -0572"
+        }
+      ]
+    },
+    "dash_parser_2": {
+      "dex": "classes.dex",
+      "method": "yw0.m:(Lorg/xmlpull/v1/XmlPullParser;Ltp;)Lxw0;",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "1ebf7a",
+          "pc_hex": "022b",
+          "instruction": "const-string v14, \"Period\" // string@605f"
+        },
+        {
+          "file_offset_hex": "1ebf7e",
+          "pc_hex": "022d",
+          "instruction": "invoke-static {v0, v14}, La40;.F:(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Z // method@0024"
+        },
+        {
+          "file_offset_hex": "1ebf84",
+          "pc_hex": "0230",
+          "instruction": "move-result v1"
+        },
+        {
+          "file_offset_hex": "1ebf86",
+          "pc_hex": "0231",
+          "instruction": "if-eqz v1, 110a // +0ed9"
+        },
+        {
+          "file_offset_hex": "1ebf8a",
+          "pc_hex": "0233",
+          "instruction": "if-nez v32, 110a // +0ed7"
+        },
+        {
+          "file_offset_hex": "1ebf8e",
+          "pc_hex": "0235",
+          "instruction": "invoke-virtual {v6}, Ljava/util/ArrayList;.isEmpty:()Z // method@cb3c"
+        },
+        {
+          "file_offset_hex": "1ebf94",
+          "pc_hex": "0238",
+          "instruction": "move-result v1"
+        },
+        {
+          "file_offset_hex": "1ebf96",
+          "pc_hex": "0239",
+          "instruction": "if-nez v1, 023d // +0004"
+        },
+        {
+          "file_offset_hex": "1edcb6",
+          "pc_hex": "10c9",
+          "instruction": "iget-object v1, v1, Landroid/util/Pair;.second:Ljava/lang/Object; // field@02c6"
+        },
+        {
+          "file_offset_hex": "1edcba",
+          "pc_hex": "10cb",
+          "instruction": "check-cast v1, Ljava/lang/Long; // type@1ff1"
+        },
+        {
+          "file_offset_hex": "1edcbe",
+          "pc_hex": "10cd",
+          "instruction": "invoke-virtual {v1}, Ljava/lang/Long;.longValue:()J // method@c866"
+        },
+        {
+          "file_offset_hex": "1edcc4",
+          "pc_hex": "10d0",
+          "instruction": "move-result-wide v3"
+        },
+        {
+          "file_offset_hex": "1edcc6",
+          "pc_hex": "10d1",
+          "instruction": "cmp-long v1, v3, v47"
+        },
+        {
+          "file_offset_hex": "1edcca",
+          "pc_hex": "10d3",
+          "instruction": "if-nez v1, 10da // +0007"
+        },
+        {
+          "file_offset_hex": "1edcce",
+          "pc_hex": "10d5",
+          "instruction": "move-wide/from16 v3, v47"
+        },
+        {
+          "file_offset_hex": "1edcd2",
+          "pc_hex": "10d7",
+          "instruction": "move-object/from16 v7, v41"
+        },
+        {
+          "file_offset_hex": "1edcd6",
+          "pc_hex": "10d9",
+          "instruction": "goto 10de // +0005"
+        },
+        {
+          "file_offset_hex": "1edcd8",
+          "pc_hex": "10da",
+          "instruction": "iget-wide v5, v2, Lc03;.b:J // field@1110"
+        },
+        {
+          "file_offset_hex": "1edcdc",
+          "pc_hex": "10dc",
+          "instruction": "add-long/2addr v3, v5"
+        },
+        {
+          "file_offset_hex": "1edcde",
+          "pc_hex": "10dd",
+          "instruction": "goto 10d7 // -0006"
+        },
+        {
+          "file_offset_hex": "1edce0",
+          "pc_hex": "10de",
+          "instruction": "invoke-virtual {v7, v2}, Ljava/util/ArrayList;.add:(Ljava/lang/Object;)Z // method@cb32"
+        },
+        {
+          "file_offset_hex": "1edd5a",
+          "pc_hex": "111b",
+          "instruction": "const-string v1, \"MPD\" // string@5a93"
+        },
+        {
+          "file_offset_hex": "1edd5e",
+          "pc_hex": "111d",
+          "instruction": "invoke-static {v0, v1}, La40;.D:(Lorg/xmlpull/v1/XmlPullParser;Ljava/lang/String;)Z // method@0022"
+        },
+        {
+          "file_offset_hex": "1edd64",
+          "pc_hex": "1120",
+          "instruction": "move-result v1"
+        },
+        {
+          "file_offset_hex": "1edd66",
+          "pc_hex": "1121",
+          "instruction": "if-eqz v1, 115e // +003d"
+        }
+      ]
+    },
+    "vlc_url_binding": {
+      "dex": "classes3.dex",
+      "method": "pq4.<clinit>:()V",
+      "pc_unit": "16-bit code units, hexadecimal",
+      "instructions": [
+        {
+          "file_offset_hex": "2d81fa",
+          "pc_hex": "0015",
+          "instruction": "const/4 v0, #int 0 // #0"
+        },
+        {
+          "file_offset_hex": "2d81fc",
+          "pc_hex": "0016",
+          "instruction": "invoke-static {v0}, Lih0;.a:(I)Ljava/lang/String; // method@a5ad"
+        },
+        {
+          "file_offset_hex": "2d8202",
+          "pc_hex": "0019",
+          "instruction": "move-result-object v0"
+        },
+        {
+          "file_offset_hex": "2d8204",
+          "pc_hex": "001a",
+          "instruction": "sput-object v0, Lpq4;.e:Ljava/lang/String; // field@747b"
+        }
+      ]
+    },
+    "vlc_system_load_library": [
+      {
+        "dex": "classes3.dex",
+        "method": "pq4.b:()Z",
+        "instructions": [
+          {
+            "file_offset_hex": "2d7c10",
+            "pc_hex": "0010",
+            "instruction": "move-result v2"
+          },
+          {
+            "file_offset_hex": "2d7c12",
+            "pc_hex": "0011",
+            "instruction": "if-eqz v2, 001d // +000c"
+          },
+          {
+            "file_offset_hex": "2d7c16",
+            "pc_hex": "0013",
+            "instruction": "invoke-interface {v1}, Ljava/util/Iterator;.next:()Ljava/lang/Object; // method@acb4"
+          },
+          {
+            "file_offset_hex": "2d7c1c",
+            "pc_hex": "0016",
+            "instruction": "move-result-object v2"
+          },
+          {
+            "file_offset_hex": "2d7c1e",
+            "pc_hex": "0017",
+            "instruction": "check-cast v2, Ljava/lang/String; // type@1a63"
+          },
+          {
+            "file_offset_hex": "2d7c22",
+            "pc_hex": "0019",
+            "instruction": "invoke-static {v2}, Ljava/lang/System;.loadLibrary:(Ljava/lang/String;)V // method@a9a4"
+          },
+          {
+            "file_offset_hex": "2d7c28",
+            "pc_hex": "001c",
+            "instruction": "goto 000d // -000f"
+          }
+        ]
+      }
+    ],
+    "vlc_decoded_helpers": [
+      {
+        "origin": "DECODED_HELPER",
+        "dex": "classes4.dex",
+        "helper": "Lbp0;",
+        "index": 2,
+        "code_offset": 804296,
+        "text": "vlcjni"
+      },
+      {
+        "origin": "DECODED_HELPER",
+        "dex": "classes4.dex",
+        "helper": "Lih0;",
+        "index": 0,
+        "code_offset": 733364,
+        "text": "https://raw.githubusercontent.com/ottnav/ott-nav-vlc/master"
+      },
+      {
+        "origin": "DECODED_HELPER",
+        "dex": "classes4.dex",
+        "helper": "Ljw0;",
+        "index": 2,
+        "code_offset": 853508,
+        "text": "libvlcjni.so"
+      }
+    ],
+    "vlc_version_literal_search": {
+      "literal": "3.7.7",
+      "dex_or_decoded_hits": [],
+      "native_ascii_hits": [],
+      "scope": "4 DEX string tables, 497 helpers / 2482 decoded strings, printable ASCII runs of length >=4 in all 15 .so. Absence of a literal does not establish feature absence."
+    },
+    "huawei_account_types": [
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9058,
+        "text": "Lcom/huawei/hms/account/sdk/AccountKitInnerApi;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9059,
+        "text": "Lcom/huawei/hms/account/sdk/callback/CloudAccountInnerCallback;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9060,
+        "text": "Lcom/huawei/hms/account/sdk/callback/CloudAccountInnerCallback<"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9061,
+        "text": "Lcom/huawei/hms/account/sdk/entity/GetUserInnerInfoReq;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9062,
+        "text": "Lcom/huawei/hms/account/sdk/entity/GetUserInnerInfoResult;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9063,
+        "text": "Lcom/huawei/hms/account/sdk/entity/SignInBackendReq;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9064,
+        "text": "Lcom/huawei/hms/account/sdk/entity/SignInOptions$Builder;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9065,
+        "text": "Lcom/huawei/hms/account/sdk/entity/SignInOptions;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9066,
+        "text": "Lcom/huawei/hms/account/sdk/entity/SignInResult;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9067,
+        "text": "Lcom/huawei/hms/account/sdk/entity/UserInnerInfo;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9068,
+        "text": "Lcom/huawei/hms/account/sdk/entity/base/Status;"
+      },
+      {
+        "origin": "DEX_STRING",
+        "dex": "classes3.dex",
+        "string_index": 9069,
+        "text": "Lcom/huawei/hms/account/sdk/internal/AccountKitInnerApiHelper;"
+      }
+    ],
+    "resources": {
+      "radio": {
+        "resource_id": "0x7f130597",
+        "resource_name": "radio_stations",
+        "default_text": "Radio stations",
+        "es_text": "Emisoras de radio",
+        "origin": "RECURSO"
+      },
+      "sports": {
+        "resource_id": "0x7f130447",
+        "resource_name": "menu_sports",
+        "default_text": "Sports center",
+        "es_text": "Centro deportivo",
+        "origin": "RECURSO"
+      },
+      "sports_description": {
+        "resource_id": "0x7f1306b0",
+        "resource_name": "sports_module_desc",
+        "default_text": "Live games and their channels, from the TV guide",
+        "es_text": "Partidos en directo y sus canales, desde la EPG",
+        "origin": "RECURSO"
+      },
+      "screen_off_audio": {
+        "resource_id": "0x7f1300f8",
+        "resource_name": "cfg_background_audio",
+        "default_text": "Sound with the screen off",
+        "es_text": "Sonido con la pantalla apagada",
+        "origin": "RECURSO"
+      },
+      "afr_fractional": {
+        "resource_id": "0x7f1300f3",
+        "resource_name": "cfg_afr_fractional_twins",
+        "default_text": "Treat 59.94 Hz as 60 Hz",
+        "es_text": "Tratar 59,94 Hz como 60 Hz",
+        "origin": "RECURSO"
+      }
+    }
+  },
+  "features": [
+    {
+      "feature": "radio",
+      "static_status": "PRESENTE_SIN_PROBAR",
+      "proof_ids": [
+        "resources.radio"
+      ],
+      "limit": "Etiqueta de recurso; sintonía y reproducción no ejecutadas."
+    },
+    {
+      "feature": "sports_center",
+      "static_status": "PRESENTE_SIN_PROBAR",
+      "proof_ids": [
+        "resources.sports",
+        "resources.sports_description"
+      ],
+      "limit": "Recursos de menú y descripción; carga/acciones del centro no ejecutadas."
+    },
+    {
+      "feature": "audio_screen_off",
+      "static_status": "PRESENTE_SIN_PROBAR",
+      "proof_ids": [
+        "resources.screen_off_audio"
+      ],
+      "limit": "Etiqueta de ajuste; continuidad de audio con pantalla apagada no ejecutada."
+    },
+    {
+      "feature": "event_start_end_expires",
+      "static_status": "PRESENTE_SIN_PROBAR",
+      "proof_ids": [
+        "events_enum",
+        "events_json"
+      ],
+      "limit": "Campos registrados y reconocidos en parser; no prueba aplicación temporal o caducidad en runtime."
+    },
+    {
+      "feature": "playlist_subtitles",
+      "static_status": "PRESENTE_SIN_PROBAR",
+      "proof_ids": [
+        "subfile_enum",
+        "subfile_dispatch",
+        "subfile_parser"
+      ],
+      "limit": "#EXTVLCOPT:sub-file es reconocido y almacenado; descarga/renderizado/sincronización del subtítulo no ejecutados."
+    },
+    {
+      "feature": "afr_59_94",
+      "static_status": "PRESENTE_SIN_PROBAR",
+      "proof_ids": [
+        "resources.afr_fractional"
+      ],
+      "limit": "Recurso del ajuste de equivalencia de frecuencias fraccionales; cambio HDMI/59,94 medido no ejecutado."
+    },
+    {
+      "feature": "vlc_3_7_7",
+      "static_status": "NO_CONCLUYENTE",
+      "proof_ids": [
+        "vlc_url_binding",
+        "vlc_decoded_helpers",
+        "vlc_system_load_library",
+        "vlc_version_literal_search"
+      ],
+      "limit": "Endpoint externo y carga de bibliotecas presentes. No se demuestra versión 3.7.7 ni descarga satisfactoria ni decodificación. No clasificar AUSENTE por carecer del literal."
+    },
+    {
+      "feature": "dash_multi_period",
+      "static_status": "PRESENTE_SIN_PROBAR",
+      "proof_ids": [
+        "dash_parser_1",
+        "dash_parser_2"
+      ],
+      "limit": "Dos parsers acumulan Period en lista y vuelven al bucle MPD. No se demuestra que sean el camino seleccionado ni transición/reproducción de fixture con >=2 Period."
+    },
+    {
+      "feature": "ottnav_account_huawei",
+      "static_status": "NO_CONCLUYENTE",
+      "proof_ids": [
+        "huawei_account_types"
+      ],
+      "limit": "El APK standalone contiene SDK Huawei Account, también utilizable por publicidad. No hay evidencia suficiente de enlace de cuenta OTT en variante Huawei."
+    }
+  ],
+  "runtime_tests_executed": 0,
+  "counts": {
+    "present_without_runtime": 7,
+    "non_conclusive": 2,
+    "verified": 0,
+    "absent_proven": 0
+  },
+  "manifest_import_contract": {
+    "source_path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\manifest-1761.txt",
+    "source_sha256": "5e427e29ad39a866035b48cf8b4c56756443d57207dd11c9c01485aee1d8bcbc",
+    "activity": "studio.scillarium.ottnavigator.MainActivity",
+    "exported": true,
+    "action": "android.intent.action.VIEW",
+    "categories": [
+      "android.intent.category.DEFAULT",
+      "android.intent.category.BROWSABLE"
+    ],
+    "scheme": "studio.scillarium.ottnavigator",
+    "manifest_source_lines": "186-192",
+    "http_file_content_m3u_filter": false,
+    "import_parameters_verified": false,
+    "limit": "Manifest route only. No import extra/URI contract invented or executed."
+  }
+}

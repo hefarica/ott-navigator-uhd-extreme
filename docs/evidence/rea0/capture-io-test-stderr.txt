@@ -1,0 +1,13 @@
+test_exit_zero_with_error_dump_stops_before_reading_stale_xml (test_capture_io.CollectorIntegrationOfflineTest.test_exit_zero_with_error_dump_stops_before_reading_stale_xml) ... ok
+test_private_pre_action_xml_is_not_persisted_and_no_input_is_sent (test_capture_io.CollectorIntegrationOfflineTest.test_private_pre_action_xml_is_not_persisted_and_no_input_is_sent) ... ok
+test_safe_capture_records_redacted_text_and_nonatomic_pairing (test_capture_io.CollectorIntegrationOfflineTest.test_safe_capture_records_redacted_text_and_nonatomic_pairing) ... ok
+test_duplicate_capture_and_wrong_session_leave_manifest_unchanged (test_capture_io.ManifestAndPrivacyTest.test_duplicate_capture_and_wrong_session_leave_manifest_unchanged) ... ok
+test_exclusive_write_preserves_existing_evidence (test_capture_io.ManifestAndPrivacyTest.test_exclusive_write_preserves_existing_evidence) ... ok
+test_existing_append_lock_refuses_second_writer_without_claiming_device_lock (test_capture_io.ManifestAndPrivacyTest.test_existing_append_lock_refuses_second_writer_without_claiming_device_lock) ... ok
+test_privacy_covers_content_description_and_password_nodes (test_capture_io.ManifestAndPrivacyTest.test_privacy_covers_content_description_and_password_nodes) ... ok
+test_replace_failure_preserves_previous_manifest_bytes (test_capture_io.ManifestAndPrivacyTest.test_replace_failure_preserves_previous_manifest_bytes) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.107s
+
+OK

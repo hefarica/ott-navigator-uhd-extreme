@@ -1,0 +1,77 @@
+{
+  "created_at_utc": "2026-12-11T20:26:47.662420+00:00",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "v1_outputs_preserved_sha256": {
+    "settings-bindings-proof.json": "7a108ea448e9b30ddd500cbd5cc97a9591713555fca47f62fb306e0ec0fca6da",
+    "settings-bindings-proposal.tsv": "263c9d99f4e7270ebad1dcc0816404791e6128c6586e481fdce6333bfccc185e",
+    "settings-bindings-report.md": "20f2d3d97e10bcddb2dd1fb9b4dfac628f3f819bf1a9950076a1d7c8f2420ca3",
+    "settings-bindings-receipt.json": "074ce7db9077ab2904c5950e5e9e76fef79567c913fec039c2ee232b0f505b7c"
+  },
+  "frozen_inputs_preserved_sha256": {
+    "tools/decode_k4.py": "ec83a3d2d62af58508a59c98b909f23308ff36ea8e1e6abeaa67f12f0aa923f5",
+    "tools/extract_labels_1761.py": "563f5b6035596e3d7f67215f5b4a1cefbdea226cf2b9e4c5b6d9bf27c1531f9f",
+    "docs/KEYS_1761.tsv": "34dd95acb846aa0b4ca6c367ab13fe796945c02c3bd35b03e39c21331c222abb",
+    "docs/LABELS_ES_EN.tsv": "e3fd358d0dd80af4acd28f395e10074ce5d79ab8d47bf61968086932e8040221"
+  },
+  "script_sha256": "568eba620a91437e32e85a844d1ae3aea8999f288e681b7c97da86199d00a40c",
+  "diagnostic_script_sha256": "2c3bffa4d6fb9bd4c7776fc9488c648c083d3ec13d61c712f508fd3eaf4d00fb",
+  "outputs": {
+    "settings-bindings-proof-v2.json": {
+      "sha256": "37600d75d10d24e52155e0cb04170f5e1faab44096ebe64810fef0d3629cd6d3",
+      "bytes": 720993
+    },
+    "settings-bindings-proposal-v2.tsv": {
+      "sha256": "53a83cb08aae22447c8bf846fb84a924e0ea17d243bc0ebd1b3541adf14c446d",
+      "bytes": 29187
+    },
+    "settings-bindings-report-v2.md": {
+      "sha256": "bc17ec677f4695c22690dc44f0040f15cff2c70c0226b302bb62300c8b2f5bda",
+      "bytes": 11777
+    }
+  },
+  "counts": {
+    "candidate_definitions": 103,
+    "bindings": 95,
+    "unique_keys": 94,
+    "new_bindings": 68,
+    "v1_bindings_reproduced": 27,
+    "unresolved_definitions": 8,
+    "runtime_controls_verified": 0
+  },
+  "checks": {
+    "v1_semantic_mappings_reproduced": true,
+    "v1_bytes_preserved": true,
+    "frozen_inputs_preserved": true,
+    "title_and_key_masks_keep_arguments": true,
+    "normal_flow_dependencies_dominate": true,
+    "single_resource_and_suffix_per_callback": true,
+    "priority_two_keys_resolved": true
+  },
+  "coordination_context": {
+    "read_files": {
+      "AGENTS.md": {
+        "path": "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\AGENTS.md",
+        "sha256": "319471a0e8336c98660302bf2cb5c59a465a6b6f2b918b46852c29aa254abbab"
+      },
+      "COORDINATION.md": {
+        "path": "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\docs\\coordination\\COORDINATION.md",
+        "sha256": "59d1a547cda384c2ed4eeba04c151d324153f24b4b914ca37c136e76e0a6b1f3"
+      },
+      "DEEPSEEK-REQUEST.md": {
+        "path": "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\docs\\coordination\\DEEPSEEK-REQUEST.md",
+        "sha256": "22c3c86c20a3fe30ac7a866c9b3e3ab41bd13ba6334e1f5f78fa20d591b0105f"
+      },
+      "RESOURCE-LEASES.json": {
+        "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\RESOURCE-LEASES.json",
+        "sha256": "7749324f339a2a3d8433aea12ec350cacbc7e174acb5c5f7b159a778219029c6"
+      }
+    },
+    "instruction_commit_declared_in_registry": "bdd900bd654641058d211ddd97ad2c44ee3f2c27",
+    "latest_checkpoint_declared_in_registry": "c60d3e1ee8c909906df255ba989bf18eb1994ea7",
+    "actual_worktree_commit": "UNKNOWN; Git access outside task scope",
+    "ott33_state_read": "HANDOFF_REQUESTED",
+    "provider_state_read": "UNKNOWN",
+    "runtime_actions": 0
+  },
+  "runtime_seconds_before_final_receipt": 1.719
+}

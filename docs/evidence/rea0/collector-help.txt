@@ -1,0 +1,30 @@
+usage: capture_1761.py [-h] [--repo REPO] [--adb ADB] [--serial SERIAL]
+                       [--avd AVD] [--scope {setup,settings}]
+                       [--viewport VIEWPORT] [--action ACTION]
+                       [--actions64 ACTIONS64] [--pause PAUSE] [--launch]
+                       [--tap TAP TAP] [--key KEY [KEY ...]] [--text TEXT]
+                       [--select-text SELECT_TEXT] [--select-id SELECT_ID]
+                       section page_id capture_id
+
+positional arguments:
+  section
+  page_id
+  capture_id
+
+options:
+  -h, --help            show this help message and exit
+  --repo REPO
+  --adb ADB
+  --serial SERIAL
+  --avd AVD
+  --scope {setup,settings}
+  --viewport VIEWPORT
+  --action ACTION
+  --actions64 ACTIONS64
+  --pause PAUSE
+  --launch
+  --tap TAP TAP
+  --key KEY [KEY ...]
+  --text TEXT
+  --select-text SELECT_TEXT
+  --select-id SELECT_ID

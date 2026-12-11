@@ -1,0 +1,4 @@
+#EXTM3U
+#EXTINF:-1 type="movie" group-title="REA VOD",REA subtítulo externo de prueba
+#EXTVLCOPT:sub-file=http://10.0.2.2:18761/v2-20261211T203000Z/subs.srt
+http://10.0.2.2:18761/v2-20261211T203000Z/hls_fmp4/index.m3u8

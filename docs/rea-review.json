@@ -1,0 +1,144 @@
+{
+  "schema_version": 1,
+  "session_id": "rea0-20261211-ott33-1761",
+  "scope": "Read-only semantic classification of two captured settings pages; no UI actions or effects tested.",
+  "limitations": [
+    "XML clickable flags include two disabled section headings and a full-screen click catcher.",
+    "Menu categories without captured destination are semantic classifications by context; effects remain UNKNOWN.",
+    "Enabled on a ViewGroup is not globally propagated to all children by this review."
+  ],
+  "classifications": [
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]",
+      "category": "CONTAINER",
+      "reason": "Capa sin etiqueta click_catcher cubre el raster 1280×900. Captura clics de fondo; no es una función/ajuste."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[4]",
+      "category": "NAVIGATION",
+      "reason": "Contenedor back con bottom_sheet_back_icon y título Añadir proveedor. Es retorno/cierre del panel, no ajuste de proveedor."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[1]",
+      "category": "MENU",
+      "reason": "Entrada de selección de proveedor por URL en Añadir proveedor. Destino y efecto no ejecutados en esta revisión de XML."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[2]",
+      "category": "HEADER",
+      "reason": "Separador: menu_item_holder clickable=true pero enabled=false; único texto bottom_sheet_subtitle_text, sin descendiente interactivo. TextView enabled=true no lo convierte en acción."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[3]",
+      "category": "MENU",
+      "reason": "Entrada de tipo de proveedor. La subpantalla Xtream Codes consta en REA1761-datos-del-proveedor-01_xtream_codes; no acredita conexión ni login."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[4]",
+      "category": "MENU",
+      "reason": "Entrada de tipo de proveedor en Añadir proveedor; destino y conexión no probados."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[5]",
+      "category": "MENU",
+      "reason": "Entrada de tipo de proveedor en Añadir proveedor; destino y conexión no probados."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[6]",
+      "category": "HEADER",
+      "reason": "Separador: menu_item_holder clickable=true pero enabled=false; único texto bottom_sheet_subtitle_text, sin descendiente interactivo. No es una función ejecutable."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[7]",
+      "category": "MENU",
+      "reason": "Entrada de catálogo de plantillas en Añadir proveedor. Clasificación de menú por contexto y etiqueta; destino no probado."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[8]",
+      "category": "ACTION",
+      "reason": "Acción anunciada de importación/restauración. Solo se prueba la presencia de la fila; no se ejecutó ni se probó restauración."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[9]",
+      "category": "ACTION",
+      "reason": "Acción anunciada de importación de lista local. Presencia observada; selección/importación no acreditadas por este XML."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[10]",
+      "category": "MENU",
+      "reason": "Entrada de tipo de proveedor en Añadir proveedor; destino y conexión no probados."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[6]/node[1]/node[11]",
+      "category": "NAVIGATION",
+      "reason": "Entrada/botón Ayuda, navegación de soporte. Destino externo no ejecutado ni verificado."
+    },
+    {
+      "ev_id": "REA1761-proveedor-01_anadir",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[5]",
+      "category": "TEXT",
+      "reason": "Nota informativa no clicable ni checkable. No constituye control ni función."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[2]/node[1]/node[1]",
+      "category": "CONTROL",
+      "reason": "Campo de configuración provider_edit_url con field_title y field_value. Valor observado Sin definir; default y edición efectivos UNKNOWN."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[2]/node[1]/node[2]",
+      "category": "CONTROL",
+      "reason": "Campo de configuración provider_edit_login con field_title y field_value. Valor observado Sin definir; default y persistencia UNKNOWN."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[2]/node[1]/node[3]",
+      "category": "CONTROL",
+      "reason": "Campo de configuración provider_edit_pass con field_title y field_value. Valor observado Sin definir; default y persistencia UNKNOWN."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[2]/node[1]/node[4]",
+      "category": "CONTROL",
+      "reason": "Campo provider_edit_server con field_title y field_value. v2 es valor observado, no default demostrado."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[3]/node[1]",
+      "category": "ACTION",
+      "reason": "Botón apply_button. Solo presencia/estado; no se ejecutó conexión ni login."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[3]/node[2]",
+      "category": "NAVIGATION",
+      "reason": "Botón return_button con texto Volver: navegación de retorno, separado de ajustes funcionales."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[3]/node[3]",
+      "category": "NAVIGATION",
+      "reason": "Entrada/botón Ayuda, navegación de soporte. Destino externo no ejecutado ni verificado."
+    },
+    {
+      "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+      "node_path": "/hierarchy/node[1]/node[1]/node[1]/node[1]/node[1]/node[1]",
+      "category": "HEADER",
+      "reason": "Título de pantalla Xtream Codes no clicable ni checkable; se documenta como encabezado."
+    }
+  ]
+}

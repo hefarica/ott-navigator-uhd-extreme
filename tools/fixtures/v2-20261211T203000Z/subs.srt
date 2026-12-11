@@ -1,0 +1,15 @@
+1
+00:00:00,000 --> 00:00:02,500
+REA v2 — subtítulo externo propio (1/4)
+
+2
+00:00:03,000 --> 00:00:05,500
+HLS fMP4 sintético — referencia local
+
+3
+00:00:06,000 --> 00:00:08,500
+Texto español: áéíóú ñ — prueba de acentos
+
+4
+00:00:09,000 --> 00:00:11,500
+Fin del fixture; efecto en OTT UNKNOWN

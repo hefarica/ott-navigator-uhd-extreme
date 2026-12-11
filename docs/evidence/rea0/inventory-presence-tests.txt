@@ -1,0 +1,23 @@
+{"session_id": "rea0-20261211-ott33-1761", "captures": 6, "pages": 6, "manifest_sha256": "435420701a0a3bd01d1b5c4e0f2d62ac922e1f3e76e082f7fe9b54b401242371"}
+test_REA1761_14f460063fd4 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_14f460063fd4) ... ok
+test_REA1761_17825cdc443c (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_17825cdc443c) ... ok
+test_REA1761_1aa617f04a4f (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_1aa617f04a4f) ... ok
+test_REA1761_2f42c614d2e8 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_2f42c614d2e8) ... ok
+test_REA1761_3e25f6c1cf7e (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_3e25f6c1cf7e) ... ok
+test_REA1761_56dd77e0f871 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_56dd77e0f871) ... ok
+test_REA1761_9dd562f4f785 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_9dd562f4f785) ... ok
+test_REA1761_b93481510b65 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_b93481510b65) ... ok
+test_REA1761_bb49230603ab (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_bb49230603ab) ... ok
+test_REA1761_cc47219df45f (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_cc47219df45f) ... ok
+test_REA1761_e499a06040b1 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_e499a06040b1) ... ok
+test_REA1761_eabb9028ec29 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_eabb9028ec29) ... ok
+test_REA1761_eaff38acea26 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_eaff38acea26) ... ok
+test_REA1761_ebf4bf7f3f35 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_ebf4bf7f3f35) ... ok
+test_REA1761_edba8112da9c (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_edba8112da9c) ... ok
+test_REA1761_fd0ed32e4e16 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_fd0ed32e4e16) ... ok
+test_REA1761_fdca1c57b9c7 (__main__.inventory_suite.<locals>.InventoryEvidence.test_REA1761_fdca1c57b9c7) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.001s
+
+OK

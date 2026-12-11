@@ -1,0 +1,141 @@
+{
+  "task": "REA-0 collector safeguards offline integration",
+  "started_at_utc": "2026-12-11T20:20:41.574122+00:00",
+  "repository": "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211",
+  "authorized_repo_writes": [
+    "tools/capture_1761.py",
+    "tools/rea_capture_io.py",
+    "tools/test_capture_io.py"
+  ],
+  "device_actions": "NONE; no ADB, UI, provider or Gradle commands",
+  "git_writes": "NONE",
+  "test_scope": "Only new collector safeguards; subprocess.run mocked inside integration fixtures",
+  "modified_files": [
+    "tools/rea_capture_io.py",
+    "tools/test_capture_io.py",
+    "tools/capture_1761.py"
+  ],
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+        "-B",
+        "-X",
+        "utf8",
+        "-m",
+        "unittest",
+        "-v",
+        "test_capture_io.py"
+      ],
+      "cwd": "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\tools",
+      "environment_overrides": {
+        "PYTHONDONTWRITEBYTECODE": "1",
+        "PYTHONUTF8": "1"
+      },
+      "started_at_utc": "2026-12-11T20:20:42.966343+00:00",
+      "finished_at_utc": "2026-12-11T20:20:43.449330+00:00",
+      "exit_code": 0,
+      "test_count": 8,
+      "stdout_path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\capture-io-integration-20261211T202041Z-cc35aad7\\test-stdout.txt",
+      "stderr_path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\capture-io-integration-20261211T202041Z-cc35aad7\\test-stderr.txt",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "4ee4b6c449d2e61b480aaeb1d481cbb813e61e1c4b0b8cab9e77c54a8cf67419",
+      "stdout": "",
+      "stderr": "test_exit_zero_with_error_dump_stops_before_reading_stale_xml (test_capture_io.CollectorIntegrationOfflineTest.test_exit_zero_with_error_dump_stops_before_reading_stale_xml) ... ok\r\ntest_private_pre_action_xml_is_not_persisted_and_no_input_is_sent (test_capture_io.CollectorIntegrationOfflineTest.test_private_pre_action_xml_is_not_persisted_and_no_input_is_sent) ... ok\r\ntest_safe_capture_records_redacted_text_and_nonatomic_pairing (test_capture_io.CollectorIntegrationOfflineTest.test_safe_capture_records_redacted_text_and_nonatomic_pairing) ... ok\r\ntest_duplicate_capture_and_wrong_session_leave_manifest_unchanged (test_capture_io.ManifestAndPrivacyTest.test_duplicate_capture_and_wrong_session_leave_manifest_unchanged) ... ok\r\ntest_exclusive_write_preserves_existing_evidence (test_capture_io.ManifestAndPrivacyTest.test_exclusive_write_preserves_existing_evidence) ... ok\r\ntest_existing_append_lock_refuses_second_writer_without_claiming_device_lock (test_capture_io.ManifestAndPrivacyTest.test_existing_append_lock_refuses_second_writer_without_claiming_device_lock) ... ok\r\ntest_privacy_covers_content_description_and_password_nodes (test_capture_io.ManifestAndPrivacyTest.test_privacy_covers_content_description_and_password_nodes) ... ok\r\ntest_replace_failure_preserves_previous_manifest_bytes (test_capture_io.ManifestAndPrivacyTest.test_replace_failure_preserves_previous_manifest_bytes) ... ok\r\n\r\n----------------------------------------------------------------------\r\nRan 8 tests in 0.107s\r\n\r\nOK\r\n"
+    }
+  ],
+  "input_tree": {
+    "head": "c60d3e1ee8c909906df255ba989bf18eb1994ea7",
+    "ref": "refs/heads/rea0-audit-20261211"
+  },
+  "instructions_read": {
+    "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\AGENTS.md": {
+      "exists": true,
+      "bytes": 5171,
+      "sha256": "319471a0e8336c98660302bf2cb5c59a465a6b6f2b918b46852c29aa254abbab"
+    },
+    "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\docs\\coordination\\COORDINATION.md": {
+      "exists": true,
+      "bytes": 6228,
+      "sha256": "59d1a547cda384c2ed4eeba04c151d324153f24b4b914ca37c136e76e0a6b1f3"
+    },
+    "C:\\Users\\HFRC\\Downloads\\UhdExtremeAudit-20261211\\docs\\coordination\\DEEPSEEK-REQUEST.md": {
+      "exists": true,
+      "bytes": 3134,
+      "sha256": "22c3c86c20a3fe30ac7a866c9b3e3ab41bd13ba6334e1f5f78fa20d591b0105f"
+    },
+    "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\RESOURCE-LEASES.json": {
+      "exists": true,
+      "bytes": 2150,
+      "sha256": "7749324f339a2a3d8433aea12ec350cacbc7e174acb5c5f7b159a778219029c6"
+    }
+  },
+  "resource_state": {
+    "ack_received": false,
+    "ott33": "HANDOFF_REQUESTED",
+    "runtime_used": false
+  },
+  "target_files_before": {
+    "capture_1761.py": {
+      "exists": true,
+      "bytes": 7661,
+      "sha256": "0f130485ca421220e9a2f1cdc266bba095b92108745390872f45771d9cc73eec"
+    },
+    "rea_capture_io.py": {
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    },
+    "test_capture_io.py": {
+      "exists": false,
+      "bytes": null,
+      "sha256": null
+    }
+  },
+  "target_files_after": {
+    "capture_1761.py": {
+      "exists": true,
+      "bytes": 7410,
+      "sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8"
+    },
+    "rea_capture_io.py": {
+      "exists": true,
+      "bytes": 4342,
+      "sha256": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+    },
+    "test_capture_io.py": {
+      "exists": true,
+      "bytes": 8285,
+      "sha256": "8183875eafa87592626508d936c35d6718cc311609087f2854f42d6f0f39c0c9"
+    }
+  },
+  "status": "INTEGRATED_OFFLINE_TESTS_PASS",
+  "protected_comparison": {
+    "files_before": 65,
+    "files_after": 65,
+    "changed_paths": [],
+    "unchanged": true,
+    "before_manifest_sha256": "7f0eafb8f93b3c4b4206781f46d6315378a0fa93d86f37ef2e688c82d6d38e72",
+    "after_manifest_sha256": "7f0eafb8f93b3c4b4206781f46d6315378a0fa93d86f37ef2e688c82d6d38e72"
+  },
+  "finished_at_utc": "2026-12-11T20:20:43.516333+00:00",
+  "exit_code": 0,
+  "integration_script_sha256": "1df7a90548c0602fd4a219d1e168fdaa59ba9e8725e550f010bbfc5c51390b70",
+  "target_files_final": {
+    "capture_1761.py": {
+      "exists": true,
+      "bytes": 7410,
+      "sha256": "d19cba26b3217e57b43e376412fe269c09337cfb87099bdc9ec6f6cc1720c3c8"
+    },
+    "rea_capture_io.py": {
+      "exists": true,
+      "bytes": 4342,
+      "sha256": "adc0591696e373c9f33023be5f5e2ee0f01245e5ce7af344c8ed2d6cf0546095"
+    },
+    "test_capture_io.py": {
+      "exists": true,
+      "bytes": 8285,
+      "sha256": "8183875eafa87592626508d936c35d6718cc311609087f2854f42d6f0f39c0c9"
+    }
+  }
+}

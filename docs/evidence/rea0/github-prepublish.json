@@ -1,0 +1,37 @@
+{
+  "checked_at": "2026-12-11T08:35:04.298Z",
+  "repository": "hefarica/ott-navigator-uhd-extreme",
+  "audit_branch": {
+    "name": "rea0-audit-20261211",
+    "sha": "4fe3e93a555568e4a354b92f59ab66855d203523",
+    "parents": [
+      "8d68e0982e1edc0b0abbda6551349c7ee441c274"
+    ],
+    "message": "docs(state): checkpoint fase 0",
+    "protected": false
+  },
+  "base_branch": {
+    "name": "fix/playback",
+    "sha": "738eb1584d275a3f97e34ee18117ffc7751c8b57",
+    "parents": [
+      "f4281082f8ed1a428f27e00ab78fa8a7432b2672"
+    ],
+    "message": "docs: rebuild hashes after datasource fix",
+    "protected": false
+  },
+  "pull_request": {
+    "number": 1,
+    "state": "open",
+    "draft": true,
+    "head": "4fe3e93a555568e4a354b92f59ab66855d203523",
+    "head_ref": "rea0-audit-20261211",
+    "base": "fix/playback",
+    "base_sha_reported": "738eb1584d275a3f97e34ee18117ffc7751c8b57",
+    "mergeable": false,
+    "mergeable_state": "dirty",
+    "commits": 1,
+    "url": "https://github.com/hefarica/ott-navigator-uhd-extreme/pull/1"
+  },
+  "prior_checked_at": "2026-12-11T08:24:16.669Z",
+  "base_branch_observed_at": "2026-12-11T08:24:16.669Z"
+}
