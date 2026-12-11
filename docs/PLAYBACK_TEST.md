@@ -89,3 +89,15 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
   `docs/devices/evidence/emulator-real-ts-30min-20261211.csv` (10 min de extensión).
 - **Primer frame**: ~6,2 s en el arranque inicial (no cumple <4 s en emulador).
 - **No ejecutado**: M3U8 real, zap 50, corte de red 10 s, 2 h, sticks físicos.
+
+## Intento M3U8 real (2026-12-11) — INDETERMINADO
+
+- URL construida desde el panel (formato `/live/<user>/<pass>/894968.m3u8`, credenciales
+  fuera de este documento). El host con `curl -L`, mismos headers (`okhttp/4.12.0`,
+  `Accept: */*`, `Connection: close`) obtiene **200 `application/x-mpegURL`** tras el 302
+  al CDN tokenizado; también con `Range: bytes=0-`.
+- La app, en cambio, recibe **`FORBIDDEN (HTTP 403)`** repetido en el datasource HLS y hace
+  `retry_1`; no llega a PLAYING. No se ha determinado aún si el CDN distingue el cliente
+  Java/redirect o si el token del 302 caduca en el reintento.
+- **M3U8 real = INDETERMINADO**; no se marca PASS. Evidencia UI en
+  `docs/devices/evidence/emulator-ui-hls-*.xml`.
