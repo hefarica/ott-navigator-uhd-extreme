@@ -17,12 +17,12 @@ de reanudación.
 | **G6 agresión / 2 h** | **INDETERMINADA** | Reintentos 5xx/timeout y refresh 401/403 implementados y testeados con loopback; corte de red real, 403 real del panel y 2 h en cada stick **no ejecutados**. 0 crashes/ANR no se puede afirmar sin dispositivo. |
 | **G7 cierre / endurecimiento** | **PARCIAL** | APK release **firmada y verificada** con `apksigner` (6 APK, cert `e1885ea2…`), `dist/` actualizado; CI GitHub Actions añadido y **ejecutado en verde**: run [`48736116655`](https://github.com/hefarica/ott-navigator-uhd-extreme/actions/runs/48736116655), jobs *Android build + unit tests* y *PHP contract/metadata/EPG* en `success` (2026-12-11T07:24–07:27Z); `docs/QA_REPORT.md` y README de instalación; 26 `@Ignore` documentados como ESTIMADO en `docs/UNRESOLVED.md`. **Falta**: crash reporting estructurado y toda la verificación en dispositivo/2 h. |
 
-## APK de referencia (HEAD `aaeef90`, rebuild t55)
+## APK de referencia (HEAD `14e55a5`, fix datasource)
 
 | Variante | Bytes | sha256 |
 |---|---:|---|
-| base release firmada | 2.149.927 | `251303647C2434E0BCAD27BA09AC7888F068AD6F19BCD1369312B601684A60E9` |
-| full release firmada | 2.149.934 | `FD07CBF10108A0DDD5A18023AABDD88C1C6C1D31A23A3614F053CD1E49574740` |
+| base release firmada | 2.149.838 | `E6F502E28F188E4C85067C166D84B75560D16E1D47303EFCCF8BAA095F3250FE` |
+| full release firmada | 2.149.836 | `31F6CFA72E031D70968A0C818F4443E2D63ED4898A99ADCA8D212E9B4B121913` |
 
 `apksigner verify` exit 0; `audit_no_gms` PASS; size gate 2,05 MiB/ABI. Detalle en
 `ACCEPTANCE.md` §7 y `STATE.md` §12.

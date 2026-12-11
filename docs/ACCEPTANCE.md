@@ -379,24 +379,25 @@ modified concurrently during the verification window; therefore the base APK has
 t38's snapshot and t39 must re-lock it. **No device criterion is PASS; every device row above
 is BLOCKED with the command and physical action required to unblock it.**
 
-## 7. Rebuild 2026-12-11 (post-G4 + startup t50 + ABR t52 + metadata t54 + JWT t55) — hashes vigentes
+## 7. Rebuild 2026-12-11 (post-G4 + t50 + t52 + t54 + t55 + fix datasource) — hashes vigentes
 
-Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `fd7b24b`,
-ABR dual-EWMA + sidecar metadata + playlist externo JWT): **BUILD SUCCESSFUL, exit 0**,
-7m38s. Los hashes de §0.2 y §1.3 quedan **históricos**; los vigentes de este rebuild son:
+Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `14e55a5`, fix de
+ciclo de vida del datasource; ABR dual-EWMA + sidecar metadata + playlist externo JWT):
+**BUILD SUCCESSFUL, exit 0**, 8m18s. Los hashes de §0.2 y §1.3 quedan **históricos**; los
+vigentes de este rebuild son:
 
 | artifact | ABI | bytes | sha256 |
 |---|---|---:|---|
-| base debug | arm64/v7a/x86_64 (idénticos) | 12.317.207 | `947FFB748152B2EBAE77B3E6CF98181C4848A95C5DE7A60B1811B31EBD4CFFDB` |
-| full debug | arm64/v7a/x86_64 (idénticos) | 15.797.546 | `3794B44A41461EB5CC739647FF4D1B986B456303F5F9F652410976E337779D99` |
-| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.149.927 | `251303647C2434E0BCAD27BA09AC7888F068AD6F19BCD1369312B601684A60E9` |
-| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.149.934 | `FD07CBF10108A0DDD5A18023AABDD88C1C6C1D31A23A3614F053CD1E49574740` |
+| base debug | arm64/v7a/x86_64 (idénticos) | 12.317.207 | `1B2F37BE699A8DB63177113195B7CB50691886BB15DBA8E72EF20501CDA9917F` |
+| full debug | arm64/v7a/x86_64 (idénticos) | 15.797.546 | `E44F30305F9A68D67A17E685E86C0A1C9ABEBB31E87114ECC617A0DCD96F1DA3` |
+| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.149.838 | `E6F502E28F188E4C85067C166D84B75560D16E1D47303EFCCF8BAA095F3250FE` |
+| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.149.836 | `31F6CFA72E031D70968A0C818F4443E2D63ED4898A99ADCA8D212E9B4B121913` |
 
 - `dist/app-{base,full}-<abi>-release-signed.apk`; `apksigner verify` exit 0 (cert `e1885ea2…`).
 - `audit_no_gms.ps1` PASS; `check_apk_size.ps1` PASS (2,05 MiB/ABI).
-- **Device/real PASS count remains 0**: install/cold start/playback/ABR/metadata UI/JWT refresh
-  with this APK is INDETERMINATE because the Xiaomi ADB is offline; Fire TV/generic remain offline.
-  See `docs/STATE.md` §12 and `docs/devices/xiaomi-real/g2fix-device-offline-20261211.txt`.
+- **Emulador**: TS PLAYING con buffer ~29 s y RSS 76 MB tras este fix; soak parcial (dropped
+  creciente, sin 30 min/2 h). **Xiaomi/Fire TV**: install/cold start/playback/2 h siguen
+  INDETERMINADOS (ADB Xiaomi offline; Fire TV ausente). Ver `docs/PLAYBACK_TEST.md`.
 - **t55 incluido**: playlist externo con headers/`Authorization`, token/refresh en 401/403 y
   recuperación de manifest. El endpoint real de 16,7 MB **no se contactó** (no hay host/token en
   el repo): descarga/refresh reales quedan INDETERMINADOS hasta validación en dispositivo.
