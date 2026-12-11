@@ -133,6 +133,16 @@ final class Config
     }
 
     /**
+     * Optional metadata/EPG sidecar endpoint (metadata.php). Opt-in and off by
+     * default: it never affects player_api.php/get.php/xmltv.php.
+     */
+    public function metadataEnabled(): bool
+    {
+        $value = strtolower((string) $this->env('XTREAM_METADATA_ENABLED', '0'));
+        return in_array($value, ['1', 'true', 'yes'], true);
+    }
+
+    /**
      * The absolute base clients use to reach this server. It feeds server_info
      * (url/port/protocol) and every playback/M3U URL, so it must match the
      * address the client actually calls. Defaults to the documented

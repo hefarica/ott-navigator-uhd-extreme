@@ -16,10 +16,14 @@ real captures live in the git-ignored `fixtures/real/` directory.
   clients branch on the body, so the status must stay 200 on every path.
 - **No Composer, no Docker, no framework.** Plain PHP 8.4 with JSON, SimpleXML
   and libxml (already verified by `app/port/tools/php/check_env.ps1`).
-- **The server makes no network calls.** The EPG "proxy" currently reads the
-  synthetic XMLTV fixture and caches it on disk; the live EPG task (t31) will add
-  the upstream fetch behind the same seam. Only the explicit capture tool talks
-  to the panel, and only when it is run with environment credentials.
+- **Network only when explicitly configured.** With `XTREAM_EPG_URL` unset the
+  EPG path serves the synthetic XMLTV fixture and caches it on disk; set it to
+  proxy the real panel's XMLTV through the t31 TTL cache + per-user
+  `max_connections=1` lock. Only the capture tool and the opt-in metadata sidecar
+  use the panel/EPG paths. See `app/port/docs/PHP.md`.
+- **Optional metadata sidecar (t53).** `metadata.php` is off by default
+  (`XTREAM_METADATA_ENABLED=1`), uses the same username/password auth and returns
+  `{generated_at, channels, stats}` without changing any Xtream response.
 - **No secrets.** The only committed account is the synthetic `demo` / `demo` from
   `fixtures/panel.json`. The capture tool redacts credentials, host and tokens
   before writing and fail-closes (deletes output) if a raw value survives; the
@@ -46,23 +50,31 @@ server/
   public/panel_api.php       V2 dump replay (capture-only; [] for synthetic)
   public/get.php             M3U playlist (m3u / m3u_plus, ts / m3u8)
   public/xmltv.php           XMLTV EPG
+  public/metadata.php        opt-in metadata/EPG sidecar (same auth; off by default)
   src/bootstrap.php          error policy + tiny XtreamCompat autoloader
   src/Router.php             endpoint handlers, always-200 guard rails
   src/PlayerApi.php          user_info/server_info/actions response builder
   src/PlaylistBuilder.php    M3U with complete #EXTINF attributes
-  src/EpgProxy.php           EPG seam: fixture XMLTV + short-EPG listings, cached
-  src/Cache.php              file cache with TTL (TTL 0 bypasses)
+  src/EpgProxy.php           EPG source modes: fixture or remote XMLTV + cache
+  src/EpgDocument.php        EPG body + cache/error state + response headers
+  src/HttpCache.php          TTL disk cache (hashed keys, atomic writes)
+  src/UserLock.php           per-user flock honouring max_connections=1
+  src/MetadataIndex.php      metadata/EPG index, normalization and dedupe
+  src/Cache.php              legacy string cache for fixture mode
   src/Fixtures.php           fixture snapshot access + credential check
   src/Contract.php           exact field lists and playback URL templates
   src/Config.php             environment-backed configuration
   src/Response.php           JSON/XML/M3U responses pinned to HTTP 200
+  cache/                     EPG XMLTV cache + locks (runtime, git-ignored)
   fixtures/panel.json        SYNTHETIC panel snapshot (committed baseline)
   fixtures/xmltv.xml         SYNTHETIC XMLTV document
   fixtures/README.md         fixture schema + real-capture replacement rules
   fixtures/real/README.md    real-capture drop zone (only the README is tracked)
   tools/capture_fixtures.php serial, env-only, redacted real-panel capture
-  tools/test.ps1             orchestration: contract + normalizer + capture + equivalence
+  tools/test.ps1             orchestration: contract + normalizer + metadata + capture/equivalence
   tests/contract.php         standalone contract runner (no Composer/Docker)
+  tests/epg_proxy.php        EPG proxy tests (local fixture upstream, no external network)
+  tests/metadata.php         optional metadata sidecar tests
   tests/equivalence.php      real-panel 0-diff replay suite + normalizer self-test
   scripts/test.ps1           Windows wrapper for the contract runner
   .env.example               documented environment variables (no secrets)
@@ -100,7 +112,9 @@ the values in the shell. Summary:
 | --- | --- | --- |
 | `XTREAM_PUBLIC_URL` | `http://127.0.0.1:8080` | base used in `server_info` and all URLs |
 | `XTREAM_FIXTURES` | `fixtures/panel.json` | synthetic panel snapshot |
-| `XTREAM_XMLTV_FIXTURE` | `fixtures/xmltv.xml` | XMLTV fixture |
+| `XTREAM_XMLTV_FIXTURE` | `fixtures/xmltv.xml` | XMLTV fixture (explicit override honoured) |
+| `XTREAM_EPG_URL` | unset | remote XMLTV URL for the EPG proxy; unset = fixture mode |
+| `XTREAM_METADATA_ENABLED` | `0` | opt-in `metadata.php` metadata/EPG sidecar |
 | `XTREAM_CACHE_DIR` | `var/cache` | EPG cache directory (git-ignored) |
 | `XTREAM_EPG_CACHE_TTL` | `300` | EPG cache seconds; `0` disables |
 | `XTREAM_HTTPS_PORT` | `25463` | `server_info.https_port` |
@@ -153,6 +167,22 @@ after authentication; with the committed synthetic fixture it returns `[]`
 (HTTP 200). The t30 capture records the real dump and the equivalence suite
 compares it against this endpoint.
 
+### `metadata.php`
+
+Opt-in metadata/EPG sidecar (t53), **disabled by default**
+(`XTREAM_METADATA_ENABLED=1` to enable). Same `username`/`password`
+authentication; it does not modify any Xtream endpoint or response.
+
+`?username=demo&password=demo` returns
+`{generated_at, channels:{stream_id:{epg_id,logo,category,current,next,duplicate_group}}, stats}`.
+`channels` covers live streams only; `current`/`next` are
+`{title,start,end,description}` from XMLTV or `null`. XMLTV is the only source
+now; TMDB/TVDB/Gracenote are documented future extensions requiring a key and are
+not implemented. Off → `{"error":"metadata_disabled"}`; bad credentials →
+`{"error":"unauthorized"}`; missing/invalid XMLTV →
+`{"error":"epg_unavailable","epg_error":"..."}`. Full schema, normalization and
+dedupe rules are in `app/port/docs/PHP.md` §5.
+
 ## Exact contract notes
 
 - `user_info` field set: `username`, `password`, `message`, `auth`, `status`,
@@ -201,6 +231,17 @@ string/int types for `user_info`, `server_info`, categories and live streams; th
 XMLTV well-formedness; complete M3U `#EXTINF` attributes and URL counts;
 cache semantics; the synthetic fixture marker; and that no real-panel value is
 committed. It exits 0 only when every assertion passes.
+
+### Optional metadata sidecar tests
+
+```
+php app/port/server/tests/metadata.php
+```
+
+12 offline tests: mapping by `epg_channel_id` and by normalized name with XMLTV
+icon fallback, current/next, dedupe by normalized name, normalization,
+invalid/empty/missing XMLTV, flag off, enabled schema, unauthorized, and
+`player_api` still working with an invalid/missing XMLTV fixture.
 
 ### Real-panel capture (environment credentials only, serial)
 
@@ -251,9 +292,10 @@ self-tests without a capture.
 pwsh app/port/server/tools/test.ps1
 ```
 
-Runs the contract suite, the normalizer self-test, the capture (when
-`OTT_XTREAM_*` is set and `-SkipCapture` is not) and the equivalence suite. With
-no credentials/capture it ends BLOCKED (exit 3), never a fabricated pass.
+Runs the contract suite, the normalizer self-test, the metadata sidecar tests, the
+capture redaction self-test, the capture (when `OTT_XTREAM_*` is set and
+`-SkipCapture` is not) and the equivalence suite. With no credentials/capture it
+ends BLOCKED (exit 3), never a fabricated pass.
 
 ## Fixtures: synthetic vs real
 

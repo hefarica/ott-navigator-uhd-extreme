@@ -116,8 +116,9 @@ $script:Php = $php
 
 $contract = Join-Path $serverRoot 'tests\contract.php'
 $equivalence = Join-Path $serverRoot 'tests\equivalence.php'
+$metadata = Join-Path $serverRoot 'tests\metadata.php'
 $capture = Join-Path $serverRoot 'tools\capture_fixtures.php'
-foreach ($required in @($contract, $equivalence, $capture)) {
+foreach ($required in @($contract, $equivalence, $metadata, $capture)) {
   if (-not (Test-Path -LiteralPath $required -PathType Leaf)) {
     Write-Output ('ERROR: missing script: ' + $required)
     exit 2
@@ -145,6 +146,7 @@ Write-Output ('env      : ' + $(if ($credentialsPresent) { 'OTT_XTREAM_* present
 $exitCode = 0
 $contractCode = 0
 $selfTestCode = 0
+$metadataCode = 0
 $captureCode = $null
 $equivalenceCode = 3
 
@@ -158,6 +160,9 @@ if ($selfTestCode -ne 0) { $exitCode = 1 }
 
 $captureSelfTestCode = Invoke-PhpStep $capture @('--self-test')
 if ($captureSelfTestCode -ne 0) { $exitCode = 1 }
+
+$metadataCode = Invoke-PhpStep $metadata
+if ($metadataCode -ne 0) { $exitCode = 1 }
 
 if (-not $SkipCapture -and $credentialsPresent) {
   if ($captureExists -and -not $Recapture) {
@@ -181,7 +186,7 @@ $equivalenceArgs = @()
 if ($Fixtures) { $equivalenceArgs += ('--fixtures=' + $Fixtures) }
 $equivalenceCode = Invoke-PhpStep $equivalence $equivalenceArgs
 
-$hardFailure = ($contractCode -ne 0) -or ($selfTestCode -ne 0) -or ($captureSelfTestCode -ne 0) -or ($null -ne $captureCode -and $captureCode -ne 0)
+$hardFailure = ($contractCode -ne 0) -or ($selfTestCode -ne 0) -or ($metadataCode -ne 0) -or ($captureSelfTestCode -ne 0) -or ($null -ne $captureCode -and $captureCode -ne 0)
 if ($hardFailure) {
   $exitCode = 1
 } elseif ($equivalenceCode -eq 3) {
@@ -198,6 +203,7 @@ if (-not $SkipContract) {
   Write-Output ('contract          : ' + (Get-StepStatus $contractCode) + ' (exit ' + $contractCode + ')')
 }
 Write-Output ('normalizer        : ' + (Get-StepStatus $selfTestCode) + ' (exit ' + $selfTestCode + ')')
+Write-Output ('metadata sidecar  : ' + (Get-StepStatus $metadataCode) + ' (exit ' + $metadataCode + ')')
 Write-Output ('capture redaction : ' + (Get-StepStatus $captureSelfTestCode) + ' (exit ' + $captureSelfTestCode + ')')
 if ($null -ne $captureCode) {
   Write-Output ('capture           : ' + (Get-StepStatus $captureCode) + ' (exit ' + $captureCode + ')')
@@ -213,7 +219,7 @@ if ($exitCode -eq 3) {
   Write-Output '  $env:OTT_XTREAM_PASS=''<panel-pass>'''
   Write-Output '  php app/port/server/tools/capture_fixtures.php'
 } elseif ($exitCode -eq 0) {
-  Write-Output 'RESULT: PASS - contract + normalizer + real-panel equivalence are green.'
+  Write-Output 'RESULT: PASS - contract + normalizer + metadata sidecar + real-panel equivalence are green.'
 } else {
   Write-Output 'RESULT: FAIL - see the step output above.'
 }

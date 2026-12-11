@@ -85,6 +85,63 @@ final class Router
     }
 
     /**
+     * Optional metadata/EPG sidecar (t53). Same fixture authentication as the
+     * panel; opt-in through XTREAM_METADATA_ENABLED=1. The Xtream endpoints are
+     * untouched; this handler never throws to the client and never logs
+     * credentials.
+     */
+    public function metadata(): void
+    {
+        try {
+            $request = array_merge($_GET, $_POST);
+            $username = (string) ($request['username'] ?? '');
+            $password = (string) ($request['password'] ?? '');
+            if ($this->fixtures()->authenticate($username, $password) === null) {
+                Response::json(['error' => 'unauthorized']);
+                return;
+            }
+            if (!$this->config()->metadataEnabled()) {
+                Response::json(['error' => 'metadata_disabled']);
+                return;
+            }
+
+            try {
+                $document = $this->epg()->document($username);
+            } catch (\Throwable $error) {
+                $this->logFailure('metadata', $error);
+                Response::json([
+                    'error' => 'epg_unavailable',
+                    'epg_error' => 'epg_exception',
+                ]);
+                return;
+            }
+            if ($document->isError()) {
+                Response::json([
+                    'error' => 'epg_unavailable',
+                    'epg_error' => $document->error,
+                ]);
+                return;
+            }
+
+            try {
+                $payload = MetadataIndex::fromFixtures($this->fixtures(), $document->body);
+            } catch (\RuntimeException $error) {
+                $this->logFailure('metadata', $error);
+                Response::json([
+                    'error' => 'epg_unavailable',
+                    'epg_error' => 'invalid_xmltv',
+                ]);
+                return;
+            }
+            $payload['channels'] = (object) $payload['channels'];
+            Response::json($payload);
+        } catch (\Throwable $error) {
+            $this->logFailure('metadata', $error);
+            Response::json(['error' => 'metadata_failed']);
+        }
+    }
+
+    /**
      * Captured V2 dump replay (`panel_api.php`). The synthetic fixture has no
      * snapshot, so the body is [] until a real capture is installed; the t30
      * equivalence suite compares the captured dump against this endpoint.

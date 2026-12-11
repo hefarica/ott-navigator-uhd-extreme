@@ -179,8 +179,10 @@ flock), `src/EpgDocument.php` (body + cache/error state + headers), wired into
 ### Source modes
 
 - `XTREAM_EPG_URL` **unset** — the local XMLTV fixture is served through the
-  legacy string cache exactly as in t24. This is the mode used by the offline
-  contract and equivalence suites.
+  legacy string cache exactly as in t24. `XTREAM_XMLTV_FIXTURE` is honoured when
+  set (including a deliberately invalid/missing test fixture); otherwise the
+  XMLTV file next to the active panel fixture is used. This is the mode used by
+  the offline contract and equivalence suites.
 - `XTREAM_EPG_URL` **set** — `xmltv.php` fetches the remote document through curl
   with a bounded timeout, validates it, stores it in the TTL disk cache and serves
   fresh cache without contacting the upstream again.
@@ -277,26 +279,115 @@ credentials/URL/host; per-user concurrency (busy + serialization with a slow
 upstream, upstream hit exactly once); and `xmltv.php` wiring (MISS/HIT headers,
 explicit error document, t24 auth-failure body). No external network dependency.
 
-## 5. Orchestration
+## 5. Optional metadata/EPG sidecar (t53)
+
+New opt-in endpoint: `public/metadata.php`. It uses the **same** fixture
+authentication as the panel (`username`/`password`) and is **off by default**
+(`XTREAM_METADATA_ENABLED=1` to enable). It does not modify `player_api.php`,
+`get.php`, `xmltv.php`, `panel_api.php` or any Xtream response shape.
+
+Source: the XMLTV document already resolved by `EpgProxy` (`XTREAM_EPG_URL`
+remote mode or the local fixture). TMDB/TVDB/Gracenote are documented as a future
+extension that would need a key and a new client; they are **not implemented**
+here and no key is read.
+
+### JSON schema
+
+```json
+{
+  "generated_at": "2026-12-10T06:30:00+00:00",
+  "channels": {
+    "1001": {
+      "epg_id": "npo1.nl",
+      "logo": "https://icons.example.invalid/live/npo1.png",
+      "category": "NL┃ NEDERLAND 4K ULTRA",
+      "current": {"title": "Synthetic Morning News", "start": "2026-12-10T06:00:00+00:00", "end": "2026-12-10T07:00:00+00:00", "description": "Synthetic breakfast bulletin for contract tests."},
+      "next": {"title": "Synthetic Sports Block", "start": "2026-12-10T18:00:00+00:00", "end": "2026-12-10T20:00:00+00:00", "description": "Synthetic sports roundup for contract tests."},
+      "duplicate_group": null
+    }
+  },
+  "stats": {"streams": 4, "mapped_epg": 4, "with_current": 1, "with_next": 3, "duplicate_groups": 0, "duplicate_streams": 0, "xmltv_channels": 3, "xmltv_programmes": 4}
+}
+```
+
+- `channels` is keyed by the live `stream_id` (string); only live streams are
+  indexed.
+- `epg_id`: XMLTV channel id when the stream's `epg_channel_id` matches it, or a
+  unique normalized-name match; otherwise the stream's declared
+  `epg_channel_id`; otherwise `null`.
+- `logo`: `stream_icon` first, XMLTV `<icon src>` as fallback, else `null`.
+- `category`: category name from `get_live_categories`, else `null`.
+- `current` / `next`: XMLTV programmes around `generated_at` with
+  `title`, `start`/`end` (ISO 8601 UTC) and `description`; `null` when there is
+  no matching channel/programme.
+- `duplicate_group`: `dup-<12 hex>` shared by streams whose normalized core name
+  is equal when the group has at least two members; `null` for unique names.
+  The group id is stable for the same name.
+- `stats`: exact counters (`streams`, `mapped_epg`, `with_current`, `with_next`,
+  `duplicate_groups`, `duplicate_streams`, `xmltv_channels`,
+  `xmltv_programmes`).
+
+### Name normalization (matching/dedupe only, no model ceilings)
+
+- Unicode lowercase; common Latin accents transliterated; any non-alphanumeric
+  run (including `┃`, `|`, `-`, `.`, `_`, `/`) becomes a space.
+- `coreName()` additionally drops quality/format tokens (`HD`, `SD`, `FHD`,
+  `UHD`, `4K`, `8K`, `1080p`, `2160p`, `720p`, `480p`, `HEVC`, `H265`, `H264`,
+  `AVC`) so e.g. "Canal Pérdido HD" and "CANAL PERDIDO 4K" share a duplicate
+  group.
+- XMLTV matching tries: exact normalized name, exact core name, then a unique
+  suffix match of 2–4 core tokens (this tolerates country prefixes such as
+  "NL┃ NPO 1 4K ULTRA" vs "NPO 1 4K ULTRA"). Ambiguous matches stay unmatched.
+- This is content-name normalization only. No device model, resolution ceiling or
+  codec ceiling is inferred here.
+
+### Endpoint behaviour (HTTP stays 200, JSON errors)
+
+| condition | response |
+| --- | --- |
+| flag off (default) | `{"error":"metadata_disabled"}` |
+| bad/missing credentials | `{"error":"unauthorized"}` |
+| XMLTV missing/invalid/EPG error | `{"error":"epg_unavailable","epg_error":"<code>"}` |
+| unexpected internal error | `{"error":"metadata_failed"}` |
+| success | schema above |
+
+Same authentication as the panel; no new auth mechanism, no credentials in logs
+or in the response, and `player_api.php` keeps working when the XMLTV fixture is
+invalid (covered by tests).
+
+### Tests
+
+`php app/port/server/tests/metadata.php` — 12 offline tests: mapping by
+`epg_channel_id`; mapping by normalized name with country prefix and XMLTV icon
+fallback; current/next at a deterministic time; dedupe; normalization;
+invalid/empty/missing XMLTV; flag off; flag on schema; unauthorized; invalid or
+missing fixture does not break `player_api`. Added to `tools/test.ps1`.
+
+## 6. Orchestration
 
 `app/port/server/tools/test.ps1` runs:
 
 1. `tests/contract.php` (synthetic contract suite)
 2. `tests/equivalence.php --self-test` (normalizer)
 3. `tools/capture_fixtures.php --self-test` (redaction)
-4. `tools/capture_fixtures.php` when `OTT_XTREAM_*` is set and the capture is
+4. `tests/metadata.php` (optional metadata sidecar)
+5. `tools/capture_fixtures.php` when `OTT_XTREAM_*` is set and the capture is
    absent or `-Recapture` was passed
-5. `tests/equivalence.php` (real-panel equivalence)
+6. `tests/equivalence.php` (real-panel equivalence)
 
-Exit codes: `0` green; `1` contract/normalizer/equivalence failure; `2` tooling;
-`3` BLOCKED (no real capture). It never prints credentials.
+Exit codes: `0` green; `1` contract/normalizer/metadata/equivalence failure; `2`
+tooling; `3` BLOCKED (no real capture). It never prints credentials.
 
-## 6. Current status (this checkout)
+## 7. Current status (this checkout)
 
 - Contract suite: **PASS** — `php app/port/server/tests/contract.php` →
-  TAP `1..25`, 25/25, exit 0 (fixture mode, unchanged by t31).
+  TAP `1..25`, 25/25, exit 0 (fixture mode, unchanged by t31/t53).
 - EPG proxy suite: **PASS** — `php app/port/server/tests/epg_proxy.php` →
   TAP `1..15`, 15/15, exit 0 (local fixture HTTP server only; no external network).
+- Metadata sidecar suite: **PASS** — `php app/port/server/tests/metadata.php` →
+  TAP `1..12`, 12/12, exit 0. The endpoint is opt-in
+  (`XTREAM_METADATA_ENABLED=1`) and disabled by default; it does not alter any
+  Xtream response.
 - Normalizer self-test: **PASS** — 12/12, exit 0.
 - Capture redaction self-test: **PASS** — 7/7, exit 0.
 - Real-panel EPG upstream: **NOT RUN** — `XTREAM_EPG_URL` is not set in this
@@ -312,7 +403,8 @@ Exit codes: `0` green; `1` contract/normalizer/equivalence failure; `2` tooling;
 - Tool plumbing was exercised end-to-end against the *synthetic* contract server
   (capture → fixture → equivalence): 19/19 endpoints, 0 differences, exit 0. That
   validates the capture/normalizer/runner mechanics only; it is **not**
-  real-panel evidence and is not reported as such.
+  real-panel evidence and is not reported as such. The t30 0-diff result is
+  unchanged by the metadata sidecar (the sidecar is a separate endpoint).
 - The EPG cache directory `server/cache/` is created on demand, is git-ignored and
   contains only hashed file names (verified by the cache no-secrets test).
 - No real-panel credentials, host or token are committed; the capture redaction
@@ -328,7 +420,7 @@ php app/port/server/tools/capture_fixtures.php
 php app/port/server/tests/equivalence.php
 ```
 
-## 7. Known limits
+## 8. Known limits
 
 - The real-panel run has not happened here; a real capture can surface genuine
   diffs (for example a panel-specific M3U tag or an extra attribute). The suite
@@ -339,6 +431,12 @@ php app/port/server/tests/equivalence.php
   against the real panel; a real `XTREAM_EPG_URL` run is still pending credentials.
 - `get_short_epg` / `get_simple_data_table` are not proxied (fixture-backed); only
   `xmltv.php` uses the remote EPG path and its per-user lock.
+- The metadata sidecar indexes **live streams only** and uses **XMLTV only**;
+  TMDB/TVDB/Gracenote are a documented future extension requiring a key, not
+  implemented, and no key is read. Name matching is heuristic: ambiguous
+  normalized names stay unmatched. It is recomputed per request and, when
+  `XTREAM_EPG_URL` is remote, may trigger the same EPG fetch/cache path as
+  `xmltv.php` (no separate metadata cache).
 - Capturing one `get_series_info` per series is required for playlist
   equivalence and can take a while on panels with many series.
 - Large XMLTV/playlist bodies need a raised `--max-bytes` / `XTREAM_EPG_MAX_BYTES`

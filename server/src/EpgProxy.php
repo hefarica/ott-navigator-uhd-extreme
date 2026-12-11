@@ -103,7 +103,11 @@ final class EpgProxy
 
     private function fixtureDocument(string $username): EpgDocument
     {
-        $file = $this->fixtures->xmltvFile();
+        // Honour an explicit XTREAM_XMLTV_FIXTURE (including a deliberately
+        // invalid/missing test fixture); otherwise resolve the XMLTV file next to
+        // the active panel fixture, preserving the t24 default behaviour.
+        $explicitFixture = $this->config->env('XTREAM_XMLTV_FIXTURE');
+        $file = $explicitFixture !== null ? $explicitFixture : $this->fixtures->xmltvFile();
         $fileMtime = is_file($file) ? (string) filemtime($file) : '0';
         $cacheKey = 'xmltv-' . $this->fixtures->versionHash() . '-' . hash('sha256', $username) . '-' . $fileMtime;
 
