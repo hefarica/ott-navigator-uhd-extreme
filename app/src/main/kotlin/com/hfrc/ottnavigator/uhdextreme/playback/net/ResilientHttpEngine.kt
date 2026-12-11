@@ -4,6 +4,7 @@ import com.hfrc.ottnavigator.uhdextreme.net.XtreamClient
 import java.io.Closeable
 import java.io.IOException
 import java.io.InputStream
+import java.net.URI
 
 /**
  * The resilient HTTP engine used by the playback data source.
@@ -51,6 +52,7 @@ class ResilientHttpEngine(
     fun open(url: String, position: Long, requestedLength: Long): ResilientHttpConnection {
         var currentUrl = url
         var retries = 0
+        var redirects = 0
         while (true) {
             throwIfCancelled()
             val acquired = limiter?.acquire(connectTimeoutMs.toLong()) ?: true
@@ -75,6 +77,31 @@ class ResilientHttpEngine(
                     readTimeoutMs = readTimeoutMs,
                 )
                 val status = connection.statusCode
+                if (status in 300..399) {
+                    // Real Xtream panels route with a 302 to a tokenized CDN URL. Java's automatic
+                    // follow can drop the custom request headers on a cross-host hop; follow the
+                    // chain here instead, with the same headers and the shared connection permit.
+                    val location = connection.responseHeaders.entries
+                        .firstOrNull { it.key.equals("Location", ignoreCase = true) }
+                        ?.value
+                        ?.firstOrNull()
+                    val from = currentUrl
+                    try {
+                        connection.close()
+                    } catch (ignored: IOException) {
+                        // Best effort.
+                    }
+                    connection = null
+                    releaseSlot()
+                    if (location.isNullOrBlank() || redirects >= MAX_REDIRECTS) {
+                        throw ResilientHttpException(
+                            HttpFailureClassifier.fromStatus(status),
+                        )
+                    }
+                    currentUrl = URI(from).resolve(location).toString()
+                    redirects++
+                    continue
+                }
                 if (status in 200..299) {
                     val skip = if (status == 200) position.coerceAtLeast(0L) else 0L
                     val length = wireLength(connection, requestedLength, skip)
@@ -217,6 +244,9 @@ class ResilientHttpEngine(
 
         /** Legacy Media3 length sentinel: -1 means "unknown", never an unbounded buffer. */
         const val LENGTH_UNSET: Long = -1L
+
+        /** Bounded 302 chain for Xtream → CDN redirects; a loop is a hard failure. */
+        private const val MAX_REDIRECTS: Int = 5
 
         private const val CANCEL_POLL_MS: Long = 50L
     }

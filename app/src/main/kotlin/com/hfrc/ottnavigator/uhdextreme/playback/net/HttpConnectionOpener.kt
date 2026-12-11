@@ -46,7 +46,9 @@ class UrlConnectionHttpOpener : HttpConnectionOpener {
         connection.requestMethod = "GET"
         connection.connectTimeout = connectTimeoutMs
         connection.readTimeout = readTimeoutMs
-        connection.instanceFollowRedirects = true
+        // Redirects are followed by ResilientHttpEngine itself so the same User-Agent/Accept/
+        // custom headers and the single-connection permit are preserved across the 302 chain.
+        connection.instanceFollowRedirects = false
         connection.useCaches = false
         for ((name, value) in headers) connection.setRequestProperty(name, value)
         connection.connect()
