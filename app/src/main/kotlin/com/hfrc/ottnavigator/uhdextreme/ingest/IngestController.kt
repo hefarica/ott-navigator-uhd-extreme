@@ -4,6 +4,8 @@ import android.os.Handler
 import android.os.Looper
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
 import com.hfrc.ottnavigator.uhdextreme.net.IngestException
+import com.hfrc.ottnavigator.uhdextreme.net.MetadataClient
+import com.hfrc.ottnavigator.uhdextreme.net.MetadataDocument
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamCategory
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamClient
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamCredentials
@@ -36,6 +38,11 @@ class IngestController(
     private var selectedCategory: String? = null
     private var selectedStream: XtreamLiveStream? = null
     private var epgListings: List<EpgListing> = emptyList()
+    private var metadata: MetadataDocument = MetadataDocument.EMPTY
+
+    /** Discards metadata results from an older connection/session. */
+    @Volatile
+    private var generation: Int = 0
 
     fun current(): IngestUiState = state
 
@@ -60,6 +67,9 @@ class IngestController(
 
     /** Validate, log in, load categories and streams, then save the credentials securely. */
     fun connect(baseUrl: String, username: String, password: String) {
+        generation++
+        val connectGeneration = generation
+        metadata = MetadataDocument.EMPTY
         setState(
             state.copy(
                 baseUrl = baseUrl,
@@ -71,6 +81,7 @@ class IngestController(
                 status = "connecting…",
                 categories = emptyList(),
                 streams = emptyList(),
+                metadata = MetadataDocument.EMPTY,
                 selectedCategoryId = null,
                 selectedStream = null,
                 epgListings = emptyList(),
@@ -110,6 +121,16 @@ class IngestController(
                         status = "connected: " + categories.size + " categories, " + streams.size + " channels",
                     ),
                 )
+                // Optional t53 sidecar: a separate worker, short timeout, silent fallback. It can
+                // never fail the panel connection or the playback path.
+                val metadataClient = MetadataClient(credentials)
+                Thread {
+                    val document = metadataClient.fetch()
+                    if (document != null) publishMetadata(document, connectGeneration)
+                }.apply {
+                    name = "uhd-ingest-metadata"
+                    isDaemon = true
+                }.start()
             } catch (e: IngestException) {
                 fail(e)
             } catch (t: Throwable) {
@@ -200,6 +221,8 @@ class IngestController(
     }
 
     fun disconnect() {
+        generation++
+        metadata = MetadataDocument.EMPTY
         client = null
         categories = emptyList()
         streams = emptyList()
@@ -213,6 +236,7 @@ class IngestController(
                 panelLabel = "",
                 categories = emptyList(),
                 streams = emptyList(),
+                metadata = MetadataDocument.EMPTY,
                 selectedCategoryId = null,
                 selectedStream = null,
                 epgListings = emptyList(),
@@ -224,6 +248,8 @@ class IngestController(
 
     /** Forget the saved credentials (the encrypted store is cleared). */
     fun forget() {
+        generation++
+        metadata = MetadataDocument.EMPTY
         try {
             store.clear()
         } catch (t: Throwable) {
@@ -279,10 +305,12 @@ class IngestController(
     }
 
     private fun fail(e: IngestException) {
+        metadata = MetadataDocument.EMPTY
         setState(
             state.copy(
                 loading = false,
                 connected = false,
+                metadata = MetadataDocument.EMPTY,
                 error = e.code + ": " + (e.message ?: "panel request failed"),
                 status = "not connected",
             ),
@@ -290,13 +318,26 @@ class IngestController(
     }
 
     private fun failUnexpected(t: Throwable) {
+        metadata = MetadataDocument.EMPTY
         setState(
             state.copy(
                 loading = false,
+                connected = false,
+                metadata = MetadataDocument.EMPTY,
                 error = "unexpected " + t.javaClass.simpleName + ": " + (t.message ?: "no detail"),
                 status = "not connected",
             ),
         )
+    }
+
+    /** Publish a sidecar document only if the session that requested it is still current. */
+    private fun publishMetadata(document: MetadataDocument, expectedGeneration: Int) {
+        mainHandler.post {
+            if (generation != expectedGeneration) return@post
+            metadata = document
+            state = state.copy(metadata = document)
+            onState(state)
+        }
     }
 
     private fun setState(newState: IngestUiState) {

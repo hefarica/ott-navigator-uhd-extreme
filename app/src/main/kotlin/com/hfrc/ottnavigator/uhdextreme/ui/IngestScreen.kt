@@ -1,5 +1,7 @@
 package com.hfrc.ottnavigator.uhdextreme.ui
 
+import android.graphics.BitmapFactory
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -12,6 +14,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -20,11 +23,14 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -33,7 +39,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestUiState
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
+import com.hfrc.ottnavigator.uhdextreme.net.MetadataChannel
+import com.hfrc.ottnavigator.uhdextreme.net.MetadataPresentation
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 /**
  * Live/EPG ingestion tab: editable panel base URL + credentials, the live category and channel
@@ -209,15 +221,43 @@ private fun CategoriesPane(ingest: IngestUiState, actions: UiActions, modifier: 
 
 @Composable
 private fun StreamsPane(ingest: IngestUiState, actions: UiActions, modifier: Modifier) {
+    val channels = ingest.metadata.channels
+    val hasMetadata = channels.isNotEmpty()
+    var hideDuplicates by remember { mutableStateOf(false) }
+    val visible = if (hasMetadata) {
+        MetadataPresentation.visibleStreams(ingest.streams, channels, hideDuplicates)
+    } else {
+        ingest.streams
+    }
     Column(modifier) {
-        PaneTitle("Channels (" + ingest.streams.size + ")")
-        if (ingest.streams.isEmpty()) {
+        PaneTitle("Channels (" + visible.size + ")")
+        if (hasMetadata) {
+            Row(
+                modifier = Modifier.fillMaxWidth().padding(bottom = 3.dp),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                IngestActionButton(
+                    label = if (hideDuplicates) "Show duplicates" else "Hide duplicates",
+                ) { hideDuplicates = !hideDuplicates }
+                val hidden = MetadataPresentation.hiddenCount(ingest.streams, channels, hideDuplicates)
+                if (hideDuplicates && hidden > 0) {
+                    BasicText(
+                        text = hidden.toString() + " hidden",
+                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                    )
+                }
+            }
+        }
+        val rows = visible
+        if (rows.isEmpty()) {
             EmptyText(if (ingest.loading) "loading channels…" else "no channels — empty panel or empty category filter")
         } else {
             LazyColumn(modifier = Modifier.fillMaxSize()) {
-                items(ingest.streams) { stream ->
+                items(rows) { stream ->
                     StreamRow(
                         stream = stream,
+                        metadata = channels[stream.streamId],
                         selected = ingest.selectedStream?.streamId == stream.streamId,
                         onSelect = { actions.ingestLoadEpg(stream) },
                     )
@@ -228,7 +268,12 @@ private fun StreamsPane(ingest: IngestUiState, actions: UiActions, modifier: Mod
 }
 
 @Composable
-private fun StreamRow(stream: XtreamLiveStream, selected: Boolean, onSelect: () -> Unit) {
+private fun StreamRow(
+    stream: XtreamLiveStream,
+    metadata: MetadataChannel?,
+    selected: Boolean,
+    onSelect: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     Column(
         modifier = Modifier
@@ -240,22 +285,121 @@ private fun StreamRow(stream: XtreamLiveStream, selected: Boolean, onSelect: () 
             .border(1.dp, if (focused) Palette.accent else Palette.line)
             .padding(horizontal = 10.dp, vertical = 6.dp),
     ) {
-        BasicText(
-            text = stream.num.toString() + ". " + stream.name,
-            style = TextStyle(color = Palette.text, fontSize = 13.sp),
-            maxLines = 1,
-        )
-        val badges = buildString {
-            append("id ").append(stream.streamId)
-            append(" · ").append(stream.categoryId)
-            if (stream.hasCatchUp) append(" · catch-up ").append(stream.tvArchiveDuration).append(" min")
+        if (metadata == null) {
+            // Exact pre-t54 fallback: no logo row, no extra metadata lines.
+            BasicText(
+                text = stream.num.toString() + ". " + stream.name,
+                style = TextStyle(color = Palette.text, fontSize = 13.sp),
+                maxLines = 1,
+            )
+            val badges = buildString {
+                append("id ").append(stream.streamId)
+                append(" · ").append(stream.categoryId)
+                if (stream.hasCatchUp) append(" · catch-up ").append(stream.tvArchiveDuration).append(" min")
+            }
+            BasicText(
+                text = badges,
+                style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                maxLines = 1,
+            )
+        } else {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                ChannelLogo(metadata.logo ?: stream.streamIcon)
+                Spacer(Modifier.width(8.dp))
+                Column(Modifier.weight(1f)) {
+                    BasicText(
+                        text = stream.num.toString() + ". " + stream.name,
+                        style = TextStyle(color = Palette.text, fontSize = 13.sp),
+                        maxLines = 1,
+                    )
+                    val badges = buildString {
+                        append("id ").append(stream.streamId)
+                        append(" · ").append(metadata.category ?: stream.categoryId)
+                        if (stream.hasCatchUp) append(" · catch-up ").append(stream.tvArchiveDuration).append(" min")
+                        if (!metadata.duplicateGroup.isNullOrBlank()) {
+                            append(" · group ").append(metadata.duplicateGroup)
+                        }
+                    }
+                    BasicText(
+                        text = badges,
+                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                        maxLines = 1,
+                    )
+                    metadata.current?.let { program ->
+                        BasicText(
+                            text = "NOW · " + programLine(program),
+                            style = TextStyle(color = Palette.accent, fontSize = 10.sp),
+                            maxLines = 1,
+                        )
+                    }
+                    metadata.next?.let { program ->
+                        BasicText(
+                            text = "NEXT · " + programLine(program),
+                            style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                            maxLines = 1,
+                        )
+                    }
+                }
+            }
         }
-        BasicText(
-            text = badges,
-            style = TextStyle(color = Palette.dim, fontSize = 10.sp),
-            maxLines = 1,
-        )
     }
+}
+
+@Composable
+private fun ChannelLogo(url: String?) {
+    if (url.isNullOrBlank()) return
+    val bitmap by produceState<ImageBitmap?>(initialValue = null, key1 = url) {
+        value = withContext(Dispatchers.IO) { loadLogo(url) }
+    }
+    val image = bitmap
+    if (image != null) {
+        Image(
+            bitmap = image,
+            contentDescription = "channel logo",
+            modifier = Modifier.size(32.dp),
+        )
+    } else {
+        // The synthetic fixture logo host is intentionally invalid; keep a visible logo slot so
+        // the metadata path is still observable and the layout does not jump when it loads.
+        Box(
+            modifier = Modifier
+                .size(32.dp)
+                .background(Palette.panel)
+                .border(1.dp, Palette.line),
+            contentAlignment = Alignment.Center,
+        ) {
+            BasicText(
+                text = "LOGO",
+                style = TextStyle(color = Palette.dim, fontSize = 7.sp),
+            )
+        }
+    }
+}
+
+private fun loadLogo(url: String): ImageBitmap? {
+    var connection: HttpURLConnection? = null
+    return try {
+        connection = (URL(url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 1_500
+            readTimeout = 2_500
+            instanceFollowRedirects = true
+            useCaches = false
+        }
+        connection.inputStream.use { input ->
+            BitmapFactory.decodeStream(input)?.asImageBitmap()
+        }
+    } catch (t: Throwable) {
+        null
+    } finally {
+        connection?.disconnect()
+    }
+}
+
+private fun programLine(program: com.hfrc.ottnavigator.uhdextreme.net.MetadataProgram): String {
+    val title = program.title ?: "—"
+    val start = program.start.orEmpty()
+    val end = program.end.orEmpty()
+    return if (start.isBlank() && end.isBlank()) title else title + " · " + start + " → " + end
 }
 
 @Composable
@@ -280,6 +424,9 @@ private fun EpgPane(ingest: IngestUiState, actions: UiActions, modifier: Modifie
             )
             IngestActionButton("Play live") { actions.ingestPlayLive(stream.streamId) }
         }
+        ingest.metadata.channels[stream.streamId]?.let { metadata ->
+            MetadataSummary(metadata)
+        }
         if (ingest.epgListings.isEmpty()) {
             EmptyText(if (ingest.loading) "loading EPG…" else "no EPG listings for this channel")
         } else {
@@ -289,6 +436,56 @@ private fun EpgPane(ingest: IngestUiState, actions: UiActions, modifier: Modifie
                         listing = listing,
                         catchUpEnabled = stream.hasCatchUp,
                         onCatchUp = { actions.ingestPlayCatchUp(stream.streamId, listing.id) },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun MetadataSummary(metadata: MetadataChannel) {
+    val hasSomething = metadata.logo != null || metadata.category != null ||
+        metadata.current != null || metadata.next != null || metadata.duplicateGroup != null
+    if (!hasSomething) return
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 4.dp)
+            .background(Palette.panel)
+            .border(1.dp, Palette.line)
+            .padding(8.dp),
+    ) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            ChannelLogo(metadata.logo)
+            Spacer(Modifier.width(8.dp))
+            Column(Modifier.weight(1f)) {
+                metadata.category?.let { category ->
+                    BasicText(
+                        text = "category · " + category,
+                        style = TextStyle(color = Palette.blue, fontSize = 10.sp),
+                        maxLines = 1,
+                    )
+                }
+                metadata.current?.let { program ->
+                    BasicText(
+                        text = "NOW · " + programLine(program),
+                        style = TextStyle(color = Palette.accent, fontSize = 11.sp),
+                        maxLines = 2,
+                    )
+                }
+                metadata.next?.let { program ->
+                    BasicText(
+                        text = "NEXT · " + programLine(program),
+                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                        maxLines = 2,
+                    )
+                }
+                if (!metadata.duplicateGroup.isNullOrBlank()) {
+                    BasicText(
+                        text = "duplicate group · " + metadata.duplicateGroup,
+                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                        maxLines = 1,
                     )
                 }
             }

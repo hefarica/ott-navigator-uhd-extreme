@@ -1,6 +1,7 @@
 package com.hfrc.ottnavigator.uhdextreme.ingest
 
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
+import com.hfrc.ottnavigator.uhdextreme.net.MetadataDocument
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamCategory
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
 import com.hfrc.ottnavigator.uhdextreme.player.StreamFormat
@@ -21,6 +22,8 @@ data class IngestUiState(
     val panelLabel: String = "",
     val categories: List<XtreamCategory> = emptyList(),
     val streams: List<XtreamLiveStream> = emptyList(),
+    /** Optional t53 metadata sidecar; EMPTY is the exact pre-t54 behaviour. */
+    val metadata: MetadataDocument = MetadataDocument.EMPTY,
     val selectedCategoryId: String? = null,
     val selectedStream: XtreamLiveStream? = null,
     val epgListings: List<EpgListing> = emptyList(),

@@ -63,6 +63,10 @@ object XtreamUrls {
 
     fun panelApiUrl(base: String): String = normaliseBase(base) + "/panel_api.php"
 
+    /** Optional t53 metadata/EPG sidecar; same query authentication as player_api. */
+    fun metadataUrl(base: String, user: String, pass: String): String =
+        normaliseBase(base) + "/metadata.php?username=" + encode(user) + "&password=" + encode(pass)
+
     /**
      * Convert the EPG listing start string the panel returns (`2026-12-10 06:00:00`) to the
      * timeshift `start` form the contract tests use (`2026-12-10:06-00`). An already-formatted

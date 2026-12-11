@@ -16,6 +16,7 @@ with the synthetic fixtures from t24. A real panel is the same client with anoth
 | `panel_api.php?username&password` | `panelApi()` | generic `JsonValue` (the real shape varies) |
 | `get.php?...&type=m3u_plus&output=ts\|m3u8` | `playlist(type, output)` | `M3uPlaylist` |
 | `xmltv.php?username&password` | `xmltv()` | `XmltvDocument` |
+| `metadata.php?username&password` (optional, t53) | `MetadataClient.fetch()` | tolerant `MetadataDocument` (null on any failure) |
 | `/live/u/p/id.ts\|m3u8` | `livePlaybackUrl(stream)` | URL string |
 | `/streaming/timeshift.php?username&password&stream&start&duration` | `catchUpUrl(stream, listing)` | URL string |
 
@@ -89,6 +90,10 @@ and error messages reduce failures to a status code/code.
   on a worker thread and republishes one immutable `IngestUiState`.
 - **Disconnect / Forget saved**: disconnect clears the session but keeps the entry fields;
   Forget clears the encrypted store and the password field.
+- **Optional metadata sidecar (t54)**: when the panel serves `metadata.php`, the Live/EPG screen
+  additionally shows logo/category/NOW/NEXT and offers a *Hide duplicates* toggle. It is fetched
+  on a separate worker after the panel connection succeeds; a missing/disabled/unauthorized/failed
+  endpoint leaves the screen exactly as before. See §7.
 
 ## 5. Verification
 
@@ -101,12 +106,13 @@ pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBa
 pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:testBaseDebugUnitTest"
 ```
 
-`:core:net:testDebugUnitTest` runs 44 pure JVM tests, including `PhpServerIntegrationTest`, which
+`:core:net:testDebugUnitTest` runs 66 pure JVM tests, including `PhpServerIntegrationTest`, which
 starts the real `php -S 127.0.0.1:<free port> -t public` with the synthetic fixtures (temporary
 EPG cache, `XTREAM_PUBLIC_URL` pinned to the port) and asserts the parsed models:
 3 categories with `┃` and `parent_id` 0, 4 live streams (filter 101 → 2), EPG listings with decoded
 titles and `start_timestamp` values, the 9-entry `m3u_plus` playlist, the 3-channel /
 4-programme XMLTV, and the timeshift URL (`start=2026-12-10%3A06-00`, `duration=7`).
+`:app:testBaseDebugUnitTest` runs 98 tests (including the metadata presentation/state checks).
 
 ## 6. Real-panel equivalence — BLOCKED
 
@@ -121,3 +127,55 @@ available in this environment. The committed `server/fixtures/panel.json` is syn
    models must be identical, because only the base URL changed.
 
 No real-panel value is committed or claimed here.
+
+## 7. Optional metadata/EPG sidecar in the app (t54)
+
+The t53 PHP sidecar (`metadata.php`, opt-in `XTREAM_METADATA_ENABLED=1`) is consumed **optionally**.
+The strict Xtream contract (`Models.kt`, `player_api.php`, `get.php`, `xmltv.php`) is unchanged.
+
+### Flow
+
+1. `IngestController.connect()` logs in and loads categories/streams exactly as before; the screen
+   is published without waiting for metadata.
+2. A separate daemon thread (`uhd-ingest-metadata`) calls `MetadataClient.fetch()` with a **short
+   2 s connect/read timeout** and no retries. It only runs after a successful panel connection.
+3. On success, a tolerant `MetadataDocument` is published into `IngestUiState.metadata`; the
+   generation guard discards results from a previous connection after Connect/Disconnect/Forget.
+4. On **any** failure — endpoint 404, network/timeout, `{"error":"metadata_disabled"}`,
+   `{"error":"unauthorized"}`, malformed JSON, non-2xx — the client returns `null`, the state keeps
+   `MetadataDocument.EMPTY`, and no `error`/`status`/`loading` field changes. There is no dialog,
+   no log of the URL/credentials, and no effect on login, lists, EPG or playback.
+
+### Tolerant model
+
+`MetadataDocument` / `MetadataChannel` / `MetadataProgram` / `MetadataStats` are deliberately
+loose: every field is optional; unknown keys are ignored; a null or wrongly typed optional field
+becomes null/0; non-numeric stream keys and non-object channels are skipped. Only a malformed JSON
+document, a non-object root, or a root with `error` yields no document. `stats` is parsed but not
+rendered in this slice.
+
+### UI behaviour
+
+| situation | Live/EPG screen |
+|---|---|
+| no metadata (endpoint off/absent/error) | **exactly the pre-t54 screen**: channel rows, badges and short EPG unchanged; no logo slot, no duplicate toggle |
+| metadata available | channel row shows a 32 px logo slot (image when the URL loads, `LOGO` placeholder otherwise), `metadata.category` when present, and `NOW`/`NEXT` titles; the EPG pane shows the same metadata summary above the short EPG |
+| metadata with `duplicate_group` | a **Hide duplicates** toggle appears; it hides all but the first stream of each group for presentation only. `IngestUiState.streams` is never filtered, so live/catch-up playback keeps resolving by `streamId` |
+
+`MetadataPresentation.visibleStreams()` is the only filtering point; `hiddenCount()` feeds the
+badge. There is no model-name clamp or quality ceiling: metadata is presentation only.
+
+### Limits
+
+- `metadata.php` must be explicitly enabled on the PHP server (`XTREAM_METADATA_ENABLED=1`); the
+  default disabled response is treated as "no metadata".
+- `current`/`next` start/end are shown as the sidecar's raw strings; the app does not invent a
+  timezone. `stats` is not shown.
+- Logo loading is best-effort (1.5 s connect / 2.5 s read, redirects, no cache); the synthetic
+  fixture logo host is intentionally invalid, so the fixture shows the `LOGO` placeholder. No new
+  image library or GMS dependency was added.
+- Duplicate grouping quality depends on the server normalizer (accents/separators/quality tokens);
+  the app merely obeys `duplicate_group`.
+- **Visual validation on a device is INDETERMINATE** until the Xiaomi returns online. The offline
+  proof is the unit/build matrix in §5 plus the PHP sidecar tests (t53).
+
