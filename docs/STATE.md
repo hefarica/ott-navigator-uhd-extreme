@@ -237,30 +237,30 @@ persistencia de sesión tras reinicio = INDETERMINADAS** (dispositivo pendiente)
 Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11; commit
 `g3: post-cooldown host retry`. No se commitean credenciales.
 
-## 12. Rebuild de APK (2026-12-11, HEAD eeaa5e3 + ABR t52 + metadata t54)
+## 12. Rebuild de APK (2026-12-11, HEAD fd7b24b + ABR t52 + metadata t54 + JWT t55)
 
 Build completo de las 4 variantes sobre el árbol actual (G4 + startup t50 + ABR t52 +
-sidecar metadata en ingesta t54), con el wrapper serializado:
+sidecar metadata t54 + playlist externo JWT t55), con el wrapper serializado:
 
 `pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBaseDebug :app:assembleFullDebug :app:assembleBaseRelease :app:assembleFullRelease"`
 
-Resultado: **BUILD SUCCESSFUL in 8m 23s, exit 0**, 636 tareas. APK (las 3 ABI de un
+Resultado: **BUILD SUCCESSFUL in 7m 38s, exit 0**, 636 tareas. APK (las 3 ABI de un
 flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 
 | flavour | variante | bytes | sha256 |
 |---|---|---:|---|
-| base | debug | 11.990.316 | `394333B399AF7B3610E6C84ACE457A74F68635DE4CF0520D2BAB8F23FB8675BC` |
-| full | debug | 15.797.546 | `528C321CBCD4D2DF3890F586BC78213696B7387F7CE7731922AAF998E5575408` |
-| base | release **firmada** | 2.144.157 | `728CE155E988430CAA0B1BAD5B9381FB26E05E69AF23025799787A8AB2E8A1CE` |
-| full | release **firmada** | 2.144.142 | `F69D40421261CB820C331885041A2397DA888986245E9EDDA83062B0B7B74F59` |
+| base | debug | 12.317.207 | `947FFB748152B2EBAE77B3E6CF98181C4848A95C5DE7A60B1811B31EBD4CFFDB` |
+| full | debug | 15.797.546 | `3794B44A41461EB5CC739647FF4D1B986B456303F5F9F652410976E337779D99` |
+| base | release **firmada** | 2.149.927 | `251303647C2434E0BCAD27BA09AC7888F068AD6F19BCD1369312B601684A60E9` |
+| full | release **firmada** | 2.149.934 | `FD07CBF10108A0DDD5A18023AABDD88C1C6C1D31A23A3614F053CD1E49574740` |
 
 - `dist/`: `app-{base,full}-<abi>-release-signed.apk` (3 ABI cada uno).
 - `apksigner verify` → **exit 0** en los 6 release; certificado `e1885ea2…c9d4029` (mismo keystore de G7-a).
 - `audit_no_gms.ps1` → **AUDIT PASS** (6 debug APK, 2 escaneados, 13 dex/APK; 254 fuentes, 1 allowlist).
-- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.144.157 B = **2,04 MiB** ≤ 45 MiB.
+- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.149.927 B = **2,05 MiB** ≤ 45 MiB.
 - Los hashes de §10 (G1: base 11.883.928 B / full 11.893.303 B) quedan **históricos**.
-- **INDETERMINADO**: instalación/arranque/reproducción/ABR/metadata visual con este APK en el
-  Xiaomi (ADB offline); no se reclama PASS de dispositivo.
+- **INDETERMINADO**: instalación/arranque/reproducción/ABR/metadata visual/refresh de token con
+  este APK en el Xiaomi (ADB offline); no se reclama PASS de dispositivo.
 
 ## 11. ABR dual-EWMA (t52)
 
