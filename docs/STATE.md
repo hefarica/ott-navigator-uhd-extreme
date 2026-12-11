@@ -236,3 +236,28 @@ Resultado: **HOST HTTP = PASS**; **HTTPS = INDETERMINADA**; **APP login y
 persistencia de sesión tras reinicio = INDETERMINADAS** (dispositivo pendiente).
 Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11; commit
 `g3: post-cooldown host retry`. No se commitean credenciales.
+
+## 12. Rebuild de APK (2026-12-11, HEAD b7f9d54)
+
+Build completo de las 4 variantes sobre el árbol actual (G4 + startup t50; t56 solo
+tests/docs), con el wrapper serializado:
+
+`pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBaseDebug :app:assembleFullDebug :app:assembleBaseRelease :app:assembleFullRelease"`
+
+Resultado: **BUILD SUCCESSFUL in 12m 23s, exit 0**, 636 tareas. APK (las 3 ABI de un
+flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
+
+| flavour | variante | bytes | sha256 |
+|---|---|---:|---|
+| base | debug | 15.788.171 | `2672FCD9AA5904A3E7A9827808A432949FD4EAB54B66DB61D59FD6FDEF716104` |
+| full | debug | 15.797.546 | `555BC5E186DB23395344425424855D2690333C9C17EFBD5BCB701E81E8D2256E` |
+| base | release **firmada** | 2.131.485 | `F138F8B029CC5C433F04F306089F7C9141A36DE3D17313D3BB1D6019346B7253` |
+| full | release **firmada** | 2.131.498 | `08C6B8CD26823510BEF689DA02612717CE789C06BF23E980716618F1B9CE8ADB` |
+
+- `dist/`: `app-{base,full}-<abi>-release-signed.apk` (3 ABI cada uno).
+- `apksigner verify` → **exit 0** en los 6 release; certificado `e1885ea2…c9d4029` (mismo keystore de G7-a).
+- `audit_no_gms.ps1` → **AUDIT PASS** (6 debug APK, 2 escaneados, 13 dex/APK; 254 fuentes, 1 allowlist).
+- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.131.485 B = **2,03 MiB** ≤ 45 MiB.
+- Los hashes de §10 (G1: base 11.883.928 B / full 11.893.303 B) quedan **históricos**.
+- **INDETERMINADO**: instalación/arranque/reproducción con este APK en el Xiaomi (ADB offline);
+  no se reclama PASS de dispositivo.
