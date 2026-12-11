@@ -155,7 +155,8 @@ player-side LCEVC or "force HDR" switch).
 
 ### 5.4 APK scan (base debug, 15,788,171 B, built 2026-12-11 00:53)
 
-`app/build/outputs/apk/base/debug/app-base-arm64-v8a-debug.apk`, scanning every `.dex`:
+`app/build/outputs/apk/base/debug/app-base-arm64-v8a-debug.apk`, scanning every `.dex`
+(SHA-256 `2672fcd9aa5904a3e7a9827808a432949fd4eab54b66db61d59fd6fdef716104`):
 
 - `lcevc` → **0 hits**; `extvlcopt` / `ape-hdr` / `ape-lcevc` / `ape-ai` → **0 hits**;
 - `real-esrgan` / `REAL_ESRGAN` → only the **denylist** strings
