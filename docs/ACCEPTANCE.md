@@ -379,25 +379,27 @@ modified concurrently during the verification window; therefore the base APK has
 t38's snapshot and t39 must re-lock it. **No device criterion is PASS; every device row above
 is BLOCKED with the command and physical action required to unblock it.**
 
-## 7. Rebuild 2026-12-11 (post-G4 + t50 + t52 + t54 + t55 + fixes datasource/panel) — hashes vigentes
+## 7. Rebuild 2026-12-11 (post-G4 + t50 + t52 + t54 + t55 + fixes panel/datasource/ENDED) — hashes vigentes
 
-Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `13275e9`,
-shapes reales del panel + HTTP + auto-login; ABR dual-EWMA + sidecar metadata + JWT):
-**BUILD SUCCESSFUL, exit 0**, 5m51s. Los hashes de §0.2 y §1.3 quedan **históricos**; los
-vigentes de este rebuild son:
+Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `4b0a6f6`,
+auto-recovery tras ENDED; shapes reales del panel + HTTP + auto-login; ABR dual-EWMA +
+sidecar metadata + JWT): **BUILD SUCCESSFUL, exit 0**, 6m7s. Los hashes de §0.2 y §1.3
+quedan **históricos**; los vigentes de este rebuild son:
 
 | artifact | ABI | bytes | sha256 |
 |---|---|---:|---|
-| base debug | arm64/v7a/x86_64 (idénticos) | 12.560.401 | `57174AFF9B812F75CFC249032387780A16C0AD675639EA5D83C630AB3D1CC881` |
-| full debug | arm64/v7a/x86_64 (idénticos) | 15.797.546 | `A2A83C51E8F6C1D12480D432B68B36974B99FCE28E6F30FB95613B0F62BAE780` |
-| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.149.929 | `DC0E114D65ABBC07CD94A06777CE7DCE6ABA2C65F8FC3502B2C73B82CA1D3F2B` |
-| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.149.936 | `55B84A437769D5418ABD6A5B6D3AC453E19B161F45D7D97C8CA34F00F2787258` |
+| base debug | arm64/v7a/x86_64 (idénticos) | 12.560.401 | `F1D7E9AAD4211E9D9DD9ED28DE1D3BE26192F0EBE318511A3350998D2AF88958` |
+| full debug | arm64/v7a/x86_64 (idénticos) | 15.797.546 | `B37A735182CA4E2CE459E4D31A0E7D1A9E53C95E73C6D6CFC5EBB6CC66221DCE` |
+| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.150.176 | `BEFB5BA36A4ECDB99914E19D7D1DBA56ABB789AA89AF6CFFA2B5C789E97E85C0` |
+| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.150.162 | `8A97FF0A84FECF477F13E17036872DDAB5ACEC2A253A65496B543E24BFA8B455` |
 
 - `dist/app-{base,full}-<abi>-release-signed.apk`; `apksigner verify` exit 0 (cert `e1885ea2…`).
 - `audit_no_gms.ps1` PASS; `check_apk_size.ps1` PASS (2,05 MiB/ABI).
-- **Emulador, panel real**: login 737/26.525, auto-login persistente, TS 10 min con buffer
-  ~30 s, RSS 134–160 MB y dropped 0; primer PLAYING ~6,2 s (no <4 s). **Xiaomi/Fire TV físico**
-  y 30 min/2 h/M3U8/zap 50 siguen INDETERMINADOS. Ver `docs/PLAYBACK_TEST.md`.
+- **Emulador, panel real**: login 737/26.525, auto-login persistente; sesión TS **>30 min**
+  (`04:32→05:03`) con un `ENDED` del proveedor a los 14 min recuperado por
+  `live_ended_retry_1`; buffer ~30 s, RSS 128–217 MB, dropped 0, 0 crashes. Primer PLAYING
+  ~6,2 s (no <4 s). **Xiaomi/Fire TV físico**, M3U8 real, 2 h y zap 50 siguen INDETERMINADOS.
+  Ver `docs/PLAYBACK_TEST.md`.
 - **t55 incluido**: playlist externo con headers/`Authorization`, token/refresh en 401/403 y
   recuperación de manifest. El endpoint real de 16,7 MB **no se contactó** (no hay host/token en
   el repo): descarga/refresh reales quedan INDETERMINADOS hasta validación en dispositivo.

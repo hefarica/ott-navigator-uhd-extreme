@@ -77,3 +77,15 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
   BUFFERING sin errores de código. Se reanudará cuando la red del emulador sea estable.
 - HTTPS del panel :25463 sigue **cerrado**; las credenciales viajan por HTTP porque el
   proveedor no ofrece HTTPS operativo (documentado como riesgo, cifradas en reposo).
+
+## Sesión real >30 min con auto-recuperación (fix ENDED, 2026-12-11)
+
+- Sesión `04:32 → 05:03` (≈31 min) del mismo canal real; el proveedor cerró el stream a las
+  `04:46:41` (STATE_ENDED) y la app ejecutó **`switch result=live_ended_retry_1`**, volviendo
+  a PLAYING sin crash ni diálogo. Fix `4b0a6f6` (solo URLs `/live/`; VOD/catch-up quedan ENDED).
+- Muestras cada 30 s: buffer **~30 s** sostenido (única caída a 12,8 s en la reconexión),
+  RSS **128–217 MB**, **dropped 0**, thermal `NONE`, `video/avc`; 0 crashes/ANR de la app.
+- CSVs: `docs/devices/evidence/emulator-real-ended-retry-20261211.csv` (20 min) y
+  `docs/devices/evidence/emulator-real-ts-30min-20261211.csv` (10 min de extensión).
+- **Primer frame**: ~6,2 s en el arranque inicial (no cumple <4 s en emulador).
+- **No ejecutado**: M3U8 real, zap 50, corte de red 10 s, 2 h, sticks físicos.
