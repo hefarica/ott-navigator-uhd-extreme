@@ -3,6 +3,7 @@ package com.hfrc.ottnavigator.uhdextreme.ingest
 import android.os.Handler
 import android.os.Looper
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.net.IngestException
 import com.hfrc.ottnavigator.uhdextreme.net.MetadataClient
 import com.hfrc.ottnavigator.uhdextreme.net.MetadataDocument
@@ -39,6 +40,7 @@ class IngestController(
     private var selectedStream: XtreamLiveStream? = null
     private var epgListings: List<EpgListing> = emptyList()
     private var metadata: MetadataDocument = MetadataDocument.EMPTY
+    private var external: ExternalPlaylistConfig? = null
 
     /** Discards metadata results from an older connection/session. */
     @Volatile
@@ -48,6 +50,7 @@ class IngestController(
 
     /** Load the saved (encrypted) panel settings without contacting the network. */
     fun loadSaved(): IngestUiState {
+        external = store.loadExternal()
         val saved = store.load()
         if (saved != null) {
             setState(
@@ -56,13 +59,51 @@ class IngestController(
                     username = saved.username,
                     password = saved.password,
                     savedCredential = true,
+                    externalPlaylist = external,
                     status = "saved credentials; press Connect",
                 ),
             )
         } else {
-            setState(state)
+            setState(state.copy(externalPlaylist = external))
         }
         return state
+    }
+
+    /** Persist an optional external JWT/HLS playlist; headers stay in the encrypted store. */
+    fun saveExternal(config: ExternalPlaylistConfig) {
+        val validation = config.validationError()
+        if (validation != null) {
+            setState(state.copy(error = "external playlist: " + validation))
+            return
+        }
+        try {
+            store.saveExternal(config)
+            external = config
+            setState(
+                state.copy(
+                    externalPlaylist = config,
+                    error = null,
+                    status = "external playlist saved (headers encrypted)",
+                ),
+            )
+        } catch (t: Throwable) {
+            setState(state.copy(error = "external playlist could not be saved: " + t.javaClass.simpleName))
+        }
+    }
+
+    /** Playback request for the configured external HLS URL; no token/query appears in the label. */
+    fun externalPlaylistRequest(): IngestPlaybackRequest? {
+        val config = external ?: return null
+        val validation = config.validationError()
+        if (validation != null) {
+            setState(state.copy(error = "external playlist: " + validation))
+            return null
+        }
+        return IngestPlaybackRequest(
+            url = config.playlistUrl,
+            format = StreamFormat.HLS,
+            label = "external playlist",
+        )
     }
 
     /** Validate, log in, load categories and streams, then save the credentials securely. */
@@ -250,6 +291,7 @@ class IngestController(
     fun forget() {
         generation++
         metadata = MetadataDocument.EMPTY
+        external = null
         try {
             store.clear()
         } catch (t: Throwable) {

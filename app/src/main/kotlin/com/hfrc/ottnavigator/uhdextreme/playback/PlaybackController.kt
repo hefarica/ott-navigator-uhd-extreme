@@ -79,6 +79,10 @@ class PlaybackController(
     private val forbiddenUrlResolver: ForbiddenUrlResolver? = null,
     /** Optional 404 re-resolve hook. Null = fail explicitly. */
     private val notFoundUrlResolver: NotFoundUrlResolver? = null,
+    /** Configured external-playlist headers (Authorization/Referer/...). Read per attempt. */
+    private val externalHeaders: () -> Map<String, String> = { emptyMap() },
+    /** Optional token refresher; invoked on 401/403 before one retry with the same URL. */
+    private val externalTokenRefresh: (() -> Boolean)? = null,
 ) {
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -101,13 +105,18 @@ class PlaybackController(
     private var lastSwitch = ""
     private var errorMessage: String? = null
     private var retryCount = 0
+    private var liveReloads = 0
     private var currentUrl: String? = null
     private var currentFormat: StreamFormat = StreamFormat.UNKNOWN
     private var currentChannel: TestChannel? = null
 
     private val connectionLimiter = SingleConnectionLimiter(maxConnections)
     private val resilienceHooks = UrlResilienceHooks(
-        onForbidden = forbiddenUrlResolver,
+        onForbidden = forbiddenUrlResolver ?: externalTokenRefresh?.let { refresh ->
+            ForbiddenUrlResolver { currentUrl, _ ->
+                if (refresh()) currentUrl else null
+            }
+        },
         onNotFound = notFoundUrlResolver,
     )
 
@@ -120,6 +129,7 @@ class PlaybackController(
             policy = HttpRetryPolicy(),
             hooks = resilienceHooks,
             limiter = connectionLimiter,
+            headersProvider = externalHeaders,
         )
     }
 
@@ -262,6 +272,7 @@ class PlaybackController(
     /** Play one URL (launch extra or DEBUG_COMMAND). The format is inferred when not supplied. */
     fun playUrl(url: String, format: StreamFormat?) {
         currentChannel = null
+        liveReloads = 0
         val effective = format ?: TestHooks.formatFromUrl(url) ?: StreamFormat.UNKNOWN
         // The raw URL goes to the observer, which redacts credentials before emission; the QoE
         // event carries the asset name, never the URL.
@@ -339,6 +350,7 @@ class PlaybackController(
         qoe?.onPlaybackStopped("stop")
         active = false
         retryCount = 0
+        liveReloads = 0
         renderedFirstFrame = false
         mainHandler.removeCallbacks(statsRunnable)
         mainHandler.removeCallbacks(thermalRunnable)
@@ -371,6 +383,7 @@ class PlaybackController(
         // A channel change ends the previous QoE session with reason "zap" and starts the new one.
         qoe?.onChannelSelected(channel.name, true, channel.format.name, "none")
         currentChannel = channel
+        liveReloads = 0
         startPlayback(channel.url, channel.format, reason + " channel=" + channel.number)
     }
 
@@ -469,7 +482,26 @@ class PlaybackController(
             publish()
             return
         }
-        if (retryCount < Mechanics.Buffering.retry_times) {
+        val httpStatus = httpStatusOf(error)
+        if (LiveRecoveryPolicy.shouldReloadLive(
+                format = currentFormat,
+                httpStatus = httpStatus,
+                retryCount = retryCount,
+                maxRetries = Mechanics.Buffering.retry_times,
+                liveReloads = liveReloads,
+            )
+        ) {
+            // Live 404 after the retry budget: reload the manifest once. Media3 starts at the
+            // refreshed playlist's live edge; this is the closest public approximation to a gap
+            // jump and never creates a second player or connection.
+            liveReloads++
+            retryCount = 0
+            lastSwitch = "live_reload_404"
+            Log.w(TAG_SWITCH, "switch result=live_reload_404")
+            mainHandler.postDelayed({
+                if (active && !released) startPlayback(failedUrl, currentFormat, "live_reload_404")
+            }, Mechanics.Buffering.quick_switch.toLong())
+        } else if (retryCount < Mechanics.Buffering.retry_times) {
             retryCount++
             val delay = Mechanics.Buffering.quick_switch.toLong() * retryCount
             lastSwitch = "retry " + retryCount
@@ -489,6 +521,18 @@ class PlaybackController(
             fatal = retryCount >= Mechanics.Buffering.retry_times,
         )
         publish()
+    }
+
+    /** Walks the Media3 exception chain for the HTTP status; null when the error is not HTTP. */
+    private fun httpStatusOf(error: PlaybackException): Int? {
+        var cause: Throwable? = error.cause
+        while (cause != null) {
+            if (cause is androidx.media3.datasource.HttpDataSource.InvalidResponseCodeException) {
+                return cause.responseCode
+            }
+            cause = cause.cause
+        }
+        return null
     }
 
     private fun emitStats() {

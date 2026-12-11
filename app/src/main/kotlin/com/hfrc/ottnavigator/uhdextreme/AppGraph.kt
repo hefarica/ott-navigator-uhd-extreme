@@ -8,6 +8,8 @@ import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestController
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestSettingsStore
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistSession
 import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackController
 import com.hfrc.ottnavigator.uhdextreme.playback.TestHooks
 import com.hfrc.ottnavigator.uhdextreme.profile.ProfileRepository
@@ -59,12 +61,22 @@ object AppGraph {
 
     val ingestController: IngestController by lazy(LazyThreadSafetyMode.SYNCHRONIZED) {
         IngestController(ingestStore) { newState -> ui.ingest = newState }.also { controller ->
-            ui.ingest = controller.loadSaved()
+            val loaded = controller.loadSaved()
+            ui.ingest = loaded
+            loaded.externalPlaylist?.let { setExternalPlaylist(it) }
         }
     }
 
     @Volatile
     private var ingestWarmStarted: Boolean = false
+
+    /** Runtime external JWT/HLS playlist config; null means Xtream-only playback. */
+    @Volatile
+    var externalConfig: ExternalPlaylistConfig? = null
+        private set
+
+    @Volatile
+    private var externalSession: ExternalPlaylistSession? = null
 
     var settings: SettingsModel? = null
         private set
@@ -118,6 +130,28 @@ object AppGraph {
             isDaemon = true
         }.start()
     }
+
+    /** Install the runtime external-playlist config used by playback headers/token refresh. */
+    fun setExternalPlaylist(config: ExternalPlaylistConfig?) {
+        externalConfig = config
+        externalSession = config
+            ?.takeIf { it.validationError() == null }
+            ?.let { ExternalPlaylistSession(it) }
+    }
+
+    fun externalPlaybackHeaders(): Map<String, String> =
+        try {
+            externalSession?.headers() ?: emptyMap()
+        } catch (t: Throwable) {
+            emptyMap()
+        }
+
+    fun refreshExternalToken(): Boolean =
+        try {
+            externalSession?.refreshToken() == true
+        } catch (t: Throwable) {
+            false
+        }
 
     /**
      * Install a resolved profile: load persisted settings, force refused gated toggles off,

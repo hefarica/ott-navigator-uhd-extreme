@@ -106,13 +106,14 @@ pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBa
 pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:testBaseDebugUnitTest"
 ```
 
-`:core:net:testDebugUnitTest` runs 66 pure JVM tests, including `PhpServerIntegrationTest`, which
+`:core:net:testDebugUnitTest` runs 77 pure JVM tests, including `PhpServerIntegrationTest`, which
 starts the real `php -S 127.0.0.1:<free port> -t public` with the synthetic fixtures (temporary
 EPG cache, `XTREAM_PUBLIC_URL` pinned to the port) and asserts the parsed models:
 3 categories with `┃` and `parent_id` 0, 4 live streams (filter 101 → 2), EPG listings with decoded
 titles and `start_timestamp` values, the 9-entry `m3u_plus` playlist, the 3-channel /
 4-programme XMLTV, and the timeshift URL (`start=2026-12-10%3A06-00`, `duration=7`).
-`:app:testBaseDebugUnitTest` runs 98 tests (including the metadata presentation/state checks).
+`:app:testBaseDebugUnitTest` runs 103 tests (metadata presentation/state, 401 token refresh, live
+404 recovery policy and the previous suites).
 
 ## 6. Real-panel equivalence — BLOCKED
 
@@ -178,4 +179,70 @@ badge. There is no model-name clamp or quality ceiling: metadata is presentation
   the app merely obeys `duplicate_group`.
 - **Visual validation on a device is INDETERMINATE** until the Xiaomi returns online. The offline
   proof is the unit/build matrix in §5 plus the PHP sidecar tests (t53).
+
+## 8. External JWT/HLS playlist and 401/403/404 resilience (t55)
+
+OTT Navigator was asked to load an external `playlist.m3u8` protected by a bearer token. The app
+now supports that as an **opt-in external source**, separate from Xtream.
+
+### Configuration (encrypted, runtime only)
+
+The Live/EPG panel form has an **External playlist** block:
+
+| field | meaning |
+|---|---|
+| Playlist URL | absolute `http(s)` HLS URL; no host is compiled in |
+| Headers | `Name: value; Name2: value2`; `Authorization: Bearer ...` is accepted, as are Referer/Cookie/custom headers |
+| Token endpoint | optional generator/refresher URL; `{user_id}` placeholder or an appended `user_id` query |
+| Token user id | optional value for the endpoint |
+
+`IngestSettingsStore` persists these fields in the existing `EncryptedSharedPreferences` (AES-GCM/
+SIV, Keystore master key; API 21-22 private-file fallback). There is no BuildConfig value, no
+hardcoded host/token, and `ExternalPlaylistConfig.toString()`/`redactedHeaders()` replace
+Authorization/Cookie/secret/token/key headers with `<redacted>`. The headers field is not prefilled
+with the saved secret (blank keeps the encrypted saved headers).
+
+### Header and token wiring
+
+`AppGraph.setExternalPlaylist()` builds an `ExternalPlaylistSession`. The HLS URL plays through the
+same single `PlaybackController`/`MediaSource` path as Xtream; `ResilientHttpEngine` reads
+`headersProvider()` **on every attempt**, so the playlist request and every HLS segment request get
+the headers (there is exactly one connection slot because `SingleConnectionLimiter` is unchanged).
+`TokenProvider` fetches `token`/`access_token`/`jwt` plus `expiry`/`expires_at`/`expiresAt`/
+`expires_in`, caches until 30 s before expiry, and exposes `refresh()`. On **401 or 403** the
+engine calls the injected `onForbidden` hook; the hook refreshes the token and returns the same URL,
+then the engine retries once with the new header. Without a token provider the hook is null and the
+failure is explicit (`UNAUTHORIZED`/`FORBIDDEN`), never a silent loop. Token/URL values never reach
+logs or error messages.
+
+### 404 / gap jumping / corrupt manifest
+
+Media3 1.8.1 exposes no public gap-jump or seek-to-live-edge-after-missing-fragment API. The app
+therefore implements the only safe approximation: after the normal retry budget
+(`Mechanics.Buffering.retry_times`) is exhausted and the error carries HTTP **404** on an HLS
+source, `LiveRecoveryPolicy` allows **one** extra manifest reload (the controller rebuilds the
+`HlsMediaSource`; Media3 starts at the refreshed playlist's live edge). A second persistent 404 is
+final. This is a reload/restart approximation, not gapless gap jumping; buffered content can be
+lost. A corrupt manifest is retried/reloaded through the same error path without crashing, but
+Media3 does not guarantee that already-buffered media survives a manifest parse failure. These are
+explicit limitations, not PASS claims.
+
+### M3U parser
+
+`M3uParser` now accepts a base URL and resolves relative entry URLs; unknown directives
+(`#EXTVLCOPT`, `#EXT-X-APE-*`, other `#...` tags) are ignored and never interpreted as HDR/LCEVC.
+It has an explicit **32 MiB / 16.7 MB** limit and a 16.7 MB synthetic parse test. The app does not
+call the channel-list parser on the UI thread; HLS manifests are parsed by Media3's loader on its
+own loaders, so a large playlist does not block Compose. The parser remains a pure `:core:net`
+function for future channel imports.
+
+### Verification
+
+- `:core:net:testDebugUnitTest`: **77/0** (11 new: config/redaction, token provider + expiry/cache,
+  session headers/refresh, header parsing, relative URLs, unknown VLC/APE directives, 16.7 MB
+  parse, limit).
+- `:app:testBaseDebugUnitTest`: **103/0** (5 new: 401 refresh/headers/401-without-hook in the engine,
+  live-404 recovery policy).
+- `:app:assembleBaseDebug`: BUILD SUCCESSFUL.
+- Real device visual/streaming validation remains **INDETERMINATE** (Xiaomi ADB offline); no PASS.
 

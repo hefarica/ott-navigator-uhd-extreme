@@ -3,10 +3,10 @@ package com.hfrc.ottnavigator.uhdextreme.playback.net
 /**
  * Injectable URL recovery points for the resilient data source.
  *
- * Nothing here contains credentials. A 403 resolver (token refresh / URL rotation) and a 404
+ * Nothing here contains credentials. A 401/403 resolver (token refresh / URL rotation) and a 404
  * resolver (re-resolve a moved stream) return a new absolute URL, or null when they cannot recover.
- * The app wires null today: the real credential refresh belongs to a later panel-authentication
- * task, and the default is an explicit failure rather than a guessed URL.
+ * The app wires the resolver from the external-playlist token provider; without a provider the
+ * default is an explicit failure rather than a guessed URL.
  */
 fun interface ForbiddenUrlResolver {
     fun resolve(currentUrl: String, attempt: Int): String?

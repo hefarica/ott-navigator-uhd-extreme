@@ -297,4 +297,22 @@ flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 - **INDETERMINADO**: validación visual en dispositivo (Xiaomi ADB offline); no se reclama PASS.
   Documento: [INGESTION.md](INGESTION.md) §7.
 
+## 13. Playlist externo JWT y resiliencia (t55)
+
+- Fuente externa opcional configurable en Live/EPG: playlist URL + cabeceras (`Authorization`,
+  Referer, Cookie...), endpoint de token y user id, persistidos en el `EncryptedSharedPreferences`
+  de ingest. Sin hosts/tokens en BuildConfig ni logs; `ExternalPlaylistConfig.toString()` y
+  `redactedHeaders()` redactan secretos.
+- `TokenProvider` (2 s) pide/refresca token con expiración cacheada; `ExternalPlaylistSession`
+  mezcla cabeceras estáticas + `Bearer` actual. `ResilientHttpEngine` lee las cabeceras en **cada**
+  intento (playlist y segmentos) y en **401/403** el hook `onForbidden` refresca y reintenta una vez;
+  sin provider falla explícito. `SingleConnectionLimiter` sigue serializando `max_connections=1`.
+- `LiveRecoveryPolicy`: 404 persistente en HLS tras agotar retries → una recarga de manifiesto
+  (live edge aproximado), nunca segunda recarga. Media3 1.8.1 no tiene gap-jump público; un
+  manifiesto corrupto se reintenta/recarga sin crash pero no se garantiza conservar el buffer.
+- `M3uParser`: URLs relativas resueltas, directivas desconocidas (`#EXTVLCOPT`, `#EXT-X-APE-*`)
+  ignoradas (no HDR/LCEVC), límite 32 MiB y prueba de 16,7 MB; el parseo de canales no corre en UI.
+- Tests: `:core:net` **77/0** (11 nuevos), `:app` **103/0** (5 nuevos de engine 401 y recovery
+  política); build base OK. **INDETERMINADO** el streaming real en Xiaomi (ADB offline); no PASS.
+  Documento: [INGESTION.md](INGESTION.md) §8.
 

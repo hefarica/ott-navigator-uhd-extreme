@@ -6,6 +6,9 @@ import java.net.SocketTimeoutException
 
 /** What kind of HTTP failure the playback data source observed. */
 enum class HttpFailureKind {
+    /** 401: authentication missing/expired; the injectable hook may refresh the token. */
+    UNAUTHORIZED,
+
     /** 403: a token/URL may have expired; the injectable hook can rotate it. */
     FORBIDDEN,
 
@@ -58,6 +61,7 @@ class ResilientHttpException(
 object HttpFailureClassifier {
 
     fun fromStatus(status: Int): HttpFailure = when {
+        status == 401 -> HttpFailure(HttpFailureKind.UNAUTHORIZED, status)
         status == 403 -> HttpFailure(HttpFailureKind.FORBIDDEN, status)
         status == 404 -> HttpFailure(HttpFailureKind.NOT_FOUND, status)
         status in 400..499 -> HttpFailure(HttpFailureKind.CLIENT_ERROR, status)

@@ -1,6 +1,7 @@
 package com.hfrc.ottnavigator.uhdextreme.ingest
 
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.net.MetadataDocument
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamCategory
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
@@ -24,6 +25,8 @@ data class IngestUiState(
     val streams: List<XtreamLiveStream> = emptyList(),
     /** Optional t53 metadata sidecar; EMPTY is the exact pre-t54 behaviour. */
     val metadata: MetadataDocument = MetadataDocument.EMPTY,
+    /** Optional t55 external JWT/HLS playlist; null keeps the Xtream-only screen. */
+    val externalPlaylist: ExternalPlaylistConfig? = null,
     val selectedCategoryId: String? = null,
     val selectedStream: XtreamLiveStream? = null,
     val epgListings: List<EpgListing> = emptyList(),

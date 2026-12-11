@@ -34,6 +34,11 @@ class ResilientHttpEngine(
     private val connectTimeoutMs: Int = XtreamClient.DEFAULT_CONNECT_TIMEOUT_MS,
     private val readTimeoutMs: Int = XtreamClient.DEFAULT_READ_TIMEOUT_MS,
     private val userAgent: String = DEFAULT_USER_AGENT,
+    /**
+     * Configured headers for external playlists (Authorization, Referer, Cookie...). Read on
+     * every attempt so a token refresh applies to the retry and to every subsequent segment.
+     */
+    private val headersProvider: () -> Map<String, String> = { emptyMap() },
 ) {
     @Volatile
     private var cancelled: Boolean = false
@@ -90,7 +95,9 @@ class ResilientHttpEngine(
                 connection = null
                 releaseSlot()
                 when (failure.kind) {
-                    HttpFailureKind.FORBIDDEN -> {
+                    HttpFailureKind.UNAUTHORIZED,
+                    HttpFailureKind.FORBIDDEN,
+                    -> {
                         val next = hooks.onForbidden?.resolve(currentUrl, retries)
                         if (next != null && retries < policy.maxRetries) {
                             currentUrl = next
@@ -145,12 +152,23 @@ class ResilientHttpEngine(
     }
 
     private fun requestHeaders(position: Long, requestedLength: Long): Map<String, String> {
+        val configured = try {
+            headersProvider()
+        } catch (t: Throwable) {
+            emptyMap()
+        }
         val headers = LinkedHashMap<String, String>()
-        headers["User-Agent"] = userAgent
-        headers["Accept"] = "*/*"
+        headers["User-Agent"] = configured["User-Agent"] ?: userAgent
+        headers["Accept"] = configured["Accept"] ?: "*/*"
         // The real panel/CDN in G3 closed every response; an explicit close keeps exactly one
         // TCP connection and makes slot release deterministic.
         headers["Connection"] = "close"
+        for ((name, value) in configured) {
+            if (name.equals("Range", ignoreCase = true) || name.equals("Connection", ignoreCase = true)) {
+                continue
+            }
+            headers[name] = value
+        }
         if (position > 0 || requestedLength >= 0) {
             val end = if (requestedLength >= 0) (position + requestedLength - 1).toString() else ""
             headers["Range"] = "bytes=" + position + "-" + end

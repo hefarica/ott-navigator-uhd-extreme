@@ -12,7 +12,22 @@ object M3uParser {
 
     private val ATTRIBUTE_PATTERN = Regex("([A-Za-z0-9_-]+)=\"([^\"]*)\"")
 
-    fun parse(text: String): M3uPlaylist {
+    /**
+     * Parse an M3U/M3U8 channel list.
+     *
+     * Unknown `#...` directives (`#EXTVLCOPT`, `#EXT-X-APE-*`, HLS/DASH tags) are ignored: they
+     * belong to VLC/APE or to a stream manifest, not to this channel-list model. Relative URLs are
+     * resolved against [baseUrl] when supplied. [maxChars] bounds the 16.7 MB playlists the app
+     * accepts without allowing an unbounded body to reach the parser.
+     */
+    fun parse(
+        text: String,
+        baseUrl: String? = null,
+        maxChars: Int = MAX_PLAYLIST_CHARS,
+    ): M3uPlaylist {
+        if (text.length > maxChars) {
+            throw IngestException.playlist("playlist exceeds " + maxChars + " characters")
+        }
         val cleaned = text.removePrefix("\uFEFF")
         val lines = cleaned.split('\n').map { it.trimEnd('\r').trim() }.filter { it.isNotEmpty() }
         if (lines.isEmpty() || !lines[0].startsWith("#EXTM3U")) {
@@ -37,7 +52,11 @@ object M3uParser {
                 else -> {
                     val name = pendingName
                         ?: throw IngestException.playlist("URL without #EXTINF at line " + lineNumber)
-                    entries += M3uEntry(name = name, url = line, attributes = pendingAttributes)
+                    entries += M3uEntry(
+                        name = name,
+                        url = resolveUrl(line, baseUrl),
+                        attributes = pendingAttributes,
+                    )
                     pendingName = null
                     pendingAttributes = emptyMap()
                 }
@@ -45,6 +64,15 @@ object M3uParser {
         }
         if (pendingName != null) throw IngestException.playlist("#EXTINF without a URL at end of playlist")
         return M3uPlaylist(entries)
+    }
+
+    private fun resolveUrl(url: String, baseUrl: String?): String {
+        if (baseUrl.isNullOrBlank() || url.contains("://")) return url
+        return try {
+            java.net.URI(baseUrl).resolve(url).toString()
+        } catch (t: Throwable) {
+            url
+        }
     }
 
     private fun parseExtInf(line: String, lineNumber: Int): Pair<String, Map<String, String>> {
@@ -119,4 +147,7 @@ object M3uParser {
         }
         return out.toString()
     }
+
+    /** The 16.7 MB playlist fits comfortably; anything larger is rejected explicitly. */
+    const val MAX_PLAYLIST_CHARS: Int = 32 * 1024 * 1024
 }

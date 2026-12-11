@@ -5,6 +5,7 @@ import android.content.SharedPreferences
 import android.os.Build
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 
 /** One saved panel configuration. The password never appears in a log or a snapshot. */
 data class SavedIngest(
@@ -78,11 +79,51 @@ class IngestSettingsStore(context: Context) {
         prefs.edit().clear().commit()
     }
 
+    /** Optional external JWT/HLS playlist. Headers stay in the encrypted store. */
+    fun loadExternal(): ExternalPlaylistConfig? {
+        val url = prefs.getString(KEY_EXTERNAL_URL, null)?.takeIf { it.isNotBlank() } ?: return null
+        return ExternalPlaylistConfig(
+            playlistUrl = url,
+            headers = decodeHeaders(prefs.getString(KEY_EXTERNAL_HEADERS, null)),
+            tokenEndpoint = prefs.getString(KEY_EXTERNAL_TOKEN_ENDPOINT, null)?.takeIf { it.isNotBlank() },
+            tokenUserId = prefs.getString(KEY_EXTERNAL_TOKEN_USER, null)?.takeIf { it.isNotBlank() },
+        )
+    }
+
+    fun saveExternal(config: ExternalPlaylistConfig) {
+        prefs.edit()
+            .putString(KEY_EXTERNAL_URL, config.playlistUrl)
+            .putString(KEY_EXTERNAL_HEADERS, encodeHeaders(config.headers))
+            .putString(KEY_EXTERNAL_TOKEN_ENDPOINT, config.tokenEndpoint.orEmpty())
+            .putString(KEY_EXTERNAL_TOKEN_USER, config.tokenUserId.orEmpty())
+            .commit()
+    }
+
+    private fun encodeHeaders(headers: Map<String, String>): String =
+        headers.entries.joinToString("\n") { (name, value) -> name + ": " + value }
+
+    private fun decodeHeaders(raw: String?): Map<String, String> {
+        if (raw.isNullOrBlank()) return emptyMap()
+        val result = LinkedHashMap<String, String>()
+        for (line in raw.lineSequence()) {
+            val separator = line.indexOf(':')
+            if (separator <= 0) continue
+            val name = line.substring(0, separator).trim()
+            val value = line.substring(separator + 1).trim()
+            if (name.isNotEmpty()) result[name] = value
+        }
+        return result
+    }
+
     private companion object {
         const val ENCRYPTED_FILE: String = "uhd_ingest_encrypted"
         const val FALLBACK_FILE: String = "uhd_ingest_fallback"
         const val KEY_BASE_URL: String = "base_url"
         const val KEY_USERNAME: String = "username"
         const val KEY_PASSWORD: String = "password"
+        const val KEY_EXTERNAL_URL: String = "external_url"
+        const val KEY_EXTERNAL_HEADERS: String = "external_headers"
+        const val KEY_EXTERNAL_TOKEN_ENDPOINT: String = "external_token_endpoint"
+        const val KEY_EXTERNAL_TOKEN_USER: String = "external_token_user"
     }
 }

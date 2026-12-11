@@ -33,6 +33,7 @@ class ResilientHttpEngineTest {
     private lateinit var server: MiniHttpServer
     private var base: String = ""
     private val counters = ConcurrentHashMap<String, AtomicInteger>()
+    private val authSeen = ConcurrentHashMap<String, String>()
     private val liveHandlers = AtomicInteger(0)
     private val maxLiveHandlers = AtomicInteger(0)
 
@@ -40,7 +41,20 @@ class ResilientHttpEngineTest {
     fun startServer() {
         server = MiniHttpServer { request ->
             when (request.path) {
-                "/ok" -> Response(200, "helloworld")
+                "/ok" -> {
+                    request.headers["authorization"]?.let { authSeen["ok"] = it }
+                    Response(200, "helloworld")
+                }
+                "/auth401" -> {
+                    val auth = request.headers["authorization"].orEmpty()
+                    authSeen["auth401"] = auth
+                    counters.computeIfAbsent("auth401") { AtomicInteger() }.incrementAndGet()
+                    when (auth) {
+                        "Bearer old" -> Response(401, "")
+                        "Bearer new" -> Response(200, "secured")
+                        else -> Response(401, "")
+                    }
+                }
                 "/forbidden" -> {
                     counters.computeIfAbsent("forbidden") { AtomicInteger() }.incrementAndGet()
                     Response(403, "")
@@ -115,6 +129,58 @@ class ResilientHttpEngineTest {
         } finally {
             connection.close()
         }
+    }
+
+    @Test
+    fun `401 refreshes the token once and retries with the new header`() {
+        var token = "old"
+        var refreshes = 0
+        val hooks = UrlResilienceHooks(
+            onForbidden = ForbiddenUrlResolver { url, _ ->
+                refreshes++
+                token = "new"
+                url
+            },
+        )
+        val connection = engine(
+            hooks = hooks,
+            headersProvider = { mapOf("Authorization" to "Bearer " + token) },
+        ).open(base + "/auth401", 0L, -1L)
+        try {
+            assertEquals("secured", readAll(connection))
+        } finally {
+            connection.close()
+        }
+        assertEquals(1, refreshes)
+        assertEquals(2, counters["auth401"]!!.get())
+        assertEquals("Bearer new", authSeen["auth401"])
+    }
+
+    @Test
+    fun `401 without a hook fails explicitly`() {
+        expectKind(HttpFailureKind.UNAUTHORIZED) {
+            engine(
+                headersProvider = { mapOf("Authorization" to "Bearer old") },
+            ).open(base + "/auth401", 0L, -1L)
+        }
+    }
+
+    @Test
+    fun `configured headers are applied to every request`() {
+        val engine = engine(
+            headersProvider = {
+                mapOf("Authorization" to "Bearer static", "Referer" to "https://example.invalid")
+            },
+        )
+        for (index in 0 until 2) {
+            val connection = engine.open(base + "/ok", 0L, -1L)
+            try {
+                assertEquals("helloworld", readAll(connection))
+            } finally {
+                connection.close()
+            }
+        }
+        assertEquals("Bearer static", authSeen["ok"])
     }
 
     @Test
@@ -279,6 +345,7 @@ class ResilientHttpEngineTest {
         hooks: UrlResilienceHooks = UrlResilienceHooks.NONE,
         limiter: SingleConnectionLimiter? = null,
         readTimeoutMs: Int = 2000,
+        headersProvider: () -> Map<String, String> = { emptyMap() },
     ): ResilientHttpEngine = ResilientHttpEngine(
         opener = UrlConnectionHttpOpener(),
         policy = policy,
@@ -286,6 +353,7 @@ class ResilientHttpEngineTest {
         limiter = limiter,
         connectTimeoutMs = 1000,
         readTimeoutMs = readTimeoutMs,
+        headersProvider = headersProvider,
     )
 
     private fun readAll(connection: ResilientHttpConnection): String {

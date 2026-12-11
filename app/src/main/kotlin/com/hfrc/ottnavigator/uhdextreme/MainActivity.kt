@@ -18,6 +18,7 @@ import androidx.activity.compose.setContent
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestPlaybackRequest
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestionPlayerEngine
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.playback.FixtureChannels
 import com.hfrc.ottnavigator.uhdextreme.playback.KeyAction
 import com.hfrc.ottnavigator.uhdextreme.playback.KeyMapping
@@ -139,6 +140,24 @@ class MainActivity : ComponentActivity() {
 
         override fun ingestForget() {
             AppGraph.ingestController.forget()
+        }
+
+        override fun ingestSaveExternal(config: ExternalPlaylistConfig) {
+            AppGraph.setExternalPlaylist(config)
+            AppGraph.ingestController.saveExternal(config)
+        }
+
+        override fun ingestPlayExternal() {
+            val controller = AppGraph.ingestController
+            val config = controller.current().externalPlaylist
+            if (config == null) {
+                AppGraph.ui.ingest = AppGraph.ui.ingest.copy(
+                    error = "external playlist: save a URL before pressing Play external",
+                )
+                return
+            }
+            AppGraph.setExternalPlaylist(config)
+            startIngestPlayback(controller.externalPlaylistRequest())
         }
     }
 

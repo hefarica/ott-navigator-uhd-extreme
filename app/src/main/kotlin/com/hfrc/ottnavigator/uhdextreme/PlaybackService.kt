@@ -69,6 +69,8 @@ class PlaybackService : Service() {
             onSnapshot = { snapshot -> onPlaybackSnapshot(snapshot) },
             qoe = qoe.newObserver(),
             maxConnections = AppGraph.ingestController.current().maxConnections,
+            externalHeaders = { AppGraph.externalPlaybackHeaders() },
+            externalTokenRefresh = { AppGraph.refreshExternalToken() },
         )
         AppGraph.controller = controller
         AppGraph.debugCommandHandler = { command -> handleDebugCommand(command) }

@@ -39,6 +39,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestUiState
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.net.MetadataChannel
 import com.hfrc.ottnavigator.uhdextreme.net.MetadataPresentation
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
@@ -159,6 +160,73 @@ private fun PanelForm(ingest: IngestUiState, actions: UiActions) {
                 BasicText(
                     text = "saved credentials present",
                     style = TextStyle(color = Palette.dim, fontSize = 11.sp),
+                )
+            }
+        }
+        ExternalPlaylistForm(ingest, actions)
+    }
+}
+
+/**
+ * Optional external JWT/HLS playlist (t55). Header values are never rendered back from the saved
+ * config: the field starts blank and only the URL/token-endpoint metadata is prefilled.
+ */
+@Composable
+private fun ExternalPlaylistForm(ingest: IngestUiState, actions: UiActions) {
+    val saved = ingest.externalPlaylist
+    var playlistUrl by remember(saved?.playlistUrl) { mutableStateOf(saved?.playlistUrl ?: "") }
+    var headers by remember(saved?.playlistUrl) { mutableStateOf("") }
+    var tokenEndpoint by remember(saved?.playlistUrl) { mutableStateOf(saved?.tokenEndpoint ?: "") }
+    var tokenUser by remember(saved?.playlistUrl) { mutableStateOf(saved?.tokenUserId ?: "") }
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 8.dp)
+            .background(Palette.backdrop)
+            .border(1.dp, Palette.line)
+            .padding(8.dp),
+    ) {
+        BasicText(
+            text = "EXTERNAL PLAYLIST — optional JWT/HLS (headers stored encrypted; token redacted)",
+            style = TextStyle(color = Palette.blue, fontSize = 11.sp, fontWeight = FontWeight.Bold),
+        )
+        FieldRow("Playlist URL", playlistUrl) { playlistUrl = it }
+        FieldRow("Headers", headers) { headers = it }
+        BasicText(
+            text = "Headers format: Name: value; Name2: value2 (Authorization accepted). " +
+                "Leave blank to keep only the saved config.",
+            style = TextStyle(color = Palette.dim, fontSize = 9.sp),
+            maxLines = 2,
+        )
+        FieldRow("Token endpoint", tokenEndpoint) { tokenEndpoint = it }
+        FieldRow("Token user id", tokenUser) { tokenUser = it }
+        Row(
+            modifier = Modifier.fillMaxWidth().padding(top = 4.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            IngestActionButton("Save external") {
+                val parsedHeaders = if (headers.isBlank() && saved != null) {
+                    saved.headers
+                } else {
+                    ExternalPlaylistConfig.parseHeaders(headers)
+                }
+                actions.ingestSaveExternal(
+                    ExternalPlaylistConfig(
+                        playlistUrl = playlistUrl.trim(),
+                        headers = parsedHeaders,
+                        tokenEndpoint = tokenEndpoint.trim().ifBlank { null },
+                        tokenUserId = tokenUser.trim().ifBlank { null },
+                    ),
+                )
+            }
+            IngestActionButton("Play external") { actions.ingestPlayExternal() }
+            if (saved != null) {
+                BasicText(
+                    text = "saved · headers redacted · token " +
+                        (if (saved.tokenEndpoint.isNullOrBlank()) "static" else "refresh"),
+                    style = TextStyle(color = Palette.dim, fontSize = 9.sp),
+                    maxLines = 1,
                 )
             }
         }

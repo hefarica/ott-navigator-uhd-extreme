@@ -39,6 +39,7 @@ import com.hfrc.ottnavigator.uhdextreme.StartupTrace
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
+import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackSnapshot
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingKind
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingSpec
@@ -63,6 +64,8 @@ interface UiActions {
     fun ingestPlayCatchUp(streamId: Int, listingId: String)
     fun ingestDisconnect()
     fun ingestForget()
+    fun ingestSaveExternal(config: ExternalPlaylistConfig)
+    fun ingestPlayExternal()
 }
 
 /**
