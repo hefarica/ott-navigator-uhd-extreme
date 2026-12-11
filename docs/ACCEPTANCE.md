@@ -381,16 +381,16 @@ is BLOCKED with the command and physical action required to unblock it.**
 
 ## 7. Rebuild 2026-12-11 (post-G4 + startup t50) — hashes vigentes
 
-Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `b7f9d54`):
-**BUILD SUCCESSFUL, exit 0**, 12m23s. Los hashes de §0.2 y §1.3 quedan **históricos**;
-los vigentes de este rebuild son:
+Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `35093d4`,
+ABR dual-EWMA): **BUILD SUCCESSFUL, exit 0**, 6m22s. Los hashes de §0.2 y §1.3 quedan
+**históricos**; los vigentes de este rebuild son:
 
 | artifact | ABI | bytes | sha256 |
 |---|---|---:|---|
-| base debug | arm64/v7a/x86_64 (idénticos) | 15.788.171 | `2672FCD9AA5904A3E7A9827808A432949FD4EAB54B66DB61D59FD6FDEF716104` |
-| full debug | arm64/v7a/x86_64 (idénticos) | 15.797.546 | `555BC5E186DB23395344425424855D2690333C9C17EFBD5BCB701E81E8D2256E` |
-| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.131.485 | `F138F8B029CC5C433F04F306089F7C9141A36DE3D17313D3BB1D6019346B7253` |
-| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.131.498 | `08C6B8CD26823510BEF689DA02612717CE789C06BF23E980716618F1B9CE8ADB` |
+| base debug | arm64/v7a/x86_64 (idénticos) | 12.010.243 | `2D311FABAF5AF029158686CC0972CA517C8B10BFEBE7FC37C5AE791FFC465189` |
+| full debug | arm64/v7a/x86_64 (idénticos) | 15.797.546 | `1CCC78CD76B7C03B7743E8D726C06618B4FD6367AD672441B3C5304949ED5ED6` |
+| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.133.966 | `FFC62439F8CEEB273854C70D6A2CCE7FE6AA8E71A123BF89527A429DA71DA62F` |
+| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.133.955 | `63748F45E28486ABA86FD7508D69790E4057994B81EDA58908830F40DD5091FC` |
 
 - `dist/app-{base,full}-<abi>-release-signed.apk`; `apksigner verify` exit 0 (cert `e1885ea2…`).
 - `audit_no_gms.ps1` PASS; `check_apk_size.ps1` PASS (2,03 MiB/ABI).

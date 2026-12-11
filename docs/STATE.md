@@ -237,29 +237,29 @@ persistencia de sesión tras reinicio = INDETERMINADAS** (dispositivo pendiente)
 Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11; commit
 `g3: post-cooldown host retry`. No se commitean credenciales.
 
-## 12. Rebuild de APK (2026-12-11, HEAD b7f9d54)
+## 12. Rebuild de APK (2026-12-11, HEAD 35093d4 + ABR t52)
 
-Build completo de las 4 variantes sobre el árbol actual (G4 + startup t50; t56 solo
-tests/docs), con el wrapper serializado:
+Build completo de las 4 variantes sobre el árbol actual (G4 + startup t50 + ABR t52;
+t56 solo tests/docs), con el wrapper serializado:
 
 `pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBaseDebug :app:assembleFullDebug :app:assembleBaseRelease :app:assembleFullRelease"`
 
-Resultado: **BUILD SUCCESSFUL in 12m 23s, exit 0**, 636 tareas. APK (las 3 ABI de un
+Resultado: **BUILD SUCCESSFUL in 6m 22s, exit 0**, 636 tareas. APK (las 3 ABI de un
 flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 
 | flavour | variante | bytes | sha256 |
 |---|---|---:|---|
-| base | debug | 15.788.171 | `2672FCD9AA5904A3E7A9827808A432949FD4EAB54B66DB61D59FD6FDEF716104` |
-| full | debug | 15.797.546 | `555BC5E186DB23395344425424855D2690333C9C17EFBD5BCB701E81E8D2256E` |
-| base | release **firmada** | 2.131.485 | `F138F8B029CC5C433F04F306089F7C9141A36DE3D17313D3BB1D6019346B7253` |
-| full | release **firmada** | 2.131.498 | `08C6B8CD26823510BEF689DA02612717CE789C06BF23E980716618F1B9CE8ADB` |
+| base | debug | 12.010.243 | `2D311FABAF5AF029158686CC0972CA517C8B10BFEBE7FC37C5AE791FFC465189` |
+| full | debug | 15.797.546 | `1CCC78CD76B7C03B7743E8D726C06618B4FD6367AD672441B3C5304949ED5ED6` |
+| base | release **firmada** | 2.133.966 | `FFC62439F8CEEB273854C70D6A2CCE7FE6AA8E71A123BF89527A429DA71DA62F` |
+| full | release **firmada** | 2.133.955 | `63748F45E28486ABA86FD7508D69790E4057994B81EDA58908830F40DD5091FC` |
 
 - `dist/`: `app-{base,full}-<abi>-release-signed.apk` (3 ABI cada uno).
 - `apksigner verify` → **exit 0** en los 6 release; certificado `e1885ea2…c9d4029` (mismo keystore de G7-a).
 - `audit_no_gms.ps1` → **AUDIT PASS** (6 debug APK, 2 escaneados, 13 dex/APK; 254 fuentes, 1 allowlist).
-- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.131.485 B = **2,03 MiB** ≤ 45 MiB.
+- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.133.966 B = **2,03 MiB** ≤ 45 MiB.
 - Los hashes de §10 (G1: base 11.883.928 B / full 11.893.303 B) quedan **históricos**.
-- **INDETERMINADO**: instalación/arranque/reproducción con este APK en el Xiaomi (ADB offline);
+- **INDETERMINADO**: instalación/arranque/reproducción/ABR con este APK en el Xiaomi (ADB offline);
   no se reclama PASS de dispositivo.
 
 ## 11. ABR dual-EWMA (t52)
@@ -279,4 +279,22 @@ flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 - Archivos: `playback/net/{Ewma,DualEwmaEstimator,DualEwmaBandwidthMeter}.kt`,
   `playback/AbrCalibration.kt`, tests de `playback/{AbrCalibrationTest,...}` y
   [ABR_CALIBRATION.md](ABR_CALIBRATION.md).
+
+## 12. Content Brain opcional en ingestión (t54)
+
+- `:core:net` añade `MetadataClient` + modelos tolerantes `MetadataDocument`/`MetadataChannel`/
+  `MetadataProgram`/`MetadataStats` para `metadata.php` (t53). Timeout corto 2 s, sin retries y
+  **fallback silencioso** (null) si el endpoint falta/está off/falla; no toca login, listas,
+  EPG estricta ni reproducción.
+- `IngestController` fetcha el sidecar en un worker separado tras el connect, con guard de
+  generación; publica `IngestUiState.metadata` sin cambiar `error`/`status`/`loading` si falla.
+- UI Live/EPG: con metadata muestra logo (imagen o slot `LOGO`), categoría, `NOW`/`NEXT` y un
+  toggle **Hide duplicates** que filtra sólo la presentación por `duplicate_group`; sin metadata
+  la pantalla queda exactamente como antes. La lista estricta `streams` nunca se filtra, por lo
+  que el playback sigue por `streamId`.
+- Tests: `:core:net` **66/0** (parser tolerante, fallback 404/timeout/disabled/malformed, merge y
+  dedupe de presentación), `:app` **98/0** (estado de ingestión + 96 previos); build base OK.
+- **INDETERMINADO**: validación visual en dispositivo (Xiaomi ADB offline); no se reclama PASS.
+  Documento: [INGESTION.md](INGESTION.md) §7.
+
 
