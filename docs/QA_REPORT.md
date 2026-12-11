@@ -17,12 +17,12 @@ de reanudación.
 | **G6 agresión / 2 h** | **PARCIAL (corte de red OK; 403/404/timeout y 2 h pendientes)** | **Corte de red 10 s** durante HLS real: siguió PLAYING, buffer ~30→27→34 s, sin diálogo/error/crash. Reintentos 5xx/timeout y refresh 401/403 están testeados con loopback; 403/404 reales forzados y 2 h en cada stick **no ejecutados**. |
 | **G7 cierre / endurecimiento** | **PARCIAL (CI + crash reporting OK; device/2 h pendientes)** | APK release firmada y verificada (6 APK, cert `e1885ea2…`); CI GitHub Actions ejecutado en verde (runs `48749755779`/`48758367236`, retry ante 429); **crash reporting local ejecutado**: `UHDCRASH` escribió `files/crashes/crash-*.txt` con stack redactado y test JVM 3/3 (`docs/CRASH_REPORTING.md`); 26 `@Ignore` como ESTIMADO (`docs/UNRESOLVED.md`). **Falta**: 2 h en sticks y confirmación de esos 26 valores contra el original. |
 
-## APK de referencia (HEAD `586bad9`, fixes panel + datasource + ENDED + redirect + crash)
+## APK de referencia (HEAD `4fec8d9`, fixes panel + datasource + ENDED + redirect + crash + quality)
 
 | Variante | Bytes | sha256 |
 |---|---:|---|
-| base release firmada | 2.152.543 | `0D39ADB77CD6F93F532B4707ADF62F4C21F68499A8E392E53F9D02B0CD901011` |
-| full release firmada | 2.152.548 | `BB90BA0932A7869570667633BA460A42E24024EB25A620454113F95F4B72DF64` |
+| base release firmada | 2.152.630 | `AEC78F187FEC4F0A27267D841E2EBFF801C50B4A1B9138149E6B779164CD345B` |
+| full release firmada | 2.152.631 | `186B6906088E5C3E8F2679B6751C830BD106E3A3EEB31839C4DB13A99158017C` |
 
 `apksigner verify` exit 0; `audit_no_gms` PASS; size gate 2,05 MiB/ABI. Detalle en
 `ACCEPTANCE.md` §7 y `STATE.md` §12.
