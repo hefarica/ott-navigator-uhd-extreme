@@ -1,38 +1,37 @@
-# QA report - phase 1
+# QA_REPORT — puertas G0–G7 (estado real, 2026-12-11)
 
-## What was actually run
+Este informe usa la numeración del primer prompt (compatibilidad → reproducción) y mapea
+los entregables del segundo (`G1` verdad documental, `G3` firma) dentro de esas puertas.
+**Ninguna fila de dispositivo/panel real se marca PASS sin una salida de comando que la
+respalde.** Las filas sin ejecución se declaran INDETERMINADAS con el motivo y el comando
+de reanudación.
 
-| Check | Command | Result |
+| Puerta | Estado | Evidencia / motivo |
 |---|---|---|
-| Mechanics contract compiles | `port\scripts\verify_golden.cmd` | `COMPILED_OK` (Kotlin 2.1.20) |
-| Golden suite | same script, JUnit 4.13.2 | **`OK (63 tests)`**, 25 further tests ignored |
-| Value count | `python tools\gen_port_mechanics.py` | `values=83 sourced=58 unconfirmed=25 declarations=85` |
-| Desktop prototype still runs | `python main.py --screenshot shots/*.png` | exit 0, five screens, all non-blank |
+| **G0 acceso + inventario** | **PASS** | `docs/ACCESS.md`, `docs/AUDIT.md` (51 FUNCIONAL / 6 STUB / 0 ROTO / 6 FALTA); commits `5f008be`, `d7d15c6`; `git ls-remote` OK con `gh`. |
+| **G1 compila + verdad documental** | **PASS** | Clean build t43: `clean :app:assembleBaseDebug :app:assembleFullDebug` exit 0, 257 tareas; 6 APK; `audit_no_gms` PASS; `check_apk_size` PASS. README/STATE corregidos (t45). |
+| **G2 identidad / arranque** | **INDETERMINADA / FAIL cold start** | Xiaomi real corregido: `MiTV-AFMU1`, API 34, AMLS905X5M, armeabi-v7a, 2 GB. Cold starts reales: `4162/3760/4003/3840/3828 ms` → **0/5 < 2500 ms** (mediana 3840 ms). Después: **ADB offline** (ping OK, TCP 5555 cerrado, 5 intentos); Fire TV/generic offline. `measure_cold_start.ps1` preparado, no ejecutable. **0 PASS de dispositivo.** |
+| **G3 login real** | **HOST HTTP PASS; HTTPS y APP INDETERMINADAS** | `docs/G3_LOGIN_HOST.md`: HTTP login 200 `auth=1`, 737 categorías, 26 525 canales; credenciales inválidas → 513 (no `auth:0`, desviación del CDN); **HTTPS :25463 sin handshake**; app login/sesión requiere dispositivo. Commit `dae4e59`. Sin credenciales en repo. |
+| **G4 primer frame / 30 min** | **CÓDIGO PASS; DISPOSITIVO INDETERMINADO** | G4 t47: `ResilientDataSource` (403/404/5xx/timeout, backoff+jitter, `Range`, cancelación), buffer 30/90 s + pre-roll 15 s, conexión única, cola de cambio, Media3 1.8.1. t52 ABR dual-EWMA; t55 playlist JWT + refresh 401/403. Tests `:core:net` 77/0, `:app` 103/0. **Primer frame real medido en baseline: BUFFERING +5,7 s / PLAYING +21,5 s → NO cumple <4 s**; 30 min/2 h no ejecutados. |
+| **G5 zapping / calidad** | **INDETERMINADA** | `ZapContract`/cola de cambios estáticos verdes; 50 zappings reales y 20 cambios de variante **no ejecutados** (Xiaomi offline). IDR exacto no expuesto por Media3 1.8.1 (documentado). |
+| **G6 agresión / 2 h** | **INDETERMINADA** | Reintentos 5xx/timeout y refresh 401/403 implementados y testeados con loopback; corte de red real, 403 real del panel y 2 h en cada stick **no ejecutados**. 0 crashes/ANR no se puede afirmar sin dispositivo. |
+| **G7 cierre / endurecimiento** | **PARCIAL** | APK release **firmada y verificada** con `apksigner` (6 APK, cert `e1885ea2…`), `dist/` actualizado; CI GitHub Actions añadido (`.github/workflows/ci.yml`); `docs/QA_REPORT.md` y README de instalación; 26 `@Ignore` documentados como ESTIMADO en `docs/UNRESOLVED.md`. **Falta**: ejecución real de CI (se dispara con el push), crash reporting estructurado, y toda la verificación en dispositivo/2 h. |
 
-63 executed + 25 ignored = 88 tests: one per value (83), the contract-shape test, the cache
-split test, and three architecture guards.
+## APK de referencia (HEAD `aaeef90`, rebuild t55)
 
-## What was not run, and why
+| Variante | Bytes | sha256 |
+|---|---:|---|
+| base release firmada | 2.149.927 | `251303647C2434E0BCAD27BA09AC7888F068AD6F19BCD1369312B601684A60E9` |
+| full release firmada | 2.149.934 | `FD07CBF10108A0DDD5A18023AABDD88C1C6C1D31A23A3614F053CD1E49574740` |
 
-`./gradlew assembleRelease` **was not run and no APK was produced.** The reason is the
-machine, not the code:
+`apksigner verify` exit 0; `audit_no_gms` PASS; size gate 2,05 MiB/ABI. Detalle en
+`ACCEPTANCE.md` §7 y `STATE.md` §12.
 
-- **No Android SDK.** `C:\Android` holds only `platform-tools`. There is no `platforms/`,
-  no `build-tools/`, no `sdkmanager`, and `ANDROID_HOME`
-  (`C:\Users\HFRC\AppData\Local\Android\Sdk`) does not exist.
-- **No Gradle**, and so no `gradlew` wrapper. The wrapper is a binary that `gradle wrapper`
-  writes; it cannot be invented by hand.
-- A JDK is present (OpenJDK 17.0.10), and the network is open, so installing the SDK and
-  Gradle is possible - but it is a multi-gigabyte install *outside* this project folder, so
-  it needs the person's approval, and it was not attempted.
+## Reanudación exacta
 
-Consequently phases 2 to 8 (network, player, MAXQ, image, mpv, UI, hardening) and the 13
-modules they describe are not written. Writing them without a compiler to check them would
-be untested code presented as working.
-
-## Next steps, in order
-
-1. Install the Android SDK (platform 36, build-tools 36) and Gradle 8.11, then
-   `gradle wrapper --gradle-version 8.11.1` in `port/`.
-2. Add `:app` as a Compose-for-TV module and confirm `assembleDebug` runs.
-3. Then the phase order in the brief, committing per phase.
+1. Despertar el Xiaomi, activar depuración ADB y `adb connect 192.168.1.2:5555`.
+2. `pwsh -NoProfile -File scripts/device/measure_cold_start.ps1` (G2).
+3. Instalar `dist/app-base-armeabi-v7a-release-signed.apk` y ejecutar el soak TS/HLS de
+   30 min + zap 50 + corte de red 10 s (G4–G6) con `scripts/device/acceptance.ps1`.
+4. Fire TV/genérico: mismas pruebas cuando aparezcan en LAN/USB.
+5. Panel real: HTTPS :25463 sigue sin listener; app login/sesión requiere dispositivo.

@@ -4,11 +4,14 @@ Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Andr
 (`:app`) with a probe-driven compatibility layer, Media3 playback and the Xtream/M3U/XMLTV
 ingestion path, plus 14 supporting library modules.
 
-**Current status: build is green; every device criterion is BLOCKED; the release APK is
-unsigned.** The gate-by-gate truth table with dates, commits and evidence is
-**[docs/STATE.md](docs/STATE.md)**. This README was rewritten in G1-b because the previous
-phase-1 text claimed that `:app` did not exist and that no APK could be built; both statements
-were false.
+**Current status: build green; release APK signed and verified; CI added; every device
+execution remains INDETERMINATE (Xiaomi ADB offline, Fire TV/generic offline).** The
+gate-by-gate truth table with dates, commits and evidence is
+**[docs/STATE.md](docs/STATE.md)**, the acceptance matrix with current hashes is
+**[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)** and the seven-gate report is
+**[docs/QA_REPORT.md](docs/QA_REPORT.md)**. This README was rewritten in G1-b because the
+previous phase-1 text claimed that `:app` did not exist and that no APK could be built;
+both statements were false.
 
 ## Status at a glance
 
@@ -16,17 +19,19 @@ were false.
 |---|---|---|
 | G0 access + real inventory audit | **DONE** | [docs/ACCESS.md](docs/ACCESS.md), [docs/AUDIT.md](docs/AUDIT.md) (51 FUNCIONAL / 6 STUB / 0 ROTO / 6 FALTA), commit `5f008be` |
 | G1 clean build, base + full × 3 ABI | **DONE** (t43) | [docs/BUILD.md](docs/BUILD.md) append t43; 6 APKs; `assembleBaseRelease` exit 0 + size gate PASS |
-| G2 device access (ADB) | **INDETERMINATE** | a Xiaomi runtime answers ADB but is a **MISMATCH** (`MiTV-AFMU1`, API 34/S905X5M ≠ expected `MiTV_AFMU1`/API 30); Fire TV and generic offline. 0 target PASS ([docs/G2_STARTUP.md](docs/G2_STARTUP.md)) |
-| G3 real panel login | **PENDING / INDETERMINATE** | host probe only ([docs/G3_LOGIN_HOST.md](docs/G3_LOGIN_HOST.md)); app auth depends on G2; no real credentials |
-| G4 first frame on a device | **PENDING** | code exists; no device execution |
-| G5 30× zapping on a device | **PENDING** | static zap tests only; real zapping needs G2/G3 |
-| G6 quality aggression / engines | **PENDING / INDETERMINATE** | shaders/LL/Lua not wired, libmpv unavailable, VVC decode blocked, Conviva blocked, no `.so` |
-| G7 signed release / distribution | **PENDING** | release compiles but is unsigned; no keystore/signingConfig/CI |
+| G2 device access (ADB) | **INDETERMINATE** | a Xiaomi runtime is real and was corrected (`MiTV-AFMU1`, API 34/S905X5M, 2 GB); cold start measured **0/5 <2.5 s**; now ADB offline; Fire TV/generic offline. 0 target PASS ([docs/G2_STARTUP.md](docs/G2_STARTUP.md), [docs/G2_STARTUP_FIX.md](docs/G2_STARTUP_FIX.md)) |
+| G3 real panel login | **HOST HTTP PASS / HTTPS & APP INDETERMINATE** | host probe: login 200 `auth=1`, 737 categorías, 26 525 canales; HTTPS :25463 sin handshake; app login/sesión dependen de G2 ([docs/G3_LOGIN_HOST.md](docs/G3_LOGIN_HOST.md)) |
+| G4 first frame on a device | **CODE DONE / DEVICE INDETERMINATE** | ResilientDataSource, buffer/pre-roll, single connection, Media3 1.8.1, ABR dual-EWMA, JWT playlist; tests net 77/0 app 103/0. Baseline real: BUFFERING +5,7 s / PLAYING +21,5 s (no cumple <4 s); 30 min no ejecutados ([docs/G4_PLAYBACK_PATH.md](docs/G4_PLAYBACK_PATH.md)) |
+| G5 30× zapping on a device | **INDETERMINATE** | static zap/switch tests only; real 50 zappings and 20 variant changes need G2/G3 |
+| G6 quality aggression / engines | **INDETERMINATE** | 403/404/timeout/retry implemented and tested with loopback; real network cut and 2 h per stick not executed. libmpv/VVC software/shaders-wired remain BLOCKED ([docs/NATIVE_ENGINE.md](docs/NATIVE_ENGINE.md)) |
+| G7 signed release / distribution / CI | **PARTIAL** | signed release in `dist/`, `apksigner` exit 0, `audit_no_gms` PASS, CI workflow `.github/workflows/ci.yml`; 26 `@Ignore` documented as ESTIMADO in [docs/UNRESOLVED.md](docs/UNRESOLVED.md); crash reporting/2 h still pending |
 
-Static test evidence: the t33 matrix recorded **738 test executions, 0 failures** (26 designed
-skips) on commit `c201102`. That matrix was **not re-executed in G1-b**, so it is cited evidence,
-not a fresh result; the source diff from `c201102` to `fix/playback` contains no production code
-change (docs/evidence only), verified with `git diff --name-only`.
+Static test evidence: the cited t33 matrix (commit `c201102`) recorded **738 test executions,
+0 failures** (26 designed skips). It is historical, not re-executed in G1-b. On the current
+`fix/playback` tree the latest focused runs are `:core:net` **77/0**, `:app` **103/0**,
+`:core:mechanics` 203/0, plus the server suites (contract 25/25, metadata 12/12, EPG 15/15);
+the full matrix must be re-run after the tree stops changing. Signed APK hashes are in
+[ACCEPTANCE.md](docs/ACCEPTANCE.md) §7.
 
 ## What exists
 
@@ -149,6 +154,26 @@ pwsh -NoProfile -File app/port/scripts/device/acceptance.ps1 -Target xiaomi-mitv
 - [docs/QA_REPORT.md](docs/QA_REPORT.md) is a **phase-1 historical** report (it predates the app
   and the APK); do not read it as current status.
 
+## Install (three targets)
+
+Signed release APKs are in `dist/` (git-ignored) and verified with `apksigner`:
+
+| target | APK | notes |
+|---|---|---|
+| Xiaomi `MiTV-AFMU1` (real, API34/S905X5M) | `dist/app-base-armeabi-v7a-release-signed.apk` | enable ADB; `adb connect <ip>:5555`; `adb install -r -g <apk>` |
+| Fire TV Stick 4K (AFTKA, no GMS) | `dist/app-base-arm64-v8a-release-signed.apk` (or `armeabi-v7a` if `getprop ro.product.cpu.abilist` says so) | enable ADB debugging in Fire OS; `adb connect <ip>:5555`; install with `-g`; verify with `adb shell pm list packages` |
+| Generic Android (phone/tablet/emulator, API 21–36) | `dist/app-base-arm64-v8a-release-signed.apk`, `x86_64` for emulator | `adb install -r -g <apk>` |
+
+```powershell
+adb connect <ip>:5555
+adb install -r -g app/port/dist/app-base-armeabi-v7a-release-signed.apk
+adb shell am start -n com.hfrc.ottnavigator.uhdextreme/.MainActivity
+```
+
+The debug variants (`app-base-*-debug.apk`) are for `adb logcat -s UHDSTARTUP UHDABR UHDSTATS`
+and the self-check; the release APK is the signed deliverable. If the Xiaomi ADB is closed,
+install is INDETERMINATE (see `docs/QA_REPORT.md`).
+
 ## Secrets and logs
 
 - No keystore, `.env`, `.jks` or `.keystore` is committed. `.gitignore` covers
@@ -162,6 +187,9 @@ pwsh -NoProfile -File app/port/scripts/device/acceptance.ps1 -Target xiaomi-mitv
 
 ## Not verified in this session (honest limits)
 
-The 738-test matrix (cited from t33), every device execution, the real-panel login/equivalence,
-Conviva SDK, libmpv, VVC software decode, wired shaders/LL, signed release and CI are **not**
-verified here. See [docs/STATE.md](docs/STATE.md) §9.
+The 738-test matrix (cited from t33) is historical; the post-G4 runs are cited in QA_REPORT.
+Every **device execution**, the real-panel login/equivalence, 30 min/2 h playback, 50 zappings,
+ABR/JWT on-device behavior, Conviva SDK, libmpv, VVC software decode and wired shaders/LL are
+**not verified** here (0 device PASS). The signed release and CI workflow **are** present;
+CI's first remote run must be checked in GitHub Actions. See [docs/STATE.md](docs/STATE.md) §9,
+[docs/QA_REPORT.md](docs/QA_REPORT.md) and [docs/UNRESOLVED.md](docs/UNRESOLVED.md).
