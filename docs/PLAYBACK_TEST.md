@@ -72,5 +72,8 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
   **~30 s** sostenido tras el arranque, RSS **134–160 MB**, **dropped 0**, thermal `NONE`,
   `video/avc`; 2 micro-BUFFERING al principio y recuperación. Sin crash/ANR de la app.
 - **No ejecutado**: 30 min/2 h, M3U8 real, zap 50, corte de red, Fire TV/Xiaomi físico.
+- **Intento de 30 min abortado por el emulador, no por la app**: `wlan0` se desconectó y
+  reconectó a las `04:04:11`; el buffer quedó congelado en 6,5 s y el player siguió en
+  BUFFERING sin errores de código. Se reanudará cuando la red del emulador sea estable.
 - HTTPS del panel :25463 sigue **cerrado**; las credenciales viajan por HTTP porque el
   proveedor no ofrece HTTPS operativo (documentado como riesgo, cifradas en reposo).
