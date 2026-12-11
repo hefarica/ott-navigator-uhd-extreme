@@ -29,6 +29,9 @@ object TestHooks {
     const val CMD_ZAP: String = "zap"
     const val CMD_QUIT: String = "quit"
 
+    /** Debug-only: intentionally throw so the local crash reporter can be verified. */
+    const val CMD_CRASH: String = "crash"
+
     /**
      * Map the broadcast `format` extra. `ts` is the progressive MPEG-TS fixture, `hls` the
      * playlist; anything else is rejected rather than guessed.
@@ -68,6 +71,9 @@ object TestHooks {
 
         /** `cmd=quit`: stop playback and the foreground service. */
         object Quit : DebugCommand()
+
+        /** `cmd=crash`: debug-only uncaught exception for the crash-reporting test. */
+        object Crash : DebugCommand()
     }
 
     /**
@@ -83,6 +89,7 @@ object TestHooks {
             }
             CMD_ZAP -> DebugCommand.Zap
             CMD_QUIT -> DebugCommand.Quit
+            CMD_CRASH -> DebugCommand.Crash
             else -> null
         }
     }

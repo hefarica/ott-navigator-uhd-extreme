@@ -47,6 +47,11 @@ class DebugCommandReceiver : BroadcastReceiver() {
             return
         }
         Log.i(TAG, "command=" + command.javaClass.simpleName)
+        if (command is TestHooks.DebugCommand.Crash) {
+            // Debug-only crash-reporting verification: the default handler must write a redacted
+            // local report before the process dies.
+            throw IllegalStateException("intentional crash-reporting test")
+        }
         val live = AppGraph.debugCommandHandler
         if (live != null) {
             live(command)
@@ -78,6 +83,7 @@ class DebugCommandReceiver : BroadcastReceiver() {
                     Log.i(TAG, "quit with no live service")
                 }
             }
+            is TestHooks.DebugCommand.Crash -> Unit
         }
     }
 

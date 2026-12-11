@@ -138,6 +138,7 @@ class PlaybackService : Service() {
                 controller?.stop()
                 stopSelf()
             }
+            is TestHooks.DebugCommand.Crash -> Unit
         }
     }
 
