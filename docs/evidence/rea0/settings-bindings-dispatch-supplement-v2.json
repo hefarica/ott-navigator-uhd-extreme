@@ -1,0 +1,872 @@
+{
+  "record_kind": "SUPPLEMENTAL_STATIC_DISPATCH",
+  "created_at_utc": "2026-12-11T20:36:06.382602+00:00",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "source_proof_v2_sha256": "37600d75d10d24e52155e0cb04170f5e1faab44096ebe64810fef0d3629cd6d3",
+  "script_sha256": "53c76815342a372b32500344990995a2b3043892022bd2863804e512db5cb3c6",
+  "decoder_sha256": "ec83a3d2d62af58508a59c98b909f23308ff36ea8e1e6abeaa67f12f0aa923f5",
+  "offset_semantics": {
+    "pc_and_payload": "PCs and payload displacement are 16-bit DEX code units, relative to the first instruction of the method.",
+    "payload_displacement_base": "The signed 32-bit displacement of packed-switch is relative to switch PC.",
+    "target_displacement_base": "Every signed 32-bit target stored in the payload is relative to switch PC, not payload PC.",
+    "file_offset_conversion": "code_item_offset_bytes + 16 + 2 * method_pc_code_units"
+  },
+  "scope": "Only two invoke methods, their two int constructors and captured builder instructions were inspected from the pinned APK. No broad scan, APK/JNI execution, ADB, provider or Git. This supplements static dispatch and does not verify runtime controls.",
+  "records": [
+    {
+      "key": "codec_exo_amf",
+      "binding_id": "BIND-1761-028",
+      "dex": "classes4.dex",
+      "dex_sha256": "d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78",
+      "method": [
+        "Lq4;",
+        "invoke",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "code_item_offset_bytes": 431300,
+      "instructions_offset_bytes": 431316,
+      "register_count": 9,
+      "input_register_count": 2,
+      "this_register": 7,
+      "captured_variant": 21,
+      "variant_field": [
+        "Lq4;",
+        "b",
+        "I"
+      ],
+      "variant_constructor": {
+        "dex": "classes4.dex",
+        "method": [
+          "Lq4;",
+          "<init>",
+          "(I)V"
+        ],
+        "register_count": 2,
+        "input_register_count": 2,
+        "integer_argument_register": 1,
+        "instructions": [
+          {
+            "pc": "0x0",
+            "op": "0x59",
+            "raw": "0159 1795",
+            "field": [
+              "Lq4;",
+              "b",
+              "I"
+            ],
+            "file_offset_bytes": 432564
+          }
+        ]
+      },
+      "variant_load": {
+        "pc": "0x0",
+        "op": "0x52",
+        "raw": "7052 1795",
+        "field": [
+          "Lq4;",
+          "b",
+          "I"
+        ],
+        "file_offset_bytes": 431316
+      },
+      "switch": {
+        "pc_hex": "0x7",
+        "selector_register": 0,
+        "raw_words": "002b 0211 0000",
+        "payload_relative_code_units": 529,
+        "payload_pc_hex": "0x218",
+        "default_fallthrough_pc_hex": "0xa"
+      },
+      "payload": {
+        "ident": "0x0100",
+        "size": 29,
+        "first_key": 0,
+        "pc_hex": "0x218",
+        "raw_words": "0100 001d 0000 0000 020c 0000 0204 0000 01f7 0000 01e2 0000 01db 0000 01ac 0000 019f 0000 0190 0000 0187 0000 0177 0000 016b 0000 015c 0000 013b 0000 012c 0000 0117 0000 0106 0000 00f7 0000 00ee 0000 00e5 0000 00dc 0000 00d2 0000 00bd 0000 00ae 0000 00a5 0000 00a0 0000 0091 0000 0053 0000 001b 0000 000c 0000",
+        "targets": [
+          {
+            "case_key": 0,
+            "relative_target_code_units": 524,
+            "absolute_method_pc_hex": "0x213"
+          },
+          {
+            "case_key": 1,
+            "relative_target_code_units": 516,
+            "absolute_method_pc_hex": "0x20b"
+          },
+          {
+            "case_key": 2,
+            "relative_target_code_units": 503,
+            "absolute_method_pc_hex": "0x1fe"
+          },
+          {
+            "case_key": 3,
+            "relative_target_code_units": 482,
+            "absolute_method_pc_hex": "0x1e9"
+          },
+          {
+            "case_key": 4,
+            "relative_target_code_units": 475,
+            "absolute_method_pc_hex": "0x1e2"
+          },
+          {
+            "case_key": 5,
+            "relative_target_code_units": 428,
+            "absolute_method_pc_hex": "0x1b3"
+          },
+          {
+            "case_key": 6,
+            "relative_target_code_units": 415,
+            "absolute_method_pc_hex": "0x1a6"
+          },
+          {
+            "case_key": 7,
+            "relative_target_code_units": 400,
+            "absolute_method_pc_hex": "0x197"
+          },
+          {
+            "case_key": 8,
+            "relative_target_code_units": 391,
+            "absolute_method_pc_hex": "0x18e"
+          },
+          {
+            "case_key": 9,
+            "relative_target_code_units": 375,
+            "absolute_method_pc_hex": "0x17e"
+          },
+          {
+            "case_key": 10,
+            "relative_target_code_units": 363,
+            "absolute_method_pc_hex": "0x172"
+          },
+          {
+            "case_key": 11,
+            "relative_target_code_units": 348,
+            "absolute_method_pc_hex": "0x163"
+          },
+          {
+            "case_key": 12,
+            "relative_target_code_units": 315,
+            "absolute_method_pc_hex": "0x142"
+          },
+          {
+            "case_key": 13,
+            "relative_target_code_units": 300,
+            "absolute_method_pc_hex": "0x133"
+          },
+          {
+            "case_key": 14,
+            "relative_target_code_units": 279,
+            "absolute_method_pc_hex": "0x11e"
+          },
+          {
+            "case_key": 15,
+            "relative_target_code_units": 262,
+            "absolute_method_pc_hex": "0x10d"
+          },
+          {
+            "case_key": 16,
+            "relative_target_code_units": 247,
+            "absolute_method_pc_hex": "0xfe"
+          },
+          {
+            "case_key": 17,
+            "relative_target_code_units": 238,
+            "absolute_method_pc_hex": "0xf5"
+          },
+          {
+            "case_key": 18,
+            "relative_target_code_units": 229,
+            "absolute_method_pc_hex": "0xec"
+          },
+          {
+            "case_key": 19,
+            "relative_target_code_units": 220,
+            "absolute_method_pc_hex": "0xe3"
+          },
+          {
+            "case_key": 20,
+            "relative_target_code_units": 210,
+            "absolute_method_pc_hex": "0xd9"
+          },
+          {
+            "case_key": 21,
+            "relative_target_code_units": 189,
+            "absolute_method_pc_hex": "0xc4"
+          },
+          {
+            "case_key": 22,
+            "relative_target_code_units": 174,
+            "absolute_method_pc_hex": "0xb5"
+          },
+          {
+            "case_key": 23,
+            "relative_target_code_units": 165,
+            "absolute_method_pc_hex": "0xac"
+          },
+          {
+            "case_key": 24,
+            "relative_target_code_units": 160,
+            "absolute_method_pc_hex": "0xa7"
+          },
+          {
+            "case_key": 25,
+            "relative_target_code_units": 145,
+            "absolute_method_pc_hex": "0x98"
+          },
+          {
+            "case_key": 26,
+            "relative_target_code_units": 83,
+            "absolute_method_pc_hex": "0x5a"
+          },
+          {
+            "case_key": 27,
+            "relative_target_code_units": 27,
+            "absolute_method_pc_hex": "0x22"
+          },
+          {
+            "case_key": 28,
+            "relative_target_code_units": 12,
+            "absolute_method_pc_hex": "0x13"
+          }
+        ]
+      },
+      "selected_case": {
+        "table_index": 21,
+        "case_key": 21,
+        "relative_target_code_units": 189,
+        "absolute_method_pc_hex": "0xc4",
+        "file_offset_bytes": 431708,
+        "matches_first_case_instruction_in_v2_trace": true
+      },
+      "resource_literal": {
+        "pc": "0xc6",
+        "op": "0x14",
+        "raw": "0814 010d 7f13",
+        "const": 2131951885,
+        "resource": {
+          "resource_id": "0x7f13010d",
+          "resource_name": "cfg_enable_resolution_fix",
+          "default_text": "Enable resolution fix",
+          "es_text": "Activar corrección de resolución",
+          "origin": "RECURSO"
+        },
+        "file_offset_bytes": 431712
+      },
+      "get_string_call": {
+        "pc": "0xce",
+        "op": "0x6e",
+        "raw": "206e 014b 0084",
+        "method": [
+          "Landroid/content/Context;",
+          "getString",
+          "(I)Ljava/lang/String;"
+        ],
+        "file_offset_bytes": 431728
+      },
+      "literal_suffix": " (AmLogic)",
+      "case_trace_instructions": [
+        {
+          "pc": "0xc4",
+          "op": "0x1f",
+          "raw": "081f 055e",
+          "class": "Li60;",
+          "file_offset_bytes": 431708
+        },
+        {
+          "pc": "0xc6",
+          "op": "0x14",
+          "raw": "0814 010d 7f13",
+          "const": 2131951885,
+          "resource": {
+            "resource_id": "0x7f13010d",
+            "resource_name": "cfg_enable_resolution_fix",
+            "default_text": "Enable resolution fix",
+            "es_text": "Activar corrección de resolución",
+            "origin": "RECURSO"
+          },
+          "file_offset_bytes": 431712
+        },
+        {
+          "pc": "0xc9",
+          "op": "0x62",
+          "raw": "0062 1ac6",
+          "field": [
+            "Lstudio/scillarium/ottnavigator/b;",
+            "h",
+            "Lstudio/scillarium/ottnavigator/b;"
+          ],
+          "file_offset_bytes": 431718
+        },
+        {
+          "pc": "0xcb",
+          "op": "0x38",
+          "raw": "0038 0003",
+          "file_offset_bytes": 431722
+        },
+        {
+          "pc": "0xcd",
+          "op": "0x7",
+          "raw": "0407",
+          "file_offset_bytes": 431726
+        },
+        {
+          "pc": "0xce",
+          "op": "0x6e",
+          "raw": "206e 014b 0084",
+          "method": [
+            "Landroid/content/Context;",
+            "getString",
+            "(I)Ljava/lang/String;"
+          ],
+          "file_offset_bytes": 431728
+        },
+        {
+          "pc": "0xd1",
+          "op": "0xc",
+          "raw": "080c",
+          "file_offset_bytes": 431734
+        },
+        {
+          "pc": "0xd2",
+          "op": "0x1a",
+          "raw": "001a 001a",
+          "string": " (AmLogic)",
+          "file_offset_bytes": 431736
+        },
+        {
+          "pc": "0xd4",
+          "op": "0x6e",
+          "raw": "206e 10c2 0008",
+          "method": [
+            "Ljava/lang/String;",
+            "concat",
+            "(Ljava/lang/String;)Ljava/lang/String;"
+          ],
+          "file_offset_bytes": 431740
+        },
+        {
+          "pc": "0xd7",
+          "op": "0xc",
+          "raw": "080c",
+          "file_offset_bytes": 431746
+        },
+        {
+          "pc": "0xd8",
+          "op": "0x11",
+          "raw": "0811",
+          "file_offset_bytes": 431748
+        }
+      ],
+      "builder_capture": {
+        "dex": "classes3.dex",
+        "method": [
+          "Lh60;",
+          "<init>",
+          "()V"
+        ],
+        "key_field": [
+          "Lyy3;",
+          "r0",
+          "Lyy3;"
+        ],
+        "constructor_pc": "0xf4",
+        "label_callback": {
+          "class": "Lq4;",
+          "created_at": 224,
+          "constructor": [
+            "Lq4;",
+            "<init>",
+            "(I)V"
+          ],
+          "args": [
+            21
+          ],
+          "ctor_pc": 226,
+          "ctor_dependencies": [
+            142,
+            224
+          ]
+        },
+        "instructions": [
+          {
+            "pc": "0x8e",
+            "op": "0x13",
+            "raw": "0713 0015",
+            "const": 21,
+            "file_offset_bytes": 1779524
+          },
+          {
+            "pc": "0xe0",
+            "op": "0x22",
+            "raw": "0322 2596",
+            "class": "Lq4;",
+            "file_offset_bytes": 1779688
+          },
+          {
+            "pc": "0xe2",
+            "op": "0x70",
+            "raw": "2070 e80f 0073",
+            "method": [
+              "Lq4;",
+              "<init>",
+              "(I)V"
+            ],
+            "file_offset_bytes": 1779692
+          },
+          {
+            "pc": "0xe5",
+            "op": "0x62",
+            "raw": "1f62 82e8",
+            "field": [
+              "Lyy3;",
+              "r0",
+              "Lyy3;"
+            ],
+            "file_offset_bytes": 1779698
+          },
+          {
+            "pc": "0xe9",
+            "op": "0x14",
+            "raw": "2914 ff7d 00f7",
+            "const": 16252797,
+            "file_offset_bytes": 1779706
+          },
+          {
+            "pc": "0xf2",
+            "op": "0x8",
+            "raw": "1a08 0003",
+            "file_offset_bytes": 1779724
+          },
+          {
+            "pc": "0xf4",
+            "op": "0x76",
+            "raw": "1176 a09f 0019",
+            "method": [
+              "Lg80;",
+              "<init>",
+              "(Lar1;Lar1;Lar1;Lar1;Lm80;Lyy3;Lo63;Lar1;Lar1;Lar1;Lar1;Ljava/util/List;Lar1;Lar1;Lar1;I)V"
+            ],
+            "file_offset_bytes": 1779728
+          }
+        ]
+      }
+    },
+    {
+      "key": "studio_cdc",
+      "binding_id": "BIND-1761-029",
+      "dex": "classes3.dex",
+      "dex_sha256": "cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d",
+      "method": [
+        "Lab0;",
+        "invoke",
+        "(Ljava/lang/Object;)Ljava/lang/Object;"
+      ],
+      "code_item_offset_bytes": 1894496,
+      "instructions_offset_bytes": 1894512,
+      "register_count": 15,
+      "input_register_count": 2,
+      "this_register": 13,
+      "captured_variant": 17,
+      "variant_field": [
+        "Lab0;",
+        "b",
+        "I"
+      ],
+      "variant_constructor": {
+        "dex": "classes3.dex",
+        "method": [
+          "Lab0;",
+          "<init>",
+          "(I)V"
+        ],
+        "register_count": 2,
+        "input_register_count": 2,
+        "integer_argument_register": 1,
+        "instructions": [
+          {
+            "pc": "0x0",
+            "op": "0x59",
+            "raw": "0159 00b8",
+            "field": [
+              "Lab0;",
+              "b",
+              "I"
+            ],
+            "file_offset_bytes": 1895756
+          }
+        ]
+      },
+      "variant_load": {
+        "pc": "0x0",
+        "op": "0x52",
+        "raw": "d052 00b8",
+        "field": [
+          "Lab0;",
+          "b",
+          "I"
+        ],
+        "file_offset_bytes": 1894512
+      },
+      "switch": {
+        "pc_hex": "0x9",
+        "selector_register": 0,
+        "raw_words": "002b 021f 0000",
+        "payload_relative_code_units": 543,
+        "payload_pc_hex": "0x228",
+        "default_fallthrough_pc_hex": "0xc"
+      },
+      "payload": {
+        "ident": "0x0100",
+        "size": 29,
+        "first_key": 0,
+        "pc_hex": "0x228",
+        "raw_words": "0100 001d 0000 0000 0219 0000 0213 0000 020d 0000 020a 0000 0204 0000 01fe 0000 01f8 0000 01f3 0000 01cf 0000 01bc 0000 01b7 0000 01b1 0000 01ab 0000 01a5 0000 019d 0000 0190 0000 0183 0000 0176 0000 008b 0000 0077 0000 006f 0000 0068 0000 0061 0000 005c 0000 003a 0000 0032 0000 0025 0000 0018 0000 000b 0000",
+        "targets": [
+          {
+            "case_key": 0,
+            "relative_target_code_units": 537,
+            "absolute_method_pc_hex": "0x222"
+          },
+          {
+            "case_key": 1,
+            "relative_target_code_units": 531,
+            "absolute_method_pc_hex": "0x21c"
+          },
+          {
+            "case_key": 2,
+            "relative_target_code_units": 525,
+            "absolute_method_pc_hex": "0x216"
+          },
+          {
+            "case_key": 3,
+            "relative_target_code_units": 522,
+            "absolute_method_pc_hex": "0x213"
+          },
+          {
+            "case_key": 4,
+            "relative_target_code_units": 516,
+            "absolute_method_pc_hex": "0x20d"
+          },
+          {
+            "case_key": 5,
+            "relative_target_code_units": 510,
+            "absolute_method_pc_hex": "0x207"
+          },
+          {
+            "case_key": 6,
+            "relative_target_code_units": 504,
+            "absolute_method_pc_hex": "0x201"
+          },
+          {
+            "case_key": 7,
+            "relative_target_code_units": 499,
+            "absolute_method_pc_hex": "0x1fc"
+          },
+          {
+            "case_key": 8,
+            "relative_target_code_units": 463,
+            "absolute_method_pc_hex": "0x1d8"
+          },
+          {
+            "case_key": 9,
+            "relative_target_code_units": 444,
+            "absolute_method_pc_hex": "0x1c5"
+          },
+          {
+            "case_key": 10,
+            "relative_target_code_units": 439,
+            "absolute_method_pc_hex": "0x1c0"
+          },
+          {
+            "case_key": 11,
+            "relative_target_code_units": 433,
+            "absolute_method_pc_hex": "0x1ba"
+          },
+          {
+            "case_key": 12,
+            "relative_target_code_units": 427,
+            "absolute_method_pc_hex": "0x1b4"
+          },
+          {
+            "case_key": 13,
+            "relative_target_code_units": 421,
+            "absolute_method_pc_hex": "0x1ae"
+          },
+          {
+            "case_key": 14,
+            "relative_target_code_units": 413,
+            "absolute_method_pc_hex": "0x1a6"
+          },
+          {
+            "case_key": 15,
+            "relative_target_code_units": 400,
+            "absolute_method_pc_hex": "0x199"
+          },
+          {
+            "case_key": 16,
+            "relative_target_code_units": 387,
+            "absolute_method_pc_hex": "0x18c"
+          },
+          {
+            "case_key": 17,
+            "relative_target_code_units": 374,
+            "absolute_method_pc_hex": "0x17f"
+          },
+          {
+            "case_key": 18,
+            "relative_target_code_units": 139,
+            "absolute_method_pc_hex": "0x94"
+          },
+          {
+            "case_key": 19,
+            "relative_target_code_units": 119,
+            "absolute_method_pc_hex": "0x80"
+          },
+          {
+            "case_key": 20,
+            "relative_target_code_units": 111,
+            "absolute_method_pc_hex": "0x78"
+          },
+          {
+            "case_key": 21,
+            "relative_target_code_units": 104,
+            "absolute_method_pc_hex": "0x71"
+          },
+          {
+            "case_key": 22,
+            "relative_target_code_units": 97,
+            "absolute_method_pc_hex": "0x6a"
+          },
+          {
+            "case_key": 23,
+            "relative_target_code_units": 92,
+            "absolute_method_pc_hex": "0x65"
+          },
+          {
+            "case_key": 24,
+            "relative_target_code_units": 58,
+            "absolute_method_pc_hex": "0x43"
+          },
+          {
+            "case_key": 25,
+            "relative_target_code_units": 50,
+            "absolute_method_pc_hex": "0x3b"
+          },
+          {
+            "case_key": 26,
+            "relative_target_code_units": 37,
+            "absolute_method_pc_hex": "0x2e"
+          },
+          {
+            "case_key": 27,
+            "relative_target_code_units": 24,
+            "absolute_method_pc_hex": "0x21"
+          },
+          {
+            "case_key": 28,
+            "relative_target_code_units": 11,
+            "absolute_method_pc_hex": "0x14"
+          }
+        ]
+      },
+      "selected_case": {
+        "table_index": 17,
+        "case_key": 17,
+        "relative_target_code_units": 374,
+        "absolute_method_pc_hex": "0x17f",
+        "file_offset_bytes": 1895278,
+        "matches_first_case_instruction_in_v2_trace": true
+      },
+      "resource_literal": {
+        "pc": "0x17f",
+        "op": "0x14",
+        "raw": "0e14 064a 7f13",
+        "const": 2131953226,
+        "resource": {
+          "resource_id": "0x7f13064a",
+          "resource_name": "settings_codec",
+          "default_text": "Codecs settings",
+          "es_text": "Ajustes de códecs",
+          "origin": "RECURSO"
+        },
+        "file_offset_bytes": 1895278
+      },
+      "get_string_call": {
+        "pc": "0x187",
+        "op": "0x6e",
+        "raw": "206e 0306 00e4",
+        "method": [
+          "Landroid/content/Context;",
+          "getString",
+          "(I)Ljava/lang/String;"
+        ],
+        "file_offset_bytes": 1895294
+      },
+      "literal_suffix": "",
+      "case_trace_instructions": [
+        {
+          "pc": "0x17f",
+          "op": "0x14",
+          "raw": "0e14 064a 7f13",
+          "const": 2131953226,
+          "resource": {
+            "resource_id": "0x7f13064a",
+            "resource_name": "settings_codec",
+            "default_text": "Codecs settings",
+            "es_text": "Ajustes de códecs",
+            "origin": "RECURSO"
+          },
+          "file_offset_bytes": 1895278
+        },
+        {
+          "pc": "0x182",
+          "op": "0x62",
+          "raw": "0062 7876",
+          "field": [
+            "Lstudio/scillarium/ottnavigator/b;",
+            "h",
+            "Lstudio/scillarium/ottnavigator/b;"
+          ],
+          "file_offset_bytes": 1895284
+        },
+        {
+          "pc": "0x184",
+          "op": "0x38",
+          "raw": "0038 0003",
+          "file_offset_bytes": 1895288
+        },
+        {
+          "pc": "0x186",
+          "op": "0x7",
+          "raw": "0407",
+          "file_offset_bytes": 1895292
+        },
+        {
+          "pc": "0x187",
+          "op": "0x6e",
+          "raw": "206e 0306 00e4",
+          "method": [
+            "Landroid/content/Context;",
+            "getString",
+            "(I)Ljava/lang/String;"
+          ],
+          "file_offset_bytes": 1895294
+        },
+        {
+          "pc": "0x18a",
+          "op": "0xc",
+          "raw": "0e0c",
+          "file_offset_bytes": 1895300
+        },
+        {
+          "pc": "0x18b",
+          "op": "0x11",
+          "raw": "0e11",
+          "file_offset_bytes": 1895302
+        }
+      ],
+      "builder_capture": {
+        "dex": "classes4.dex",
+        "method": [
+          "Lo4;",
+          "invoke",
+          "()Ljava/lang/Object;"
+        ],
+        "key_field": [
+          "Lyy3;",
+          "S3",
+          "Lyy3;"
+        ],
+        "constructor_pc": "0x81",
+        "label_callback": {
+          "class": "Lab0;",
+          "created_at": 83,
+          "constructor": [
+            "Lab0;",
+            "<init>",
+            "(I)V"
+          ],
+          "args": [
+            17
+          ],
+          "ctor_pc": 87,
+          "ctor_dependencies": [
+            83,
+            85
+          ]
+        },
+        "instructions": [
+          {
+            "pc": "0x4f",
+            "op": "0x62",
+            "raw": "1262 26a8",
+            "field": [
+              "Lyy3;",
+              "S3",
+              "Lyy3;"
+            ],
+            "file_offset_bytes": 426842
+          },
+          {
+            "pc": "0x53",
+            "op": "0x22",
+            "raw": "0d22 0039",
+            "class": "Lab0;",
+            "file_offset_bytes": 426850
+          },
+          {
+            "pc": "0x55",
+            "op": "0x13",
+            "raw": "0413 0011",
+            "const": 17,
+            "file_offset_bytes": 426854
+          },
+          {
+            "pc": "0x57",
+            "op": "0x70",
+            "raw": "2070 0099 004d",
+            "method": [
+              "Lab0;",
+              "<init>",
+              "(I)V"
+            ],
+            "file_offset_bytes": 426858
+          },
+          {
+            "pc": "0x68",
+            "op": "0x14",
+            "raw": "1c14 fd6d 00ff",
+            "const": 16776557,
+            "file_offset_bytes": 426892
+          },
+          {
+            "pc": "0x81",
+            "op": "0x76",
+            "raw": "1176 0c0e 000c",
+            "method": [
+              "Lg80;",
+              "<init>",
+              "(Lar1;Lar1;Lar1;Lar1;Lm80;Lyy3;Lo63;Lar1;Lar1;Lar1;Lar1;Ljava/util/List;Lar1;Lar1;Lar1;I)V"
+            ],
+            "file_offset_bytes": 426942
+          }
+        ]
+      }
+    }
+  ],
+  "checks": {
+    "full_payload_tables_included": true,
+    "variant_iput_to_iget_field_equal": true,
+    "iget_destination_equals_switch_register": true,
+    "selected_table_case_equals_variant": true,
+    "selected_target_matches_v2_case_trace": true,
+    "all_copied_instruction_bytes_match_apk": true,
+    "v2_outputs_unchanged": {
+      "settings-bindings-proof-v2.json": "37600d75d10d24e52155e0cb04170f5e1faab44096ebe64810fef0d3629cd6d3",
+      "settings-bindings-proposal-v2.tsv": "53a83cb08aae22447c8bf846fb84a924e0ea17d243bc0ebd1b3541adf14c446d",
+      "settings-bindings-report-v2.md": "bc17ec677f4695c22690dc44f0040f15cff2c70c0226b302bb62300c8b2f5bda",
+      "settings-bindings-receipt-v2.json": "7d31e5a8a2a054b6681ba4cc7a19ff0435079e2d2fe54ea1608b1e457dfe4da6"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "created_at_utc": "2026-12-11T07:55:52.195038+00:00",
+  "script_sha256": "ec83a3d2d62af58508a59c98b909f23308ff36ea8e1e6abeaa67f12f0aa923f5",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "registry": "Lyy3;",
+  "strings_index_sha256": "62d05cbb7b6ee7b185b9e26ad99996d2d5f3b1d1797877a7d9b4fea44b6fc946",
+  "historical_symbols_present": false,
+  "expected_count_historical": 275,
+  "actual_keys": 285,
+  "unique_keys": 285,
+  "string_helper_calls": 735,
+  "types": {
+    "BOOLEAN": 94,
+    "INTEGER": 51,
+    "STRING": 122,
+    "NO_DECLARADO": 18
+  },
+  "dynamic_callbacks": 16,
+  "default_scopes": {
+    "STATIC": 267,
+    "DYNAMIC_CALLBACK": 16,
+    "CONDITIONAL": 2
+  },
+  "formula_crosschecks": 3245,
+  "helper_period_counts": {
+    "5": 74,
+    "8": 88,
+    "7": 90,
+    "6": 88,
+    "4": 73
+  },
+  "output_sha256": "34dd95acb846aa0b4ca6c367ab13fe796945c02c3bd35b03e39c21331c222abb",
+  "controls_count": null
+}

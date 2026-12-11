@@ -1,0 +1,62 @@
+{
+  "utc": "2026-12-11T07:35:22.610090+00:00",
+  "serial": "emulator-5568",
+  "commands": [
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "settings",
+        "put",
+        "system",
+        "system_locales",
+        "es-ES"
+      ],
+      "returncode": 0,
+      "stdout": "",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "install",
+        "-r",
+        "-g",
+        "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\official-standalone.apk"
+      ],
+      "returncode": 0,
+      "stdout": "Performing Streamed Install\r\nSuccess",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "C:\\Users\\HFRC\\AppData\\Local\\Android\\Sdk\\platform-tools\\adb.exe",
+        "-s",
+        "emulator-5568",
+        "shell",
+        "am",
+        "start",
+        "-W",
+        "-n",
+        "studio.scillarium.ottnavigator/.MainActivity"
+      ],
+      "returncode": 0,
+      "stdout": "Starting: Intent { cmp=studio.scillarium.ottnavigator/.MainActivity }\r\nStatus: ok\r\nLaunchState: COLD\r\nActivity: studio.scillarium.ottnavigator/.MainActivity\r\nTotalTime: 4190\r\nWaitTime: 4206\r\nComplete",
+      "stderr": ""
+    }
+  ],
+  "abi": "x86_64",
+  "avd": "ott33",
+  "hardware_profile": "pixel_c (pixel_tablet unavailable in installed SDK)",
+  "ro.product.model": "sdk_gphone64_x86_64",
+  "ro.build.version.sdk": "33",
+  "ro.build.version.release": "13",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "apk_bytes": 24261161,
+  "package_paths": "package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk",
+  "free_bytes": 6306684928
+}

@@ -1,0 +1,15 @@
+{
+  "created_at_utc": "2026-12-11T07:55:49.399729+00:00",
+  "script_sha256": "563f5b6035596e3d7f67215f5b4a1cefbdea226cf2b9e4c5b6d9bf27c1531f9f",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "method": "Direct resources.arsc string pool and ResTable_type decode; exact default/es configs; UTF-8 output",
+  "records": 1713,
+  "both": 1616,
+  "default_only": 97,
+  "es_only": 0,
+  "both_equal": 32,
+  "both_different": 1584,
+  "different": 1681,
+  "output_sha256": "e3fd358d0dd80af4acd28f395e10074ce5d79ab8d47bf61968086932e8040221",
+  "visible_controls": null
+}

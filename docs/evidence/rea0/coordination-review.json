@@ -1,0 +1,95 @@
+{
+  "coordination_id": "REA0-COORD-20261211-01",
+  "time_utc": "2026-12-11T11:52:08.585939+00:00",
+  "head_before": "986376aa326050368135d4990eade64c520bc7d1",
+  "parent": "8d68e0982e1edc0b0abbda6551349c7ee441c274",
+  "base_read": "586bad948838ccbc5aa6fc3d5ab75ccc5d987beb",
+  "before_status": "?? docs/REA-PHASE0-AUDIT-20261211.md\n?? tools/__pycache__/",
+  "after_status": "M .gitattributes\n M README.md\n M docs/STATE.md\n?? AGENTS.md\n?? docs/REA-PHASE0-AUDIT-20261211.md\n?? docs/coordination/\n?? docs/evidence/rea0/settings-bindings-proof.json\n?? docs/evidence/rea0/settings-bindings-proposal.tsv\n?? docs/evidence/rea0/settings-bindings-receipt.json\n?? docs/evidence/rea0/settings-bindings-report.md\n?? tools/__pycache__/",
+  "files": {
+    "AGENTS.md": {
+      "sha256": "319471a0e8336c98660302bf2cb5c59a465a6b6f2b918b46852c29aa254abbab",
+      "bytes": 5171
+    },
+    "README.md": {
+      "sha256": "1dc92e12f4455b3e1d5020d60c5ce471b086db7b281c22db1b5c48d579f72263",
+      "bytes": 20479
+    },
+    "docs/STATE.md": {
+      "sha256": "f612e57ea809172a386ce6982e3652282d02594149eb9e0a0ee5af60bd0d9662",
+      "bytes": 42058
+    },
+    "docs/coordination/COORDINATION.md": {
+      "sha256": "59d1a547cda384c2ed4eeba04c151d324153f24b4b914ca37c136e76e0a6b1f3",
+      "bytes": 6228
+    },
+    "docs/coordination/DEEPSEEK-REQUEST.md": {
+      "sha256": "22c3c86c20a3fe30ac7a866c9b3e3ab41bd13ba6334e1f5f78fa20d591b0105f",
+      "bytes": 3134
+    },
+    "docs/coordination/ACK-DEEPSEEK.example.json": {
+      "sha256": "76166b3c5878295eade98abfca1da82b7ed4a5e1b29a0c8ecf107e3331286166",
+      "bytes": 533
+    },
+    "docs/coordination/RESOURCE-LEASES.json": {
+      "sha256": "8ab53d9666f7a0bc2b2f1e4bb64d037efd3cf768e4e544ac922a81bc349d88ff",
+      "bytes": 1457
+    },
+    "docs/coordination/deepseek/README.md": {
+      "sha256": "a6d1b3047612ab93791471ba174b0dc33d879617c01c3995acf561fad1634c6d",
+      "bytes": 606
+    },
+    "docs/evidence/rea0/settings-bindings-proposal.tsv": {
+      "sha256": "263c9d99f4e7270ebad1dcc0816404791e6128c6586e481fdce6333bfccc185e",
+      "bytes": 8030
+    },
+    "docs/evidence/rea0/settings-bindings-proof.json": {
+      "sha256": "7a108ea448e9b30ddd500cbd5cc97a9591713555fca47f62fb306e0ec0fca6da",
+      "bytes": 205882
+    },
+    "docs/evidence/rea0/settings-bindings-report.md": {
+      "sha256": "20f2d3d97e10bcddb2dd1fb9b4dfac628f3f819bf1a9950076a1d7c8f2420ca3",
+      "bytes": 6777
+    },
+    "docs/evidence/rea0/settings-bindings-receipt.json": {
+      "sha256": "074ce7db9077ab2904c5950e5e9e76fef79567c913fec039c2ee232b0f505b7c",
+      "bytes": 2642
+    },
+    ".gitattributes": {
+      "sha256": "e6c157799c5d65d1f54e5ef3982ae36bd8af07b583e9cabc2e7972460b7f84f0",
+      "bytes": 4138
+    }
+  },
+  "merge": {
+    "README.md": {
+      "exit_code": 0,
+      "conflict_markers": 0
+    },
+    "docs/STATE.md": {
+      "exit_code": 0,
+      "conflict_markers": 0
+    }
+  },
+  "shared": {
+    "RESOURCE-LEASES.json": {
+      "action": "CREATED",
+      "sha256": "8ab53d9666f7a0bc2b2f1e4bb64d037efd3cf768e4e544ac922a81bc349d88ff"
+    },
+    "DEEPSEEK-REQUEST.md": {
+      "action": "CREATED",
+      "sha256": "22c3c86c20a3fe30ac7a866c9b3e3ab41bd13ba6334e1f5f78fa20d591b0105f"
+    },
+    "ACK-DEEPSEEK.example.json": {
+      "action": "CREATED",
+      "sha256": "76166b3c5878295eade98abfca1da82b7ed4a5e1b29a0c8ecf107e3331286166"
+    }
+  },
+  "frozen_inputs_unchanged": true,
+  "ui_actions": 0,
+  "provider_requests": 0,
+  "ack_received": false,
+  "backup": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-REA-Source\\coordination-backup-20261211T115208Z",
+  "review_time_utc": "2026-12-11T11:55:19.227418+00:00",
+  "readme_correction": "Moved coordination section before the historical appendix; appendix kept intact.",
+  "initial_prepare_receipt": "External coordination-prepare-receipt.json retained, including the detected README conflict."
+}

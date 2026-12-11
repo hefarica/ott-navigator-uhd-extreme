@@ -1,0 +1,67 @@
+<?xml version='1.0' encoding='utf-8'?>
+<tv generator-info-name="REA v2 deterministic local fixture">
+  <channel id="rea-v2-hls">
+    <display-name lang="es">REA v2 HLS sintético (12 s)</display-name>
+  </channel>
+  <programme channel="rea-v2-hls" start="20261211193000 +0000" stop="20261211200000 +0000">
+    <title lang="es">REA v2 — programación sintética 1</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-hls" start="20261211200000 +0000" stop="20261211203000 +0000">
+    <title lang="es">REA v2 — programación sintética 2</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-hls" start="20261211203000 +0000" stop="20261211210000 +0000">
+    <title lang="es">REA v2 — programación sintética 3</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-hls" start="20261211210000 +0000" stop="20261211213000 +0000">
+    <title lang="es">REA v2 — programación sintética 4</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <channel id="rea-v2-dash">
+    <display-name lang="es">REA v2 DASH dos períodos (32 s)</display-name>
+  </channel>
+  <programme channel="rea-v2-dash" start="20261211193000 +0000" stop="20261211200000 +0000">
+    <title lang="es">REA v2 — programación sintética 1</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-dash" start="20261211200000 +0000" stop="20261211203000 +0000">
+    <title lang="es">REA v2 — programación sintética 2</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-dash" start="20261211203000 +0000" stop="20261211210000 +0000">
+    <title lang="es">REA v2 — programación sintética 3</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-dash" start="20261211210000 +0000" stop="20261211213000 +0000">
+    <title lang="es">REA v2 — programación sintética 4</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <channel id="rea-v2-event">
+    <display-name lang="es">REA v2 Evento con HLS corto</display-name>
+  </channel>
+  <programme channel="rea-v2-event" start="20261211200000 +0000" stop="20261211220000 +0000">
+    <title lang="es">REA v2 — programación sintética 1</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <channel id="rea-v2-radio">
+    <display-name lang="es">REA v2 Radio sintética</display-name>
+  </channel>
+  <programme channel="rea-v2-radio" start="20261211193000 +0000" stop="20261211200000 +0000">
+    <title lang="es">REA v2 — programación sintética 1</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-radio" start="20261211200000 +0000" stop="20261211203000 +0000">
+    <title lang="es">REA v2 — programación sintética 2</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-radio" start="20261211203000 +0000" stop="20261211210000 +0000">
+    <title lang="es">REA v2 — programación sintética 3</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+  <programme channel="rea-v2-radio" start="20261211210000 +0000" stop="20261211213000 +0000">
+    <title lang="es">REA v2 — programación sintética 4</title>
+    <desc lang="es">Metadatos de laboratorio; el clip es finito y no cubre toda la ventana EPG. Sin proveedor real.</desc>
+  </programme>
+</tv>

@@ -1,0 +1,46 @@
+{
+  "utc": "2026-12-11T07:53:13.419648+00:00",
+  "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+  "bytes": 24261161,
+  "native_library_entries": 15,
+  "native_library_basenames": [
+    "libapplovin-native-crash-reporter.so",
+    "libchelper.so",
+    "libffmpegJNI.so",
+    "librtmp-jni.so",
+    "libzstd-jni-1.5.7-4.so"
+  ],
+  "abis": [
+    "arm64-v8a",
+    "armeabi-v7a",
+    "x86_64"
+  ],
+  "libraries": [
+    "lib/arm64-v8a/libapplovin-native-crash-reporter.so",
+    "lib/arm64-v8a/libchelper.so",
+    "lib/arm64-v8a/libffmpegJNI.so",
+    "lib/arm64-v8a/librtmp-jni.so",
+    "lib/arm64-v8a/libzstd-jni-1.5.7-4.so",
+    "lib/armeabi-v7a/libapplovin-native-crash-reporter.so",
+    "lib/armeabi-v7a/libchelper.so",
+    "lib/armeabi-v7a/libffmpegJNI.so",
+    "lib/armeabi-v7a/librtmp-jni.so",
+    "lib/armeabi-v7a/libzstd-jni-1.5.7-4.so",
+    "lib/x86_64/libapplovin-native-crash-reporter.so",
+    "lib/x86_64/libchelper.so",
+    "lib/x86_64/libffmpegJNI.so",
+    "lib/x86_64/librtmp-jni.so",
+    "lib/x86_64/libzstd-jni-1.5.7-4.so"
+  ],
+  "aapt_exit": 0,
+  "apksigner_exit": 0,
+  "badging_split_declarations": [],
+  "old_reference": {
+    "version": "1.6.9.4",
+    "so_entries": 40,
+    "unique_basenames": 10,
+    "source": "earlier same-session ZIP inspection in historical FEATURE_INVENTORY",
+    "apk_sha256": "bd509c0cb24b32deaae19c311b5537f60d5eb4c853163829f625a13d997d6854"
+  },
+  "avd_eligible": true
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "coordination_id": "REA0-COORD-20261211-01",
+  "phase": "REA-0",
+  "gate": "OPEN",
+  "coordinator": "ChatGPT/root",
+  "operative_state_writer": "ChatGPT/root",
+  "deepseek_shared_delivery_directory": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\deepseek",
+  "operative_state_path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\RESOURCE-LEASES.json",
+  "ack_received": false,
+  "resources": {
+    "ott33": {
+      "serial": "emulator-5568",
+      "state": "HANDOFF_REQUESTED",
+      "reported_operator": "DeepSeek, según el usuario",
+      "confirmed_owner": null,
+      "requested_owner": "ChatGPT/root",
+      "grant_requires": "Acuse real de DeepSeek y estado del ensayo activo",
+      "automatic_takeover": false
+    },
+    "provider": {
+      "max_connections": 1,
+      "state": "UNKNOWN",
+      "confirmed_owner": null,
+      "new_streams_allowed": false,
+      "grant_requires": "Reserva explícita y cierre efectivo de la sesión anterior"
+    },
+    "gradle": {
+      "state": "USE_EXISTING_EXCLUSIVE_LOCK",
+      "wrapper": "scripts/gradle_locked.ps1",
+      "ui_or_provider_reserved_by_this_lock": false
+    },
+    "rea_evidence": {
+      "state": "ASSIGNED",
+      "owner": "ChatGPT/root",
+      "deepseek_delivery_directory": "docs/coordination/deepseek/"
+    }
+  },
+  "notice": "Registro cooperativo inicial. No bloquea procesos por sí solo y no equivale a acuse ni a exclusividad comprobada."
+}

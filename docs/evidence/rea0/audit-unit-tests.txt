@@ -1,0 +1,26 @@
+test_anonymous_controls_across_viewports_remain_indeterminate (test_audit_pages.ManifestEvidenceTest.test_anonymous_controls_across_viewports_remain_indeterminate) ... ok
+test_empty_capture_set_is_not_a_passing_zero_page_audit (test_audit_pages.ManifestEvidenceTest.test_empty_capture_set_is_not_a_passing_zero_page_audit) ... ok
+test_exit_zero_plus_error_does_not_validate_a_stale_xml (test_audit_pages.ManifestEvidenceTest.test_exit_zero_plus_error_does_not_validate_a_stale_xml) ... ok
+test_incidental_setup_cannot_satisfy_a_feature_inventory_row (test_audit_pages.ManifestEvidenceTest.test_incidental_setup_cannot_satisfy_a_feature_inventory_row) ... ok
+test_one_test_per_inventory_row_presence_not_effect (test_audit_pages.ManifestEvidenceTest.test_one_test_per_inventory_row_presence_not_effect) ... ok
+test_other_app_is_rejected_as_settings_evidence (test_audit_pages.ManifestEvidenceTest.test_other_app_is_rejected_as_settings_evidence) ... ok
+test_png_dimensions_must_match_screen_coordinates (test_audit_pages.ManifestEvidenceTest.test_png_dimensions_must_match_screen_coordinates) ... ok
+test_repeated_generic_resource_id_and_label_are_ambiguous (test_audit_pages.ManifestEvidenceTest.test_repeated_generic_resource_id_and_label_are_ambiguous) ... ok
+test_reusing_device_dump_path_across_captures_is_rejected (test_audit_pages.ManifestEvidenceTest.test_reusing_device_dump_path_across_captures_is_rejected) ... ok
+test_same_control_across_scrolled_viewports_counted_once (test_audit_pages.ManifestEvidenceTest.test_same_control_across_scrolled_viewports_counted_once) ... ok
+test_settings_without_fresh_dump_receipt_are_rejected (test_audit_pages.ManifestEvidenceTest.test_settings_without_fresh_dump_receipt_are_rejected) ... ok
+test_stdout_confirming_different_dump_path_is_rejected (test_audit_pages.ManifestEvidenceTest.test_stdout_confirming_different_dump_path_is_rejected) ... ok
+test_summary_value_change_does_not_create_a_second_control (test_audit_pages.ManifestEvidenceTest.test_summary_value_change_does_not_create_a_second_control) ... ok
+test_system_setup_is_preserved_without_becoming_settings (test_audit_pages.ManifestEvidenceTest.test_system_setup_is_preserved_without_becoming_settings) ... ok
+test_tampered_xml_rejected_by_hash_before_counting (test_audit_pages.ManifestEvidenceTest.test_tampered_xml_rejected_by_hash_before_counting) ... ok
+test_checkbox_in_clickable_row_does_not_inflate_interaction_group (test_audit_pages.XmlMeasurementTest.test_checkbox_in_clickable_row_does_not_inflate_interaction_group) ... ok
+test_clickable_checkable_same_node_is_one_union_member (test_audit_pages.XmlMeasurementTest.test_clickable_checkable_same_node_is_one_union_member) ... ok
+test_distinct_labelled_child_action_is_preserved (test_audit_pages.XmlMeasurementTest.test_distinct_labelled_child_action_is_preserved) ... ok
+test_entities_are_not_accepted_as_measurements (test_audit_pages.XmlMeasurementTest.test_entities_are_not_accepted_as_measurements) ... ok
+test_malformed_xml_fails_instead_of_producing_zero_controls (test_audit_pages.XmlMeasurementTest.test_malformed_xml_fails_instead_of_producing_zero_controls) ... ok
+test_outside_zero_area_and_hidden_ancestor_excluded (test_audit_pages.XmlMeasurementTest.test_outside_zero_area_and_hidden_ancestor_excluded) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 0.177s
+
+OK

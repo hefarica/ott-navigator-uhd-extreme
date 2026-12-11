@@ -1,5 +1,97 @@
 # STATE — estado real de las puertas G0–G7
 
+## Corte vigente de REA-0 — 2026-12-11, America/Bogota
+
+**REA-0: OPEN. Dispositivos certificados: 0/3.** Este es un checkpoint de evidencia parcial. No inicia ni acepta las fases 1–7. Las secciones históricas posteriores conservan sus recibos, pero sus expresiones «HEAD», «hoy» y «esta sesión» pertenecen al corte original y no trasladan sus PASS al árbol actual.
+
+### Identidad, publicación y alcance
+
+| Elemento | Estado vigente y evidencia |
+|---|---|
+| Congelación | Tag remoto audit-2026-12-11 → 35093d42b30f22fd2ae487b97dea58c0a891cab8. Master histórico: c201102aeb12dca461905f0478b30a0b0b69f954. |
+| Push | **RESUELTO.** Git/gh autenticados publicaron rea0-audit-20261211. Último SHA publicado confirmado antes de esta enmienda: c60d3e1ee8c909906df255ba989bf18eb1994ea7. Padre fijo 8d68e0982e1edc0b0abbda6551349c7ee441c274; un commit, mensaje «docs(state): checkpoint fase 0». [PR #1](https://github.com/hefarica/ott-navigator-uhd-extreme/pull/1) OPEN/DRAFT. |
+| Permisos | GET repositorio: push=true; GET fix/playback: protected=false. El 403 del conector es histórico; no se atribuye a branch protection ni exige inventar un PAT. |
+| Resultado de publicación | Push inicial exit 0 y readback remoto en §15. La enmienda conserva un solo commit y usa lease exacto del SHA anterior. Su SHA se confirma por ref/PR fuera de este mismo commit, que no puede contener su propio hash. Véase [recibo previo](evidence/rea0/github-prepublish.json). |
+| Desarrollo concurrente | Último GET de esta continuación: fix/playback=c74a93d3e3dd2b4212530f517d196a9cc44ed7ba. Ese árbol y sus builds son ajenos al checkpoint sobre 8d68e098; no se sustituyen ni certifican desde esta auditoría. |
+| APK propio | La release firmada b7f9d54 es histórica, no del HEAD auditado. Los hashes t55 251303… / FD07… se atribuyen documentalmente a fuente fd7b24b…, ficha aaeef90…. No se revalidaron esos binarios aquí ni se firmó una release del checkpoint. [Reconciliación QA](QA_RECONCILIATION_20261211.md). |
+| CI histórico confirmado | Run 48736116655 success sobre 7db47bdd84e160edc589dae07b81921e15b4fe8c; suites enumeradas y base debug. No acredita release/firma, REA, dispositivos ni este commit. |
+| APK oficial REA | 1.7.6.1 / 26110708, 24.261.161 bytes, SHA-256 407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570; apksigner exit 0. Standalone oficial, fuera de Git. [REA_SOURCE.md](REA_SOURCE.md). |
+| Compatibilidad | APK: arm64-v8a, armeabi-v7a, x86_64; 15 .so / 5 basenames frente a 40 / 10 del antecedente 1.6.9.4. AVD ott33 / emulator-5568, API33, ABI x86_64 comprobada antes de instalar. Sin split ausente observado. |
+| Host HTTP, esta sesión | Una petición, HTTP 200, auth=1, Active, active_cons=0, max_connections=1, 938 ms, **0 aperturas de stream**. Datos sensibles omitidos del [recibo](evidence/rea0/xtream-host-access.json). No prueba autenticación en app. |
+| HTTPS del panel | **UNKNOWN**: falta handshake TLS/certificado medidos. CONNECT_FAILED no demuestra por sí solo ausencia de listener. |
+| Login / persistencia en app | **UNKNOWN / UNKNOWN**. Una respuesta HTTP desde el host no acredita esos comportamientos. |
+| Térmica / certificación | **UNKNOWN / 0 de 3 dispositivos**. No se sustituye UNKNOWN por NONE. Un emulador de referencia no certifica Xiaomi, Fire TV ni genérico. |
+
+### Gate REA-0 por requisito
+
+| Paso | Resultado de esta sesión | Estado |
+|---|---|---|
+| R0.2a compatibilidad y firma | ZIP, badging, 3 ABI, firma válida, instalación standalone y pm path base.apk; [recibo](evidence/rea0/compatibility-receipt.json). | PASS limitado a identidad/compatibilidad |
+| R0.2b páginas | **2 páginas/rutas observadas**, 2 viewports de ajustes; **20 nodos** con flags clicables/checkables. No son 12 secciones recorridas. [PAGES_1761.md](PAGES_1761.md). | PARCIAL |
+| R0.3 claves deterministas | **285 campos y 285 claves únicas** de Lyy3; Lcg/k4 y Ljc/a no existen en este APK. XOR/tablas/asset, defaults y tipos documentados; 3245 contrastes independientes. [KEYS_METHOD_1761.md](KEYS_METHOD_1761.md), [KEYS_1761.tsv](KEYS_1761.tsv). | PASS de extracción |
+| R0.4 etiquetas | **1713 recursos**, 1616 pares default/es, 97 solo default y 0 solo es; extracción de resources.arsc. [LABELS_ES_EN.tsv](LABELS_ES_EN.tsv). | PASS de extracción |
+| R0.5 reconciliación | **17 elementos interactivos catalogados = 7 controles/acciones + 10 menús/navegación**. Los otros 3 nodos brutos son 2 encabezados deshabilitados y 1 click_catcher. Procedencia y PNG/XML por fila en [SETTINGS_TREE_1761.md](SETTINGS_TREE_1761.md). | PARCIAL |
+| R0.6 delta | 9 grupos: 7 PRESENTE_SIN_PROBAR, 2 NO_CONCLUYENTE provisionales (VLC 3.7.7 y cuenta OTT/Huawei), 0 VERIFICADO, 0 AUSENTE demostrado. [DELTA_1694_1761.md](DELTA_1694_1761.md). | PARCIAL |
+| R0.7 tests | FeatureInventoryTest **14/14** conservado; herramientas XML/reconciliación **33/33**; inventario observado **17/17 pruebas de presencia**, con sus recibos previos de esta sesión. Se añaden **8/8 pruebas del capturador** ejecutadas en esta continuación. No son pruebas de efecto ni cobertura de funciones aún no recorridas. [Recibo previo](evidence/rea0/test-tools-final-receipt.json), [recibo nuevo](evidence/rea0/capture-io-integration.json). | PARCIAL para el gate integral |
+
+**Tres contadores separados: 2 páginas · 17 elementos interactivos catalogados (20 nodos brutos) · 285 claves.** No se llama 275 ni 285 al número de controles. El inventario conserva las observaciones de navegación por página, no afirma 17 funciones globales distintas.
+
+No existe aún un enlace probado entre control runtime y clave: las 17 filas interactivas son SIN_CLAVE y las 285 claves figuran INTERNA **solo en el alcance de estas dos páginas**, con motivo explícito en [keys-reconciliation.tsv](keys-reconciliation.tsv). No se afirma que sean internas en toda la app. Los defaults de interfaz y sus efectos permanecen UNKNOWN; «Sin definir» y «v2» son valores observados, no defaults demostrados. Los inventarios históricos del prototipo se conservan en [FEATURE_INVENTORY_PROTOTYPE.md](FEATURE_INVENTORY_PROTOTYPE.md) y [SETTINGS_TREE_PROTOTYPE.md](SETTINGS_TREE_PROTOTYPE.md).
+
+### Coordinación con DeepSeek — REA0-COORD-20261211-01
+
+El usuario asignó expresamente a ChatGPT/root la coordinación y pidió instrucciones desde el repositorio. [AGENTS.md](../AGENTS.md) y [la solicitud concreta](coordination/DEEPSEEK-REQUEST.md) asignan a DeepSeek DS-01 (acuse/traspaso), DS-02 (procedencia de evidencias) y DS-03 (pruebas funcionales offline). No se atribuye recepción a DeepSeek por publicar estos archivos.
+
+**Estado autorizado para esta reanudación: ott33 asignado a ChatGPT/root por USER_DIRECT.** El usuario confirmó «ya está todo listo, adelante». Esta concesión directa sustituye la espera de traspaso para el recorrido REA-0; no se registra como ACK de DeepSeek. El estado anterior HANDOFF_REQUESTED y la ausencia de acuse se conservan como historia. La autorización no demuestra el cierre de conexiones del proveedor: ese estado continúa UNKNOWN y su máximo sigue siendo una conexión. El [registro de recursos](coordination/RESOURCE-LEASES.json) es cooperativo, no un bloqueo técnico. La copia operativa se mantiene en `C:\Users\HFRC\Downloads\UhdExtreme-Coordinacion\RESOURCE-LEASES.json`. El acuse real se registrará como evidencia posterior, nunca se rellena la plantilla como si hubiera respondido el otro agente.
+
+Comprobación de continuación a las 06:34:01 de Bogotá / 11:34:01 UTC: ott33 / emulator-5568 online, API33, x86_64, original 1.7.6.1 instalado y UHD Extreme en primer plano. Fue solo lectura; no se lanzaron actividades, inputs, instalaciones, reinicios ni conexiones al proveedor. El archivo externo `continue-20261211T113401Z.json` conserva el recibo. No se añade esta pantalla del port al conteo del original.
+
+El canal DSH actual de DeepSeek escucha localmente en 3080. La autenticación de ese proceso no está disponible en las raíces de archivos autorizadas a esta sesión; no se consultaron archivos restringidos ni se envió un prompt autenticado. La entrega por repositorio/PR y su SHA se verifican por lectura remota; eso no equivale a un acuse del agente.
+
+### Revisión de continuación — 10:56 de Bogotá
+
+La carpeta compartida seguía sin `ACK-DEEPSEEK.json` y sin entregas de DeepSeek; GitHub tampoco tenía respuesta al mensaje de coordinación. **En ese corte se mantenían HANDOFF_REQUESTED sin concesión de UI y proveedor UNKNOWN.** La comprobación de estado no utilizó ADB ni abrió conexiones del proveedor.
+
+La rama de desarrollo publicó el ensayo largo en `e0c8a75f712956eb17d9855baeb25aede31d82f3`. La [revisión del coordinador](coordination/SOAK-REVIEW-20261211.md) distingue el informe de 3 h 49 min de sus recibos: CSV con 11 muestras, 113,509 min entre primera y última, un hueco máximo de 56,646 min, buffer observado 8.777–31.510 ms y RSS 141–156 MB. CSV final, informe y XML contienen cortes de contadores distintos (12.654, 12.819 y 13.219) que requieren correlación. Falta el denominador medido; no se acepta porcentaje ni continuidad/crash/ANR por inferencia. El campo bruto térmico NONE se mantiene como **UNKNOWN** para la auditoría. Esta evidencia corresponde a otro árbol y no cierra REA-0 ni certifica dispositivos.
+
+Se preservan los recibos de preparaciones anteriores con sus fechas y hashes originales; sus huellas de README/STATE/.gitattributes describen esas preparaciones, no las revisiones documentales posteriores. Los bytes originales de XML/PNG/TSV y las claves/etiquetas congeladas no se modifican.
+
+### Vínculos estáticos adicionales, sin elevar el conteo runtime
+
+[Informe de vínculos](evidence/rea0/settings-bindings-report.md): 27 definiciones de ajuste vinculadas a 26 claves únicas mediante flujo DEX de argumentos, máscaras y callbacks de etiqueta; la clave `codec_exo_as` aparece en dos definiciones. Se conservan [TSV](evidence/rea0/settings-bindings-proposal.tsv), [prueba](evidence/rea0/settings-bindings-proof.json) y [recibo](evidence/rea0/settings-bindings-receipt.json). **0 controles runtime adicionales, 0 efectos verificados por este análisis.** Hace falta el contexto de página y PNG/XML para convertir un vínculo en RUNTIME+STATIC. Las 285 claves y sus hashes no cambian; los defaults dinámicos/condicionales permanecen como tales.
+
+### Continuación de la tarde — trabajo offline y recursos
+
+La ampliación estática acumulativa [v2](evidence/rea0/settings-bindings-report-v2.md) contiene **95 definiciones vinculadas a 94 claves únicas**, con 68 vínculos nuevos y los 27 anteriores reproducidos sin cambiar sus IDs. Ocho definiciones quedan sin resolver; no se fuerzan asociaciones ni se elevan a RUNTIME+STATIC. **No añade páginas, controles visibles ni efectos ejecutados.** Se preservan los archivos v1, las 285 claves y las 1.713 etiquetas originales.
+
+La revisión independiente contrastó las 95 filas con KEYS/LABELS congelados, incluidos campos, defaults, tipos, recursos y sufijos, y confirmó la conservación de los 27 IDs anteriores. El suplemento y su recibo adicional comprueban las tablas de despacho y la selección de variantes **solo para `codec_exo_amf` y `studio_cdc`**. Esa comprobación de dos casos no equivale a validar independientemente el despacho de los 95 vínculos ni acredita visibilidad o efecto runtime.
+
+El capturador incorpora protección de archivos, rechazo de XML cuyo dump no confirma la ruta nueva, protección de valores privados antes de escribir y actualización atómica del manifest. Las **8 pruebas nuevas offline pasaron**, con subprocess simulado y exit 0. Se verificaron 65 archivos protegidos sin cambios. Este lock protege la escritura del manifest; no reserva el emulador. La evidencia anterior conserva el hash del collector con el que fue producida. Ver [recibo de integración](evidence/rea0/capture-io-integration.json).
+
+En el corte offline anterior a la concesión USER_DIRECT, ott33 permanecía HANDOFF_REQUESTED y no se había recibido ACK ni entrega en los canales acordados. La consulta normal del canal local DeepSeek a las 15:19 de Bogotá devolvió **HTTP 401**; no se envió un prompt directo. La lectura del host a las 15:18:48 encontró **1.405,9 MB libres de 16.107,9 MB de RAM** y 10.670.170.112 bytes libres en C:. Son mediciones de ese instante, no una prueba de causa de frames perdidos. Durante ese tramo offline no se arrancó un segundo AVD ni se usaron ADB/proveedor.
+
+La [revisión de la nueva evidencia concurrente](coordination/SOAK-LIMITS-E0-C74.md) conserva como indeterminada la tasa de descartes por falta de denominador. Las acciones registradas en una repetición posterior no explican causalmente los descartes de la sesión anterior. Térmica sigue UNKNOWN. Los detalles de los fixtures preparados y de la validación offline están en [la continuación REA-0](REA-0-CONTINUATION-20261211.md).
+
+### Verificación de la reserva directa — 17:47 de Bogotá
+
+El usuario confirmó «ya está todo listo, adelante». La [comprobación de reanudación](evidence/rea0/user-direct-preflight-20261211T224718Z.json) verificó ott33, boot completo, ABI x86_64, API33 y el SHA-256 del APK instalado `407d4cbb…`, idéntico al original auditado. El paquete original no tenía proceso vivo y el port tenía PID 14679; todavía no se habían enviado inputs. La lista v2 respondió HTTP 200 desde loopback con su hash esperado. La reserva operativa se registró como RESERVED/ChatGPT-root, base USER_DIRECT; ACK de DeepSeek permanece false y proveedor UNKNOWN.
+
+### Pausa anterior y reanudación autorizada
+
+El usuario había confirmado que **otra prueba utilizaba ott33**, por lo que se detuvieron las acciones ADB de este recorrido. Posteriormente concedió el recurso a ChatGPT/root mediante USER_DIRECT. Al corte de la preparación offline, la lista local de cuatro canales sintéticos estaba preparada, **sin importación acreditada**; los recibos posteriores del recorrido actualizarán ese estado. Las seis incidencias de ANR del sistema o de otra aplicación quedan fuera del conteo del original.
+
+Antes de conocer la concurrencia se reinició el AVD a las **02:49:56 de Bogotá / 07:49:56 UTC**. Cualquier ensayo continuo que atravesara ese instante debe registrarse como interrumpido. El original quedó instalado; no se tocó un dispositivo físico ni el pin APE 689/692. [Incidencias y evidencia](REA_RUNTIME_INCIDENTS.md).
+
+Con la asignación USER_DIRECT vigente: verificar identidad/ABI y estado actual de ott33, cargar la lista local, recorrer las 12 secciones y subpáginas reales, obtener PNG/XML nuevos, revisar los mapeos, ejecutar efectos por función y completar el delta. [Procedimiento y comandos](REA_RESUME.md). **El gate sigue abierto; las comprobaciones estáticas no aprueban arranque, reproducción, 2 h, zapping ni térmica.**
+
+### Integridad de bytes al publicar
+
+La comprobación de los objetos Git del primer envío consolidado (4fe3e93) detectó normalización CRLF/LF por core.autocrlf=true en algunos recibos. El checkpoint incorpora .gitattributes, limitado a sus archivos de auditoría, para conservar los bytes originales y sus SHA-256. Se contrasta cada blob preparado con el archivo medido antes de enmendar/publicar; no se reescriben las salidas de los comandos para hacerlas coincidir artificialmente.
+
+### Archivo histórico de G0–G7 y checkpoints anteriores
+
+El contenido siguiente se conserva como historia de sus respectivos cortes. Ante discrepancias, prevalecen esta cabecera, los hashes de los recibos enlazados y el alcance explícito de cada ejecución. No reinterpretar declaraciones antiguas de «sin CI», «unsigned», «MISMATCH», «código sin cambios» o «sin AVD» como estado vigente.
+
 Fecha: **2026-12-10 (America/Bogota); actualizado 2026-12-11 con G3-retry (t51)**. Ámbito: rama `fix/playback` del repositorio
 `hefarica/ott-navigator-uhd-extreme`, checkout local
 `C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port`.
@@ -298,3 +390,48 @@ flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
   Documento: [INGESTION.md](INGESTION.md) §7.
 
 
+
+## 13. Repair plan — phase 0 freeze / truth gate (2026-12-11)
+
+**Gate REA-0: BLOCKED / OPEN.** Documentary checkpoint only; no production code, tests, APE pins or device settings changed.
+
+| Item | State and provenance |
+|---|---|
+| Historical master | c201102aeb12dca461905f0478b30a0b0b69f954 |
+| Audited repair baseline | 35093d42b30f22fd2ae487b97dea58c0a891cab8 (fix/playback) |
+| Concurrent branch checkpoint | 8d68e0982e1edc0b0abbda6551349c7ee441c274; only docs/STATE.md and docs/ACCEPTANCE.md changed after baseline. |
+| Freeze tag | audit-2026-12-11 created and resolved locally to 35093d42b30f22fd2ae487b97dea58c0a891cab8. Remote tag not published. |
+| Historical signed build | b7f9d54: base F138F8B0…B7253, full 08C6B8CD…ADB. NOT evidence of audited HEAD. |
+| Subsequent signed build | Documentation at 8d68e098 reports a build of 35093d42: base FFC62439…A62F, full 63748F45…91FC; certificate e1885ea2…c9d4029 and verification exit 0 are historical reports, NOT freshly verified this session. No APK built from this documentary checkpoint. |
+| HTTPS panel | UNKNOWN — no verified TLS handshake/certificate validation. |
+| App login | UNKNOWN — host HTTP auth does not prove app login. |
+| App session persistence | UNKNOWN — no verified restart/session restoration. |
+| Thermal status | UNKNOWN — no fresh sensor evidence; absence must never mean NONE. |
+| Certified devices | 0/3; Xiaomi partial historical observations do not certify the target; Fire TV and generic UNKNOWN. |
+| Reference APK | Downloads rechecked with aapt2: 1.6.9.4 (23072804), 1.7.3.3 (25110201) and four APE test APKs. Exact studio.scillarium.ottnavigator 1.7.6.1 build 2026-11-08 not found within checked scope. |
+| AVD | emulator -list-avds returned no configured AVD; C: free 11,891,519,488 bytes. No reference runtime traversal. |
+| REA inventory | Existing prototype inventory (63 settings / 70 rows / 14 sections) and Android declarations do not establish target APK tree. 275 count must be resolved as keys vs visible controls, mapped individually with runtime evidence. |
+| Tests | No tests deleted, weakened or skipped by this checkpoint. Prior 203 Mechanics cases (177 passed, 26 existing skips) were run on c201102, NOT a fresh matrix on 35093d42. |
+| GitHub write | Contents API returned HTTP 403 Resource not accessible by integration. Checkpoint remains local on rea0-audit-20261211. No force-push or remote changes. |
+
+**Same-session observations:** GitHub branch/ref and compare readbacks, local git fetch/tag rev-parse, aapt2 package/version inspection and emulator list on LAPTOP-A80AL617. No player/provider session or APE pin 689/692 changed.
+
+**Next gate:** obtain exact authorized reference APK, hash/identify, configure isolated AVD, walk every settings page, capture individual ev_id, reconcile keys vs controls, complete FEATURE_INVENTORY and SETTINGS_TREE plus behavioral tests, preserving existing tests. Only then enter phase 1. No phase 1–7 acceptance or implementation under blocked REA-0.
+
+**Later gate constraints:** enforce global maximum 23 opens (4×5+3) rather than multiplying independent retry caps; cancellation/join must await actual media-loader/connection release without blocking main thread. A 15 s pre-roll before playback conflicts with <2 s warm-zap first-PLAYING: keep both requirements documented and distinguish sustained buffer target from startup gate before implementing. No fabricated IDR, HDR, thermal or codec evidence.
+
+### 14. Recheck of publication permissions — 2026-12-11
+
+GET repository: permissions.push=true, admin=true. GET fix/playback: protected=false, protection.enabled=false. Therefore branch protection is not the established cause of the earlier Contents API HTTP 403 `Resource not accessible by integration`; effective integration authorization is insufficient. Remote rea0-audit-20261211 and audit-2026-12-11 tag absent at check (404). Remote fix/playback advanced to eeaa5e3a12c0d707e065d3943ba70fbd659a118c (optional metadata, no STATE.md changes); checkpoint retains the expressly requested parent 8d68e0982e1edc0b0abbda6551349c7ee441c274. Publish separate branch only, no force. SHA of the resulting commit cannot be embedded in that same commit; read back remote ref/PR as separate evidence. AVD preflight: WHPX usable; sdkmanager/avdmanager present; no configured AVD or installed system image found in prior check; free C: 11,854,467,072 bytes (below documented 12 GB headroom).
+
+### 15. Publication and original APK — same-session receipt
+
+Push RESOLVED via local authenticated Git: `git push --porcelain --atomic origin refs/heads/rea0-audit-20261211:refs/heads/rea0-audit-20261211 refs/tags/audit-2026-12-11:refs/tags/audit-2026-12-11` returned PUSH_EXIT=0. Remote readback: branch `06bc397b7efaee2b99690d7b8d337de68672ad7f` (one commit, parent 8d68e098, message `docs(state): checkpoint fase 0`), tag `35093d42b30f22fd2ae487b97dea58c0a891cab8`. GitHub connector PR POST returned HTTP 403 `Resource not accessible by integration`; authenticated local `gh pr create --draft` returned PR_EXIT=0, [PR #1](https://github.com/hefarica/ott-navigator-uhd-extreme/pull/1), OPEN/DRAFT, base fix/playback; remote readback confirms one commit. Prior claims of remote absence/403 are historical, not current blockers.
+
+Exact original APK obtained from publisher's official stable HTTPS endpoint, no MOD, no split merge. 1.7.6.1 / 26110708; 24,261,161 bytes; SHA-256 `407D4CBB28325E4980071C17E03810EBDBE90E4331D9AD1E72FBA97108F27570`; apksigner exit 0; certificate SHA-256 `43d06afff0eb4c945eb3966d2900bb0c90dd1817fe62e00c9241b503cdb860df`. See [REA_SOURCE.md](REA_SOURCE.md). APK remains outside Git. The source-unavailable blocker is resolved, but 275 keys vs visible controls and runtime 12 sections remain unverified. AVD SDK install initiated; no runtime pass until actual traversal. No device or APE pin changed.
+
+### 16. Gate REA-0: partial, not accepted
+
+Same-session `:core:mechanics:test --tests com.hfrc.ottnavigator.uhdextreme.mechanics.FeatureInventoryTest --offline --console=plain --no-daemon` on checkpoint 06bc397 (production/test source unchanged from audited 35093d42): BUILD SUCCESSFUL, FEATURE_TEST_EXIT=0, 14 tests, 0 failures/errors/skips. This is the existing prototype inventory test; NOT one behavioral test per 1.7.6.1 feature. APK resource inspection: 1,713 string resource IDs, 3,263 es configuration lines, neither is visible controls or a verified preference-key count. System image install requested via SDK manager, download at last observation 17%; WHPX usable, no AVD boot/install or page capture yet. `Start-REA0-AVD.ps1` saved outside repo beside reference APK, PowerShell syntax parsed with zero errors; runtime untested until system image installed. Only emulator-5568 selected, no physical ADB targets. REA-0 OPEN: 0 target runtime sections/captures verified, visible-control count UNKNOWN, 275-key count UNKNOWN, no per-function behavioral certification. No phase 1 work.
+
+To keep one commit on the dedicated draft branch while adding these receipts, the initial published SHA 06bc397 is the exact lease for a consolidated amendment; do not rewrite fix/playback or master. The final amended SHA is recorded by remote PR/ref readback, not self-embedded in its own commit. Do not merge as gate acceptance.

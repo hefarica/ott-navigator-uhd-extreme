@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "evidence_kind": "summary_of_observed_read_only_command_result",
+  "measured_at_utc": "2026-12-11T20:18:48.086Z",
+  "measured_at_bogota": "2026-12-11T15:18:48.086-05:00",
+  "device": "LAPTOP-A80AL617",
+  "process_id_observed": 37144,
+  "script_in_source": "read-host-resources.ps1",
+  "physical_ram_mb": 16107.9,
+  "free_ram_mb": 1405.9,
+  "c_free_bytes": 10670170112,
+  "cpu_load_percent_at_sample": 43,
+  "scope": "Single sample. Does not prove the cause of dropped frames or reserve resources.",
+  "unrelated_process_details": "OMITTED",
+  "adb_actions": 0,
+  "provider_requests": 0,
+  "original_result": "Preserved outside Git in the authorized Source directory and session tool result. This summary is not a byte-for-byte copy of the full process inventory."
+}

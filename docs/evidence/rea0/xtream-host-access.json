@@ -1,0 +1,30 @@
+{
+  "utc": "2026-12-11T07:45:02.576115+00:00",
+  "scope": "host_login_only",
+  "credential_source": "user-authorized local Provider IPTV.txt; values excluded",
+  "scheme": "http",
+  "port": 80,
+  "request_count": 1,
+  "stream_open_count": 0,
+  "retries": 0,
+  "credentials_persisted": false,
+  "app_login": "UNKNOWN",
+  "app_session_persistence": "UNKNOWN",
+  "http_status": 200,
+  "body_bytes": 524,
+  "body_sha256": "9c39d95a8815c73523d4d6ae6ceb574d67a12b8eebcb70802329272025b45239",
+  "content_type": "application/json",
+  "duration_ms": 938,
+  "user_info": {
+    "auth": 1,
+    "status": "Active",
+    "active_cons": "0",
+    "max_connections": "1",
+    "allowed_output_formats": [
+      "m3u8",
+      "ts",
+      "rtmp"
+    ]
+  },
+  "result": "HOST_HTTP_AUTHENTICATED"
+}
