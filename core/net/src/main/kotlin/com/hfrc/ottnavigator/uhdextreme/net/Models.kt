@@ -163,15 +163,22 @@ data class XtreamLiveStream(
         fun parse(value: JsonValue, path: String): XtreamLiveStream {
             val obj = value as? JsonValue.Obj ?: throw IngestException.wrongType(path, "an object")
             obj.requireKeys(path, FIELDS, OPTIONAL_FIELDS)
-            val categoryIds = if (obj.fields.containsKey("category_ids")) {
-                obj.array(path, "category_ids").items.mapIndexed { index, item ->
-                    (item as? JsonValue.Str)?.value ?: throw IngestException.wrongType(
-                        path + ".category_ids[" + index + "]",
-                        "a string",
-                    )
+            val categoryIdsValue = obj.fields["category_ids"]
+            val categoryIds = when (categoryIdsValue) {
+                null, is JsonValue.Null -> emptyList()
+                is JsonValue.Arr -> categoryIdsValue.items.mapIndexed { index, item ->
+                    // Real panels may send integers or numeric strings here; both are valid
+                    // category identifiers. Anything else is still rejected.
+                    when (item) {
+                        is JsonValue.Str -> item.value
+                        is JsonValue.Num -> item.raw
+                        else -> throw IngestException.wrongType(
+                            path + ".category_ids[" + index + "]",
+                            "a string or integer",
+                        )
+                    }
                 }
-            } else {
-                emptyList()
+                else -> throw IngestException.wrongType(path + ".category_ids", "an array, null or absent")
             }
             val isAdult = if (obj.fields.containsKey("is_adult")) obj.int(path, "is_adult") else 0
             return XtreamLiveStream(
@@ -180,13 +187,13 @@ data class XtreamLiveStream(
                 streamType = obj.string(path, "stream_type"),
                 streamId = obj.int(path, "stream_id"),
                 streamIcon = obj.string(path, "stream_icon"),
-                epgChannelId = obj.string(path, "epg_channel_id"),
+                epgChannelId = obj.stringOrNull(path, "epg_channel_id") ?: "",
                 added = obj.string(path, "added"),
-                categoryId = obj.string(path, "category_id"),
+                categoryId = obj.stringOrNull(path, "category_id") ?: "",
                 customSid = obj.stringOrNull(path, "custom_sid") ?: "",
                 tvArchive = obj.int(path, "tv_archive"),
                 directSource = obj.string(path, "direct_source"),
-                tvArchiveDuration = obj.int(path, "tv_archive_duration"),
+                tvArchiveDuration = obj.intOrNumericString(path, "tv_archive_duration"),
                 categoryIds = categoryIds,
                 isAdult = isAdult,
             )

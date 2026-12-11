@@ -2,21 +2,19 @@
 <!--
     Main (release) network security config.
 
-    Cleartext HTTP is NOT allowed generally: base-config keeps cleartextTrafficPermitted="false"
-    and a system trust store. The only exceptions are the loopback and emulator-host addresses
-    used by on-device / emulator test fixtures:
+    Real Xtream/IP TV panels are commonly served over plain HTTP (the reference provider in
+    `docs/G3_LOGIN_HOST.md` is HTTP on port 80; its HTTPS port 25463 is closed). A release build
+    that forbids cleartext cannot authenticate or play those panels at all, so the app must
+    permit it. The compromise is explicit:
 
-      - 127.0.0.1 / localhost : a fixture served on the device itself, or reached through
-        `adb reverse tcp:PORT tcp:PORT` (which is how the device harness can expose the host PC
-        without any LAN cleartext at all);
-      - 10.0.2.2 : the Android emulator's alias for the host machine's loopback.
+      - credentials are never stored in cleartext (EncryptedSharedPreferences, API 23+);
+      - the settings UI must warn when the base URL is http:// (see docs/STATE.md and README);
+      - HTTPS is still preferred whenever the panel offers it.
 
-    A real LAN fixture host (the harness PC) is deliberately NOT listed here; it is listed only
-    in the debug variant overlay src/debug/res/xml/network_security_config.xml, so release builds
-    stay strict. See docs/manifest-verify.txt.
+    The loopback/emulator exceptions below remain for fixture/test traffic.
 -->
 <network-security-config>
-    <base-config cleartextTrafficPermitted="false">
+    <base-config cleartextTrafficPermitted="true">
         <trust-anchors>
             <certificates src="system" />
         </trust-anchors>

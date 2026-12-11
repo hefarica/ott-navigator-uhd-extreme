@@ -185,7 +185,13 @@ class XtreamClient(
         const val DEFAULT_READ_TIMEOUT_MS: Int = 15_000
         const val DEFAULT_RETRIES: Int = 2
         const val DEFAULT_RETRY_BACKOFF_MS: Long = 250L
-        const val MAX_BODY_BYTES: Int = 8 * 1024 * 1024
+        /**
+         * One HTTP response can be large on a real panel: the reference provider returns
+         * 26,525 live channels = 9,307,849 bytes for `get_live_streams`. The former 8 MiB
+         * ceiling rejected that valid body. 32 MiB bounds one response without hiding the
+         * real catalog; the response is still read into memory once and parsed.
+         */
+        const val MAX_BODY_BYTES: Int = 32 * 1024 * 1024
         const val DEFAULT_SHORT_EPG_LIMIT: Int = 10
         const val DEFAULT_SIMPLE_TABLE_LIMIT: Int = 24
 

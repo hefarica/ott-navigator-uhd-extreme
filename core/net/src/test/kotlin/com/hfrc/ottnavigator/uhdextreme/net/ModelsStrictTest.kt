@@ -113,6 +113,24 @@ class ModelsStrictTest {
     }
 
     @Test
+    fun `real panel nulls integer category ids and numeric string archive parse`() {
+        val json = REAL_STREAM_JSON
+            .replace("\"epg_channel_id\":\"npo1.nl\"", "\"epg_channel_id\":null")
+            .replace("\"category_id\":\"101\"", "\"category_id\":null")
+            .replace("[\"101\",\"104\"]", "[101,104]")
+            .replace("\"tv_archive_duration\":7", "\"tv_archive_duration\":\"0\"")
+        val stream = XtreamLiveStream.parse(Json.parse(json), "streams[0]")
+        assertEquals("", stream.epgChannelId)
+        assertEquals("", stream.categoryId)
+        assertEquals(listOf("101", "104"), stream.categoryIds)
+        assertEquals(0, stream.tvArchiveDuration)
+
+        val nullCategories = REAL_STREAM_JSON.replace("[\"101\",\"104\"]", "null")
+        val withoutCategories = XtreamLiveStream.parse(Json.parse(nullCategories), "streams[0]")
+        assertEquals(emptyList<String>(), withoutCategories.categoryIds)
+    }
+
+    @Test
     fun `unknown extra stream field still fails`() {
         val broken = REAL_STREAM_JSON.replace("\"is_adult\":0", "\"is_adult\":0,\"unexpected\":true")
         expect(IngestException.EXTRA_FIELD) {

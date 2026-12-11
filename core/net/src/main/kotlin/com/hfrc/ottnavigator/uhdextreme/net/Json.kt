@@ -276,6 +276,22 @@ fun JsonValue.Obj.int(path: String, key: String): Int {
     return raw.toIntOrNull() ?: throw IngestException.wrongType(childPath(path, key), "a 32-bit integer")
 }
 
+/**
+ * Integer fields that real panels sometimes serialise as strings (G3 observed
+ * `tv_archive_duration: "0"` on 434 of 26,525 streams). Numeric strings and JSON numbers are
+ * both accepted; anything else is still a type error.
+ */
+fun JsonValue.Obj.intOrNumericString(path: String, key: String): Int {
+    val value = fields[key] ?: throw IngestException.missing(childPath(path, key))
+    val raw = when (value) {
+        is JsonValue.Num -> value.raw
+        is JsonValue.Str -> value.value
+        else -> throw IngestException.wrongType(childPath(path, key), "an integer or numeric string")
+    }
+    if (!INT_PATTERN.matches(raw)) throw IngestException.wrongType(childPath(path, key), "an integer")
+    return raw.toIntOrNull() ?: throw IngestException.wrongType(childPath(path, key), "a 32-bit integer")
+}
+
 fun JsonValue.Obj.long(path: String, key: String): Long {
     val raw = numberRaw(path, key)
     if (!INT_PATTERN.matches(raw)) throw IngestException.wrongType(childPath(path, key), "an integer")

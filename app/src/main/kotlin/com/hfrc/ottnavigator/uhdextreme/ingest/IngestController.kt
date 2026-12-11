@@ -48,7 +48,7 @@ class IngestController(
 
     fun current(): IngestUiState = state
 
-    /** Load the saved (encrypted) panel settings without contacting the network. */
+    /** Load the saved (encrypted) panel settings and resume the session automatically. */
     fun loadSaved(): IngestUiState {
         external = store.loadExternal()
         val saved = store.load()
@@ -60,9 +60,13 @@ class IngestController(
                     password = saved.password,
                     savedCredential = true,
                     externalPlaylist = external,
-                    status = "saved credentials; press Connect",
+                    status = "saved credentials; reconnecting…",
                 ),
             )
+            // G3 persistence: after an explicit Connect the encrypted credentials are a
+            // deliberate opt-in, so a fresh process resumes the panel session without asking
+            // the user to type them again. Failures remain visible and retryable.
+            connect(saved.baseUrl, saved.username, saved.password)
         } else {
             setState(state.copy(externalPlaylist = external))
         }
