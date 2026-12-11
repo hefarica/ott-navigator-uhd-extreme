@@ -1,6 +1,6 @@
 # STATE — estado real de las puertas G0–G7
 
-Fecha: **2026-12-10 (America/Bogota)**. Ámbito: rama `fix/playback` del repositorio
+Fecha: **2026-12-10 (America/Bogota); actualizado 2026-12-11 con G3-retry (t51)**. Ámbito: rama `fix/playback` del repositorio
 `hefarica/ott-navigator-uhd-extreme`, checkout local
 `C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port`.
 
@@ -19,6 +19,7 @@ sesión o citado con su evidencia. Lo demás se marca **sin verificar en esta se
 | base estable | `master` = `c201102aeb12dca461905f0478b30a0b0b69f954` | [ACCESS.md](ACCESS.md) §1 y `docs/AUDIT.md` |
 | G0 (acceso + auditoría) | `5f008bee421fe58b59b4b952447491db363848a1` | [ACCESS.md](ACCESS.md) §4, [AUDIT.md](AUDIT.md) §8 |
 | G3 host login probe (documento) | `2c200b6` (`g3: host login probe http/https`) | `git log --oneline` (esta sesión) |
+| G3 retry post-cooldown (t51) | `g3: post-cooldown host retry` (hash en el reporte de t51) | `git log --oneline` + [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11 |
 | G1 build limpio (t43) | `3e1e17b` (`g1: clean flavor/abi build evidence`) | `git log` (esta sesión) + [BUILD.md](BUILD.md) append t43 |
 | G2 startup gate (intento 1) | `d32ffdc` (`g2: startup gate evidence`) | `git log` (esta sesión) + [G2_STARTUP.md](G2_STARTUP.md) |
 | G7-a firma y distribución (t48) | `g7a: signed release and adb install script` (hash en el reporte de t48) | `docs/SIGNING.md`, `docs/devices/evidence/logs/g7a-*` |
@@ -36,7 +37,7 @@ fuente del APK es, por tanto, el mismo `c201102` sobre el que se midió la matri
 | **G0** acceso + inventario | **HECHA** | Acceso HTTPS verificado y rama publicada; [ACCESS.md](ACCESS.md); auditoría real de 63 filas en [AUDIT.md](AUDIT.md) (51 FUNCIONAL, 6 STUB, 0 ROTO, 6 FALTA). Commit `5f008be`; aceptada por el Lead (AUDIT §8). |
 | **G1** build limpio base+full × 3 ABI | **HECHA** (t43) | Build desde limpio real con `clean :app:assembleBaseDebug :app:assembleFullDebug`: exit 0, 4m51s, 257 tareas ejecutadas; 6 APK; `assembleBaseRelease` exit 0 y `check_apk_size` PASS; auditoría no-GMS exit 0. Evidencia: [BUILD.md](BUILD.md) append t43 + `docs/devices/evidence/logs/g1-*`. Artefactos y hashes re-verificados en esta sesión (§3). |
 | **G2** acceso a dispositivo real (ADB) | **FAIL objetivo (target real corregido)** | **Ruling del Lead (2026-12-10):** el runtime `MiTV-AFMU1` (Xiaomi, Android 14 / API 34, `AMLS905X5M`, `armeabi-v7a`, 2 GB, `192.168.1.2:5555`) es el **target Xiaomi real corregido**; el brief API30/S905Y4 queda como dato histórico erróneo. Contrato de identidad actualizado en `scripts/device` (modelo normalizado). Cold start G2-bis en el target corregido: **4162 / 3760 / 4003 / 3840 / 3828 ms → 0/5 < 2,5 s**, sin crash/ANR; **G2 no es PASS** y t50 (app-engineer) lo optimiza. El antiguo MISMATCH de `docs/G2_STARTUP.md` se conserva como histórico. Evidencia: `docs/devices/xiaomi-real/g2bis-coldstart-20261210T142636.txt`, `docs/devices/evidence/preflight-20261210T142033.json`. |
-| **G3** login real contra panel | **PENDIENTE / INDETERMINADA** | `docs/G3_LOGIN_HOST.md` (commit `2c200b6`) documenta una sonda host HTTP/HTTPS, pero la autenticación **en la app** está marcada INDETERMINADA en ese mismo documento porque depende de G2/dispositivo; el panel de referencia es sintético (`demo`/`demo`) y no hay credenciales reales (`OTT_XTREAM_*`) ni captura [AUDIT.md](AUDIT.md) §5. |
+| **G3** login real contra panel | **HOST HTTP PASS / HTTPS INDETERMINADA / APP INDETERMINADA** | Reintento post-cooldown 2026-12-11 (t51), 4 peticiones seriales + 1 TCP: login HTTP **200** `auth=1`, `max_connections` String `"1"`, formatos `m3u8/ts/rtmp`; **737** categorías; **26 525** canales; HTTPS :25463 sigue cerrado (TCP `CONNECT_FAILED` ~6,0 s) → INDETERMINADA; credenciales inválidas: HTTP **513** `application/json` cuerpo 0 B, NO `{"user_info":{"auth":0}}` (desviación del proveedor/CDN, sin 401/500). Autenticación en APP y persistencia de sesión tras reinicio: INDETERMINADAS (G2/dispositivo). Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11 + commit `g3: post-cooldown host retry`. |
 | **G4** primer frame en dispositivo | **INDETERMINADA / PARCIAL** | Target real corregido: primer `PLAYING` TS a ~21,5 s (buffer 15,1 s, `video/avc`, RSS 98–112 MB, dropped 0), sin crash/ANR; el soak de 10 min/HLS/zap **no se completó** porque el ADB del equipo se cayó (ping OK, 5555/43201 TIMEOUT, `adb devices` offline; 3 reintentos). Evidencia: [G4_DEVICE_BASELINE.md](G4_DEVICE_BASELINE.md), `docs/devices/xiaomi-real/`. 30 min/2 h/HLS sostenido siguen INDETERMINADOS. |
 | **G5** zapping real (30 cambios) | **PENDIENTE** | `ZapModel` + `fixture-30` + `KeyMapping` tienen tests estáticos, pero los 30 cambios reales no se ejecutaron; además el zapping contra el panel real depende de G3 (AUDIT §5). |
 | **G6** agresión de calidad / motores | **PENDIENTE / INDETERMINADA** | Existen shaders (43/0), LL (33/0), VVC probe (18/0), Lua (38/0) y selector de motores (19/0), pero: `:player:mpv` es placeholder y libmpv es UNAVAILABLE; shaders/LL/Lua no están cableados al player; VVC solo tiene probe/política (decode BLOCKED); Conviva real BLOCKED; no hay `.so` empaquetadas; no hay medición en dispositivo (RSS/térmica/dropped). Cualquier afirmación de “agresión” hoy sería teórica (AUDIT §4–§5). |
@@ -163,11 +164,11 @@ Inventario comprobado en esta sesión con `git ls-files`:
 - La matriz completa de 738 tests sobre este árbol limpio (solo citada de t33).
 - Cualquier ejecución en dispositivo (G2–G6): 0 PASS para los targets previstos; G2 está
   INDETERMINADA (runtime Xiaomi alternativo, MISMATCH) y G4–G6 sin ejecución.
-- Login real contra panel, captura/equivalencia PHP y credenciales reales (G3).
+- Login real contra panel: parte **host HTTP verificada** en el reintento 2026-12-11 (login/listas, ver G3); HTTPS :25463 y autenticación en la APP siguen **INDETERMINADAS**; captura/equivalencia PHP real sin credenciales de captura.
 - Conviva real, libmpv, decodificación VVC software y shaders/LL cableados (G6).
 - CI/publicación de la release firmada (G7 total) y la instalación/verificación de los APK firmados
   en dispositivo (G7-a solo produjo y verificó los artefactos en host).
-- La afirmación de G3_LOGIN_HOST sobre el host: es un documento de sonda, no un PASS de app.
+- La afirmación de G3_LOGIN_HOST sobre el host: es un documento de sonda, no un PASS de app; el reintento 2026-12-11 da **HTTP PASS** en host, pero HTTPS y la autenticación en la APP siguen INDETERMINADAS.
 
 ## 10. Actualización G4 (t47) — Media3 y camino de reproducción
 
@@ -215,3 +216,23 @@ el primer frame/soak siguen siendo evidencia de la puerta de dispositivo corresp
   G4-bis de la puerta de dispositivo es de otro workstream y no se reclama aquí); token/re-resolve
   reales no cableados (hooks null); retry de mitad de cuerpo no implementado (solo apertura/
   cabeceras); HLS serializado puede bajar throughput con `max_connections=1`.
+
+## 11. Actualización G3-retry (t51, 2026-12-11)
+
+Reintento corto post-cooldown con presupuesto **4 peticiones HTTP + 1 TCP**, seriales
+(≥1,6 s entre ellas), `Connection: close`, UA `okhttp/4.12.0`:
+
+- login `player_api.php`: HTTP **200**, `application/json`, 524 B, `auth=1`,
+  `max_connections` String `"1"`, formatos `m3u8/ts/rtmp`;
+- `get_live_categories`: **737** categorías (200, JSON, 58 350 B);
+- `get_live_streams`: **26 525** canales (200, JSON, 9 307 849 B);
+- credenciales inválidas (una sola petición): HTTP **513**, `application/json`,
+  cuerpo 0 B — **no** `{"user_info":{"auth":0}}`, sin 401/500 → desviación del
+  proveedor/CDN;
+- HTTPS :25463: comprobación TCP única → **CONNECT_FAILED** (~6,0 s); sin
+  handshake TLS, certificado no validado → **INDETERMINADA**.
+
+Resultado: **HOST HTTP = PASS**; **HTTPS = INDETERMINADA**; **APP login y
+persistencia de sesión tras reinicio = INDETERMINADAS** (dispositivo pendiente).
+Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11; commit
+`g3: post-cooldown host retry`. No se commitean credenciales.

@@ -28,6 +28,16 @@
 > diff `c201102..HEAD` no contiene ficheros de producción. Los criterios de dispositivo siguen
 > **BLOCKED** (0 PASS).
 
+> **G3-retry addendum (2026-12-11T00:43-05:00 / 05:43Z, t51).** Reintento host post-cooldown,
+> 4 peticiones HTTP seriales + 1 TCP: login **200** `auth=1`, `max_connections` String `"1"`,
+> formatos `m3u8/ts/rtmp`; **737** categorías; **26 525** canales → **HOST HTTP = PASS**.
+> HTTPS :25463 sigue cerrado (TCP `CONNECT_FAILED` ~6,0 s) → **HTTPS = INDETERMINADA**.
+> Una petición de credenciales inválidas devolvió HTTP **513** `application/json` con cuerpo 0 B,
+> **no** `{"user_info":{"auth":0}}` (desviación del proveedor/CDN; sin 401/500).
+> **APP login y persistencia de sesión tras reinicio = INDETERMINADAS** (dispositivo pendiente).
+> No se commitean credenciales. Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice
+> 2026-12-11. El veredicto final de esta matriz no cambia: **0 device/real PASS**.
+
 Generated 2026-12-10 ~05:40 America/Bogota from the workspace tree
 `C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1`.
 

@@ -153,3 +153,57 @@ Motivo:
 
 Este documento no contiene host, usuario, clave ni cuerpos de respuesta; las
 credenciales solo existen en el fichero externo indicado.
+
+## Apéndice — reintento post-cooldown (2026-12-11)
+
+Ventana: **2026-12-11 05:43:46Z – 05:44:37Z** (00:43 America/Bogota, UTC-5).
+Presupuesto respetado: **4 peticiones HTTP** (login, categorías, canales,
+credenciales inválidas) + **1 comprobación TCP** de HTTPS; todas seriales,
+`Connection: close`, UA `okhttp/4.12.0`, ≥1,6 s entre peticiones, sin
+reintentos agresivos. Credenciales leídas en memoria desde
+`C:\Users\HFRC\.uhd\provider.env`; no se imprimen ni se commitean.
+
+| # | petición (sin credenciales) | status | Content-Type | tamaño | tiempo | resultado |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | `GET player_api.php` login | **200** | `application/json` | 524 B | 0,81 s | `auth=1`, `max_connections="1"`, formatos `["m3u8","ts","rtmp"]` |
+| 2 | `GET player_api.php&action=get_live_categories` | **200** | `application/json` | 58 350 B | 1,04 s | **737** categorías |
+| 3 | `GET player_api.php&action=get_live_streams` | **200** | `application/json` | 9 307 849 B | 33,91 s | **26 525** canales |
+| 4 | `GET player_api.php` credenciales falsas | **513** | `application/json` | 0 B | — | no es `{"user_info":{"auth":0}}`; no es 401/500 |
+
+Forma del login (solo claves/tipos): `user_info` con `auth` Int 1, `status`
+String, `exp_date` String, `max_connections` String `"1"`, `active_cons` String,
+`created_at` String, `is_trial` String, `allowed_output_formats` array,
+`username`/`password`/`message` String; `server_info` con `url`, `port`,
+`https_port`, `rtmp_port`, `server_protocol`, `timezone`, `timestamp_now`,
+`time_now`, `process`. Cabeceras del login: `content-type: application/json`,
+`server: CDN PROXY SERVICE`, `connection: close`.
+
+Primer canal (claves/tipos): `num` Int, `name` String, `stream_type` String,
+`stream_id` Int, `stream_icon` String, `epg_channel_id` String, `added` String,
+`category_id` String, `category_ids` array, `custom_sid` null, `tv_archive` Int,
+`direct_source` String, `tv_archive_duration` Int, `is_adult` Int. Se confirma
+la forma real del panel ya observada en t44 (no es el conjunto de 12 campos del
+fixture sintético).
+
+HTTPS: comprobación TCP única a `<panel-host>:25463` → **CONNECT_FAILED** tras
+~6 010 ms (el puerto no escucha desde este host). No se probó ningún esquema
+alternativo ni se desactivó validación TLS. **HTTPS = INDETERMINADA.**
+
+Credenciales inválidas: una única petición con usuario/clave falsos; respondió
+**HTTP 513, `application/json`, cuerpo vacío (0 B)**, sin 401/500 pero **sin** el
+objeto Xtream esperado `{"user_info":{"auth":0}}`. Se registra como desviación del
+proveedor/CDN y no se insistió.
+
+### Veredicto del reintento
+
+- **HOST HTTP = PASS**: login (`auth=1`, `max_connections` String `"1"`, formatos
+  `m3u8/ts/rtmp`), 737 categorías y 26 525 canales verificados con 3 peticiones
+  seriales; la cuarta (credenciales inválidas) documentada arriba.
+- **HTTPS = INDETERMINADA**: TCP 25463 sigue cerrado; sin handshake TLS, la
+  validación de certificado no se ejerció.
+- **APP login / persistencia de sesión tras reinicio = INDETERMINADA**: depende
+  de G2/dispositivo.
+- Desviación abierta: credenciales inválidas responden 513 vacío en vez de
+  `{"user_info":{"auth":0}}`; reintentar una sola vez desde red limpia si se
+  requiere para la capa de ingestión.
+
