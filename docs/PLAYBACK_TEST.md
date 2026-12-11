@@ -55,3 +55,22 @@ buffer/RSS estables durante la ventana medida. `:app:testBaseDebugUnitTest` y
 Sticks Xiaomi/Fire TV: **INDETERMINADOS** (ADB Xiaomi offline, Fire TV ausente). No se reclama
 G4/G5/G6 PASS; no se reclama 2 h; no se reclama el objetivo <4 s de primer frame (el PLAYING
 observado fue ~69 s después del servicio, con un fallo transitorio de codec del emulador).
+
+## Panel real `line.mytvtvone.com` (emulador) — 2026-12-11
+
+Tras corregir la política de cleartext (el panel es HTTP), el techo de 8 MiB (la lista real
+son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enteros,
+`epg_channel_id`/`category_id` nulos, `tv_archive_duration` como string en 434 canales):
+
+- **Login en la app**: HTTP 200, `auth=1`, **737 categorías**, **26.525 canales**, sesión
+  guardada cifrada. Con `max_connections=1` las pruebas fueron serializadas.
+- **Persistencia**: tras `am force-stop` + relanzar, la app **reconecta sola** con las
+  credenciales cifradas y vuelve a 737/26.525 sin pulsar Connect (fix `13275e9`).
+- **Primer frame de canal real**: `UHDSWITCH requested 03:32:40.326` → primer `PLAYING`
+  observado `03:32:46.556` (**~6,2 s**; no cumple <4 s en emulador).
+- **Soak 10 min** (CSV `docs/devices/evidence/emulator-real-ts-soak-20261211.csv`): buffer
+  **~30 s** sostenido tras el arranque, RSS **134–160 MB**, **dropped 0**, thermal `NONE`,
+  `video/avc`; 2 micro-BUFFERING al principio y recuperación. Sin crash/ANR de la app.
+- **No ejecutado**: 30 min/2 h, M3U8 real, zap 50, corte de red, Fire TV/Xiaomi físico.
+- HTTPS del panel :25463 sigue **cerrado**; las credenciales viajan por HTTP porque el
+  proveedor no ofrece HTTPS operativo (documentado como riesgo, cifradas en reposo).

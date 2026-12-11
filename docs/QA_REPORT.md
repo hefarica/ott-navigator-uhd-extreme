@@ -11,18 +11,18 @@ de reanudación.
 | **G0 acceso + inventario** | **PASS** | `docs/ACCESS.md`, `docs/AUDIT.md` (51 FUNCIONAL / 6 STUB / 0 ROTO / 6 FALTA); commits `5f008be`, `d7d15c6`; `git ls-remote` OK con `gh`. |
 | **G1 compila + verdad documental** | **PASS** | Clean build t43: `clean :app:assembleBaseDebug :app:assembleFullDebug` exit 0, 257 tareas; 6 APK; `audit_no_gms` PASS; `check_apk_size` PASS. README/STATE corregidos (t45). |
 | **G2 identidad / arranque** | **INDETERMINADA / FAIL cold start** | Xiaomi real corregido: `MiTV-AFMU1`, API 34, AMLS905X5M, armeabi-v7a, 2 GB. Cold starts reales: `4162/3760/4003/3840/3828 ms` → **0/5 < 2500 ms**. Emulador `sdk_gphone64_x86_64` (API33/4GB): `3911/3648/3648/2526/2851 ms` → **0/5 <2500**, sin crash/ANR de la app. Después: **ADB Xiaomi offline**; Fire TV/generic físico offline. **0 PASS de dispositivo/nombre de modelo.** |
-| **G3 login real** | **HOST HTTP PASS; HTTPS y APP INDETERMINADAS** | `docs/G3_LOGIN_HOST.md`: HTTP login 200 `auth=1`, 737 categorías, 26 525 canales; credenciales inválidas → 513 (no `auth:0`, desviación del CDN); **HTTPS :25463 sin handshake**; app login/sesión requiere dispositivo. Commit `dae4e59`. Sin credenciales en repo. |
-| **G4 primer frame / 30 min** | **CÓDIGO PASS; DISPOSITIVO PARCIAL (emulador)** | G4 t47: `ResilientDataSource` (403/404/5xx/timeout, backoff+jitter, `Range`, cancelación), buffer 30/90 s + pre-roll 15 s, conexión única, cola de cambio, Media3 1.8.1. t52 ABR dual-EWMA; t55 playlist JWT + refresh 401/403. Tests `:core:net` 77/0, `:app` 103/0. **Emulador real**: TS llegó a **PLAYING** (buffer 29,3 s, RSS 76 MB, dropped 0) tras el fix `14e55a5`; soak de 11 muestras con buffer 14–30 s, RSS 75–90 MB, dropped 50→245 (no perfecto); HLS/30 min/2 h no ejecutados. Sticks: INDETERMINADOS. Ver [PLAYBACK_TEST.md](PLAYBACK_TEST.md). |
+| **G3 login real** | **HOST HTTP PASS; APP HTTP PASS (emulador); HTTPS INDETERMINADA** | Host: HTTP login 200 `auth=1`, 737 categorías, 26 525 canales; HTTPS :25463 sin handshake; credenciales inválidas → 513 (desviación del CDN). **App en emulador**: login real 737/26 525, `auth 1`, credenciales cifradas y **auto-login tras force-stop/relanzar** (fix `13275e9`). La app usa HTTP porque el panel no ofrece HTTPS operativo; riesgo documentado, cifrado en reposo. |
+| **G4 primer frame / 30 min** | **CÓDIGO PASS; DISPOSITIVO PARCIAL (emulador)** | G4 t47 + ABR t52 + JWT t55; tests `:core:net` 77/0, `:app` 103/0. **Canal real del panel en emulador**: primer `PLAYING` ~**6,2 s** tras la petición (no <4 s); **soak 10 min** con buffer **~30 s**, RSS **134–160 MB**, **dropped 0**, thermal NONE, `video/avc`, 2 micro-BUFFERING iniciales (CSV y [PLAYBACK_TEST.md](PLAYBACK_TEST.md)). **No ejecutado**: 30 min/2 h, M3U8 real, zap 50, sticks físicos. |
 | **G5 zapping / calidad** | **INDETERMINADA** | `ZapContract`/cola de cambios estáticos verdes; 50 zappings reales y 20 cambios de variante **no ejecutados** (Xiaomi offline). IDR exacto no expuesto por Media3 1.8.1 (documentado). |
 | **G6 agresión / 2 h** | **INDETERMINADA** | Reintentos 5xx/timeout y refresh 401/403 implementados y testeados con loopback; corte de red real, 403 real del panel y 2 h en cada stick **no ejecutados**. 0 crashes/ANR no se puede afirmar sin dispositivo. |
 | **G7 cierre / endurecimiento** | **PARCIAL** | APK release **firmada y verificada** con `apksigner` (6 APK, cert `e1885ea2…`), `dist/` actualizado; CI GitHub Actions añadido y **ejecutado en verde**: run [`48736116655`](https://github.com/hefarica/ott-navigator-uhd-extreme/actions/runs/48736116655), jobs *Android build + unit tests* y *PHP contract/metadata/EPG* en `success` (2026-12-11T07:24–07:27Z); `docs/QA_REPORT.md` y README de instalación; 26 `@Ignore` documentados como ESTIMADO en `docs/UNRESOLVED.md`. **Falta**: crash reporting estructurado y toda la verificación en dispositivo/2 h. |
 
-## APK de referencia (HEAD `14e55a5`, fix datasource)
+## APK de referencia (HEAD `13275e9`, fixes panel real + datasource)
 
 | Variante | Bytes | sha256 |
 |---|---:|---|
-| base release firmada | 2.149.838 | `E6F502E28F188E4C85067C166D84B75560D16E1D47303EFCCF8BAA095F3250FE` |
-| full release firmada | 2.149.836 | `31F6CFA72E031D70968A0C818F4443E2D63ED4898A99ADCA8D212E9B4B121913` |
+| base release firmada | 2.149.929 | `DC0E114D65ABBC07CD94A06777CE7DCE6ABA2C65F8FC3502B2C73B82CA1D3F2B` |
+| full release firmada | 2.149.936 | `55B84A437769D5418ABD6A5B6D3AC453E19B161F45D7D97C8CA34F00F2787258` |
 
 `apksigner verify` exit 0; `audit_no_gms` PASS; size gate 2,05 MiB/ABI. Detalle en
 `ACCEPTANCE.md` §7 y `STATE.md` §12.
