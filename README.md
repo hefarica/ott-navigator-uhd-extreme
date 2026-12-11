@@ -191,5 +191,6 @@ The 738-test matrix (cited from t33) is historical; the post-G4 runs are cited i
 Every **device execution**, the real-panel login/equivalence, 30 min/2 h playback, 50 zappings,
 ABR/JWT on-device behavior, Conviva SDK, libmpv, VVC software decode and wired shaders/LL are
 **not verified** here (0 device PASS). The signed release and CI workflow **are** present;
-CI's first remote run must be checked in GitHub Actions. See [docs/STATE.md](docs/STATE.md) §9,
+CI run [`48736116655`](https://github.com/hefarica/ott-navigator-uhd-extreme/actions/runs/48736116655)
+succeeded for both the Android build/tests and the PHP suites. See [docs/STATE.md](docs/STATE.md) §9,
 [docs/QA_REPORT.md](docs/QA_REPORT.md) and [docs/UNRESOLVED.md](docs/UNRESOLVED.md).
