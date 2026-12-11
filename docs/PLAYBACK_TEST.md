@@ -140,3 +140,14 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
 - CSV: `docs/devices/evidence/emulator-2h-soak-20261211.csv` (sesión larga) y
   `docs/devices/evidence/emulator-clean-ucl-10min-20261211.csv` (contaminada); UI:
   `emulator-ui-3h.xml`, `emulator-ui-external-input.xml`.
+
+### Intento de AVD aislado (fallido, 2026-12-11)
+
+- `avdmanager` creó `uhd-isolated` desde `system-images;android-33;google_apis;x86_64`;
+  el emulador exigió **7.372,80 MB** de userdata con **6,95 GB** libres.
+- Se intentó `disk.dataPartition.size=2G`, `-partition-size 2000`, `-data` con imagen
+  `userdata` de 2 GB y `-no-window`; el QEMU headless no completó el boot (`bind: not
+  connected`, adb offline).
+- AVD, imagen y procesos aislados eliminados; disco restaurado a **6,95 GB**. Sin sesión
+  aislada no se puede re-medir dropped/2 h sin interferencia.
+
