@@ -104,3 +104,17 @@ son 26.525 canales / ~9,3 MB) y los tipos reales del panel (`category_ids` enter
   buffer bajó de ~30 s a ~27 s y se recuperó a ~34 s, sin diálogo de error ni crash.
 - Pendiente: M3U8 30 min, primer frame HLS medido con precisión, 2 h y sticks.
 - Evidencia UI: `docs/devices/evidence/emulator-ui-hls-*.xml`.
+
+## G5 — 50 zaps reales (2026-12-11)
+
+- 50 `stream_id` reales del panel; cada switch se envió al receiver debug explícito
+  (`DEBUG_COMMAND --es cmd play --es format ts`) con 1,2 s de separación, serializado por
+  `SerialSwitchQueue`, `max_connections=1`.
+- Resultado: **50/50 `UHDSWITCH requested reason=url format=MPEG_TS`**, **0** errores 403/404/
+  timeout, **0** crashes, proceso vivo; sesión de panel intacta (`connected: 737/26.525`).
+- Tras estabilizar, el canal final volvió a **PLAYING** (buffer ~19 s, RSS 145 MB, dropped 0).
+- **No verificado**: 20 cambios de variante, captura visual por cada zap (no hay screenshot
+  individual), 50 zaps en los sticks físicos.
+- Log: `docs/devices/evidence/emulator-zap50-20261211.txt`; IDs:
+  `docs/devices/evidence/real-zap50-channels.txt`; UI:
+  `docs/devices/evidence/emulator-ui-zap50.xml`.
