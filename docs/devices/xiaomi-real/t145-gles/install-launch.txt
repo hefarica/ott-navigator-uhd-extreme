@@ -1,0 +1,91 @@
+t145 2026-12-12T14:13:55.8778976-05:00
+apk_sha=0C08FECC22B6B69DCAB30DD56597D91D219DD1282EC76A441917660BDBF82B1B size=12790160
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+--- device ---
+MiTV-AFMU1
+34
+armeabi-v7a
+196610
+--- uninstall current ---
+Success
+--- install debug ---
+Performing Streamed Install
+Success
+path=/data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.apk
+0c08fecc22b6b69dcab30dd56597d91d219dd1282ec76a441917660bdbf82b1b  /data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.apk
+--- flags ---
+    flags=0x0
+    versionCode=1 minSdk=21 targetSdk=36
+    versionName=0.1.0-phase1-base
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+{"status": "ok", "uptimeSeconds": 172001.61, "mediaDir": "C:\\Users\\HFRC\\Documents\\Craft Anything\\ott-navigator-1-6-9-4-1\\app\\port\\scripts\\device\\fixtures\\media", "segments": 30, "targetDuration": 2.0, "window": 4, "rate": 1.0, "requests": 6167, "bytesSent": 308784124, "tsClients": 14, "hlsClients": 6144}
+18080
+host-12 tcp:18080 tcp:18080
+
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 3350
+WaitTime: 3373
+Complete
+mCurrentFocus=Window{b0fec02 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+mFocusedApp=ActivityRecord{4dbb6c1 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity t235}
+UI hierchary dumped to: /sdcard/t145-ui.xml
+/sdcard/t145-ui.xml: 1 file pulled, 0 skipped. 0.8 MB/s (17282 bytes in 0.022s)
+texts=Emisión en directo | Guía de TV | Biblioteca multimedia | Buscar | Emisoras de radio | Ajustes | ▣  Reproduciendo
+12-12 14:14:19.931 D/TVQSService-speedui(  699): handleSchedThreads begin: threads: 9853, procName: com.hfrc.ottnavigator.uhdextreme, mode: 0
+12-12 14:14:19.947 D/MiTv-TvService-Parent( 1413): current foreground packagename is com.hfrc.ottnavigator.uhdextreme mFgClassName: com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-12 14:14:19.948 I/Logger  ( 3515): [2] [a.onReceive] top changed,package:com.hfrc.ottnavigator.uhdextreme,component:com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-12 14:14:19.949 I/MitvPolicyDatabaseManager( 1413): updatePackageUsage appnovatica.tv/studio.scillarium.ottnavigator.PlayerActivity (1,0,0)
+12-12 14:14:19.952 I/Logger  ( 3515): [366] [c.a] tv status : {"label":"OTT TV","package":"appnovatica.tv","status":1}
+12-12 14:14:19.995 W/ziparchive( 9853): Unable to open '/data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.dm': No such file or directory
+12-12 14:14:19.995 W/ziparchive( 9853): Unable to open '/data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.dm': No such file or directory
+12-12 14:14:20.285 D/nativeloader( 9853): Configuring clns-4 for other apk /data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/lib/arm, permitted_path=/data:/mnt/expand:/data/user/0/com.hfrc.ottnavigator.uhdextreme
+12-12 14:14:20.334 V/GraphicsEnvironment( 9853): ANGLE GameManagerService for com.hfrc.ottnavigator.uhdextreme: false
+12-12 14:14:20.334 V/GraphicsEnvironment( 9853): com.hfrc.ottnavigator.uhdextreme is not listed in per-application setting
+12-12 14:14:21.033 D/CoreBackPreview(  699): Window{b0fec02 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@c94c64e, mPriority=0, mIsAnimationCallback=false}
+12-12 14:14:21.582 E/TimeStats(  251): [1163]-[SurfaceView[appnovatica.tv/studio.scillarium.ottnavigator.PlayerActivity](BLAST)#1163]-timeRecords is at its maximum size[64]. Ignore this when unittesting.
+12-12 14:14:23.064 W/ziparchive(  699): Unable to open '/data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.dm': No such file or directory
+12-12 14:14:23.086 I/ActivityTaskManager(  699): Displayed com.hfrc.ottnavigator.uhdextreme/.MainActivity for user 0: +3s350ms
+12-12 14:14:23.088 V/WindowManager(  699): Sent Transition #72 createdAt=12-12 14:14:19.699 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=235 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity } baseActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} topActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} origActivity=null realActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} numActivities=1 lastActiveTime=3324340 supportsMultiWindow=false resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{18e6fbd Task{d81ce66 #235 type=standard A=10120:com.hfrc.ottnavigator.uhdextreme}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{8df59b2 com.hfrc.ottnavigator.uhdextreme.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 14:14:23.090 V/WindowManager(  699):     info={id=72 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{18e6fbd Task{d81ce66 #235 type=standard A=10120:com.hfrc.ottnavigator.uhdextreme}}} m=OPEN f=NONE leash=Surface(name=Task=235)/@0x2068c81 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{fb2a209 Task{eb740b0 #234 type=standard A=10118:appnovatica.tv}}} m=TO_BACK f=NONE leash=Surface(name=Task=234)/@0x48a105b sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 14:14:23.196 I/ImeTracker(  699): com.hfrc.ottnavigator.uhdextreme:b0c18764: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 14:14:23.197 I/ImeTracker(  699): com.hfrc.ottnavigator.uhdextreme:b0c18764: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 14:14:23.247 I/GoogleInputMethodService( 2024): GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.hfrc.ottnavigator.uhdextreme, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 14:14:23.261 W/PackageConfigPersister(  699): App-specific configuration not found for packageName: com.hfrc.ottnavigator.uhdextreme and userId: 0
+12-12 14:14:23.641 I/katniss_interactor_MediaSessionStateClearcutLoggerImpl( 3391): #maybeLogTvMediaSessionEvent, 3, appnovatica.tv
+12-12 14:14:23.658 V/AudioMediaPlayerWrapper( 1138): onPlaybackStateChanged(): appnovatica.tv : PlaybackState {state=NONE(0), position=0, buffered position=0, speed=0.0, updated=3328281, actions=0, custom actions=[], active item id=-1, error=null}
+12-12 14:14:23.658 V/AudioMediaPlayerWrapper( 1138): Waiting to send update as controller has no playback state
+12-12 14:14:23.661 I/MediaSessionStack(  699): removeSession | record: appnovatica.tv/OTT TV (userId=0)
+12-12 14:14:23.666 I/katniss_interactor_MediaSessionStateClearcutLoggerImpl( 3391): #maybeLogTvMediaSessionEvent, 0, appnovatica.tv
+12-12 14:14:23.666 I/katniss_interactor_MediaSessionStateClearcutLoggerImpl( 3391): We do not track the playback state: 0
+12-12 14:14:23.695 I/katniss_interactor_MediaSessionStateClearcutLoggerImpl( 3391): #maybeLogTvMediaSessionEvent, 0, appnovatica.tv
+12-12 14:14:23.695 I/katniss_interactor_MediaSessionStateClearcutLoggerImpl( 3391): We do not track the playback state: 0
+12-12 14:14:23.700 V/AudioMediaPlayerWrapper( 1138): trySendMediaUpdate(): Metadata has been updated for appnovatica.tv
+12-12 14:14:23.701 W/AudioMediaPlayerWrapper( 1138): The session was destroyed appnovatica.tv
+12-12 14:14:23.701 D/MediaPlayerList( 1138): sessionUpdatedCallback(): packageName: appnovatica.tv
+12-12 14:14:23.768 I/katniss_interactor_FindForegroundAppUtils( 3391): Foreground app name from running tasks: com.hfrc.ottnavigator.uhdextreme
+12-12 14:14:23.770 I/katniss_interactor_UiClientOpHandler( 3391): Fetched foregroundAppPackage: com.hfrc.ottnavigator.uhdextreme
+12-12 14:14:25.514 I/ActivityManager(  699): Background started FGS: Allowed [callingPackage: com.hfrc.ottnavigator.uhdextreme; callingUid: 10120; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.PlaybackService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-12 14:14:25.600 I/ExoPlayerImpl( 9853): Init defcd18 [AndroidXMedia3/1.8.1] [twilight, MiTV-AFMU1, Xiaomi, 34]
+12-12 14:14:25.665 I/UHDGLES ( 9853): status=HOLD_NATIVE chain=- effects=0 passthrough= reason=no device profile yet
+12-12 14:14:25.677 I/UHDGLES ( 9853): support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-12 14:14:25.683 I/UHDGLES ( 9853): status=HOLD_NATIVE chain=- effects=0 passthrough= reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-12 14:14:26.394 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":90,"rung":0,"codecMime":null}
+12-12 14:14:26.417 D/ProfileInstaller( 9853): Installing profile for com.hfrc.ottnavigator.uhdextreme
+12-12 14:14:27.474 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 14:14:28.570 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1410,"playerState":"BUFFERING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:29.687 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2583,"playerState":"BUFFERING","rssMb":106,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:30.078 W/FinalizerDaemon( 9853): type=1400 audit(0.0:771): avc:  denied  { getopt } for  path="/dev/socket/usap_pool_primary" scontext=u:r:untrusted_app:s0:c120,c256,c512,c768 tcontext=u:r:zygote:s0 tclass=unix_stream_socket permissive=0 app=com.hfrc.ottnavigator.uhdextreme
+12-12 14:14:30.824 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3522,"playerState":"BUFFERING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:31.926 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3991,"playerState":"BUFFERING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:33.017 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":5634,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:34.128 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":6658,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:35.233 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":7746,"playerState":"BUFFERING","rssMb":100,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:36.316 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":8919,"playerState":"BUFFERING","rssMb":104,"rung":0,"codecMime":"video/avc"}

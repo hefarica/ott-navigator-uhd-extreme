@@ -1,0 +1,54 @@
+12-12 14:14:25.665 I/UHDGLES ( 9853): status=HOLD_NATIVE chain=- effects=0 passthrough= reason=no device profile yet
+12-12 14:14:25.677 I/UHDGLES ( 9853): support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-12 14:14:25.683 I/UHDGLES ( 9853): status=HOLD_NATIVE chain=- effects=0 passthrough= reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-12 14:14:26.394 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":90,"rung":0,"codecMime":null}
+12-12 14:14:27.474 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 14:14:28.570 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1410,"playerState":"BUFFERING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:29.687 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2583,"playerState":"BUFFERING","rssMb":106,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:30.824 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3522,"playerState":"BUFFERING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:31.926 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3991,"playerState":"BUFFERING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:33.017 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":5634,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:34.128 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":6658,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:35.233 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":7746,"playerState":"BUFFERING","rssMb":100,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:36.316 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":8919,"playerState":"BUFFERING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:37.423 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":10093,"playerState":"BUFFERING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:38.520 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":11266,"playerState":"BUFFERING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:39.612 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":12439,"playerState":"BUFFERING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:40.707 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13591,"playerState":"BUFFERING","rssMb":106,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:41.836 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14765,"playerState":"BUFFERING","rssMb":106,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:42.969 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15039,"playerState":"PLAYING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:44.773 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15069,"playerState":"PLAYING","rssMb":108,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:44.839 I/UHDGLES ( 9853): status=ACTIVE chain=tier-1080p effects=2 passthrough= reason=profile is not coherent (probe failed or facts contradicted): conservative 1080p ceiling, sharpen-only chain (CAS/RCAS, no SR); hold_native only if the GPU probe fails
+12-12 14:14:45.904 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14874,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:47.031 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14918,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:48.136 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14921,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:49.242 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15029,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:50.377 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15105,"playerState":"PLAYING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:51.517 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14904,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:52.625 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15174,"playerState":"PLAYING","rssMb":108,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:53.754 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15001,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:54.859 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14922,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:56.008 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14416,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:57.164 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15135,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:58.272 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14917,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:14:59.389 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14755,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:00.534 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15037,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:01.661 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15076,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:02.800 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15115,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:03.928 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14921,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:05.066 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15201,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:06.208 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15236,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:07.331 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15265,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:08.458 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15074,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:09.587 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15124,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:10.702 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15172,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:11.863 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14992,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:12.991 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15008,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:14.117 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15046,"playerState":"PLAYING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:15.257 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15098,"playerState":"PLAYING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:16.382 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14898,"playerState":"PLAYING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:17.505 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14950,"playerState":"PLAYING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:18.663 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15230,"playerState":"PLAYING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:19.783 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15013,"playerState":"PLAYING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:20.922 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":15066,"playerState":"PLAYING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-12 14:15:22.076 I/UHDSTATS( 9853): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14866,"playerState":"PLAYING","rssMb":110,"rung":0,"codecMime":"video/avc"}
