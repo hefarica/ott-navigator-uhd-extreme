@@ -9,11 +9,11 @@ Candidato t77: APK nuevo tras `focusTarget` + iconos cuadrados (ver T77-REPAIR.m
 - **Foco inicial:** `uhd_home_live` (primer tile del grupo principal). Se solicita con
   `FocusRequester` después del primer frame (`LaunchedEffect(panel)`), no depende del foco
   espacial de Compose.
-- **Grafo DPAD:** `HomeFocusPolicy` (`HomeFocus.kt:17`) define cada arista; el root tiene un
-  `focusTarget()` (no focusable, para no robar foco) y aplica las cuatro direcciones en
-  `onPreviewKeyEvent` (`OriginalHome.kt:176`) **consumiendo siempre**, incluso en un borde. Sin
-  el `focusTarget` el root no estaba en el focus path y los DPAD no llegaban (t64). Así Compose
-  no puede caer en su búsqueda espacial y saltar de grupo.
+- **Grafo DPAD:** `HomeFocusPolicy` (`HomeFocus.kt:17`) define cada arista. Cada nodo
+  focusable (`homeActionNode`) maneja las cuatro direcciones con `onDirection` y aplica
+  `moveHomeFocus`; el root añade `focusTarget()` + `onPreviewKeyEvent` como respaldo. Si
+  `focusedHomeId` aún es null, el root no consume y deja actuar al nodo enfocado. Se consume
+  siempre una dirección en un borde para que Compose no salte de grupo.
 - **BACK:** `BackHandler(enabled = true)` (`OriginalHome.kt:198`).
   - En HOME: consume BACK, **no sale** de la app y **re-ancla el foco a `uhd_home_live`**
     (reset explícito, no mantiene el id anterior; `BACK_AT_HOME_EXITS = false`). Es el

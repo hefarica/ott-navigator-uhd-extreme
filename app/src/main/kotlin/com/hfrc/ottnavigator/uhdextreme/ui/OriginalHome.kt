@@ -73,6 +73,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.ui.zIndex
 import androidx.media3.ui.PlayerView
 import com.hfrc.ottnavigator.uhdextreme.AppGraph
 import com.hfrc.ottnavigator.uhdextreme.R
@@ -154,6 +155,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
     var selectedRail by remember { mutableStateOf(HomePanel.HOME) }
     var focusedHomeId by remember { mutableStateOf<String?>(null) }
     var restoreHomeId by remember { mutableStateOf(HomeFocusPolicy.INITIAL) }
+    var focusEpoch by remember { mutableStateOf(0) }
     val homeFocusRequesters = remember {
         HomeFocusPolicy.FOCUSABLE.associateWith { FocusRequester() }
     }
@@ -162,6 +164,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
 
     fun requestHomeFocus(id: String?) {
         val target = HomeFocusPolicy.restoreTarget(id, homeFocusRequesters.keys)
+        focusedHomeId = target
         try {
             homeFocusRequesters[target]?.requestFocus()
         } catch (t: Throwable) {
@@ -179,6 +182,15 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         panel = HomePanel.HOME
     }
 
+    fun moveHomeFocus(fromId: String, direction: HomeFocusDirection): Boolean {
+        val current = fromId.takeIf { it in HomeFocusPolicy.FOCUSABLE }
+            ?: focusedHomeId
+            ?: HomeFocusPolicy.INITIAL
+        val target = HomeFocusPolicy.next(current, direction) ?: current
+        requestHomeFocus(target)
+        return true
+    }
+
     fun handleHomeKey(event: androidx.compose.ui.input.key.KeyEvent): Boolean {
         if (panel != HomePanel.HOME || event.type != KeyEventType.KeyDown) return false
         val direction = when (event.key) {
@@ -188,11 +200,8 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             Key.DirectionRight -> HomeFocusDirection.RIGHT
             else -> return false
         }
-        val current = focusedHomeId
-        if (current == null) {
-            requestHomeFocus(HomeFocusPolicy.INITIAL)
-            return true
-        }
+        // Let the focused action node handle the direction when state has not caught up yet.
+        val current = focusedHomeId ?: return false
         val target = HomeFocusPolicy.next(current, direction)
         // Consume even at an edge: never let Compose's spatial search choose a cross-group jump.
         requestHomeFocus(target ?: current)
@@ -207,13 +216,13 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             // deterministic first action (reset, not maintain). Section BACK below restores
             // the logical id that opened the section.
             restoreHomeId = HomeFocusPolicy.INITIAL
-            requestHomeFocus(HomeFocusPolicy.INITIAL)
+            focusEpoch += 1
         } else {
             closeHome()
         }
     }
 
-    LaunchedEffect(panel) {
+    LaunchedEffect(panel, focusEpoch) {
         if (panel == HomePanel.HOME) {
             withFrameNanos { }
             requestHomeFocus(restoreHomeId)
@@ -262,6 +271,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             },
             focusRequesters = homeFocusRequesters,
             onFocused = { focusedHomeId = it },
+            onDirection = { id, dir -> moveHomeFocus(id, dir) },
         )
 
         if (panel == HomePanel.HOME) {
@@ -271,12 +281,14 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                 focusRequesters = homeFocusRequesters,
                 onFocused = { focusedHomeId = it },
                 onOpen = { target, id -> openPanel(target, id) },
+                onDirection = { id, dir -> moveHomeFocus(id, dir) },
             )
             HomeBottom(
                 layout = layout,
                 focusRequesters = homeFocusRequesters,
                 onFocused = { focusedHomeId = it },
                 onOpen = { target, id -> openPanel(target, id) },
+                onDirection = { id, dir -> moveHomeFocus(id, dir) },
             )
             if (playbackActive) {
                 MiniPlaying(
@@ -410,6 +422,7 @@ private fun Rail(
     onSelect: (HomePanel, String) -> Unit,
     focusRequesters: Map<String, FocusRequester>,
     onFocused: (String) -> Unit,
+    onDirection: (String, HomeFocusDirection) -> Boolean,
 ) {
     Column(
         modifier = Modifier
@@ -439,6 +452,7 @@ private fun Rail(
                 selected = selected == slot.third,
                 focusRequester = focusRequesters.getValue(slot.first),
                 onFocused = onFocused,
+                onDirection = { dir -> onDirection(slot.first, dir) },
             ) { onSelect(slot.third, slot.first) }
             if (index < slots.lastIndex) {
                 Spacer(Modifier.height((layout.heightDp * (2f / 900f)).dp))
@@ -466,17 +480,25 @@ private fun Modifier.homeActionNode(
     tag: String,
     label: String,
     activate: () -> Unit,
+    onDirection: (HomeFocusDirection) -> Boolean,
 ): Modifier = this
     .focusable()
     .pointerInput(tag, activate) { detectTapGestures { activate() } }
     .onKeyEvent { event ->
-        if (event.type == KeyEventType.KeyDown &&
-            (event.key == Key.Enter || event.key == Key.DirectionCenter)
-        ) {
-            activate()
-            true
-        } else {
+        if (event.type != KeyEventType.KeyDown) {
             false
+        } else {
+            when (event.key) {
+                Key.DirectionUp -> onDirection(HomeFocusDirection.UP)
+                Key.DirectionDown -> onDirection(HomeFocusDirection.DOWN)
+                Key.DirectionLeft -> onDirection(HomeFocusDirection.LEFT)
+                Key.DirectionRight -> onDirection(HomeFocusDirection.RIGHT)
+                Key.Enter, Key.DirectionCenter -> {
+                    activate()
+                    true
+                }
+                else -> false
+            }
         }
     }
     .semantics {
@@ -499,6 +521,7 @@ private fun RailItem(
     selected: Boolean,
     focusRequester: FocusRequester,
     onFocused: (String) -> Unit,
+    onDirection: (HomeFocusDirection) -> Boolean,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -519,7 +542,7 @@ private fun RailItem(
             modifier = Modifier
                 .matchParentSize()
                 .focusRequester(focusRequester)
-                .homeActionNode(slotTag, description, onClick)
+                .homeActionNode(slotTag, description, onClick, onDirection)
                 .onFocusChanged {
                     focused = it.isFocused
                     if (it.isFocused) onFocused(slotTag)
@@ -598,6 +621,7 @@ private fun HomeCenter(
     focusRequesters: Map<String, FocusRequester>,
     onFocused: (String) -> Unit,
     onOpen: (HomePanel, String) -> Unit,
+    onDirection: (String, HomeFocusDirection) -> Boolean,
 ) {
     Box(
         modifier = Modifier
@@ -610,16 +634,19 @@ private fun HomeCenter(
             layout, 0, HomeTags.LIVE, "Emisión en directo", MdiIcons.live,
             focusRequester = focusRequesters.getValue(HomeTags.LIVE),
             onFocused = onFocused,
+            onDirection = { dir -> onDirection(HomeTags.LIVE, dir) },
         ) { onOpen(HomePanel.LIVE, HomeTags.LIVE) }
         PrimaryActionTile(
             layout, 1, HomeTags.GUIDE, "Guía de TV", MdiIcons.guide,
             focusRequester = focusRequesters.getValue(HomeTags.GUIDE),
             onFocused = onFocused,
+            onDirection = { dir -> onDirection(HomeTags.GUIDE, dir) },
         ) { onOpen(HomePanel.GUIDE, HomeTags.GUIDE) }
         PrimaryActionTile(
             layout, 2, HomeTags.LIBRARY, "Biblioteca multimedia", MdiIcons.library,
             focusRequester = focusRequesters.getValue(HomeTags.LIBRARY),
             onFocused = onFocused,
+            onDirection = { dir -> onDirection(HomeTags.LIBRARY, dir) },
         ) { onOpen(HomePanel.LIBRARY, HomeTags.LIBRARY) }
     }
 }
@@ -633,6 +660,7 @@ private fun PrimaryActionTile(
     icon: String,
     focusRequester: FocusRequester,
     onFocused: (String) -> Unit,
+    onDirection: (HomeFocusDirection) -> Boolean,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -646,7 +674,7 @@ private fun PrimaryActionTile(
             .width(layout.primaryTileWidth.dp)
             .height(layout.primaryTileHeight.dp)
             .focusRequester(focusRequester)
-            .homeActionNode(tag, label, onClick)
+            .homeActionNode(tag, label, onClick, onDirection)
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) onFocused(tag)
@@ -701,6 +729,7 @@ private fun IconNode(
     Box(
         modifier = modifier
             .requiredSize(sizeDp.dp)
+            .zIndex(1f)
             .background(Color(0x01000000))
             .semantics {
                 semanticsTestTag = tag
@@ -727,6 +756,8 @@ private fun IconGlyph(
         text = glyph,
         modifier = modifier
             .size(sizeDp.dp)
+            .height(sizeDp.dp)
+            .background(Color(0x05000000))
             .clearAndSetSemantics {},
         style = TextStyle(
             fontFamily = Mdi,
@@ -744,6 +775,7 @@ private fun HomeBottom(
     focusRequesters: Map<String, FocusRequester>,
     onFocused: (String) -> Unit,
     onOpen: (HomePanel, String) -> Unit,
+    onDirection: (String, HomeFocusDirection) -> Boolean,
 ) {
     Box(
         modifier = Modifier
@@ -756,16 +788,19 @@ private fun HomeBottom(
             layout, 0, HomeTags.SEARCH, "Buscar", MdiIcons.search,
             focusRequester = focusRequesters.getValue(HomeTags.SEARCH),
             onFocused = onFocused,
+            onDirection = { dir -> onDirection(HomeTags.SEARCH, dir) },
         ) { onOpen(HomePanel.SEARCH, HomeTags.SEARCH) }
         SecondaryActionTile(
             layout, 1, HomeTags.RADIO, "Emisoras de radio", MdiIcons.radio,
             focusRequester = focusRequesters.getValue(HomeTags.RADIO),
             onFocused = onFocused,
+            onDirection = { dir -> onDirection(HomeTags.RADIO, dir) },
         ) { onOpen(HomePanel.RADIO, HomeTags.RADIO) }
         SecondaryActionTile(
             layout, 2, HomeTags.SETTINGS, "Ajustes", MdiIcons.settings,
             focusRequester = focusRequesters.getValue(HomeTags.SETTINGS),
             onFocused = onFocused,
+            onDirection = { dir -> onDirection(HomeTags.SETTINGS, dir) },
         ) { onOpen(HomePanel.SETTINGS, HomeTags.SETTINGS) }
     }
 }
@@ -779,6 +814,7 @@ private fun SecondaryActionTile(
     icon: String,
     focusRequester: FocusRequester,
     onFocused: (String) -> Unit,
+    onDirection: (HomeFocusDirection) -> Boolean,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -792,7 +828,7 @@ private fun SecondaryActionTile(
             .width(layout.secondaryTileWidth.dp)
             .height(layout.secondaryTileHeight.dp)
             .focusRequester(focusRequester)
-            .homeActionNode(tag, label, onClick)
+            .homeActionNode(tag, label, onClick, onDirection)
             .onFocusChanged {
                 focused = it.isFocused
                 if (it.isFocused) onFocused(tag)
