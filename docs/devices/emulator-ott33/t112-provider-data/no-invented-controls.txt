@@ -1,0 +1,3 @@
+No invented controls/gates: ProviderDataCatalog rows are GeneralAboutRow(INFO/UNKNOWN) only; no settingId,
+no gateId, no actions; ProviderDataPanel renders via InfoPanel (no clickable/focusable modifiers).
+ProviderDataCatalogTest 4/0 (labels/order, display-only, API version UNKNOWN, panel/status redaction).

@@ -144,7 +144,7 @@ private object MdiIcons {
     const val account = "\uE853"
 }
 
-private enum class HomePanel { HOME, LIVE, GUIDE, LIBRARY, RADIO, SEARCH, SETTINGS, REPRODUCTOR, GENERAL, PROVIDER, ABOUT, PLAYER }
+private enum class HomePanel { HOME, LIVE, GUIDE, LIBRARY, RADIO, SEARCH, SETTINGS, REPRODUCTOR, GENERAL, PROVIDER_DATA, PROVIDER, ABOUT, PLAYER }
 
 private data class SettingsRow(
     val label: String,
@@ -371,6 +371,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                     onClose = { closeHome() },
                 )
                 HomePanel.GENERAL -> GeneralPanel(state = state, onClose = { closeHome() })
+                HomePanel.PROVIDER_DATA -> ProviderDataPanel(state = state, onClose = { closeHome() })
                 HomePanel.PROVIDER -> ProviderPanel(
                     state = state,
                     actions = actions,
@@ -1257,7 +1258,7 @@ private fun SettingsPanel(
                             selected = row.label
                             when (row.label) {
                                 "Proveedor" -> onOpen(HomePanel.PROVIDER)
-                                "Datos del proveedor" -> Unit
+                                "Datos del proveedor" -> onOpen(HomePanel.PROVIDER_DATA)
                                 "Reproductor" -> onOpen(HomePanel.REPRODUCTOR)
                                 "General" -> onOpen(HomePanel.GENERAL)
                                 "Controles" -> Unit
@@ -1514,6 +1515,39 @@ private fun RadioPanel(onClose: () -> Unit) {
             )
         }
     }
+}
+
+@Composable
+private fun ProviderDataPanel(state: AppUiState, onClose: () -> Unit) {
+    val ingest = state.ingest
+    val stats = ingest.metadata.stats
+    val values = linkedMapOf(
+        "Conexión" to if (ingest.connected) "Conectado" else "No conectado",
+        "Panel" to ProviderDataCatalog.safePanelLabel(ingest.panelLabel),
+        "Categorías" to ingest.categories.size.toString(),
+        "Canales" to ingest.streams.size.toString(),
+        "EPG" to ingest.epgListings.size.toString(),
+        "Metadata" to (
+            "channels=" + ingest.metadata.channels.size +
+                " · mappedEpg=" + stats.mappedEpg
+            ),
+        "Conexiones máximas permitidas" to ingest.maxConnections.toString(),
+        "API version" to "UNKNOWN",
+    )
+    val subtitles = linkedMapOf(
+        "Conexión" to ProviderDataCatalog.safeStatus(ingest.status),
+        "Panel" to "sin URL/credenciales",
+        "Categorías" to "solo lectura",
+        "Canales" to "solo lectura",
+        "EPG" to "solo lectura",
+        "Metadata" to (
+            "streams=" + stats.streams +
+                " · withCurrent=" + stats.withCurrent
+            ),
+        "Conexiones máximas permitidas" to "dato del panel; solo lectura",
+        "API version" to "sin campo en AppUiState",
+    )
+    InfoPanel("Datos del proveedor", ProviderDataCatalog.rows, values, subtitles, onClose)
 }
 
 @Composable

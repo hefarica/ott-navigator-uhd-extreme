@@ -1,0 +1,34 @@
+{
+  "expected": [
+    "Conexión",
+    "Panel",
+    "Categorías",
+    "Canales",
+    "EPG",
+    "Metadata",
+    "Conexiones máximas permitidas",
+    "API version"
+  ],
+  "observed": [
+    "Conexión",
+    "Panel",
+    "Categorías",
+    "Canales",
+    "EPG",
+    "Metadata",
+    "Conexiones máximas permitidas",
+    "API version"
+  ],
+  "exact_match": true,
+  "missing": [],
+  "extra": [],
+  "t58_labels_present": {
+    "Conexiones máximas permitidas": true,
+    "API version": true
+  },
+  "t62_section_title": {
+    "expected": "Datos del proveedor",
+    "runtime": true
+  },
+  "note": "t58 exposes 55 provider labels including URL/user/password; the section intentionally renders only non-sensitive state rows and the two t58 property labels, per t111 scope."
+}

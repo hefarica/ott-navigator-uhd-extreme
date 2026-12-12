@@ -1,0 +1,11 @@
+Non-focusable evidence (ancestor scan):
+Conexión, Panel, Categorías, Canales, EPG, Metadata, Conexiones máximas permitidas, API version
+→ focusable_ancestor=False for every row (InfoPanel display-only).
+
+State values rendered (IngestUiState):
+Conexión=No conectado (status "not connected")
+Panel=UNKNOWN ("sin URL/credenciales")
+Categorías=0, Canales=0, EPG=0
+Metadata channels=0, mappedEpg=0 (streams=0, withCurrent=0)
+Conexiones máximas permitidas=1 (IngestController default/coerced >=1)
+API version=UNKNOWN ("sin campo en AppUiState")

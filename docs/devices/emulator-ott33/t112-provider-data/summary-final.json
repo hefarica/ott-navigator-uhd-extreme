@@ -1,0 +1,44 @@
+{
+  "task": "t112",
+  "result": "PASS",
+  "date": "2026-12-12T08:30:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t111-FB28554627990DF50B8567BF14F6701C120669E372DCF9D91F9C1CEE7FC94026.apk",
+    "bytes": 2546297,
+    "sha256": "FB28554627990DF50B8567BF14F6701C120669E372DCF9D91F9C1CEE7FC94026",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "fb28554627990df50b8567bf14f6701c120669e372dcf9d91f9c1cee7fc94026"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-FB28.md (names FB28 and emulator-5568)",
+  "acceptance": [
+    {
+      "criterion": "Labels/orden t58/t62; datos reales sin credenciales/URLs",
+      "status": "passed",
+      "evidence": "labels-order-compare.json: 8/8 rows exact (Conexión, Panel, Categorías, Canales, EPG, Metadata, Conexiones máximas permitidas, API version), title 'Datos del proveedor'; t58 labels present. Real IngestUiState values: No conectado/not connected, Panel UNKNOWN, counts 0, maxConnections 1, API UNKNOWN. secret-scan.txt: 0 http/https/username/baseUrl/externalPlaylist/token/@; password only uiautomator password=\"false\" attributes."
+    },
+    {
+      "criterion": "UNKNOWN no enfocable; sin settings/player/APE/provider/studio",
+      "status": "passed",
+      "evidence": "state-nonfocusable.txt: focusable_ancestor=False for all 8 rows. changed-files.txt: only ui/OriginalHome.kt, ui/ProviderDataCatalog.kt, tests and docs; no settings/player/APE/provider edits; studio.scillarium same path and never launched."
+    },
+    {
+      "criterion": "Tests/build y geometría Home",
+      "status": "passed",
+      "evidence": ":app:testBaseDebugUnitTest exit 0 → 145 tests/0 failures (ProviderDataCatalogTest 4/0); :app:assembleBaseRelease exit 0; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]."
+    },
+    {
+      "criterion": "PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": "24 files in docs/devices/emulator-ott33/t112-provider-data/ (XML/PNG/JSON, REPORT.md, EVIDENCE-SHA256.txt); host sha = device sha; auth FB28; apksigner v1/v2 1 signer; 0 playback; wm restored."
+    }
+  ],
+  "extra": {
+    "rows": ["Conexión","Panel","Categorías","Canales","EPG","Metadata","Conexiones máximas permitidas","API version"],
+    "unknown_rows": ["API version"],
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160"
+  },
+  "evidence": "EVIDENCE-SHA256.txt"
+}

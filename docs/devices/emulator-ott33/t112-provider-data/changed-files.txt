@@ -1,0 +1,6 @@
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
+docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-FB28.md
+tools/rea0/frozen/SHA256SUMS.txt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/ProviderDataCatalog.kt
+app/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/ProviderDataCatalogTest.kt
+tools/rea0/T111-PROVIDER-DATA.md
