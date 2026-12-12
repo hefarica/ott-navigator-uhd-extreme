@@ -1,0 +1,15 @@
+  * Task{23835d2 #186 type=standard A=10176:com.hfrc.ottnavigator.uhdextreme U=0 visible=true visibleRequested=true mode=pinned translucent=false sz=1}
+    mLastPausedActivity: ActivityRecord{2e7da0 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity} t186}
+    * Hist  #0: ActivityRecord{2e7da0 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity} t186}
+      Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+      mActivityComponent=com.hfrc.ottnavigator.uhdextreme/.MainActivity
+        mGlobalConfig={1.0 310mcc260mnc [es_ES] ldltr sw265dp w472dp h265dp 160dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(792, 513 - 1264, 778) mAppBounds=Rect(792, 513 - 1264, 778) mMaxBounds=Rect(0, 0 - 1280, 900) mDisplayRotation=ROTATION_0 mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.6924 fontWeightAdjustment=0}
+        mOverrideConfig={1.0 310mcc260mnc [es_ES] ldltr sw265dp w472dp h265dp 160dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(792, 513 - 1264, 778) mAppBounds=Rect(792, 513 - 1264, 778) mMaxBounds=Rect(0, 0 - 1280, 900) mDisplayRotation=ROTATION_0 mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.5 fontWeightAdjustment=0}
+      CurrentConfiguration={1.0 310mcc260mnc [es_ES] ldltr sw265dp w472dp h265dp 160dpi nrml land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(792, 513 - 1264, 778) mAppBounds=Rect(792, 513 - 1264, 778) mMaxBounds=Rect(0, 0 - 1280, 900) mDisplayRotation=ROTATION_0 mWindowingMode=pinned mDisplayWindowingMode=fullscreen mActivityType=standard mAlwaysOnTop=undefined mRotation=ROTATION_0} s.5 fontWeightAdjustment=0}
+      mLastReportedMultiWindowMode=true mLastReportedPictureInPictureMode=true
+        mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      * Task{23835d2 #186 type=standard A=10176:com.hfrc.ottnavigator.uhdextreme U=0 visible=true visibleRequested=true mode=pinned translucent=false sz=1}
+        * ActivityRecord{2e7da0 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity} t186}
+  rootPinnedTask=Task=186
+  PinnedTaskController

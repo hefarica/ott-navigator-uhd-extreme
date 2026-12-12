@@ -1,0 +1,6 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="buffer_seconds">60</string>
+    <string name="show_quality">true</string>
+    <string name="pip">false</string>
+</map>

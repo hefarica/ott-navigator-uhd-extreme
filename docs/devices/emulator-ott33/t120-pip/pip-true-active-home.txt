@@ -1,0 +1,16 @@
+  * Task{23835d2 #186 type=standard A=10176:com.hfrc.ottnavigator.uhdextreme U=0 visible=true visibleRequested=true mode=pinned translucent=false sz=1}
+    mLastPausedActivity: ActivityRecord{2e7da0 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity} t186}
+    * Hist  #0: ActivityRecord{2e7da0 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity} t186}
+      Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+      mActivityComponent=com.hfrc.ottnavigator.uhdextreme/.MainActivity
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      topResumedActivity=ActivityRecord{bef0656 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t21}
+        mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+  mFocusedApp=ActivityRecord{bef0656 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t21}
+      * Task{23835d2 #186 type=standard A=10176:com.hfrc.ottnavigator.uhdextreme U=0 visible=true visibleRequested=true mode=pinned translucent=false sz=1}
+        * ActivityRecord{2e7da0 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity} t186}
+  rootPinnedTask=Task=186
+  PinnedTaskController
+    mSystemBarColorApps={ActivityRecord{2e7da0 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity} t186}}
+        (pinned) Task{23835d2 #186 type=standard A=10176:com.hfrc.ottnavigator.uhdextreme}

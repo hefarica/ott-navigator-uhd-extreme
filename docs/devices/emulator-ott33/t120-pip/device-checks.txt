@@ -1,0 +1,16 @@
+Device checks (emulator-5568, APK 3AE0):
+1) Prefs with <string name="pip">false</string>; force-stop/start; press HOME:
+   mFocusedApp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity; app task mode=fullscreen visible=false; mLastReportedPictureInPictureMode=false; no pinned/PiP task.
+2) Prefs default (no pip entry => setting true), playback never started; press HOME:
+   mFocusedApp=launcher; app task fullscreen visible=false; no pinned/PiP task (NO_PLAYBACK).
+3) Prefs default (pip=true), profile allowPip (emulator profile), active playback started from the local HLS fixture:
+   - Started PlaybackService with DEBUG_PLAY url=http://10.0.2.2:8765/index.m3u8 format=hls (local fixture server; no provider/credentials).
+   - UHDSWITCH result=requested reason=url format=HLS; UHDSTATS bufferMs>0/codecMime=video/avc.
+   - Press HOME: Task{23835d2 #186 ... mode=pinned visible=true}, mLastReportedPictureInPictureMode=true,
+     mGlobalConfig mWindowingMode=pinned bounds Rect(792,513 - 1264,778), rootPinnedTask=Task=186,
+     screenshot pip-active.png shows the PiP window ("Reproduciendo").
+   => allow path executed.
+
+4) Manual toggle path: togglePip() -> enterPipIfPossible() -> AppGraph.pipDecision() (same call site as
+   onUserLeaveHint). pip=false makes the decision SETTING_OFF and returns before
+   enterPictureInPictureMode; covered by code + PipPolicyTest. onUserLeaveHint was device-executed.

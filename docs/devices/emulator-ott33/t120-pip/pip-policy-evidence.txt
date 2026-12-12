@@ -1,0 +1,12 @@
+Policy truth table (PipPolicy.decide):
+- pipSettingEnabled=false, profileAllowsPip=true, playbackActive=true -> allowed=false, reason=SETTING_OFF.
+- pipSettingEnabled=true, profileAllowsPip=false, playbackActive=true -> allowed=false, reason=PROFILE_DISALLOWS.
+- pipSettingEnabled=true, profileAllowsPip=true, playbackActive=false -> allowed=false, reason=NO_PLAYBACK.
+- all three true -> allowed=true, reason=null.
+PipPolicyTest 4/0 asserts every row and the distinct reasons.
+
+Wiring:
+- MainActivity.togglePip() -> enterPipIfPossible() -> AppGraph.pipDecision() -> PipPolicy.decide(...); refusal sets the exact message per reason and returns before enterPictureInPictureMode.
+- MainActivity.onUserLeaveHint() -> if (AppGraph.pipEnabled() && AppGraph.ui.playback.active) enterPipIfPossible(); with pip=false pipEnabled() is false, so no entry.
+- AppGraph.pipDecision(): pipSettingEnabled = settings.value("pip") != "false"; profileAllowsPip = ui.profile.budget.allowPip; playbackActive = ui.playback.active.
+- enterPipIfPossible calls enterPictureInPictureMode only when decision.allowed (all three gates).

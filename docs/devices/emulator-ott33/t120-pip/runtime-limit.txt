@@ -1,0 +1,11 @@
+Runtime evidence summary:
+- pip=false + HOME -> no PiP (app fullscreen, visible=false; launcher focused).
+- pip=true + inactive playback + HOME -> no PiP (NO_PLAYBACK).
+- pip=true + profile allowPip + active playback + HOME -> PiP entered:
+  Task mode=pinned, mLastReportedPictureInPictureMode=true, bounds [792,513][1264,778],
+  rootPinnedTask=Task=186, screenshot pip-active.png.
+- Playback source: local HLS fixture served from scripts/device/fixtures/media on host port 8765
+  via DEBUG_PLAY service intent; no provider/credentials/streams.
+- profileAllowsPip=false case is covered by PipPolicyTest PROFILE_DISALLOWS (device profile is
+  allowPip=true and was not mutated).
+- Manual toggle path shares enterPipIfPossible/pipDecision with onUserLeaveHint; static+test proof.

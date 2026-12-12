@@ -1,0 +1,4 @@
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/AppGraph.kt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/MainActivity.kt
+docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-3AE0.md
+tools/rea0/frozen/SHA256SUMS.txt

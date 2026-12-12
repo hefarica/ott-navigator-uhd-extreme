@@ -1,0 +1,8 @@
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1733,"playerState":"BUFFERING","rssMb":45,"rung":0,"codecMime":"video/avc"}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1733,"playerState":"BUFFERING","rssMb":45,"rung":0,"codecMime":"video/avc"}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1733,"playerState":"BUFFERING","rssMb":45,"rung":0,"codecMime":"video/avc"}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1733,"playerState":"BUFFERING","rssMb":45,"rung":0,"codecMime":"video/avc"}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1733,"playerState":"BUFFERING","rssMb":45,"rung":0,"codecMime":"video/avc"}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2000,"playerState":"BUFFERING","rssMb":45,"rung":0,"codecMime":"video/avc"}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2366,"playerState":"BUFFERING","rssMb":45,"rung":0,"codecMime":"video/avc"}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2366,"playerState":"BUFFERING","rssMb":46,"rung":0,"codecMime":"video/avc"}

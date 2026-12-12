@@ -1,0 +1,50 @@
+{
+  "task": "t120",
+  "result": "PASS",
+  "date": "2026-12-12T11:15:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t119-3AE097A7F3B15B2FF5374E6949D8041A891F44B6E2D8A9B36D13F3F1EC93A7AC.apk",
+    "bytes": 2551284,
+    "sha256": "3AE097A7F3B15B2FF5374E6949D8041A891F44B6E2D8A9B36D13F3F1EC93A7AC",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "3ae097a7f3b15b2ff5374e6949d8041a891f44b6e2d8a9b36d13f3f1ec93a7ac"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-3AE0.md (names 3AE0 and emulator-5568)",
+  "acceptance": [
+    {
+      "criterion": "pip=false bloquea ambos caminos; pip=true solo con perfil+playback",
+      "status": "passed",
+      "evidence": "pip=false + HOME -> no PiP (app fullscreen visible=false); pip=true inactive -> no PiP; pip=true + profile allowPip + active local-fixture playback + HOME -> Task mode=pinned, mLastReportedPictureInPictureMode=true, bounds [792,513][1264,778], rootPinnedTask=Task=186, screenshot pip-active.png. togglePip shares enterPipIfPossible/pipDecision; PipPolicyTest 4/0 has SETTING_OFF/PROFILE_DISALLOWS/NO_PLAYBACK/allowed."
+    },
+    {
+      "criterion": "Política testeada; suite/build verdes",
+      "status": "passed",
+      "evidence": "PipPolicyTest 4/0; suite 156 tests/0 failures; :app:assembleBaseRelease exit 0."
+    },
+    {
+      "criterion": "Sin settings/app original/proveedor/studio",
+      "status": "passed",
+      "evidence": "diff-scope.txt: only AppGraph.kt, MainActivity.kt, playback/PipPolicy.kt, PipPolicyTest.kt, auth/doc and SHA256SUMS; no settings/, no app original/provider/APE; studio.scillarium intact."
+    },
+    {
+      "criterion": "PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": "REPORT.md, summary-final.json, pip-false-home.txt, pip-true-inactive-home.txt, pip-true-active-home.txt, pip-active-evidence.txt, pip-active.png, playback-active-stats.txt, home geometry verifies, EVIDENCE-SHA256.txt."
+    }
+  ],
+  "deviceChecks": {
+    "pipFalseHome": "no PiP; app fullscreen visible=false; launcher focused",
+    "pipTrueInactiveHome": "no PiP; NO_PLAYBACK",
+    "pipTrueActiveHome": "PiP entered: mode=pinned; rootPinnedTask=Task=186; bounds [792,513][1264,778]; mLastReportedPictureInPictureMode=true",
+    "playbackFixture": "local HLS at http://10.0.2.2:8765/index.m3u8 via PlaybackService DEBUG_PLAY; no provider/credentials"
+  },
+  "limitations": [
+    "PROFILE_DISALLOWS not device-mutated; covered by PipPolicyTest.",
+    "Manual toggle not clicked separately; shares enterPipIfPossible with executed onUserLeaveHint.",
+    "No 2h/RSS/provider playback; only the local fixture gate."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

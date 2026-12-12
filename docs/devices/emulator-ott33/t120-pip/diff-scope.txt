@@ -1,0 +1,8 @@
+Scope: git diff HEAD names:
+- app/src/main/kotlin/.../AppGraph.kt (PiP decision only)
+- app/src/main/kotlin/.../MainActivity.kt (enterPipIfPossible/togglePip/onUserLeaveHint)
+- app/src/main/kotlin/.../playback/PipPolicy.kt (new)
+- app/src/test/kotlin/.../playback/PipPolicyTest.kt (new)
+- docs/coordination/.../DS-06-LEAD-AUTHORIZATION-3AE0.md
+- tools/rea0/frozen/SHA256SUMS.txt
+No settings/, no app original/studio, no provider/APE, no other player contract changes.

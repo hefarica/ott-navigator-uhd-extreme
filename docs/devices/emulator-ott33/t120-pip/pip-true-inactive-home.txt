@@ -1,0 +1,7 @@
+      topResumedActivity=ActivityRecord{bef0656 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t21}
+        mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+      supportsPictureInPicture=true
+      mLastReportedMultiWindowMode=false mLastReportedPictureInPictureMode=false
+  mFocusedApp=ActivityRecord{bef0656 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity} t21}
+  PinnedTaskController

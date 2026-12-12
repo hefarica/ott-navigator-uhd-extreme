@@ -1,0 +1,12 @@
+W/UHDSWITCH(28620): switch result=retry count=1 code=4003
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"IDLE","rssMb":46,"rung":0,"codecMime":null}
+I/UHDSWITCH(28620): switch result=requested reason=retry_1 format=HLS
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":46,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":46,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":46,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":46,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":46,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":48,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":48,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":48,"rung":0,"codecMime":null}
+I/UHDSTATS(28620): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":48,"rung":0,"codecMime":null}
