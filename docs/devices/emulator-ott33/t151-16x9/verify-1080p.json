@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "viewport": [
+    1920,
+    1080
+  ],
+  "contract": "app\\port\\docs\\coordination\\deepseek\\HOME-LAYOUT-CONTRACT-16x9.json",
+  "contract_sha256": "b45ed40e421a71bcc39ec620fd3bfc2d3e1863368cbe99b7d58d49acbdb3b6d8",
+  "xml": "app\\port\\docs\\devices\\emulator-ott33\\t149-resolutions\\home-1920x1080.xml",
+  "expected_tags": 38,
+  "observed_tags": 38,
+  "missing": [],
+  "unexpected": [],
+  "issue_count": 0,
+  "issues": [],
+  "tolerances": {
+    "edge": 0.01,
+    "center": 0.005,
+    "size": 0.01,
+    "dynamic_text": "right edge and vertical bounds only; text width and the clock/date glyphs are not part of the contract"
+  }
+}

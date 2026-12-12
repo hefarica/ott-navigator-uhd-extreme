@@ -1,0 +1,20 @@
+[
+  {
+    "viewport": "1920x1080",
+    "initial": "uhd_home_live",
+    "down": "uhd_home_search",
+    "back": "uhd_home_live"
+  },
+  {
+    "viewport": "2560x1440",
+    "initial": "uhd_home_live",
+    "down": "uhd_home_search",
+    "back": "uhd_home_live"
+  },
+  {
+    "viewport": "3840x2160",
+    "initial": "uhd_home_live",
+    "down": "uhd_home_search",
+    "back": "uhd_home_live"
+  }
+]
