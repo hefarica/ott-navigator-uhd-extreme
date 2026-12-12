@@ -41,8 +41,14 @@ EVIDENCE-SHA256.txt, XML/PNG/JSON). Copia compartida en
 - **t86 completada**: Home original capturado a **1280×720@160** (XML `48F14791…B0754`,
   PNG `E51182E1…33F06`), display restaurado a 1280×900@160, `studio.scillarium` intacto.
   Referencia en `docs/devices/emulator-ott33/t86-home-16x9/`.
-- **t87**: extender el contrato/verifier con esa referencia y verificar 2777 en
-  720p/1080p/1440p/2160p; no extrapolar 1280×900.
+- **t87 = FAIL_16X9**: contrato `tools/HOME-LAYOUT-CONTRACT-16x9.json`
+  (`491F8688…AE54`, reference-mode PASS/38/[]) válido; el candidato 2777 falla en
+  720p/1080p/1440p/2160p con 79–86 issues porque escala el layout 1280×900 en vez de usar la
+  geometría 16:9 del original (rail pitch 50/iconos 36, main/secondary/clock/date medidos).
+  No se declara PASS 16:9.
+- **Reparación necesaria**: layout responsive 16:9 con la geometría medida de t86 sin romper
+  el PASS 1280×900; después re-ejecutar t87 (o su reemplazo) en las cuatro superficies.
+- **t87** no se reutiliza como PASS; el control 1280×900 permanece PASS.
 - Evidencia: `docs/devices/emulator-ott33/t85-multires/` (64 archivos, matriz y hashes).
 
 ## Siguiente

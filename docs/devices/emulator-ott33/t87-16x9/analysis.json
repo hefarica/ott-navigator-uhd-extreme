@@ -1,0 +1,1006 @@
+{
+  "h720-1280x720": {
+    "viewport": [
+      1280,
+      720
+    ],
+    "failing_elements": 33,
+    "categories": {
+      "rail": 14,
+      "main": 7,
+      "secondary": 10,
+      "other": 2
+    },
+    "key_candidate_px": {
+      "rail_slot_1": [
+        0,
+        0,
+        48,
+        39
+      ],
+      "rail_slot_2": [
+        0,
+        39,
+        48,
+        79
+      ],
+      "rail_slot_7": [
+        0,
+        239,
+        48,
+        287
+      ],
+      "rail_icon_1": [
+        10,
+        9,
+        39,
+        38
+      ],
+      "main_group": [
+        484,
+        277,
+        844,
+        395
+      ],
+      "secondary_group": [
+        532,
+        584,
+        796,
+        646
+      ],
+      "clock": [
+        1177,
+        26,
+        1236,
+        56
+      ],
+      "date": [
+        1094,
+        56,
+        1236,
+        86
+      ]
+    },
+    "key_reference_px": {
+      "rail_slot_1": [
+        5,
+        5,
+        43,
+        53
+      ],
+      "rail_slot_2": [
+        5,
+        55,
+        43,
+        103
+      ],
+      "rail_slot_7": [
+        5,
+        305,
+        43,
+        353
+      ],
+      "rail_icon_1": [
+        6,
+        11,
+        42,
+        47
+      ],
+      "main_group": [
+        484,
+        260,
+        844,
+        399
+      ],
+      "secondary_group": [
+        532,
+        558,
+        796,
+        628
+      ],
+      "clock": [
+        1173,
+        32,
+        1236,
+        64
+      ],
+      "date": [
+        1063,
+        64,
+        1236,
+        96
+      ]
+    },
+    "worst": [
+      {
+        "id": "rail_icon_7",
+        "edge_delta": 0.0958,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          10,
+          249,
+          39,
+          278
+        ],
+        "reference_px": [
+          6,
+          311,
+          42,
+          347
+        ]
+      },
+      {
+        "id": "rail_slot_7",
+        "edge_delta": 0.0917,
+        "size_delta": 0.0078,
+        "candidate_px": [
+          0,
+          239,
+          48,
+          287
+        ],
+        "reference_px": [
+          5,
+          305,
+          43,
+          353
+        ]
+      },
+      {
+        "id": "rail_slot_6",
+        "edge_delta": 0.0889,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          199,
+          48,
+          239
+        ],
+        "reference_px": [
+          5,
+          255,
+          43,
+          303
+        ]
+      },
+      {
+        "id": "rail_icon_6",
+        "edge_delta": 0.0819,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          10,
+          209,
+          39,
+          238
+        ],
+        "reference_px": [
+          6,
+          261,
+          42,
+          297
+        ]
+      },
+      {
+        "id": "rail_slot_5",
+        "edge_delta": 0.075,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          159,
+          48,
+          199
+        ],
+        "reference_px": [
+          5,
+          205,
+          43,
+          253
+        ]
+      },
+      {
+        "id": "rail_icon_5",
+        "edge_delta": 0.0681,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          10,
+          169,
+          39,
+          198
+        ],
+        "reference_px": [
+          6,
+          211,
+          42,
+          247
+        ]
+      },
+      {
+        "id": "rail_slot_4",
+        "edge_delta": 0.0611,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          119,
+          48,
+          159
+        ],
+        "reference_px": [
+          5,
+          155,
+          43,
+          203
+        ]
+      },
+      {
+        "id": "rail_icon_4",
+        "edge_delta": 0.0542,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          10,
+          129,
+          39,
+          158
+        ],
+        "reference_px": [
+          6,
+          161,
+          42,
+          197
+        ]
+      }
+    ]
+  },
+  "h1080-1920x1080": {
+    "viewport": [
+      1920,
+      1080
+    ],
+    "failing_elements": 33,
+    "categories": {
+      "rail": 14,
+      "main": 7,
+      "secondary": 10,
+      "other": 2
+    },
+    "key_candidate_px": {
+      "rail_slot_1": [
+        1,
+        0,
+        73,
+        59
+      ],
+      "rail_slot_2": [
+        1,
+        59,
+        73,
+        119
+      ],
+      "rail_slot_7": [
+        1,
+        359,
+        73,
+        431
+      ],
+      "rail_icon_1": [
+        15,
+        14,
+        58,
+        57
+      ],
+      "main_group": [
+        726,
+        415,
+        1266,
+        593
+      ],
+      "secondary_group": [
+        798,
+        876,
+        1194,
+        970
+      ],
+      "clock": [
+        1768,
+        38,
+        1854,
+        83
+      ],
+      "date": [
+        1634,
+        83,
+        1854,
+        129
+      ]
+    },
+    "key_reference_px": {
+      "rail_slot_1": [
+        5,
+        5,
+        43,
+        53
+      ],
+      "rail_slot_2": [
+        5,
+        55,
+        43,
+        103
+      ],
+      "rail_slot_7": [
+        5,
+        305,
+        43,
+        353
+      ],
+      "rail_icon_1": [
+        6,
+        11,
+        42,
+        47
+      ],
+      "main_group": [
+        484,
+        260,
+        844,
+        399
+      ],
+      "secondary_group": [
+        532,
+        558,
+        796,
+        628
+      ],
+      "clock": [
+        1173,
+        32,
+        1236,
+        64
+      ],
+      "date": [
+        1063,
+        64,
+        1236,
+        96
+      ]
+    },
+    "worst": [
+      {
+        "id": "rail_icon_7",
+        "edge_delta": 0.0958,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          15,
+          374,
+          58,
+          417
+        ],
+        "reference_px": [
+          6,
+          311,
+          42,
+          347
+        ]
+      },
+      {
+        "id": "rail_slot_7",
+        "edge_delta": 0.0912,
+        "size_delta": 0.0078,
+        "candidate_px": [
+          1,
+          359,
+          73,
+          431
+        ],
+        "reference_px": [
+          5,
+          305,
+          43,
+          353
+        ]
+      },
+      {
+        "id": "rail_slot_6",
+        "edge_delta": 0.0884,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          1,
+          299,
+          73,
+          359
+        ],
+        "reference_px": [
+          5,
+          255,
+          43,
+          303
+        ]
+      },
+      {
+        "id": "rail_icon_6",
+        "edge_delta": 0.0819,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          15,
+          314,
+          58,
+          357
+        ],
+        "reference_px": [
+          6,
+          261,
+          42,
+          297
+        ]
+      },
+      {
+        "id": "rail_slot_5",
+        "edge_delta": 0.0745,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          1,
+          239,
+          73,
+          299
+        ],
+        "reference_px": [
+          5,
+          205,
+          43,
+          253
+        ]
+      },
+      {
+        "id": "rail_icon_5",
+        "edge_delta": 0.0681,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          15,
+          254,
+          58,
+          297
+        ],
+        "reference_px": [
+          6,
+          211,
+          42,
+          247
+        ]
+      },
+      {
+        "id": "rail_slot_4",
+        "edge_delta": 0.0606,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          1,
+          179,
+          73,
+          239
+        ],
+        "reference_px": [
+          5,
+          155,
+          43,
+          203
+        ]
+      },
+      {
+        "id": "rail_icon_4",
+        "edge_delta": 0.0542,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          15,
+          194,
+          58,
+          237
+        ],
+        "reference_px": [
+          6,
+          161,
+          42,
+          197
+        ]
+      }
+    ]
+  },
+  "h1440-2560x1440": {
+    "viewport": [
+      2560,
+      1440
+    ],
+    "failing_elements": 33,
+    "categories": {
+      "rail": 14,
+      "main": 7,
+      "secondary": 10,
+      "other": 2
+    },
+    "key_candidate_px": {
+      "rail_slot_1": [
+        0,
+        0,
+        96,
+        79
+      ],
+      "rail_slot_2": [
+        0,
+        79,
+        96,
+        159
+      ],
+      "rail_slot_7": [
+        0,
+        479,
+        96,
+        575
+      ],
+      "rail_icon_1": [
+        19,
+        18,
+        77,
+        76
+      ],
+      "main_group": [
+        968,
+        554,
+        1688,
+        791
+      ],
+      "secondary_group": [
+        1064,
+        1168,
+        1592,
+        1293
+      ],
+      "clock": [
+        2355,
+        51,
+        2472,
+        111
+      ],
+      "date": [
+        2178,
+        111,
+        2472,
+        172
+      ]
+    },
+    "key_reference_px": {
+      "rail_slot_1": [
+        5,
+        5,
+        43,
+        53
+      ],
+      "rail_slot_2": [
+        5,
+        55,
+        43,
+        103
+      ],
+      "rail_slot_7": [
+        5,
+        305,
+        43,
+        353
+      ],
+      "rail_icon_1": [
+        6,
+        11,
+        42,
+        47
+      ],
+      "main_group": [
+        484,
+        260,
+        844,
+        399
+      ],
+      "secondary_group": [
+        532,
+        558,
+        796,
+        628
+      ],
+      "clock": [
+        1173,
+        32,
+        1236,
+        64
+      ],
+      "date": [
+        1063,
+        64,
+        1236,
+        96
+      ]
+    },
+    "worst": [
+      {
+        "id": "rail_icon_7",
+        "edge_delta": 0.0958,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          19,
+          498,
+          77,
+          556
+        ],
+        "reference_px": [
+          6,
+          311,
+          42,
+          347
+        ]
+      },
+      {
+        "id": "rail_slot_7",
+        "edge_delta": 0.091,
+        "size_delta": 0.0078,
+        "candidate_px": [
+          0,
+          479,
+          96,
+          575
+        ],
+        "reference_px": [
+          5,
+          305,
+          43,
+          353
+        ]
+      },
+      {
+        "id": "rail_slot_6",
+        "edge_delta": 0.0882,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          399,
+          96,
+          479
+        ],
+        "reference_px": [
+          5,
+          255,
+          43,
+          303
+        ]
+      },
+      {
+        "id": "rail_icon_6",
+        "edge_delta": 0.0819,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          19,
+          418,
+          77,
+          476
+        ],
+        "reference_px": [
+          6,
+          261,
+          42,
+          297
+        ]
+      },
+      {
+        "id": "rail_slot_5",
+        "edge_delta": 0.0743,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          319,
+          96,
+          399
+        ],
+        "reference_px": [
+          5,
+          205,
+          43,
+          253
+        ]
+      },
+      {
+        "id": "rail_icon_5",
+        "edge_delta": 0.0681,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          19,
+          338,
+          77,
+          396
+        ],
+        "reference_px": [
+          6,
+          211,
+          42,
+          247
+        ]
+      },
+      {
+        "id": "rail_slot_4",
+        "edge_delta": 0.0604,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          239,
+          96,
+          319
+        ],
+        "reference_px": [
+          5,
+          155,
+          43,
+          203
+        ]
+      },
+      {
+        "id": "rail_icon_4",
+        "edge_delta": 0.0542,
+        "size_delta": 0.0097,
+        "candidate_px": [
+          19,
+          258,
+          77,
+          316
+        ],
+        "reference_px": [
+          6,
+          161,
+          42,
+          197
+        ]
+      }
+    ]
+  },
+  "h2160-3840x2160": {
+    "viewport": [
+      3840,
+      2160
+    ],
+    "failing_elements": 33,
+    "categories": {
+      "rail": 14,
+      "main": 7,
+      "secondary": 10,
+      "other": 2
+    },
+    "key_candidate_px": {
+      "rail_slot_1": [
+        0,
+        0,
+        144,
+        118
+      ],
+      "rail_slot_2": [
+        0,
+        118,
+        144,
+        238
+      ],
+      "rail_slot_7": [
+        0,
+        718,
+        144,
+        862
+      ],
+      "rail_icon_1": [
+        29,
+        27,
+        115,
+        113
+      ],
+      "main_group": [
+        1452,
+        830,
+        2532,
+        1185
+      ],
+      "secondary_group": [
+        1596,
+        1752,
+        2388,
+        1939
+      ],
+      "clock": [
+        3536,
+        77,
+        3708,
+        167
+      ],
+      "date": [
+        3267,
+        167,
+        3708,
+        258
+      ]
+    },
+    "key_reference_px": {
+      "rail_slot_1": [
+        5,
+        5,
+        43,
+        53
+      ],
+      "rail_slot_2": [
+        5,
+        55,
+        43,
+        103
+      ],
+      "rail_slot_7": [
+        5,
+        305,
+        43,
+        353
+      ],
+      "rail_icon_1": [
+        6,
+        11,
+        42,
+        47
+      ],
+      "main_group": [
+        484,
+        260,
+        844,
+        399
+      ],
+      "secondary_group": [
+        532,
+        558,
+        796,
+        628
+      ],
+      "clock": [
+        1173,
+        32,
+        1236,
+        64
+      ],
+      "date": [
+        1063,
+        64,
+        1236,
+        96
+      ]
+    },
+    "worst": [
+      {
+        "id": "rail_icon_7",
+        "edge_delta": 0.0963,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          29,
+          747,
+          115,
+          833
+        ],
+        "reference_px": [
+          6,
+          311,
+          42,
+          347
+        ]
+      },
+      {
+        "id": "rail_slot_7",
+        "edge_delta": 0.0912,
+        "size_delta": 0.0078,
+        "candidate_px": [
+          0,
+          718,
+          144,
+          862
+        ],
+        "reference_px": [
+          5,
+          305,
+          43,
+          353
+        ]
+      },
+      {
+        "id": "rail_slot_6",
+        "edge_delta": 0.0884,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          598,
+          144,
+          718
+        ],
+        "reference_px": [
+          5,
+          255,
+          43,
+          303
+        ]
+      },
+      {
+        "id": "rail_icon_6",
+        "edge_delta": 0.0824,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          29,
+          627,
+          115,
+          713
+        ],
+        "reference_px": [
+          6,
+          261,
+          42,
+          297
+        ]
+      },
+      {
+        "id": "rail_slot_5",
+        "edge_delta": 0.0745,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          478,
+          144,
+          598
+        ],
+        "reference_px": [
+          5,
+          205,
+          43,
+          253
+        ]
+      },
+      {
+        "id": "rail_icon_5",
+        "edge_delta": 0.0685,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          29,
+          507,
+          115,
+          593
+        ],
+        "reference_px": [
+          6,
+          211,
+          42,
+          247
+        ]
+      },
+      {
+        "id": "rail_slot_4",
+        "edge_delta": 0.0606,
+        "size_delta": 0.0111,
+        "candidate_px": [
+          0,
+          358,
+          144,
+          478
+        ],
+        "reference_px": [
+          5,
+          155,
+          43,
+          203
+        ]
+      },
+      {
+        "id": "rail_icon_4",
+        "edge_delta": 0.0546,
+        "size_delta": 0.0102,
+        "candidate_px": [
+          29,
+          387,
+          115,
+          473
+        ],
+        "reference_px": [
+          6,
+          161,
+          42,
+          197
+        ]
+      }
+    ]
+  }
+}

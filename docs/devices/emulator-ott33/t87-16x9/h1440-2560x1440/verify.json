@@ -1,0 +1,818 @@
+{
+  "status": "GEOMETRY_FAIL",
+  "mode": "candidate",
+  "package": "com.hfrc.ottnavigator.uhdextreme",
+  "viewport": [
+    2560,
+    1440
+  ],
+  "xml_sha256": "93179d5f4ac7e65d4b4bdd48cf7fb5eea2e0e873df88687e00ce6d41ea1dc988",
+  "element_count": 38,
+  "measurements": [
+    {
+      "id": "wallpaper",
+      "bounds": [
+        0,
+        0,
+        2560,
+        1440
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "issues": []
+    },
+    {
+      "id": "rail",
+      "bounds": [
+        0,
+        0,
+        96,
+        1440
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.0375,
+        1.0
+      ],
+      "issues": []
+    },
+    {
+      "id": "rail_slot_1",
+      "bounds": [
+        0,
+        0,
+        96,
+        79
+      ],
+      "normalized": [
+        0.0,
+        0.0,
+        0.0375,
+        0.054861111
+      ],
+      "issues": [
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_icon_1",
+      "bounds": [
+        19,
+        18,
+        77,
+        76
+      ],
+      "normalized": [
+        0.007421875,
+        0.0125,
+        0.030078125,
+        0.052777778
+      ],
+      "issues": [
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_slot_2",
+      "bounds": [
+        0,
+        79,
+        96,
+        159
+      ],
+      "normalized": [
+        0.0,
+        0.054861111,
+        0.0375,
+        0.110416667
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_icon_2",
+      "bounds": [
+        19,
+        98,
+        77,
+        156
+      ],
+      "normalized": [
+        0.007421875,
+        0.068055556,
+        0.030078125,
+        0.108333333
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_slot_3",
+      "bounds": [
+        0,
+        159,
+        96,
+        239
+      ],
+      "normalized": [
+        0.0,
+        0.110416667,
+        0.0375,
+        0.165972222
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_icon_3",
+      "bounds": [
+        19,
+        178,
+        77,
+        236
+      ],
+      "normalized": [
+        0.007421875,
+        0.123611111,
+        0.030078125,
+        0.163888889
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_slot_4",
+      "bounds": [
+        0,
+        239,
+        96,
+        319
+      ],
+      "normalized": [
+        0.0,
+        0.165972222,
+        0.0375,
+        0.221527778
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_icon_4",
+      "bounds": [
+        19,
+        258,
+        77,
+        316
+      ],
+      "normalized": [
+        0.007421875,
+        0.179166667,
+        0.030078125,
+        0.219444444
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_slot_5",
+      "bounds": [
+        0,
+        319,
+        96,
+        399
+      ],
+      "normalized": [
+        0.0,
+        0.221527778,
+        0.0375,
+        0.277083333
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_icon_5",
+      "bounds": [
+        19,
+        338,
+        77,
+        396
+      ],
+      "normalized": [
+        0.007421875,
+        0.234722222,
+        0.030078125,
+        0.275
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_slot_6",
+      "bounds": [
+        0,
+        399,
+        96,
+        479
+      ],
+      "normalized": [
+        0.0,
+        0.277083333,
+        0.0375,
+        0.332638889
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_icon_6",
+      "bounds": [
+        19,
+        418,
+        77,
+        476
+      ],
+      "normalized": [
+        0.007421875,
+        0.290277778,
+        0.030078125,
+        0.330555556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_slot_7",
+      "bounds": [
+        0,
+        479,
+        96,
+        575
+      ],
+      "normalized": [
+        0.0,
+        0.332638889,
+        0.0375,
+        0.399305556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "rail_icon_7",
+      "bounds": [
+        19,
+        498,
+        77,
+        556
+      ],
+      "normalized": [
+        0.007421875,
+        0.345833333,
+        0.030078125,
+        0.386111111
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "main_group",
+      "bounds": [
+        968,
+        554,
+        1688,
+        791
+      ],
+      "normalized": [
+        0.378125,
+        0.384722222,
+        0.659375,
+        0.549305556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "secondary_group",
+      "bounds": [
+        1064,
+        1168,
+        1592,
+        1293
+      ],
+      "normalized": [
+        0.415625,
+        0.811111111,
+        0.621875,
+        0.897916667
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "live",
+      "bounds": [
+        968,
+        554,
+        1208,
+        791
+      ],
+      "normalized": [
+        0.378125,
+        0.384722222,
+        0.471875,
+        0.549305556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "live_label",
+      "bounds": [
+        976,
+        688,
+        1200,
+        771
+      ],
+      "normalized": [
+        0.38125,
+        0.477777778,
+        0.46875,
+        0.535416667
+      ],
+      "issues": []
+    },
+    {
+      "id": "live_icon",
+      "bounds": [
+        1030,
+        586,
+        1145,
+        701
+      ],
+      "normalized": [
+        0.40234375,
+        0.406944444,
+        0.447265625,
+        0.486805556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "width outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "guide",
+      "bounds": [
+        1208,
+        554,
+        1448,
+        791
+      ],
+      "normalized": [
+        0.471875,
+        0.384722222,
+        0.565625,
+        0.549305556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "guide_label",
+      "bounds": [
+        1216,
+        688,
+        1440,
+        771
+      ],
+      "normalized": [
+        0.475,
+        0.477777778,
+        0.5625,
+        0.535416667
+      ],
+      "issues": []
+    },
+    {
+      "id": "guide_icon",
+      "bounds": [
+        1270,
+        586,
+        1385,
+        701
+      ],
+      "normalized": [
+        0.49609375,
+        0.406944444,
+        0.541015625,
+        0.486805556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "width outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "library",
+      "bounds": [
+        1448,
+        554,
+        1688,
+        791
+      ],
+      "normalized": [
+        0.565625,
+        0.384722222,
+        0.659375,
+        0.549305556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "library_label",
+      "bounds": [
+        1456,
+        688,
+        1680,
+        771
+      ],
+      "normalized": [
+        0.56875,
+        0.477777778,
+        0.65625,
+        0.535416667
+      ],
+      "issues": []
+    },
+    {
+      "id": "library_icon",
+      "bounds": [
+        1510,
+        586,
+        1625,
+        701
+      ],
+      "normalized": [
+        0.58984375,
+        0.406944444,
+        0.634765625,
+        0.486805556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "width outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "search",
+      "bounds": [
+        1064,
+        1168,
+        1240,
+        1293
+      ],
+      "normalized": [
+        0.415625,
+        0.811111111,
+        0.484375,
+        0.897916667
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "search_label",
+      "bounds": [
+        1068,
+        1229,
+        1236,
+        1290
+      ],
+      "normalized": [
+        0.4171875,
+        0.853472222,
+        0.4828125,
+        0.895833333
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "search_icon",
+      "bounds": [
+        1122,
+        1171,
+        1183,
+        1232
+      ],
+      "normalized": [
+        0.43828125,
+        0.813194444,
+        0.462109375,
+        0.855555556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "radio",
+      "bounds": [
+        1240,
+        1168,
+        1416,
+        1293
+      ],
+      "normalized": [
+        0.484375,
+        0.811111111,
+        0.553125,
+        0.897916667
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "radio_label",
+      "bounds": [
+        1244,
+        1229,
+        1412,
+        1290
+      ],
+      "normalized": [
+        0.4859375,
+        0.853472222,
+        0.5515625,
+        0.895833333
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "radio_icon",
+      "bounds": [
+        1298,
+        1171,
+        1359,
+        1232
+      ],
+      "normalized": [
+        0.50703125,
+        0.813194444,
+        0.530859375,
+        0.855555556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "settings",
+      "bounds": [
+        1416,
+        1168,
+        1592,
+        1293
+      ],
+      "normalized": [
+        0.553125,
+        0.811111111,
+        0.621875,
+        0.897916667
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "settings_label",
+      "bounds": [
+        1420,
+        1229,
+        1588,
+        1290
+      ],
+      "normalized": [
+        0.5546875,
+        0.853472222,
+        0.6203125,
+        0.895833333
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "settings_icon",
+      "bounds": [
+        1474,
+        1171,
+        1535,
+        1232
+      ],
+      "normalized": [
+        0.57578125,
+        0.813194444,
+        0.599609375,
+        0.855555556
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance",
+        "height outside tolerance"
+      ]
+    },
+    {
+      "id": "clock",
+      "bounds": [
+        2355,
+        51,
+        2472,
+        111
+      ],
+      "normalized": [
+        0.919921875,
+        0.035416667,
+        0.965625,
+        0.077083333
+      ],
+      "issues": [
+        "edge 3 outside tolerance"
+      ]
+    },
+    {
+      "id": "date",
+      "bounds": [
+        2178,
+        111,
+        2472,
+        172
+      ],
+      "normalized": [
+        0.85078125,
+        0.077083333,
+        0.965625,
+        0.119444444
+      ],
+      "issues": [
+        "edge 1 outside tolerance",
+        "edge 3 outside tolerance"
+      ]
+    }
+  ],
+  "issues": [
+    "rail_slot_1: edge 3 outside tolerance",
+    "rail_slot_1: height outside tolerance",
+    "rail_icon_1: edge 3 outside tolerance",
+    "rail_slot_2: edge 1 outside tolerance",
+    "rail_slot_2: edge 3 outside tolerance",
+    "rail_slot_2: height outside tolerance",
+    "rail_icon_2: edge 1 outside tolerance",
+    "rail_icon_2: edge 3 outside tolerance",
+    "rail_slot_3: edge 1 outside tolerance",
+    "rail_slot_3: edge 3 outside tolerance",
+    "rail_slot_3: height outside tolerance",
+    "rail_icon_3: edge 1 outside tolerance",
+    "rail_icon_3: edge 3 outside tolerance",
+    "rail_slot_4: edge 1 outside tolerance",
+    "rail_slot_4: edge 3 outside tolerance",
+    "rail_slot_4: height outside tolerance",
+    "rail_icon_4: edge 1 outside tolerance",
+    "rail_icon_4: edge 3 outside tolerance",
+    "rail_slot_5: edge 1 outside tolerance",
+    "rail_slot_5: edge 3 outside tolerance",
+    "rail_slot_5: height outside tolerance",
+    "rail_icon_5: edge 1 outside tolerance",
+    "rail_icon_5: edge 3 outside tolerance",
+    "rail_slot_6: edge 1 outside tolerance",
+    "rail_slot_6: edge 3 outside tolerance",
+    "rail_slot_6: height outside tolerance",
+    "rail_icon_6: edge 1 outside tolerance",
+    "rail_icon_6: edge 3 outside tolerance",
+    "rail_slot_7: edge 1 outside tolerance",
+    "rail_slot_7: edge 3 outside tolerance",
+    "rail_icon_7: edge 1 outside tolerance",
+    "rail_icon_7: edge 3 outside tolerance",
+    "main_group: edge 1 outside tolerance",
+    "main_group: height outside tolerance",
+    "secondary_group: edge 1 outside tolerance",
+    "secondary_group: edge 3 outside tolerance",
+    "secondary_group: height outside tolerance",
+    "live: edge 1 outside tolerance",
+    "live: height outside tolerance",
+    "live_icon: edge 1 outside tolerance",
+    "live_icon: width outside tolerance",
+    "live_icon: height outside tolerance",
+    "guide: edge 1 outside tolerance",
+    "guide: height outside tolerance",
+    "guide_icon: edge 1 outside tolerance",
+    "guide_icon: width outside tolerance",
+    "guide_icon: height outside tolerance",
+    "library: edge 1 outside tolerance",
+    "library: height outside tolerance",
+    "library_icon: edge 1 outside tolerance",
+    "library_icon: width outside tolerance",
+    "library_icon: height outside tolerance",
+    "search: edge 1 outside tolerance",
+    "search: edge 3 outside tolerance",
+    "search: height outside tolerance",
+    "search_label: edge 1 outside tolerance",
+    "search_label: edge 3 outside tolerance",
+    "search_icon: edge 1 outside tolerance",
+    "search_icon: edge 3 outside tolerance",
+    "search_icon: height outside tolerance",
+    "radio: edge 1 outside tolerance",
+    "radio: edge 3 outside tolerance",
+    "radio: height outside tolerance",
+    "radio_label: edge 1 outside tolerance",
+    "radio_label: edge 3 outside tolerance",
+    "radio_icon: edge 1 outside tolerance",
+    "radio_icon: edge 3 outside tolerance",
+    "radio_icon: height outside tolerance",
+    "settings: edge 1 outside tolerance",
+    "settings: edge 3 outside tolerance",
+    "settings: height outside tolerance",
+    "settings_label: edge 1 outside tolerance",
+    "settings_label: edge 3 outside tolerance",
+    "settings_icon: edge 1 outside tolerance",
+    "settings_icon: edge 3 outside tolerance",
+    "settings_icon: height outside tolerance",
+    "clock: edge 3 outside tolerance",
+    "date: edge 1 outside tolerance",
+    "date: edge 3 outside tolerance"
+  ],
+  "scope": "XML geometry and specified semantics only; no runtime effects, PNG appearance, navigation or product/device certification",
+  "rea0_gate": "OPEN",
+  "contract_sha256": "bf5b19736de2958345ecddfea630b9577f0a88dcb0386add8f90473a112cbb87"
+}
+

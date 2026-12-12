@@ -1,0 +1,28 @@
+{
+  "label": "h1080-1920x1080",
+  "requested": "x@dpi",
+  "at": "2026-12-12T03:20:32.6900854-05:00",
+  "wmSize": "Physical size: 1280x900\r\nOverride size: 1920x1080",
+  "wmDensity": "Physical density: 160\r\nOverride density: 240",
+  "viewport": "1920x1080",
+  "pngSize": "1920x1080",
+  "focus": "uhd_home_live",
+  "tagsPresent": 38,
+  "tagsTotal": 38,
+  "verifierExit": 1,
+  "status": "GEOMETRY_FAIL",
+  "issueCount": 86,
+  "issuesFirst": [
+    "rail_slot_1: edge 3 outside tolerance",
+    "rail_slot_1: height outside tolerance",
+    "rail_icon_1: edge 3 outside tolerance",
+    "rail_icon_1: height outside tolerance",
+    "rail_slot_2: edge 1 outside tolerance",
+    "rail_slot_2: edge 3 outside tolerance",
+    "rail_slot_2: height outside tolerance",
+    "rail_icon_2: edge 1 outside tolerance",
+    "rail_icon_2: edge 3 outside tolerance",
+    "rail_icon_2: height outside tolerance"
+  ],
+  "verdict": "FAIL_16X9"
+}
