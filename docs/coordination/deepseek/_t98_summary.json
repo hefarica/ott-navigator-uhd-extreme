@@ -1,0 +1,23 @@
+{
+ "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+ "target_rows": 238,
+ "by_binding": {
+  "V2": 47,
+  "V3": 8,
+  "NONE": 183
+ },
+ "by_state": {
+  "cooccurrence": 8,
+  "registry_only": 42,
+  "no_binding_registry": 183,
+  "reconciled": 5
+ },
+ "dex_hashes": {
+  "classes.dex": "84ced4d9220db8d05eeb541e9b06324ab513fb3cd8a177cd1c3a6446cd3cbc01",
+  "classes2.dex": "ff8452a9a61ce054b8bd98b477c026270f26f240ada52e52e18e9440a4eefde8",
+  "classes3.dex": "cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d",
+  "classes4.dex": "d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78"
+ },
+ "tsv_sha256": "f26d5631d64f235b24ebda68183ff311e537ca5edd95b585eb20572e6d2fcd91",
+ "tsv_bytes": 90768
+}
