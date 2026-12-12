@@ -13,6 +13,7 @@ import android.os.IBinder
 import android.os.SystemClock
 import android.util.Log
 import android.view.KeyEvent
+import android.view.View
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import com.hfrc.ottnavigator.uhdextreme.ingest.IngestPlaybackRequest
@@ -49,6 +50,18 @@ class MainActivity : ComponentActivity() {
     private var pendingChannels: String? = null
     private var pendingFormat: String? = null
     private var pendingIngestPlay: IngestPlaybackRequest? = null
+
+    private fun applyImmersiveFullscreen() {
+        @Suppress("DEPRECATION")
+        val flags = View.SYSTEM_UI_FLAG_LAYOUT_STABLE or
+            View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION or
+            View.SYSTEM_UI_FLAG_FULLSCREEN or
+            View.SYSTEM_UI_FLAG_HIDE_NAVIGATION or
+            View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
+        @Suppress("DEPRECATION")
+        window.decorView.systemUiVisibility = flags
+    }
 
     private val connection = object : ServiceConnection {
         override fun onServiceConnected(name: ComponentName?, binder: IBinder?) {
@@ -164,6 +177,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         StartupTrace.mark("activity_oncreate_start")
         super.onCreate(savedInstanceState)
+        applyImmersiveFullscreen()
         // Cheap by design (G2-fix): context + plain SharedPreferences only. Encrypted stores, the
         // probe and the ingest controller are created later on background workers.
         AppGraph.initialize(applicationContext)

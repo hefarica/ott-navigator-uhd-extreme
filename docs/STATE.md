@@ -317,4 +317,10 @@ flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 - Tests: `:core:net` **77/0** (11 nuevos), `:app` **103/0** (5 nuevos de engine 401 y recovery
   política); build base OK. **INDETERMINADO** el streaming real en Xiaomi (ADB offline); no PASS.
   Documento: [INGESTION.md](INGESTION.md) §8.
+## 13. Réplica de UI original (2026-12-11, nueva solicitud)
+
+- Se extrajo del APK original instalado la versión **1.7.6.1**, su fondo 1920x1080, Fira Sans Condensed y Material Design Icons.
+- Nuevo home Compose medido: rail 56 dp, tiles 120 dp, fila inferior al 87 %, Ajustes a la derecha con contenido indentado, paneles Live/Guía/Biblioteca/Radio/Buscar/Acerca y player.
+- Evidencia: [UI_REPLICA.md](UI_REPLICA.md), docs/devices/evidence/original-*.png y eplica-*.png. APK debug instalado en emulador; captura final eplica-home-final2-20261211.png.
+- Pendiente: submenús de Ajustes, datos VOD/radio, selector de fondo, D-pad fino, módulo 'shopping' (término a aclarar), canales 4K/curación premium y rebuild release.
 

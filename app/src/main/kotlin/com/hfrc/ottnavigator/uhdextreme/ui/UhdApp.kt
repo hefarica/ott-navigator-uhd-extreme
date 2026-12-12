@@ -76,44 +76,9 @@ interface UiActions {
  */
 @Composable
 fun UhdApp(state: AppUiState, actions: UiActions) {
-    var tab by remember { mutableStateOf(0) }
-    val firstTabFocus = remember { FocusRequester() }
-    LaunchedEffect(Unit) {
-        // The first Compose frame is the user-visible launch boundary; `am start -W` TotalTime
-        // and this mark are the two halves of the cold-start measurement.
-        withFrameNanos { StartupTrace.mark("compose_first_frame") }
-        try {
-            firstTabFocus.requestFocus()
-        } catch (t: Throwable) {
-            // Focus is a nicety: the harness drives playback from extras/key events anyway.
-        }
-    }
-    Column(modifier = Modifier.fillMaxSize().background(Palette.backdrop)) {
-        Header(state)
-        TabRow(
-            selected = tab,
-            firstTabFocus = firstTabFocus,
-            onSelect = { tab = it },
-        )
-        Box(modifier = Modifier.weight(1f).fillMaxWidth()) {
-            when (tab) {
-                0 -> PlayerScreen(state, actions)
-                1 -> IngestScreen(state, actions)
-                2 -> SettingsScreen(state, actions)
-                else -> ProfileScreen(state, actions)
-            }
-        }
-        state.message?.let { message ->
-            BasicText(
-                text = message,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .background(Palette.panel)
-                    .padding(horizontal = 20.dp, vertical = 8.dp),
-                style = TextStyle(color = Palette.blue, fontSize = 13.sp),
-            )
-        }
-    }
+    // The original OTT Navigator home is the product surface; the old developer tabs remain in
+    // this file only as the low-level fallback tree and are no longer shown.
+    OriginalHome(state, actions)
 }
 
 // ---------------------------------------------------------------------- header / tabs

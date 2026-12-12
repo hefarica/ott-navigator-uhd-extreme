@@ -4,6 +4,16 @@ Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Andr
 (`:app`) with a probe-driven compatibility layer, Media3 playback and the Xtream/M3U/XMLTV
 ingestion path, plus 14 supporting library modules.
 
+**UI replica (2026-12-11):** the product surface is now a measured replica of the original
+`studio.scillarium.ottnavigator` 1.7.6.1 home: 56 dp rail, original wallpaper, Fira Sans
+Condensed + Material Design Icons, three central tiles, bottom row and side panels. Evidence
+and scope: **[docs/UI_REPLICA.md](docs/UI_REPLICA.md)**; reference screenshots in
+`docs/devices/evidence/original-*.png` and `replica-*.png`. Submenus and premium modules are
+still being wired, so this is not declared an exact complete clone.
+
+**Gate status (unchanged):** build green; release APK signed and verified; device execution
+for the original gate matrix remains INDETERMINATE where shown below.
+
 **Current status: build green; release APK signed and verified; CI added; every device
 execution remains INDETERMINATE (Xiaomi ADB offline, Fire TV/generic offline).** The
 gate-by-gate truth table with dates, commits and evidence is
