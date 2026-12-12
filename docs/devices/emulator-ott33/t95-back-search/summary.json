@@ -1,0 +1,157 @@
+{
+  "task": "t91",
+  "serial": "emulator-5568",
+  "at": "2026-12-12T04:34:44.9247768-05:00",
+  "apk": "C:\\Users\\HFRC\\Documents\\Craft Anything\\ott-navigator-1-6-9-4-1\\app\\port\\tools\\rea0\\frozen\\uhd-extreme-home-t94-DA5F56D69ED632E9448F4EED224122A6549074FB23CD6A1320545B9D884AD445.apk",
+  "apkSha256": "DA5F56D69ED632E9448F4EED224122A6549074FB23CD6A1320545B9D884AD445",
+  "apkBytes": 2537405,
+  "expectedSha256": "DA5F56D69ED632E9448F4EED224122A6549074FB23CD6A1320545B9D884AD445",
+  "authorization": "app/port/docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-DA5F.md",
+  "apksignerExit": 0,
+  "geometry": [
+    {
+      "surface": "1280x900",
+      "wm": "1280x900@160",
+      "viewport": "1280x900",
+      "png": "1280x900",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elements": 38,
+      "issues": 0,
+      "verifierExit": 0
+    },
+    {
+      "surface": "1280x720",
+      "wm": "1280x720@160",
+      "viewport": "1280x720",
+      "png": "1280x720",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elements": 38,
+      "issues": 0,
+      "verifierExit": 0
+    }
+  ],
+  "checks": [
+    {
+      "check": "device emulator-5568/API33/x86_64",
+      "ok": true,
+      "detail": "model=sdk_gphone64_x86_64 sdk=33 abi=x86_64"
+    },
+    {
+      "check": "APK sha256 matches t90 delivery",
+      "ok": true,
+      "detail": "expected=DA5F56D69ED632E9448F4EED224122A6549074FB23CD6A1320545B9D884AD445 actual=DA5F56D69ED632E9448F4EED224122A6549074FB23CD6A1320545B9D884AD445"
+    },
+    {
+      "check": "apksigner exit 0 / Verifies / v1+v2 / 1 signer",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "check": "DS-06 authorization names APK sha256 and emulator-5568",
+      "ok": true,
+      "detail": "auth=app/port/docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-DA5F.md sha=FAF253F1F5025B1F1E3A8BE7672C06AE8600B7A14B6B38166B0E103AAD1D0FE0"
+    },
+    {
+      "check": "install -r -g Success",
+      "ok": true,
+      "detail": "exit=0"
+    },
+    {
+      "check": "device sha256 equals host",
+      "ok": true,
+      "detail": "device=da5f56d69ed632e9448f4eed224122a6549074fb23cd6a1320545b9d884ad445"
+    },
+    {
+      "check": "studio.scillarium preserved",
+      "ok": true,
+      "detail": "before=package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk after=package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk"
+    },
+    {
+      "check": "1280x900 geometry GEOMETRY_PASS/38/issues=[]/tags=38",
+      "ok": true,
+      "detail": "status=GEOMETRY_PASS elements=38 issues=0 tags=38"
+    },
+    {
+      "check": "1280x720 geometry GEOMETRY_PASS/38/issues=[]/tags=38",
+      "ok": true,
+      "detail": "status=GEOMETRY_PASS elements=38 issues=0 tags=38"
+    },
+    {
+      "check": "900-0s BACK -> unique uhd_home_live at 0s",
+      "ok": true,
+      "detail": "focused=[uhd_home_live] count=1 host_ms=2186"
+    },
+    {
+      "check": "900-1s BACK -> unique uhd_home_live at 1s",
+      "ok": true,
+      "detail": "focused=[uhd_home_live] count=1 host_ms=3180"
+    },
+    {
+      "check": "900-2s BACK -> unique uhd_home_live at 2s",
+      "ok": true,
+      "detail": "focused=[uhd_home_live] count=1 host_ms=4268"
+    },
+    {
+      "check": "720-0s BACK -> unique uhd_home_live at 0s",
+      "ok": true,
+      "detail": "focused=[uhd_home_live] count=1 host_ms=2142"
+    },
+    {
+      "check": "720-1s BACK -> unique uhd_home_live at 1s",
+      "ok": true,
+      "detail": "focused=[uhd_home_live] count=1 host_ms=3114"
+    },
+    {
+      "check": "720-2s BACK -> unique uhd_home_live at 2s",
+      "ok": true,
+      "detail": "focused=[uhd_home_live] count=1 host_ms=4131"
+    },
+    {
+      "check": "1280x900 BACK from live -> live",
+      "ok": true,
+      "detail": "focus=[uhd_home_live]"
+    },
+    {
+      "check": "1280x900 BACK from Guide restores guide (no regression)",
+      "ok": true,
+      "detail": "focus=[uhd_home_guide]"
+    },
+    {
+      "check": "1280x900 BACK from Library restores library (no regression)",
+      "ok": true,
+      "detail": "focus=[uhd_home_library]"
+    },
+    {
+      "check": "wm restored (Physical 1280x900 / density 160)",
+      "ok": true,
+      "detail": "size=Physical size: 1280x900 density=Physical density: 160"
+    },
+    {
+      "check": "no provider/stream markers",
+      "ok": true,
+      "detail": "0 markers"
+    },
+    {
+      "check": "studio.scillarium intact at end",
+      "ok": true,
+      "detail": "path=package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk"
+    },
+    {
+      "check": "device APK sha unchanged at end",
+      "ok": true,
+      "detail": "device=da5f56d69ed632e9448f4eed224122a6549074fb23cd6a1320545b9d884ad445"
+    }
+  ],
+  "failures": [],
+  "result": "PASS",
+  "limits": [
+    "emulator-5568 only",
+    "no provider/stream opened",
+    "studio.scillarium never launched",
+    "uiautomator dump latency ~2s; 0/1/2s probes start the dump at that offset after BACK"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "task": "t91",
+  "result": "FAIL",
+  "date": "2026-12-12T04:08:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t90-48585F1D1AD6C023E93238F2C91DC8AFF3E65362BDABD9E631C97D6BBE32DA96.apk",
+    "bytes": 2537846,
+    "sha256": "48585F1D1AD6C023E93238F2C91DC8AFF3E65362BDABD9E631C97D6BBE32DA96",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "certificateSha256": "e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029",
+    "deviceShaAfterInstall": "48585f1d1ad6c023e93238f2c91dc8aff3e65362bdabd9e631c97d6bbe32da96"
+  },
+  "authorization": {
+    "path": "app/port/docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-4858.md",
+    "sha256": "119B738C0D06CB28EF3206C9036DFDE3495DA6DA32C2645E86E9E4B869ECE90E",
+    "namesApkSha256": true,
+    "namesEmulator5568": true
+  },
+  "acceptance": [
+    {
+      "criterion": "BACK desde search: único uhd_home_live a 0/1/2 s",
+      "status": "failed",
+      "evidence": "6/6 sondas (1280x900 y 1280x720 x 0/1/2 s) con focused=uhd_home_search, count=1; no aparece uhd_home_live. Segundo/tercer BACK producen [uhd_home_live, uhd_home_search] o [uhd_home_live, uhd_home_radio]."
+    },
+    {
+      "criterion": "BACK live/Guide/Library sin regresión",
+      "status": "passed",
+      "evidence": "live -> uhd_home_live; Guide -> uhd_home_guide; Library -> uhd_home_library (extra-policy/q*.xml, s*.xml)"
+    },
+    {
+      "criterion": "1280x900 y 720p con GEOMETRY_PASS/38/issues=[]",
+      "status": "passed",
+      "evidence": "control-1280x900/verify.json y control-1280x720/verify.json: GEOMETRY_PASS, element_count=38, issues=[]"
+    },
+    {
+      "criterion": "XML/PNG frescos; hash/firma/autorización; sin provider/studio",
+      "status": "passed",
+      "evidence": "apksigner exit 0; auth 4858 nombra el hash; install Success; device sha = host; studio.scillarium misma ruta y nunca lanzado; 0 marcadores UHDSWITCH/UHDSTATS; wm restaurado 1280x900/160"
+    }
+  ],
+  "search_back_probes": [
+    { "surface": "1280x900", "offset_s": 0, "focused": "uhd_home_search", "count": 1, "host_ms": 2250 },
+    { "surface": "1280x900", "offset_s": 1, "focused": "uhd_home_search", "count": 1, "host_ms": 3203 },
+    { "surface": "1280x900", "offset_s": 2, "focused": "uhd_home_search", "count": 1, "host_ms": 8531 },
+    { "surface": "1280x720", "offset_s": 0, "focused": "uhd_home_search", "count": 1, "host_ms": 3012 },
+    { "surface": "1280x720", "offset_s": 1, "focused": "uhd_home_search", "count": 1, "host_ms": 3304 },
+    { "surface": "1280x720", "offset_s": 2, "focused": "uhd_home_search", "count": 1, "host_ms": 6925 }
+  ],
+  "geometry": [
+    { "surface": "1280x900", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0 },
+    { "surface": "1280x720@160", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0 }
+  ],
+  "policy_back": {
+    "live": "uhd_home_live",
+    "Guide": "uhd_home_guide",
+    "Library": "uhd_home_library",
+    "second_back_from_search": "[uhd_home_live,uhd_home_search]",
+    "second_back_from_radio": "[uhd_home_live,uhd_home_radio]"
+  },
+  "integrity": {
+    "studioPathUnchanged": true,
+    "playbackMarkers": 0,
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160",
+    "deviceApkEnd": "48585f1d1ad6c023e93238f2c91dc8aff3e65362bdabd9e631c97d6bbe32da96"
+  },
+  "recommendation": "t92: make the first BACK from secondary items (search/radio) move the observable XML focus to a single uhd_home_live at 0/1/2s. Repeated requestFocus did not suffice; intercept BACK on the focused node/root preview and clear the previous focus before requesting live, then verify with the same XML probes.",
+  "limits": [
+    "emulator-5568 only (API 33 x86_64)",
+    "XML geometry/semantics; PNG appearance not compared",
+    "each 0/1/2s offset is an independent BACK from the same search state; dump starts at that offset (~2-2.5s uiautomator)"
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

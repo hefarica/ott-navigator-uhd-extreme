@@ -1,0 +1,12 @@
+{
+  "surface": "1280x900",
+  "wm": "1280x900@160",
+  "viewport": "1280x900",
+  "png": "1280x900",
+  "tags": 38,
+  "focus": "uhd_home_live",
+  "status": "GEOMETRY_PASS",
+  "elements": 38,
+  "issues": 0,
+  "verifierExit": 0
+}

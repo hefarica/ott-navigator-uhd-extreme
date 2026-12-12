@@ -1,0 +1,1 @@
+offset=1s host_ms=5286 focused=[uhd_home_live,uhd_home_search] count=2

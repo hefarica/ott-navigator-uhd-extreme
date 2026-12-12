@@ -1,0 +1,72 @@
+{
+  "task": "t93",
+  "result": "FAIL",
+  "date": "2026-12-12T04:24:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t92-C2290E3600300627835DE9FCDA8838F6384E37BB89C47EF7356EA1CA6BD8A7A6.apk",
+    "bytes": 2537124,
+    "sha256": "C2290E3600300627835DE9FCDA8838F6384E37BB89C47EF7356EA1CA6BD8A7A6",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "certificateSha256": "e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029",
+    "deviceShaAfterInstall": "c2290e3600300627835de9fcda8838f6384e37bb89c47ef7356ea1ca6bd8a7a6"
+  },
+  "authorization": {
+    "path": "app/port/docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-C229.md",
+    "sha256": "43410A90384E7A826522759C7381BA4ED7515926C8905F672124BD2C5974CCF1",
+    "namesApkSha256": true,
+    "namesEmulator5568": true
+  },
+  "acceptance": [
+    {
+      "criterion": "BACK desde search: único uhd_home_live a 0/1/2 s (count=1, sin search/radio)",
+      "status": "failed",
+      "evidence": "6/6 sondas (1280x900 y 1280x720 x 0/1/2 s) devuelven focused=[uhd_home_live,uhd_home_search], count=2; search sigue focused=true. Antes (4858) era search solo; ahora live aparece pero no se retira search."
+    },
+    {
+      "criterion": "BACK live/Guide/Library sin regresión",
+      "status": "passed",
+      "evidence": "live -> uhd_home_live; Guide -> uhd_home_guide; Library -> uhd_home_library (t93 script policy gates)"
+    },
+    {
+      "criterion": "1280x900 y 720p GEOMETRY_PASS/38/issues=[]",
+      "status": "passed",
+      "evidence": "control-1280x900/verify.json y control-1280x720/verify.json: GEOMETRY_PASS, element_count=38, issues=[]; 38/38 tags"
+    },
+    {
+      "criterion": "XML/PNG frescos; hash/firma/autorización; sin provider/studio",
+      "status": "passed",
+      "evidence": "apksigner exit 0; auth C229 sha 43410A90…CCF1 nombra hash y emulator-5568; install Success; device sha = host; studio.scillarium misma ruta y nunca lanzado; 0 marcadores UHDSWITCH/UHDSTATS; wm restaurado 1280x900/160"
+    }
+  ],
+  "search_back_probes": [
+    { "surface": "1280x900", "offset_s": 0, "focused": ["uhd_home_live", "uhd_home_search"], "count": 2, "host_ms": 5147 },
+    { "surface": "1280x900", "offset_s": 1, "focused": ["uhd_home_live", "uhd_home_search"], "count": 2, "host_ms": 3192 },
+    { "surface": "1280x900", "offset_s": 2, "focused": ["uhd_home_live", "uhd_home_search"], "count": 2, "host_ms": 4323 },
+    { "surface": "1280x720", "offset_s": 0, "focused": ["uhd_home_live", "uhd_home_search"], "count": 2, "host_ms": 2322 },
+    { "surface": "1280x720", "offset_s": 1, "focused": ["uhd_home_live", "uhd_home_search"], "count": 2, "host_ms": 5286 },
+    { "surface": "1280x720", "offset_s": 2, "focused": ["uhd_home_live", "uhd_home_search"], "count": 2, "host_ms": 4200 }
+  ],
+  "geometry": [
+    { "surface": "1280x900", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0 },
+    { "surface": "1280x720@160", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0 }
+  ],
+  "policy_back": { "live": "uhd_home_live", "Guide": "uhd_home_guide", "Library": "uhd_home_library" },
+  "integrity": {
+    "studioPathUnchanged": true,
+    "playbackMarkers": 0,
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160",
+    "deviceApkEnd": "c2290e3600300627835de9fcda8838f6384e37bb89c47ef7356ea1ca6bd8a7a6",
+    "gradleTestExit": 0,
+    "gradleAssembleExit": 0
+  },
+  "recommendation": "t94: after transferring focus to uhd_home_live, explicitly clear the previous node's focus/accessibility focus (search.focused must become false), verify count=1 on the six XML probes, and keep geometry/DPAD/BACK Guide-Library intact.",
+  "limits": [
+    "emulator-5568 only (API 33 x86_64)",
+    "XML geometry/semantics; PNG appearance not compared",
+    "each 0/1/2s offset is an independent BACK from the same search state; dump starts at that offset (~2-2.5s uiautomator)"
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

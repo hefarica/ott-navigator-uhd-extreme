@@ -1,0 +1,7 @@
+Policy results on 4858 (1280x900, fresh cold start before each block):
+home focus=[uhd_home_live]
+live BACK focus=[uhd_home_live]            -> PASS (policy preserved)
+Guide: RIGHT -> uhd_home_guide; OK opens Guide; BACK -> uhd_home_guide  -> PASS (restores invoking node)
+Library: RIGHT,RIGHT -> library; OK; BACK -> uhd_home_library          -> PASS
+Search/radio edge: DOWN to uhd_home_search; BACK -> uhd_home_search at 1s; second BACK -> [uhd_home_live,uhd_home_search]; third BACK -> [uhd_home_live,uhd_home_search]
+Radio edge: BACK -> uhd_home_radio at 1s; second/third BACK -> [uhd_home_live,uhd_home_radio]

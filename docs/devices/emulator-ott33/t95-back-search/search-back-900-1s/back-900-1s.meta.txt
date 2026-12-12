@@ -1,0 +1,1 @@
+offset=1s host_ms=3180 focused=[uhd_home_live] count=1

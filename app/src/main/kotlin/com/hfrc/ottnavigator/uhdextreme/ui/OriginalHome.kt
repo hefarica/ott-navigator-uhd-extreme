@@ -32,6 +32,7 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -55,6 +56,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -156,6 +158,8 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
     var focusedHomeId by remember { mutableStateOf<String?>(null) }
     var restoreHomeId by remember { mutableStateOf(HomeFocusPolicy.INITIAL) }
     var focusEpoch by remember { mutableStateOf(0) }
+    var previewHandledBack by remember { mutableStateOf(false) }
+    val focusManager = LocalFocusManager.current
     val homeFocusRequesters = remember {
         HomeFocusPolicy.FOCUSABLE.associateWith { FocusRequester() }
     }
@@ -170,11 +174,6 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         } catch (t: Throwable) {
             // Focus request can race with composition/teardown; the key handler retries.
         }
-    }
-
-    fun retryHomeFocus() {
-        // Do not steal focus if the user already moved after BACK.
-        if (focusedHomeId == restoreHomeId) requestHomeFocus(restoreHomeId)
     }
 
     fun openPanel(target: HomePanel, fromId: String) {
@@ -213,35 +212,38 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         return true
     }
 
+    fun handleBack(): Boolean {
+        if (panel != HomePanel.HOME) {
+            closeHome()
+            return true
+        }
+        // State-only here: focus transfer happens after clearFocus + frames in LaunchedEffect,
+        // so requestFocus is never issued in the same instant as clearFocus (t93 double owner).
+        restoreHomeId = HomeFocusPolicy.INITIAL
+        focusedHomeId = HomeFocusPolicy.INITIAL
+        focusEpoch += 1
+        return true
+    }
+
     // BACK at Home is explicitly consumed (no activity finish/exit to another app). BACK from a
     // section closes it to Home and restores the logical focus id that opened it.
     BackHandler(enabled = true) {
-        if (panel == HomePanel.HOME) {
-            // Explicit BACK-at-Home policy: stay in Home and re-anchor focus to the
-            // deterministic first action (reset, not maintain). Request it in the same BACK
-            // event; the effect below retries after the key/focus teardown settles.
-            restoreHomeId = HomeFocusPolicy.INITIAL
-            requestHomeFocus(HomeFocusPolicy.INITIAL)
-            focusEpoch += 1
-        } else {
-            closeHome()
-        }
+        if (previewHandledBack) previewHandledBack = false else handleBack()
     }
 
     LaunchedEffect(panel, focusEpoch) {
         if (panel == HomePanel.HOME) {
-            // Same-event/first-frame request plus retries at/after the verifier sample points:
-            // BACK clears focus after the first request on this device, so retry at 600, 1200
-            // and 2000 ms (t82 sampled 1 s/2 s and still saw NO_FOCUS with 80/240 ms retries).
+            if (focusEpoch > 0) {
+                // Two-phase transfer: clear accessibility/input focus, let the old focused
+                // node disappear (the action subtree is also re-keyed), then request live.
+                focusManager.clearFocus(force = true)
+                withFrameNanos { }
+                focusManager.clearFocus(force = true)
+                withFrameNanos { }
+            }
             requestHomeFocus(restoreHomeId)
             withFrameNanos { }
-            retryHomeFocus()
-            delay(600)
-            retryHomeFocus()
-            delay(600)
-            retryHomeFocus()
-            delay(800)
-            retryHomeFocus()
+            previewHandledBack = false
         }
     }
 
@@ -252,13 +254,22 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             // so the explicit DPAD graph receives events without stealing initial focus.
             .focusTarget()
             .onFocusChanged { state ->
-                // Defensive restore when Android drops the child focus after BACK; the delayed
-                // retries in LaunchedEffect cover the same window.
+                // Defensive restore when Android drops the child focus after BACK.
                 if (panel == HomePanel.HOME && !state.hasFocus) {
                     requestHomeFocus(focusedHomeId ?: restoreHomeId)
                 }
             }
-            .onPreviewKeyEvent { event -> handleHomeKey(event) }
+            .onPreviewKeyEvent { event ->
+                if (event.key == Key.Back) {
+                    if (event.type == KeyEventType.KeyDown) {
+                        previewHandledBack = true
+                        handleBack()
+                    }
+                    true
+                } else {
+                    handleHomeKey(event)
+                }
+            }
             .semantics { testTagsAsResourceId = true },
     ) {
         val layout = HomeLayout(maxWidth.value, maxHeight.value)
@@ -269,50 +280,54 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         )
         Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.08f)))
 
-        Rail(
-            layout = layout,
-            selected = when (panel) {
-                HomePanel.HOME -> HomePanel.HOME
-                HomePanel.PROVIDER -> HomePanel.SETTINGS
-                else -> panel
-            },
-            onSelect = { next, slotTag ->
-                selectedRail = next
-                openPanel(
-                    when (next) {
-                        HomePanel.HOME -> HomePanel.HOME
-                        HomePanel.SEARCH -> HomePanel.SEARCH
-                        HomePanel.LIVE -> HomePanel.LIVE
-                        HomePanel.GUIDE -> HomePanel.GUIDE
-                        HomePanel.LIBRARY -> HomePanel.LIBRARY
-                        HomePanel.RADIO -> HomePanel.RADIO
-                        HomePanel.SETTINGS -> HomePanel.SETTINGS
-                        else -> HomePanel.HOME
-                    },
-                    slotTag,
-                )
-            },
-            focusRequesters = homeFocusRequesters,
-            onFocused = { focusedHomeId = it },
-            onDirection = { id, dir -> moveHomeFocus(id, dir) },
-        )
+        key(focusEpoch) {
+            Rail(
+                layout = layout,
+                selected = when (panel) {
+                    HomePanel.HOME -> HomePanel.HOME
+                    HomePanel.PROVIDER -> HomePanel.SETTINGS
+                    else -> panel
+                },
+                onSelect = { next, slotTag ->
+                    selectedRail = next
+                    openPanel(
+                        when (next) {
+                            HomePanel.HOME -> HomePanel.HOME
+                            HomePanel.SEARCH -> HomePanel.SEARCH
+                            HomePanel.LIVE -> HomePanel.LIVE
+                            HomePanel.GUIDE -> HomePanel.GUIDE
+                            HomePanel.LIBRARY -> HomePanel.LIBRARY
+                            HomePanel.RADIO -> HomePanel.RADIO
+                            HomePanel.SETTINGS -> HomePanel.SETTINGS
+                            else -> HomePanel.HOME
+                        },
+                        slotTag,
+                    )
+                },
+                focusRequesters = homeFocusRequesters,
+                onFocused = { focusedHomeId = it },
+                onDirection = { id, dir -> moveHomeFocus(id, dir) },
+            )
+        }
 
         if (panel == HomePanel.HOME) {
             Clock(layout, Modifier.align(Alignment.TopEnd))
-            HomeCenter(
-                layout = layout,
-                focusRequesters = homeFocusRequesters,
-                onFocused = { focusedHomeId = it },
-                onOpen = { target, id -> openPanel(target, id) },
-                onDirection = { id, dir -> moveHomeFocus(id, dir) },
-            )
-            HomeBottom(
-                layout = layout,
-                focusRequesters = homeFocusRequesters,
-                onFocused = { focusedHomeId = it },
-                onOpen = { target, id -> openPanel(target, id) },
-                onDirection = { id, dir -> moveHomeFocus(id, dir) },
-            )
+            key(focusEpoch) {
+                HomeCenter(
+                    layout = layout,
+                    focusRequesters = homeFocusRequesters,
+                    onFocused = { focusedHomeId = it },
+                    onOpen = { target, id -> openPanel(target, id) },
+                    onDirection = { id, dir -> moveHomeFocus(id, dir) },
+                )
+                HomeBottom(
+                    layout = layout,
+                    focusRequesters = homeFocusRequesters,
+                    onFocused = { focusedHomeId = it },
+                    onOpen = { target, id -> openPanel(target, id) },
+                    onDirection = { id, dir -> moveHomeFocus(id, dir) },
+                )
+            }
             if (playbackActive) {
                 MiniPlaying(
                     state = state,

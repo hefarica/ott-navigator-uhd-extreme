@@ -1,0 +1,1 @@
+offset=1s host_ms=3304 focused=[uhd_home_search] count=1

@@ -43,12 +43,14 @@ EVIDENCE-SHA256.txt, XML/PNG/JSON). Copia compartida en
 - **t88/t89 = PASS_16X9**: APK 7CB5 (`7CB565C0…D29AB`, 2.536.981 B, 131/0) implementa la rama
   16:9 y **pasa 720p/1080p/1440p/2160p**: 38/38 tags, `GEOMETRY_PASS`, `issues=[]`; el control
   1280×900 sigue PASS. Evidencia `docs/devices/emulator-ott33/t89-16x9/`.
-- **Borde abierto**: con foco en `uhd_home_search`, BACK no estabiliza `uhd_home_live` a 1 s
-  (a 2 s live+search; a 5 s search). No es regresión de t88; requiere tarea aparte.
+- **t90–t95 = PASS del borde**: APK DA5F (`DA5F56D6…D445`, 2.537.405 B, 131/0) elimina el
+  doble foco; las seis sondas `search→BACK` (900/720 × 0/1/2 s) devuelven un único
+  `uhd_home_live`, count=1. BACK live/Guide/Library sin regresión; geometría 1280×900/720p
+  PASS. Evidencia `docs/devices/emulator-ott33/t95-back-search/`.
 - Evidencia multires: `docs/devices/emulator-ott33/t85-multires/` (64 archivos, matriz y hashes).
 
 ## Siguiente
 
-1. Reparar el borde BACK desde `uhd_home_search` y verificarlo.
-2. REA-0: estados/efectos/persistencia y reconciliación.
-3. Después, paridad funcional/4K/Crystal/APE y certificación de dispositivos.
+1. REA-0: estados/efectos/persistencia y reconciliación.
+2. Paridad funcional de las 12 secciones y módulos propios.
+3. Después, 4K/Crystal/APE y certificación de dispositivos.
