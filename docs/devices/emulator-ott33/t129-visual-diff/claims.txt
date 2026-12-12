@@ -1,0 +1,3 @@
+VISUAL-DIFF-20261212.md:4: sin UI, ADB, proveedor ni cambios de código. **No se declara PASS ni copia exacta.**
+VISUAL-DIFF-20261212.md:134: - **No se declara PASS, copia exacta ni certificación visual.** Sin UI/ADB/proveedor; sin cambios
+VISUAL-DIFF-20261212.md:122: 6. **Tipografía de etiquetas**: tamaño/peso ligeramente mayores; medir altura de línea exacta.

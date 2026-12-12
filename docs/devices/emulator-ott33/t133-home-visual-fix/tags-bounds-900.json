@@ -1,0 +1,16 @@
+{
+  "before_count": 39,
+  "after_count": 39,
+  "missing": [],
+  "extra": [],
+  "changed_bounds": {
+    "uhd_home_clock": {
+      "before": "[1186,32][1236,57]",
+      "after": "[1164,32][1236,70]"
+    },
+    "uhd_home_date": {
+      "before": "[1069,57][1236,95]",
+      "after": "[1049,70][1236,102]"
+    }
+  }
+}

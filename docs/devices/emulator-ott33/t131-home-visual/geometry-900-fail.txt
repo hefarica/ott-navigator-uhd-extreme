@@ -1,0 +1,4 @@
+clock: edge 3 outside tolerance
+clock: height outside tolerance
+date: edge 1 outside tolerance
+date: edge 3 outside tolerance

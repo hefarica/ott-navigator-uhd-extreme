@@ -1,0 +1,9 @@
+t130 changed paths (git diff/status):
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
+tools/rea0/frozen/SHA256SUMS.txt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
+tools/rea0/frozen/SHA256SUMS.txt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/HomeVisualSpec.kt
+app/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/HomeVisualSpecTest.kt
+tools/rea0/T130-HOME-VISUAL.md
+No assets/font/image files changed; no settings/, player, APE/provider, studio changes.

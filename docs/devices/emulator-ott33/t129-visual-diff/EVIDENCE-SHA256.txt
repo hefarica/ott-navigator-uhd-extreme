@@ -1,0 +1,11 @@
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\claims.txt  bytes=371  sha256=A89EF0AE40BF251CC1F2496C893B73F54AB050310862687AB803A51A103B59B5
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\deliverables-hashes.txt  bytes=564  sha256=0318F0DDB2F840E92B0A6B800884EC908ABAB0A03259EA4CFCD915D51E05759D
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\independent-check.json  bytes=1323  sha256=AA8E6165F3CBB6395F7316541C7A3238BC32D218067A44C61CAE75DEAC2198DA
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\inputs-hashes.txt  bytes=201  sha256=53D9D83B403AFF0997CDB27626715FDFDB239803F92862C2ABABA6E7BA080923
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\REPORT.md  bytes=4024  sha256=9BF665279AC47277AD550289C3DEA1C15439AD3EB5ECF0BBCBB5CC1D4F950F71
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\repro-compare.json  bytes=534  sha256=EAFCE738278205E78147409111A46F73A9009ED2587C908A49C5508B8F826A95
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\reproduced-diff.png  bytes=172613  sha256=AC59466CDA11D9F71AA4E4FD9843BC1853CAC5CED2788F70556824CA2826E39F
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\reproduced-json.json  bytes=20112  sha256=B215BF8AFFD17320ED81A4E27D35A5C31EB21323FF66DA209F7F548DFC61F63B
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\reproduced-zoom.png  bytes=82992  sha256=A3D2056958F1AB55A758663C6BECA71C80E6D9EA65059C3D4CA5DC20EF1ADC9F
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\reproduction.log  bytes=2077  sha256=44CD7C29FF26629810A80CF578C31087AE981B86ADA7B839E627865B9EE921D0
+-6-9-4-1\app\port\docs\devices\emulator-ott33\t129-visual-diff\summary-final.json  bytes=2767  sha256=55E6706B8F85E4426E61D96D5AE94C1C3AF6524AD1D2B0B120CFB81968CCAF68

@@ -1,0 +1,67 @@
+{
+  "task": "t131",
+  "result": "FAIL",
+  "date": "2026-12-12T12:55:00-05:00",
+  "device": {"serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64"},
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t130-5F3C27006D3FE8D40D42509D75B9763ADDF3CD4175E6C934D3D3D8AA8F73B82B.apk",
+    "bytes": 2553800,
+    "sha256": "5F3C27006D3FE8D40D42509D75B9763ADDF3CD4175E6C934D3D3D8AA8F73B82B",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "5f3c27006d3fe8d40d42509d75b9763addf3cd4175e6c934d3d3d8aa8f73b82b"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-5F3C.md",
+  "acceptance": [
+    {
+      "criterion": "Diff nuevo reproducible; mejora de glifos/clock/tinta",
+      "status": "passed",
+      "evidence": "new-diff.json reproducible from the cited original and 5F3C capture; rail fg_mae 108.1->74.3, ink 3172->1313, IoU 0.173->0.218; slots 2/3/7 bbox 34x30->19x17, 34x28->21x17, 28x28->15x16; clock-only 48x16; date-only 167x21; primary/secondary ink 224/206 -> 146/106 (orig 154/114)."
+    },
+    {
+      "criterion": "38 tags/bounds/HomeFocus y geometría PASS",
+      "status": "failed",
+      "evidence": "1280x900 verify-home-layout: GEOMETRY_FAIL, 38 elements, 4 issues (clock edge3+height; date edge1+edge3). 1280x720 GEOMETRY_PASS/38/[]. Tag set stable (no missing/extra); only uhd_home_clock and uhd_home_date bounds changed. HomeFocusTest 6/0, HomeTagsTest 4/0, HomeLayout* 9/0."
+    },
+    {
+      "criterion": "Tests/build; sin activos propietarios ni settings/player/APE/studio",
+      "status": "passed",
+      "evidence": "170 tests/0 failures (HomeVisualSpecTest 4/0); assembleBaseRelease exit 0; changed files only OriginalHome, HomeVisualSpec, test, T130 doc, SHA256SUMS; no assets/fonts/images; no settings/player/APE/provider/studio."
+    },
+    {
+      "criterion": "PASS/FAIL con métricas",
+      "status": "failed",
+      "evidence": "Fails geometry acceptance due clock/date bounds; metrics and reproduction otherwise documented."
+    }
+  ],
+  "findings": [
+    {
+      "id": "t131-F1",
+      "severity": "blocker",
+      "problem": "1280x900 HOME-LAYOUT-CONTRACT fails 4 checks: clock bounds [1164,32][1236,70] -> [1186,32][1236,57]; date [1049,70][1236,102] -> [1069,57][1236,89]. t130's claim that the 38 tags/bounds remain intact is contradicted.",
+      "requiredFix": "Preserve contract clock/date bounds while applying typography (adjust text placement inside the contractual boxes) or version the contract with explicit approval, then re-run verify-home-layout at 1280x900 and 720."
+    },
+    {
+      "id": "t131-F2",
+      "severity": "low",
+      "problem": "Rail glyph identity for slots 2/3/7 remains Material Icons; scale/ink improve but this is not exact visual fidelity.",
+      "requiredFix": "Document as known limitation; do not claim visual PASS for glyph identity."
+    }
+  ],
+  "metrics": {
+    "new_global": {"mae": 28.24, "rmse": 33.24},
+    "rail": {"fg_mae_before": 108.1, "fg_mae_after": 74.31, "ink_before": 3172, "ink_after": 1313, "iou_before": 0.173, "iou_after": 0.218},
+    "rail_slots_2_3_7_bbox_after": [[19, 17], [21, 17], [15, 16]],
+    "clock_only": [48, 16],
+    "date_only": [167, 21],
+    "geometry_720": "GEOMETRY_PASS/38/[]",
+    "geometry_900": "GEOMETRY_FAIL/38/4"
+  },
+  "limitations": [
+    "Only emulator-5568; one 720p frame plus 900 geometry.",
+    "Glyph identity remains Material Icons; no visual-fidelity PASS.",
+    "No settings/player/APE/studio changes; no commits."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

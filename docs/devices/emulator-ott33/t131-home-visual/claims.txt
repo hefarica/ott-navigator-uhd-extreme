@@ -1,0 +1,1 @@
+t130 claim: "Sin mover ... ni las 38 tags"; verification finds the 38-element geometry contract FAILS at 1280x900 because clock/date bounds changed. Only uhd_home_clock and uhd_home_date bounds changed; all other tagged bounds unchanged. Glyph identity for slots 2/3/7 remains Material Icons (documented by t130; no visual-fidelity PASS claimed).

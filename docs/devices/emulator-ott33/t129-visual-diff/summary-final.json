@@ -1,0 +1,50 @@
+{
+  "task": "t129",
+  "result": "PASS",
+  "scope": "evidence reproducibility, not visual fidelity",
+  "date": "2026-12-12T12:40:00-05:00",
+  "inputs": {
+    "original": {"path": "docs/devices/emulator-ott33/t86-home-16x9/home-1280x720.png", "bytes": 32424, "sha256": "e51182e18bdc21eb6d49f4b7df35a5f07d33a0e80f424a0056f8e14417033f06"},
+    "candidate": {"path": "docs/devices/emulator-ott33/t89-16x9/h720-1280x720/home.png", "bytes": 63108, "sha256": "6da7f4af123994f10dfd24938e55f87cce9b10ac61cd7a81c90e20f973a4616a"}
+  },
+  "deliverables": [
+    {"name": "VISUAL-DIFF-20261212.md", "bytes": 8364, "sha256": "86188659c976bd33d6fb94e8de8a5d08f0207c9ba8ac9252332c97523a2bea41", "match": true},
+    {"name": "VISUAL-DIFF-20261212.json", "bytes": 20228, "sha256": "f79b41e811225e5b44a42279c1f21d8871bde1d86373e56ac025569247d3ac0d", "match": true},
+    {"name": "VISUAL-DIFF-20261212.png", "bytes": 172613, "sha256": "ac59466cda11d9f71aa4e4fd9843bc1853cac5ced2788f70556824ca2826e39f", "match": true},
+    {"name": "VISUAL-DIFF-20261212-zoom.png", "bytes": 82992, "sha256": "a3d2056958f1ab55a758663c6beca71c80e6d9ea65059c3d4ca5dc20ef1adc9f", "match": true},
+    {"name": "VISUAL-DIFF-20261212.py", "bytes": 11911, "sha256": "550f55b118ccf96c7282425fba3f816f9b0f8f10890799fa84de3ef87d5a2aa8", "match": true}
+  ],
+  "reproduction": {
+    "scriptExit": 0,
+    "reproducedDiffPngSha256": "ac59466cda11d9f71aa4e4fd9843bc1853cac5ced2788f70556824ca2826e39f",
+    "reproducedZoomPngSha256": "a3d2056958f1ab55a758663c6beca71c80e6d9ea65059c3d4ca5dc20ef1adc9f",
+    "reproducedJsonBytes": 20112,
+    "metricDiffCountAfterPathNormalization": 0,
+    "note": "JSON differs only in absolute temp paths/size; all global/regions/elements/background metrics equal."
+  },
+  "independentChecks": {
+    "globalMae": 29.44,
+    "globalRmse": 37.64,
+    "backgroundPixels": 805090,
+    "backgroundShare": 0.874,
+    "backgroundMeanGray": [0.0, 27.0],
+    "backgroundMaeGray": 27.05,
+    "railInkPixels": [1355, 3172],
+    "railInkIou": 0.173,
+    "railInkMae": 108.1,
+    "clockWidthHeight": [[48, 15], [70, 23]],
+    "clockScale": [1.458, 1.533]
+  },
+  "claims": {
+    "noAffirmativePass": true,
+    "noExactCopyClaim": true,
+    "negativeDisclaimers": ["No se declara PASS ni copia exacta", "No se declara PASS, copia exacta ni certificación visual"],
+    "limitsDeclared": ["single frame 1280x720", "heuristic ink threshold", "region SSIM not fidelity", "authorized background", "different clock time"]
+  },
+  "limitations": [
+    "Verifies t128 evidence reproducibility, not visual fidelity or other resolutions/focus states.",
+    "Only the two cited 1280x720 PNGs.",
+    "Reproduced JSON keeps temp paths; equality is after path normalization."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

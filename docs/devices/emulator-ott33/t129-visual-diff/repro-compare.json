@@ -1,0 +1,10 @@
+{
+  "metric_diffs": [],
+  "metric_diff_count": 0,
+  "exact_metrics": true,
+  "cited_sha": "f79b41e811225e5b44a42279c1f21d8871bde1d86373e56ac025569247d3ac0d",
+  "repro_sha": "b215bf8affd17320ed81a4e27d35a5c31eb21323ff66da209f7f548dfc61f63b",
+  "repro_png_sha": "ac59466cda11d9f71aa4e4fd9843bc1853cac5ced2788f70556824ca2826e39f",
+  "repro_zoom_sha": "a3d2056958f1ab55a758663c6beca71c80e6d9ea65059c3d4ca5dc20ef1adc9f",
+  "note": "Only absolute paths differ; all numeric/structural metrics compared after path normalization."
+}

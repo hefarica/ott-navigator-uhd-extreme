@@ -1,0 +1,77 @@
+{
+  "dimensions": {
+    "orig": [
+      1280,
+      720
+    ],
+    "cand": [
+      1280,
+      720
+    ]
+  },
+  "global": {
+    "mae": 29.44,
+    "rmse": 37.64,
+    "mean_rgb_orig": [
+      4.2,
+      4.2,
+      4.6
+    ],
+    "mean_rgb_cand": [
+      26.6,
+      33.0,
+      34.8
+    ]
+  },
+  "background_outside_ui": {
+    "pixels": 805090,
+    "share_of_frame": 0.874,
+    "mae": 27.2,
+    "mean_gray_orig": 0.0,
+    "mean_gray_cand": 27.0,
+    "mae_gray": 27.05
+  },
+  "rail_independent": {
+    "threshold": [
+      105.0,
+      97.1
+    ],
+    "ink_pixels": [
+      1355,
+      3172
+    ],
+    "ink_iou": 0.173,
+    "ink_mae": 108.1,
+    "ink_mean_gray": [
+      153.7,
+      190.0
+    ]
+  },
+  "clock_independent": {
+    "orig_bbox": [
+      136,
+      11,
+      183,
+      25
+    ],
+    "orig_wh": [
+      48,
+      15
+    ],
+    "cand_bbox": [
+      125,
+      9,
+      194,
+      31
+    ],
+    "cand_wh": [
+      70,
+      23
+    ],
+    "scale": [
+      1.458,
+      1.533
+    ]
+  },
+  "methods_note": "Global MAE/RMSE and rail/clock metrics recomputed independently with PIL/numpy; background MAE shown both RGB-channel mean (27.20) and luminance-gray mean (27.05), the cited method. RGB means differ only by 0.1 due float/rounding."
+}

@@ -1,0 +1,16 @@
+{
+  "baseline_count": 39,
+  "new_count": 39,
+  "missing": [],
+  "extra": [],
+  "changed_bounds": {
+    "uhd_home_clock": {
+      "old": "[1164,32][1236,70]",
+      "new": "[1186,32][1236,57]"
+    },
+    "uhd_home_date": {
+      "old": "[1049,70][1236,102]",
+      "new": "[1069,57][1236,89]"
+    }
+  }
+}

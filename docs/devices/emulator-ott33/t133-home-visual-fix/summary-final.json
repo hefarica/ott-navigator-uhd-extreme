@@ -1,0 +1,66 @@
+{
+  "task": "t133",
+  "result": "PASS",
+  "scope": "geometry/evidence verification; not visual-fidelity PASS",
+  "date": "2026-12-12T13:15:00-05:00",
+  "device": {"serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64"},
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t132-684335B70F85385ECB0D8B84C1C48F747F097A9C8E80334A7CCE6F239BC5D7B6.apk",
+    "bytes": 2554078,
+    "sha256": "684335B70F85385ECB0D8B84C1C48F747F097A9C8E80334A7CCE6F239BC5D7B6",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "684335b70f85385ecb0d8b84c1c48f747f097a9c8e80334a7cce6f239bc5d7b6"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-6843.md",
+  "acceptance": [
+    {
+      "criterion": "Diff nuevo reproducible; mejora de glifos/clock/tinta",
+      "status": "passed",
+      "evidence": "new-diff.json/png/zoom reproduced; rail fg_mae 108.1->74.31, ink 3172->1313, IoU 0.173->0.218; slots 2/3/7 bbox 34x30->19x17, 34x28->21x17, 28x28->15x16; clock-only 48x16; date-only 167x21; primary/secondary 224/206->146/106 (orig 154/114)."
+    },
+    {
+      "criterion": "38 tags/bounds/HomeFocus y geometría PASS",
+      "status": "passed",
+      "evidence": "1280x900 GEOMETRY_PASS/38/[] clock [1164,32][1236,70] date [1049,70][1236,102]; 1280x720 GEOMETRY_PASS/38/[] clock [1186,32][1236,57] date [1069,57][1236,89]; tags stable, only clock/date changed to contract at 900; HomeFocusTest 6/0, HomeTagsTest 4/0, HomeLayout* 9/0."
+    },
+    {
+      "criterion": "Tests/build; sin activos propietarios ni settings/player/APE/studio",
+      "status": "passed",
+      "evidence": "172 tests/0 failures (HomeVisualSpecTest 6/0); assembleBaseRelease exit 0; changed files only HomeLayout/OriginalHome/HomeVisualSpec/test/docs/SHA256SUMS; no assets/fonts/images, no settings/player/APE/provider/studio."
+    },
+    {
+      "criterion": "PASS/FAIL con métricas",
+      "status": "passed",
+      "evidence": "Reproduction and improvements quantified; glyph 2/3/7 identity remains Material Icons and is documented; no visual-fidelity PASS."
+    }
+  ],
+  "geometry": {
+    "900": {"status": "GEOMETRY_PASS", "elements": 38, "issues": 0, "clock": "[1164,32][1236,70]", "date": "[1049,70][1236,102]"},
+    "720": {"status": "GEOMETRY_PASS", "elements": 38, "issues": 0, "clock": "[1186,32][1236,57]", "date": "[1069,57][1236,89]"}
+  },
+  "visual": {
+    "rail_fg_mae_before": 108.1,
+    "rail_fg_mae_after": 74.31,
+    "rail_ink_before": 3172,
+    "rail_ink_after": 1313,
+    "rail_iou_before": 0.173,
+    "rail_iou_after": 0.218,
+    "slots_2_3_7_bbox_after": [[19,17],[21,17],[15,16]],
+    "clock_only": [48,16],
+    "date_only": [167,21]
+  },
+  "claims": {
+    "visualFidelityPass": false,
+    "glyphIdentity": "slots 2/3/7 remain Material Icons",
+    "clockElementBboxNote": "full clock element bbox is contaminated by date overlap; clock-only/date-only reported",
+    "dateTolerance": "date bottom 102 vs contract JSON 108 within 0.01 normalized tolerance"
+  },
+  "limitations": [
+    "Only emulator-5568; one 720p frame plus 900 geometry.",
+    "No visual-fidelity PASS; glyph identity 2/3/7 is Material Icons.",
+    "No commits."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}
