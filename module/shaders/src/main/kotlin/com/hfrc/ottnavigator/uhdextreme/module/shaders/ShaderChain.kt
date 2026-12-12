@@ -33,6 +33,11 @@ enum class ShaderProfileId(val wire: String) {
     /** Whether this tier needs the 6K chain (the 2 GB ceiling lives in :core:compat, not here). */
     val isSixK: Boolean
         get() = this == TIER_6K
+
+    companion object {
+        /** The tier for a stable wire id (e.g. a `:core:player` chain id), or null if unknown. */
+        fun fromWire(wire: String): ShaderProfileId? = entries.firstOrNull { it.wire == wire }
+    }
 }
 
 /**

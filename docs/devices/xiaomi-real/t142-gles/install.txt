@@ -1,0 +1,32 @@
+t142 2026-12-12T14:08:33.7394544-05:00
+--- studio before ---
+--- candidate before ---
+path=/data/app/~~-6av-vxWSwVebnA_AiT8Cw==/com.hfrc.ottnavigator.uhdextreme-qVyPzARbKokD6FnaJ87Clg==/base.apk
+0c08fecc22b6b69dcab30dd56597d91d219dd1282ec76a441917660bdbf82b1b  /data/app/~~-6av-vxWSwVebnA_AiT8Cw==/com.hfrc.ottnavigator.uhdextreme-qVyPzARbKokD6FnaJ87Clg==/base.apk
+--- uninstall candidate ---
+Success
+--- install authorized ---
+Performing Streamed Install
+Success
+path=/data/app/~~DXcF9cCv06JNfGjCVc9P1A==/com.hfrc.ottnavigator.uhdextreme-BtFkv9wU0PSHWyXTWmnAbg==/base.apk
+281606a149391be80405f778e8baaf597ed270b8b3c120a888404fa54b47b389  /data/app/~~DXcF9cCv06JNfGjCVc9P1A==/com.hfrc.ottnavigator.uhdextreme-BtFkv9wU0PSHWyXTWmnAbg==/base.apk
+--- flags ---
+    flags=0x0
+    versionCode=1 minSdk=21 targetSdk=36
+    versionName=0.1.0-phase1-base
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+    lastUpdateTime=2026-12-12 14:08:47
+      firstInstallTime=2026-12-12 14:08:47
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+      firstInstallTime=2026-12-12 14:08:47
+--- studio after ---
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1406
+WaitTime: 1426
+Complete
+UI hierchary dumped to: /sdcard/t142-release.xml
+/sdcard/t142-release.xml: 1 file pulled, 0 skipped. 0.9 MB/s (16582 bytes in 0.019s)
+texts=Emisión en directo | Guía de TV | Biblioteca multimedia | Buscar | Emisoras de radio | Ajustes

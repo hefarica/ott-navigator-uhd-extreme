@@ -1,0 +1,25 @@
+t147 2026-12-12T14:31:43.9351128-05:00
+port18081_busy=False
+http_pid=40808
+http_status=200 length=38062480
+    flags=0x0
+    versionCode=1 minSdk=21 targetSdk=36
+    versionName=0.1.0-phase1-base
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+path=/data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.apk
+0c08fecc22b6b69dcab30dd56597d91d219dd1282ec76a441917660bdbf82b1b  /data/app/~~vR8L3-UVAH36eXPMkVGy4g==/com.hfrc.ottnavigator.uhdextreme-5nS3HDS3vgor9j8IPV5HqA==/base.apk
+18081
+host-13 tcp:18081 tcp:18081
+
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1716
+WaitTime: 1727
+Complete
+mCurrentFocus=Window{5c6fb9d u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+mFocusedApp=ActivityRecord{17ada98 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity t244}
+tap=272,1001
+player_texts=‹  Inicio | Play/Pausa | Calidad | Siguiente | Canal

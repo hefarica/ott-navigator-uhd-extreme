@@ -24,8 +24,11 @@ import com.hfrc.ottnavigator.uhdextreme.player.VideoSurface
  *
  * Deliberate no-ops, each with a reason: the `PlayerView` is already attached to that player (the
  * Player tab owns the surface), live/catch-up starts at the live edge (no seek UI in this slice),
- * shader chains are not wired into `:app` in this slice, and the foreground service owns the
- * controller lifecycle so this adapter must not release it.
+ * and the foreground service owns the controller lifecycle so this adapter must not release it.
+ *
+ * Shader chains ARE wired now: [setShaderChain] delegates to the `PlaybackController`, which
+ * resolves the chain through `:module:shaders`, checks GLES support, applies the Media3 effects
+ * and falls back to hold_native (with a UHDGLES reason) when the GPU cannot run it.
  */
 class IngestionPlayerEngine(
     private val controllerProvider: () -> PlaybackController?,
@@ -37,6 +40,10 @@ class IngestionPlayerEngine(
     @Volatile
     private var lastRung: Int = 0
 
+    /** Last chain requested through the player API, re-applied after a controller rebind. */
+    @Volatile
+    private var pendingChain: ShaderChain? = null
+
     override fun attachTo(surface: VideoSurface) {
         // The Player tab's PlayerView is already attached to the same ExoPlayer instance.
     }
@@ -44,6 +51,10 @@ class IngestionPlayerEngine(
     override fun prepare(media: MediaSpec, profile: DeviceProfile) {
         val controller = controllerProvider()
             ?: throw IllegalStateException("playback service is not bound")
+        // Probe-derived selection happens in the controller; hand it the freshly resolved profile
+        // and any chain requested through the player API before the source is opened.
+        controller.updateShaderProfile(profile)
+        controller.setShaderChain(pendingChain)
         controller.playUrl(media.url, media.format)
     }
 
@@ -64,7 +75,8 @@ class IngestionPlayerEngine(
     }
 
     override fun setShaderChain(chain: ShaderChain?) {
-        // The shader module is not wired into :app in this slice.
+        pendingChain = chain
+        controllerProvider()?.setShaderChain(chain)
     }
 
     override fun stats(): PlayerStats {

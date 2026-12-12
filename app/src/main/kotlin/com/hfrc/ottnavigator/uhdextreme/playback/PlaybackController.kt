@@ -14,6 +14,7 @@ import android.util.Log
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.VideoSize
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
 import androidx.media3.exoplayer.DefaultLoadControl
@@ -33,6 +34,9 @@ import com.hfrc.ottnavigator.uhdextreme.AppGraph
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
 import com.hfrc.ottnavigator.uhdextreme.compat.ThermalStatus
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
+import com.hfrc.ottnavigator.uhdextreme.module.shaders.GlesSupportCheck
+import com.hfrc.ottnavigator.uhdextreme.module.shaders.VideoEffectsSink
+import com.hfrc.ottnavigator.uhdextreme.player.ShaderChain as PlayerShaderChain
 import com.hfrc.ottnavigator.uhdextreme.playback.net.ForbiddenUrlResolver
 import com.hfrc.ottnavigator.uhdextreme.playback.net.HttpRetryPolicy
 import com.hfrc.ottnavigator.uhdextreme.playback.net.NotFoundUrlResolver
@@ -180,6 +184,16 @@ class PlaybackController(
         .setHandleAudioBecomingNoisy(true)
         .build()
 
+    /**
+     * The GPU shader chain on the real player. `setVideoEffects` is fed only from the
+     * main-thread callbacks below (profile/video-size); every refusal is a hold_native.
+     */
+    private val shaderEffects = PlaybackShaderController(
+        sink = VideoEffectsSink { effects -> exoPlayer.setVideoEffects(effects) },
+        supportProvider = { GlesSupportCheck.from(context) },
+        log = { line -> Log.i(TAG_GLES, line) },
+    )
+
     private val statsRunnable = object : Runnable {
         override fun run() {
             if (released) return
@@ -222,6 +236,13 @@ class PlaybackController(
                 publish()
             }
 
+            override fun onVideoSizeChanged(videoSize: VideoSize) {
+                // The SR passes need the decoded video size; this is the first moment the plan
+                // can be built for this source. This callback is main-thread, like the player.
+                shaderEffects.onVideoSizeChanged(videoSize.width, videoSize.height)
+                publish()
+            }
+
             override fun onPlayerError(error: PlaybackException) {
                 handlePlayerError(error)
             }
@@ -255,6 +276,17 @@ class PlaybackController(
             exoPlayer.addAnalyticsListener(qoeListener)
         }
         applyPreset(governor.rung)
+        val gles = GlesSupportCheck.from(context)
+        Log.i(
+            TAG_GLES,
+            "support supported=" + gles.supported +
+                " reason=" + (gles.reason ?: "ok") +
+                " coherent=" + profile.coherent +
+                " degradations=" + profile.degradationCodes.joinToString(",") +
+                " ramClass=" + profile.ramClass +
+                " budgetHeightPx=" + profile.budget.maxHeight,
+        )
+        shaderEffects.setProfile(profile)
         publish()
     }
 
@@ -343,6 +375,23 @@ class PlaybackController(
         if (directEntry.append(value)) publish()
     }
 
+    /**
+     * Re-resolve the shader chain for [newProfile] (profile refresh / new probe).
+     * The chain is applied only when the GPU support and the decoded video size allow it;
+     * otherwise the controller holds native and logs the reason.
+     */
+    fun updateShaderProfile(newProfile: DeviceProfile) {
+        shaderEffects.setProfile(newProfile)
+    }
+
+    /** Apply an explicit `:core:player` shader chain; null clears it and returns to the profile chain. */
+    fun setShaderChain(chain: PlayerShaderChain?) {
+        shaderEffects.setChain(chain)
+    }
+
+    /** The current on-device shader state, also emitted as `UHDGLES` log lines on change. */
+    fun shaderStatus(): ShaderEffectStatus = shaderEffects.status()
+
     /** DPAD_CENTER: commit the direct-entry buffer against the deterministic list. */
     fun commitDirectEntry() {
         val number = directEntry.commit()
@@ -382,6 +431,7 @@ class PlaybackController(
     fun release() {
         qoe?.onPlaybackStopped("release")
         released = true
+        shaderEffects.clear()
         mainHandler.removeCallbacks(statsRunnable)
         mainHandler.removeCallbacks(thermalRunnable)
         try {
@@ -702,6 +752,7 @@ class PlaybackController(
     private companion object {
         const val TAG_STATS: String = "UHDSTATS"
         const val TAG_SWITCH: String = "UHDSWITCH"
+        const val TAG_GLES: String = "UHDGLES"
         const val USER_AGENT: String = "OTTNavigatorUHD/0.1 (Android)"
 
         /** The contract cadence: at least one UHDSTATS line per second while playing. */

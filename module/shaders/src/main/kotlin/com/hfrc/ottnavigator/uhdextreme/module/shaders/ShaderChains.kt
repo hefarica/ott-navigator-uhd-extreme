@@ -1,5 +1,7 @@
 package com.hfrc.ottnavigator.uhdextreme.module.shaders
 
+import com.hfrc.ottnavigator.uhdextreme.player.ShaderChain as PlayerShaderChain
+
 /**
  * Resolves the mechanics ladder chain texts into ordered [ShaderPass] lists.
  *
@@ -10,6 +12,16 @@ package com.hfrc.ottnavigator.uhdextreme.module.shaders
  * - anything else -> [ShaderChainOutcome.Unknown] with a reason (never silent).
  */
 object ShaderChains {
+
+    /**
+     * Resolve a `:core:player` chain identity back to this module's ordered chain.
+     *
+     * The player contract carries only the tier wire id and pass ids, so the id is resolved
+     * against [ShaderProfileId]; an unknown id returns null and the caller must hold native
+     * instead of guessing a chain.
+     */
+    fun fromPlayerChain(chain: PlayerShaderChain): ShaderChain? =
+        ShaderProfileId.fromWire(chain.id)?.let { forProfile(it) }
 
     /** The regex that reads the scale out of an `xN SR` token. */
     private val UPSCALE_TOKEN = Regex("x([0-9]+(?:\\.[0-9]+)?) SR")
