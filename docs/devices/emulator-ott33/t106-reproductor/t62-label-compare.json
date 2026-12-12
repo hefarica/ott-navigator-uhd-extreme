@@ -1,0 +1,236 @@
+{
+  "top": {
+    "labels": [
+      "Interfaz del reproductor",
+      "Imagen",
+      "Sonido y subtítulos",
+      "Configurar preferencias de códecs",
+      "Ajustes de códecs…",
+      "Red y errores",
+      "Tamaño del búfer de emisión…",
+      "Retardo antes del cambio rápido de canal",
+      "Temporizador de apagado"
+    ],
+    "positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      21,
+      23
+    ],
+    "monotonic_order": true,
+    "missing_exact": [],
+    "t62_texts": [
+      "Reproductor",
+      "Interfaz del reproductor",
+      "Imagen",
+      "Sonido y subtítulos",
+      "Configurar preferencias de códecs",
+      "Ajustes de códecs…",
+      "Red y errores",
+      "Tamaño del búfer de emisión…",
+      "REPRODUCCIÓN",
+      "Atrás desde el reproductor",
+      "Detener la reproducción",
+      "⌂ Entrar automáticamente en el modo imagen en imagen del sistema al cambiar del reproductor a la pantalla de inicio",
+      "Esta función requiere premium",
+      "Sonido con la pantalla apagada",
+      "Esta función requiere premium",
+      "Posición de la imagen en imagen",
+      "Esta función requiere premium",
+      "Tamaño de la imagen en imagen",
+      "Esta función requiere premium",
+      "Selección de códecs para imagen en imagen",
+      "códec predeterminado del proveedor",
+      "Retardo antes del cambio rápido de canal",
+      "2 segundos",
+      "Temporizador de apagado",
+      "Esta función requiere premium"
+    ]
+  },
+  "Interfaz del reproductor": {
+    "labels": [
+      "Estilo de la interfaz del reproductor",
+      "Estilo visual del menú",
+      "Ocultar la interfaz durante la reproducción en",
+      "Mostrar calidad del flujo",
+      "Tiempo para ocultar el menú",
+      "Reloj en el reproductor",
+      "Dónde mostrar el estado (búfer; volumen)",
+      "No mostrar el estado de búfer",
+      "No mostrar la visualización de información al actualizarse una emisión"
+    ],
+    "positions": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      null,
+      15,
+      16
+    ],
+    "monotonic_order": false,
+    "missing_exact": [
+      "Dónde mostrar el estado (búfer; volumen)"
+    ],
+    "t62_texts": [
+      "Reproductor",
+      "Interfaz del reproductor",
+      "Estilo de la interfaz del reproductor",
+      "Esta función requiere premium",
+      "Estilo visual del menú",
+      "En la interfaz",
+      "Ocultar la interfaz durante la reproducción en",
+      "7 segundos",
+      "Mostrar calidad del flujo",
+      "SD / HD / FHD…",
+      "Tiempo para ocultar el menú",
+      "Esta función requiere premium",
+      "Reloj en el reproductor",
+      "Dónde mostrar el estado (búfer, volumen)",
+      "centro",
+      "No mostrar el estado de búfer",
+      "No mostrar la visualización de información al actualizarse una emisión"
+    ]
+  },
+  "Imagen": {
+    "labels": [
+      "Relación de aspecto",
+      "Zoom; %",
+      "Cambiar automáticamente la tasa de fotogramas para igualar el vídeo",
+      "Usar resolución de pantalla fija",
+      "Más opciones de tasa de fotogramas"
+    ],
+    "positions": [
+      2,
+      null,
+      7,
+      9,
+      11
+    ],
+    "monotonic_order": false,
+    "missing_exact": [
+      "Zoom; %"
+    ],
+    "t62_texts": [
+      "Reproductor",
+      "Imagen",
+      "Relación de aspecto",
+      "Rellenar el ancho",
+      "Zoom, %",
+      "100%",
+      "TASA DE FOTOGRAMAS",
+      "Cambiar automáticamente la tasa de fotogramas para igualar el vídeo",
+      "Esta función requiere premium",
+      "Usar resolución de pantalla fija",
+      "Esta función requiere premium",
+      "Más opciones de tasa de fotogramas",
+      "Esta función requiere premium"
+    ]
+  },
+  "Sonido y subtítulos": {
+    "labels": [
+      "Mostrar subtítulos",
+      "Elegir automáticamente",
+      "Idioma de la pista (Audio)",
+      "Idioma de la pista (Subtítulos)",
+      "Estilo de subtítulos",
+      "Ajuste manual fino del volumen de audio (limitado por el volumen del sistema)",
+      "Usar decodificador de audio de software"
+    ],
+    "positions": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      11
+    ],
+    "monotonic_order": true,
+    "missing_exact": [],
+    "t62_texts": [
+      "Reproductor",
+      "Sonido y subtítulos",
+      "Mostrar subtítulos",
+      "Elegir automáticamente",
+      "Idioma de la pista (Audio)",
+      "Lista de códigos de idioma separados por comas (IETF BCP 47 / ISO3)",
+      "Idioma de la pista (Subtítulos)",
+      "Lista de códigos de idioma separados por comas (IETF BCP 47 / ISO3)",
+      "Estilo de subtítulos",
+      "Ajuste manual fino del volumen de audio (limitado por el volumen del sistema)",
+      "Esta función requiere premium",
+      "Usar decodificador de audio de software"
+    ]
+  },
+  "Configurar preferencias de códecs": {
+    "labels": [
+      "Códec",
+      "Calidad del códec de hardware",
+      "Usar decodificador de audio de software",
+      "Activar corrección de resolución (AmLogic)",
+      "Selección de pista por bitrate",
+      "Selección automática de pista de vídeo según la resolución",
+      "Reproductor externo"
+    ],
+    "positions": [
+      2,
+      6,
+      5,
+      8,
+      9,
+      11,
+      14
+    ],
+    "monotonic_order": false,
+    "missing_exact": [],
+    "t62_texts": [
+      "Reproductor",
+      "Configurar preferencias de códecs",
+      "Códec",
+      "códec predeterminado del proveedor",
+      "CÓDECS DE HARDWARE",
+      "Usar decodificador de audio de software",
+      "Calidad del códec de hardware",
+      "Elegir automáticamente",
+      "Activar corrección de resolución (AmLogic)",
+      "Selección de pista por bitrate",
+      "Esta función requiere premium",
+      "Selección automática de pista de vídeo según la resolución",
+      "Esta función requiere premium",
+      "REPRODUCTOR EXTERNO",
+      "Reproductor externo"
+    ]
+  },
+  "Red y errores": {
+    "labels": [
+      "Tamaño del búfer de emisión",
+      "Veces que reintentar la carga del vídeo cuando se produce un error",
+      "Eliminar canales rotos del cambio rápido"
+    ],
+    "positions": [
+      2,
+      4,
+      6
+    ],
+    "monotonic_order": true,
+    "missing_exact": [],
+    "t62_texts": [
+      "Reproductor",
+      "Red y errores",
+      "Tamaño del búfer de emisión",
+      "por defecto",
+      "Veces que reintentar la carga del vídeo cuando se produce un error",
+      "3",
+      "Eliminar canales rotos del cambio rápido",
+      "60 minutos"
+    ]
+  }
+}

@@ -1,0 +1,7 @@
+versionName=0.1.0-phase1-base
+versionCode=1 minSdk=21 targetSdk=36
+firstInstallTime=2026-12-11 19:28:06
+lastUpdateTime=2026-12-12 08:00:11
+system_locales=es-ES
+persist_sys_locale=
+app_locales=Locales for com.hfrc.ottnavigator.uhdextreme for user 0 are []

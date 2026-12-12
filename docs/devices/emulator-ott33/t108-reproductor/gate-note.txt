@@ -1,0 +1,10 @@
+Gate note (t108):
+- Reproductor supported ids: buffer_seconds (CHOICE), show_quality/auto_frame_rate (TOGGLE),
+  resize_mode/codec_mode/menu_hide_seconds/quick_switch_ms/retry_times (INFO).
+- None of these SettingSpecs has gateId in SettingsCatalog; no gateId was invented in
+  ReproductorCatalog. ReproductorPanel still calls model.gateState(spec, profile) and disables
+  the row when a gate exists.
+- SettingsModelGatingTest: 6 tests / 0 failures (2 GB refuses tunnel/ML/6K/Atmos; Xiaomi refuses
+  KEY_OPERATING_RATE; sanitize forces stale true off; supported CAS toggle changes; every gate id
+  has a catalogue row).
+- Therefore the gate is documented and model-tested, but not exercisable in Reproductor.

@@ -1,0 +1,12 @@
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
+docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-2CEB.md
+docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-70BD.md
+docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-B6D6.md
+tools/rea0/frozen/SHA256SUMS.txt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/GeneralAboutCatalog.kt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/ReproductorCatalog.kt
+app/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/GeneralAboutCatalogTest.kt
+app/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/ReproductorCatalogTest.kt
+tools/rea0/T105-REPRODUCTOR.md
+tools/rea0/T107-REPRODUCTOR-FIX.md
+tools/rea0/T109-GENERAL-ABOUT.md

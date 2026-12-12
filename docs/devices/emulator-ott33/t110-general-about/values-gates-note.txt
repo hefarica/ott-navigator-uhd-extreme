@@ -1,0 +1,17 @@
+General UI values (2CEB, emulator-5568, 1280x900):
+Idioma de la aplicación → es-ES (subtítulo: sistema). system_locales=es-ES.
+Perfiles de usuario → "requiere premium (t68)" (nota observada t68; no gate).
+Ajustes del sistema → "store=uhd_profile_encrypted · cifrado=sí"; subtítulo "perfil=7148e6dbc2fa9710 · fallos probe=0".
+Resto → UNKNOWN / sin control sustentado.
+
+Acerca UI values:
+Versión y número de instalación → "0.1.0-phase1-base (1)"; subtítulo "perfil=7148e6dbc2fa9710 · fallos probe=0".
+Canal de actualización → UNKNOWN; subtítulo "t68 observado: stable (no editable)".
+Contactar/Privacy/FAQ/Buscar → UNKNOWN / sin control sustentado.
+
+No invented values/gates:
+- versionName/versionCode come from PackageManager (packageVersion()).
+- locale from Locale.getDefault(); store/encryption/profile/probe from AppUiState.
+- channel is UNKNOWN, not "stable" as a fabricated value; "stable" appears only as a t68 observation note.
+- profiles note is explicitly "(t68)", not a gate verdict.
+- GeneralAboutCatalog has no settingId/gateId and isEditable()=false for every row.

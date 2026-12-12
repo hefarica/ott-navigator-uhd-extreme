@@ -1,0 +1,45 @@
+{
+  "task": "t108",
+  "result": "PASS",
+  "date": "2026-12-12T08:05:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t107-B6D6245BBD6FBAF73F861CADE8DB3D5105392EF7A33E17BEA0B8035EA88A2E68.apk",
+    "bytes": 2541788,
+    "sha256": "B6D6245BBD6FBAF73F861CADE8DB3D5105392EF7A33E17BEA0B8035EA88A2E68",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "b6d6245bbd6fbaf73f861cade8db3d5105392ef7a33e17bea0b8035ea88a2e68"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-B6D6.md (names B6D6 and emulator-5568)",
+  "acceptance": [
+    {
+      "criterion": "Sección Reproductor trazable a t62; 0 controles inventados",
+      "status": "passed",
+      "evidence": "Runtime exact match (top/imagen/codecs/interfaz) in t62-runtime-compare.json; static compare 6/6 pages present+monotonic in t62-static-compare.json; 8 REPRODUCCIÓN rows in t62 order; supported ids all existing in SettingsCatalog with matching kind; no invented ids/gates."
+    },
+    {
+      "criterion": "Persistencia y gate verificados; UNKNOWN no editable",
+      "status": "passed",
+      "evidence": "Live buffer 30→60 and show_quality No→Sí in same dump; after force-stop/relaunch buffer 60 and show_quality Sí (reproductor-after-relaunch.xml, interfaz-after-relaunch.xml). UNKNOWN/INFO rows have no clickable/focusable ancestor (unknown-focusability.txt). No Reproductor row has gateId; model gating tests 6/0; gate-note.txt documents it."
+    },
+    {
+      "criterion": "Tests/build ejecutados; PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": ":app:testBaseDebugUnitTest exit 0 → 141 tests/0 failures (ReproductorCatalogTest 6/0, SettingsModelGatingTest 6/0); :app:assembleBaseRelease exit 0."
+    },
+    {
+      "criterion": "Sin player/APE/proveedor/studio",
+      "status": "passed",
+      "evidence": "Only UI/catalog/test files from t107; no player/APE/ingest/provider edits; studio.scillarium same path and never launched; 0 playback markers; Home 1280×900 and 1280×720 GEOMETRY_PASS/38/[]."
+    }
+  ],
+  "extra": {
+    "live_mutation": "buffer 30→60, show_quality No→Sí visible without relaunch",
+    "persistence": "buffer 60 / show_quality Sí after relaunch",
+    "gate": "no gateId on any Reproductor row; no gate invented; model tests 6/0",
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160"
+  },
+  "evidence": "EVIDENCE-SHA256.txt"
+}

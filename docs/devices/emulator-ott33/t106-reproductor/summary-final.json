@@ -1,0 +1,52 @@
+{
+  "task": "t106",
+  "result": "FAIL",
+  "date": "2026-12-12T07:50:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t105-70BD53D003EAF3F03F739F078662643699DCB768C2FF81BBADEE9CCADA7065D3.apk",
+    "bytes": 2542272,
+    "sha256": "70BD53D003EAF3F03F739F078662643699DCB768C2FF81BBADEE9CCADA7065D3",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "70bd53d003eaf3f03f739f078662643699dcb768c2ff81bbadee9ccada7065d3"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-70BD.md (names 70BD and emulator-5568)",
+  "acceptance": [
+    {
+      "criterion": "Sección Reproductor trazable a t62; 0 controles inventados",
+      "status": "failed",
+      "evidence": "Supported controls map to existing SettingsCatalog ids/kinds (no invented ids), but labels/order do not match t62: 'Zoom; %' vs t62 'Zoom, %'; 'Dónde mostrar el estado (búfer; volumen)' vs t62 '(búfer, volumen)'; Codecs subpage order inverted (Calidad before Usar decodificador, t62 reverse); top omits 8 t62 REPRODUCCIÓN rows. See t62-label-compare.json."
+    },
+    {
+      "criterion": "Persistencia y gate verificados; UNKNOWN no editable",
+      "status": "failed",
+      "evidence": "Persistence after relaunch works (buffer 90, show_quality No) but the live UI keeps the old value after an accepted mutation (buffer stays 60 while toast says saved 90; show_quality stays Sí while toast says saved false). UNKNOWN rows are non-clickable/non-focusable (PASS). Gate: model tests 6/0 but no Reproductor row has a gateId, so gate is not exercisable in this section."
+    },
+    {
+      "criterion": "Tests/build ejecutados; PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": ":app:testBaseDebugUnitTest exit 0 (136 tests, 0 failures; ReproductorCatalogTest 5/0, SettingsModelGatingTest 6/0); :app:assembleBaseRelease exit 0."
+    },
+    {
+      "criterion": "Sin player/APE/proveedor/studio",
+      "status": "passed",
+      "evidence": "Only UI/catalog/test files changed; no player/APE/ingest/provider edits; studio.scillarium same path and never launched; 0 playback markers."
+    }
+  ],
+  "extra": {
+    "home_geometry_1280x900": "GEOMETRY_PASS/38/issues=[]",
+    "home_geometry_1280x720": "GEOMETRY_PASS/38/issues=[]",
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160"
+  },
+  "findings": [
+    "Label punctuation altered vs t62 in Imagen and Interfaz.",
+    "Codecs subpage order inverted vs t62.",
+    "Reproductor top omits the t62 REPRODUCCIÓN section rows.",
+    "Accepted settings mutations do not refresh the displayed value until app relaunch.",
+    "No Reproductor row is capability-gated, so SettingsGate is only model-tested here."
+  ],
+  "recommendation": "t107: fix the t62 label texts/order (comma punctuation, Codecs order, decide on the REPRODUCCIÓN rows), make ReproductorPanel recompose its values after an accepted mutation (observe settingsRevision/model state), and keep the existing mapping/persistence/UNKNOWN behavior.",
+  "evidence": "EVIDENCE-SHA256.txt"
+}

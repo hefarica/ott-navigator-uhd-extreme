@@ -1,0 +1,4 @@
+Non-focusable evidence (ancestor scan in general.xml/acerca.xml):
+All General rows: focusable_ancestor=False
+All Acerca rows: focusable_ancestor=False
+(Only the header back glyph is clickable; no row has clickable/focusable ancestor.)

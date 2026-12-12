@@ -1,0 +1,150 @@
+{
+  "top": {
+    "labels": [
+      "Interfaz del reproductor",
+      "Imagen",
+      "Sonido y subtítulos",
+      "Configurar preferencias de códecs",
+      "Ajustes de códecs…",
+      "Red y errores",
+      "Tamaño del búfer de emisión…",
+      "Atrás desde el reproductor",
+      "Detener la reproducción",
+      "⌂ Entrar automáticamente en el modo imagen en imagen del sistema al cambiar del reproductor a la pantalla de inicio",
+      "Sonido con la pantalla apagada",
+      "Posición de la imagen en imagen",
+      "Tamaño de la imagen en imagen",
+      "Selección de códecs para imagen en imagen",
+      "Retardo antes del cambio rápido de canal",
+      "Temporizador de apagado"
+    ],
+    "positions": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      9,
+      10,
+      11,
+      13,
+      15,
+      17,
+      19,
+      21,
+      23
+    ],
+    "all_present": true,
+    "monotonic_order": true,
+    "missing_exact": []
+  },
+  "Interfaz del reproductor": {
+    "labels": [
+      "Estilo de la interfaz del reproductor",
+      "Estilo visual del menú",
+      "Ocultar la interfaz durante la reproducción en",
+      "Mostrar calidad del flujo",
+      "Tiempo para ocultar el menú",
+      "Reloj en el reproductor",
+      "Dónde mostrar el estado (búfer, volumen)",
+      "No mostrar el estado de búfer",
+      "No mostrar la visualización de información al actualizarse una emisión"
+    ],
+    "positions": [
+      2,
+      4,
+      6,
+      8,
+      10,
+      12,
+      13,
+      15,
+      16
+    ],
+    "all_present": true,
+    "monotonic_order": true,
+    "missing_exact": []
+  },
+  "Imagen": {
+    "labels": [
+      "Relación de aspecto",
+      "Zoom, %",
+      "Cambiar automáticamente la tasa de fotogramas para igualar el vídeo",
+      "Usar resolución de pantalla fija",
+      "Más opciones de tasa de fotogramas"
+    ],
+    "positions": [
+      2,
+      4,
+      7,
+      9,
+      11
+    ],
+    "all_present": true,
+    "monotonic_order": true,
+    "missing_exact": []
+  },
+  "Sonido y subtítulos": {
+    "labels": [
+      "Mostrar subtítulos",
+      "Elegir automáticamente",
+      "Idioma de la pista (Audio)",
+      "Idioma de la pista (Subtítulos)",
+      "Estilo de subtítulos",
+      "Ajuste manual fino del volumen de audio (limitado por el volumen del sistema)",
+      "Usar decodificador de audio de software"
+    ],
+    "positions": [
+      2,
+      3,
+      4,
+      6,
+      8,
+      9,
+      11
+    ],
+    "all_present": true,
+    "monotonic_order": true,
+    "missing_exact": []
+  },
+  "Configurar preferencias de códecs": {
+    "labels": [
+      "Códec",
+      "Usar decodificador de audio de software",
+      "Calidad del códec de hardware",
+      "Activar corrección de resolución (AmLogic)",
+      "Selección de pista por bitrate",
+      "Selección automática de pista de vídeo según la resolución",
+      "Reproductor externo"
+    ],
+    "positions": [
+      2,
+      5,
+      6,
+      8,
+      9,
+      11,
+      14
+    ],
+    "all_present": true,
+    "monotonic_order": true,
+    "missing_exact": []
+  },
+  "Red y errores": {
+    "labels": [
+      "Tamaño del búfer de emisión",
+      "Veces que reintentar la carga del vídeo cuando se produce un error",
+      "Eliminar canales rotos del cambio rápido"
+    ],
+    "positions": [
+      2,
+      4,
+      6
+    ],
+    "all_present": true,
+    "monotonic_order": true,
+    "missing_exact": []
+  }
+}

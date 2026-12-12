@@ -1,0 +1,12 @@
+UNKNOWN/INFO rows focusability (B6D6, 1280x900, top Reproductor):
+row                                        focusable_ancestor
+Tamaño del búfer de emisión… (CHOICE)      true
+Atrás desde el reproductor (UNKNOWN)       false
+Detener la reproducción (UNKNOWN)          false
+⌂ Entrar automáticamente… (UNKNOWN)        false
+Sonido con la pantalla apagada (UNKNOWN)   false
+Posición de la imagen en imagen (UNKNOWN)  false
+Tamaño de la imagen en imagen (UNKNOWN)    false
+Selección de códecs para imagen en imagen (UNKNOWN) false
+Retardo antes del cambio rápido de canal (INFO) false
+Temporizador de apagado (UNKNOWN)          false

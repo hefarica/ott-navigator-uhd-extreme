@@ -1,0 +1,112 @@
+{
+  "top": {
+    "expected": [
+      "Interfaz del reproductor",
+      "Imagen",
+      "Sonido y subtítulos",
+      "Configurar preferencias de códecs",
+      "Ajustes de códecs…",
+      "Red y errores",
+      "Tamaño del búfer de emisión…",
+      "Atrás desde el reproductor",
+      "Detener la reproducción",
+      "⌂ Entrar automáticamente en el modo imagen en imagen del sistema al cambiar del reproductor a la pantalla de inicio",
+      "Sonido con la pantalla apagada",
+      "Posición de la imagen en imagen",
+      "Tamaño de la imagen en imagen",
+      "Selección de códecs para imagen en imagen",
+      "Retardo antes del cambio rápido de canal",
+      "Temporizador de apagado"
+    ],
+    "observed": [
+      "Interfaz del reproductor",
+      "Imagen",
+      "Sonido y subtítulos",
+      "Configurar preferencias de códecs",
+      "Ajustes de códecs…",
+      "Red y errores",
+      "Tamaño del búfer de emisión…",
+      "Atrás desde el reproductor",
+      "Detener la reproducción",
+      "⌂ Entrar automáticamente en el modo imagen en imagen del sistema al cambiar del reproductor a la pantalla de inicio",
+      "Sonido con la pantalla apagada",
+      "Posición de la imagen en imagen",
+      "Tamaño de la imagen en imagen",
+      "Selección de códecs para imagen en imagen",
+      "Retardo antes del cambio rápido de canal",
+      "Temporizador de apagado"
+    ],
+    "exact_match": true,
+    "missing": [],
+    "extra": []
+  },
+  "imagen": {
+    "expected": [
+      "Relación de aspecto",
+      "Zoom, %",
+      "Cambiar automáticamente la tasa de fotogramas para igualar el vídeo",
+      "Usar resolución de pantalla fija",
+      "Más opciones de tasa de fotogramas"
+    ],
+    "observed": [
+      "Relación de aspecto",
+      "Zoom, %",
+      "Cambiar automáticamente la tasa de fotogramas para igualar el vídeo",
+      "Usar resolución de pantalla fija",
+      "Más opciones de tasa de fotogramas"
+    ],
+    "exact_match": true,
+    "missing": [],
+    "extra": []
+  },
+  "codecs": {
+    "expected": [
+      "Códec",
+      "Usar decodificador de audio de software",
+      "Calidad del códec de hardware",
+      "Activar corrección de resolución (AmLogic)",
+      "Selección de pista por bitrate",
+      "Selección automática de pista de vídeo según la resolución",
+      "Reproductor externo"
+    ],
+    "observed": [
+      "Códec",
+      "Usar decodificador de audio de software",
+      "Calidad del códec de hardware",
+      "Activar corrección de resolución (AmLogic)",
+      "Selección de pista por bitrate",
+      "Selección automática de pista de vídeo según la resolución",
+      "Reproductor externo"
+    ],
+    "exact_match": true,
+    "missing": [],
+    "extra": []
+  },
+  "interfaz": {
+    "expected": [
+      "Estilo de la interfaz del reproductor",
+      "Estilo visual del menú",
+      "Ocultar la interfaz durante la reproducción en",
+      "Mostrar calidad del flujo",
+      "Tiempo para ocultar el menú",
+      "Reloj en el reproductor",
+      "Dónde mostrar el estado (búfer, volumen)",
+      "No mostrar el estado de búfer",
+      "No mostrar la visualización de información al actualizarse una emisión"
+    ],
+    "observed": [
+      "Estilo de la interfaz del reproductor",
+      "Estilo visual del menú",
+      "Ocultar la interfaz durante la reproducción en",
+      "Mostrar calidad del flujo",
+      "Tiempo para ocultar el menú",
+      "Reloj en el reproductor",
+      "Dónde mostrar el estado (búfer, volumen)",
+      "No mostrar el estado de búfer",
+      "No mostrar la visualización de información al actualizarse una emisión"
+    ],
+    "exact_match": true,
+    "missing": [],
+    "extra": []
+  }
+}

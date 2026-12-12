@@ -56,6 +56,7 @@ import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -81,6 +82,8 @@ import com.hfrc.ottnavigator.uhdextreme.AppGraph
 import com.hfrc.ottnavigator.uhdextreme.R
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
+import com.hfrc.ottnavigator.uhdextreme.settings.SettingKind
+import com.hfrc.ottnavigator.uhdextreme.settings.SettingsCatalog
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -141,7 +144,7 @@ private object MdiIcons {
     const val account = "\uE853"
 }
 
-private enum class HomePanel { HOME, LIVE, GUIDE, LIBRARY, RADIO, SEARCH, SETTINGS, PROVIDER, ABOUT, PLAYER }
+private enum class HomePanel { HOME, LIVE, GUIDE, LIBRARY, RADIO, SEARCH, SETTINGS, REPRODUCTOR, GENERAL, PROVIDER, ABOUT, PLAYER }
 
 private data class SettingsRow(
     val label: String,
@@ -362,12 +365,18 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                     onClose = { closeHome() },
                     onOpen = { next -> panel = next },
                 )
+                HomePanel.REPRODUCTOR -> ReproductorPanel(
+                    state = state,
+                    actions = actions,
+                    onClose = { closeHome() },
+                )
+                HomePanel.GENERAL -> GeneralPanel(state = state, onClose = { closeHome() })
                 HomePanel.PROVIDER -> ProviderPanel(
                     state = state,
                     actions = actions,
                     onClose = { closeHome() },
                 )
-                HomePanel.ABOUT -> AboutPanel(onClose = { closeHome() })
+                HomePanel.ABOUT -> AboutPanel(state = state, onClose = { closeHome() })
                 HomePanel.PLAYER -> PlayerLayer(
                     state = state,
                     actions = actions,
@@ -1020,12 +1029,179 @@ private fun LivePanel(
 // ----------------------------------------------------------------------------- settings
 
 @Composable
+private fun ReproductorPanel(
+    state: AppUiState,
+    actions: UiActions,
+    onClose: () -> Unit,
+) {
+    var page by remember { mutableStateOf<String?>(null) }
+    val model = state.settingsModel
+    val profile = state.profile
+    // Read the revision so an accepted mutation recomposes the rows.
+    val revision = state.settingsRevision
+    val rows = ReproductorCatalog.rowsFor(page)
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(start = 500.dp)
+            .background(OriginalLook.panel.copy(alpha = 0.96f)),
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(44.dp)
+                    .background(OriginalLook.panelHeader)
+                    .padding(start = 200.dp, end = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                IconText(
+                    MdiIcons.back,
+                    20,
+                    OriginalLook.text,
+                    onClick = { if (page == null) onClose() else page = null },
+                )
+                Spacer(Modifier.weight(1f))
+                BasicText(
+                    text = page ?: ReproductorCatalog.TITLE,
+                    modifier = Modifier.testTag("uhd_reproductor_title"),
+                    style = TextStyle(
+                        fontFamily = Fira,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = OriginalLook.text,
+                    ),
+                )
+                Spacer(Modifier.weight(1f))
+                BasicText(
+                    text = MdiIcons.play,
+                    style = TextStyle(fontFamily = Mdi, fontSize = 18.sp, color = OriginalLook.dim),
+                )
+            }
+            LazyColumn(Modifier.fillMaxSize()) {
+                items(rows, key = { row -> row.label + "#" + revision }) { row ->
+                    val navigation = row.subpage
+                    val spec = ReproductorCatalog.spec(row)
+                    val gate = if (spec != null && profile != null) model?.gateState(spec, profile) else null
+                    val editable = navigation != null ||
+                        (spec != null && profile != null && spec.kind != SettingKind.INFO &&
+                            (gate == null || gate.enabled))
+                    val value = when {
+                        navigation != null -> "›"
+                        row.kind == ReproductorRowKind.UNKNOWN || spec == null -> "UNKNOWN"
+                        spec.kind == SettingKind.INFO -> model?.value(spec.id) ?: "—"
+                        spec.kind == SettingKind.TOGGLE -> if (model?.isOn(spec.id) == true) "Sí" else "No"
+                        else -> model?.value(spec.id) ?: "—"
+                    }
+                    val subtitle = when {
+                        navigation != null -> null
+                        row.kind == ReproductorRowKind.UNKNOWN || spec == null -> "sin control sustentado"
+                        gate != null && !gate.enabled -> gate.reason
+                        spec.kind == SettingKind.INFO -> "solo lectura"
+                        else -> null
+                    }
+                    ReproductorRowView(
+                        label = row.label,
+                        value = value,
+                        subtitle = subtitle,
+                        editable = editable,
+                        selected = false,
+                        onClick = {
+                            when {
+                                navigation != null -> page = navigation
+                                spec == null -> Unit
+                                spec.kind == SettingKind.TOGGLE -> actions.flipSetting(spec.id)
+                                spec.kind == SettingKind.CHOICE -> {
+                                    val values = spec.values
+                                    if (values.isNotEmpty()) {
+                                        val current = model?.value(spec.id)
+                                        val index = values.indexOf(current)
+                                        val next = values[(index + 1).mod(values.size)]
+                                        actions.setSetting(spec.id, next)
+                                    }
+                                }
+                            }
+                        },
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun ReproductorRowView(
+    label: String,
+    value: String,
+    subtitle: String?,
+    editable: Boolean,
+    selected: Boolean,
+    onClick: () -> Unit,
+) {
+    var focused by remember { mutableStateOf(false) }
+    val base = Modifier
+        .fillMaxWidth()
+        .height(if (subtitle == null) 36.dp else 46.dp)
+        .background(
+            when {
+                selected -> OriginalLook.accent
+                focused -> Color.White.copy(alpha = 0.07f)
+                else -> Color.Transparent
+            },
+        )
+        .then(
+            if (editable) {
+                Modifier
+                    .clickable(onClick = onClick)
+                    .focusable()
+                    .onFocusChanged { focused = it.isFocused }
+            } else {
+                Modifier
+            },
+        )
+        .padding(start = 240.dp, end = 18.dp)
+    Row(
+        modifier = base,
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+    ) {
+        Column(Modifier.weight(1f)) {
+            BasicText(
+                text = label,
+                style = TextStyle(
+                    fontFamily = Fira,
+                    fontSize = 16.sp,
+                    color = if (editable) OriginalLook.text else OriginalLook.dim,
+                ),
+            )
+            if (subtitle != null) {
+                BasicText(
+                    text = subtitle,
+                    style = TextStyle(fontFamily = Fira, fontSize = 11.sp, color = OriginalLook.dim),
+                )
+            }
+        }
+        BasicText(
+            text = value,
+            style = TextStyle(
+                fontFamily = Fira,
+                fontSize = 13.sp,
+                color = if (value == "UNKNOWN") OriginalLook.dim else OriginalLook.text,
+            ),
+        )
+    }
+}
+
+@Composable
 private fun SettingsPanel(
     state: AppUiState,
     onClose: () -> Unit,
     onOpen: (HomePanel) -> Unit,
 ) {
     var selected by remember { mutableStateOf("Proveedor") }
+    val context = LocalContext.current
+    val appVersion = remember(context) { packageVersion(context) }
     val rows = listOf(
         SettingsRow("Proveedor", MdiIcons.playlist),
         SettingsRow("Datos del proveedor", MdiIcons.database),
@@ -1040,7 +1216,7 @@ private fun SettingsPanel(
         SettingsRow("Acceso y control parental", MdiIcons.lock),
         SettingsRow("General", MdiIcons.settings),
         SettingsRow("Premium", MdiIcons.crown),
-        SettingsRow("Acerca de la aplicación", MdiIcons.info, value = "v0.1.0", chevron = false),
+        SettingsRow("Acerca de la aplicación", MdiIcons.info, value = appVersion, chevron = false),
     )
     Box(
         modifier = Modifier
@@ -1082,7 +1258,9 @@ private fun SettingsPanel(
                             when (row.label) {
                                 "Proveedor" -> onOpen(HomePanel.PROVIDER)
                                 "Datos del proveedor" -> Unit
-                                "Reproductor", "Controles" -> Unit
+                                "Reproductor" -> onOpen(HomePanel.REPRODUCTOR)
+                                "General" -> onOpen(HomePanel.GENERAL)
+                                "Controles" -> Unit
                                 "Tele-guía EPG" -> onOpen(HomePanel.GUIDE)
                                 "Biblioteca multimedia" -> onOpen(HomePanel.LIBRARY)
                                 "Acerca de la aplicación" -> onOpen(HomePanel.ABOUT)
@@ -1339,30 +1517,125 @@ private fun RadioPanel(onClose: () -> Unit) {
 }
 
 @Composable
-private fun AboutPanel(onClose: () -> Unit) {
-    Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.55f)), contentAlignment = Alignment.Center) {
-        Column(
-            modifier = Modifier
-                .width(560.dp)
-                .background(OriginalLook.panel)
-                .border(1.dp, OriginalLook.line)
-                .padding(24.dp),
-        ) {
-            BasicText(
-                "Acerca de la aplicación",
-                style = TextStyle(fontFamily = Fira, fontSize = 22.sp, fontWeight = FontWeight.SemiBold, color = OriginalLook.text),
-            )
-            Spacer(Modifier.height(12.dp))
-            BasicText(
-                "OTT Navigator UHD Extreme 0.1.0",
-                style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.text),
-            )
-            BasicText(
-                "Réplica de interfaz basada en OTT Navigator 1.7.6.1",
-                style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.dim),
-            )
-            Spacer(Modifier.height(18.dp))
-            PanelRow(MdiIcons.back, "Volver", onClick = onClose)
+private fun GeneralPanel(state: AppUiState, onClose: () -> Unit) {
+    val values = linkedMapOf(
+        "Idioma de la aplicación" to Locale.getDefault().toLanguageTag(),
+        "Perfiles de usuario" to "requiere premium (t68)",
+        "Ajustes del sistema" to (
+            "store=" + state.storeName.ifBlank { "UNKNOWN" } +
+                " · cifrado=" + (if (state.encryptionAvailable) "sí" else "no")
+            ),
+    )
+    val subtitles = mapOf(
+        "Idioma de la aplicación" to "sistema",
+        "Ajustes del sistema" to (
+            "perfil=" + state.profileFingerprint.take(16) +
+                " · fallos probe=" + state.probeFailureCount
+            ),
+    )
+    InfoPanel("General", GeneralAboutCatalog.general, values, subtitles, onClose)
+}
+
+@Composable
+private fun AboutPanel(state: AppUiState, onClose: () -> Unit) {
+    val context = LocalContext.current
+    val version = remember(context) { packageVersion(context) }
+    val values = linkedMapOf(
+        "Versión y número de instalación" to version,
+        "Canal de actualización" to "UNKNOWN",
+    )
+    val subtitles = mapOf(
+        "Versión y número de instalación" to (
+            "perfil=" + state.profileFingerprint.take(16) +
+                " · fallos probe=" + state.probeFailureCount
+            ),
+        "Canal de actualización" to "t68 observado: stable (no editable)",
+    )
+    InfoPanel("Acerca de la aplicación", GeneralAboutCatalog.about, values, subtitles, onClose)
+}
+
+private fun packageVersion(context: android.content.Context): String = try {
+    val info = context.packageManager.getPackageInfo(context.packageName, 0)
+    val code = if (android.os.Build.VERSION.SDK_INT >= 28) info.longVersionCode else info.versionCode.toLong()
+    GeneralAboutCatalog.formatVersion(info.versionName, code)
+} catch (t: Throwable) {
+    GeneralAboutCatalog.formatVersion(null, null)
+}
+
+@Composable
+private fun InfoPanel(
+    title: String,
+    rows: List<GeneralAboutRow>,
+    values: Map<String, String>,
+    subtitles: Map<String, String>,
+    onClose: () -> Unit,
+) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(start = 500.dp)
+            .background(OriginalLook.panel.copy(alpha = 0.96f)),
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(44.dp)
+                    .background(OriginalLook.panelHeader)
+                    .padding(start = 200.dp, end = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                IconText(MdiIcons.back, 20, OriginalLook.text, onClick = onClose)
+                Spacer(Modifier.weight(1f))
+                BasicText(
+                    text = title,
+                    style = TextStyle(
+                        fontFamily = Fira,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = OriginalLook.text,
+                    ),
+                )
+                Spacer(Modifier.weight(1f))
+                BasicText(
+                    text = MdiIcons.info,
+                    style = TextStyle(fontFamily = Mdi, fontSize = 18.sp, color = OriginalLook.dim),
+                )
+            }
+            LazyColumn(Modifier.fillMaxSize()) {
+                items(rows) { row ->
+                    val value = values[row.label] ?: "UNKNOWN"
+                    val subtitle = subtitles[row.label] ?: "sin control sustentado"
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .height(46.dp)
+                            .padding(start = 240.dp, end = 18.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp),
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            BasicText(
+                                text = row.label,
+                                style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.text),
+                            )
+                            BasicText(
+                                text = subtitle,
+                                style = TextStyle(fontFamily = Fira, fontSize = 11.sp, color = OriginalLook.dim),
+                            )
+                        }
+                        BasicText(
+                            text = value,
+                            style = TextStyle(
+                                fontFamily = Fira,
+                                fontSize = 13.sp,
+                                color = if (value == "UNKNOWN") OriginalLook.dim else OriginalLook.text,
+                            ),
+                        )
+                    }
+                }
+            }
         }
     }
 }

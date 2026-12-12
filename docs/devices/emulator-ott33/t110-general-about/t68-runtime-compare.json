@@ -1,0 +1,78 @@
+{
+  "general": {
+    "expected": [
+      "Idioma de la aplicación",
+      "Usar formato de 12 horas (am/pm)",
+      "Nivel de experiencia del usuario",
+      "Perfiles de usuario",
+      "Copia de seguridad y restauración",
+      "Hacer copia de seguridad de la configuración actual…",
+      "Integración con servicios externos",
+      "Ajustes del sistema",
+      "Restablecer todos los ajustes"
+    ],
+    "observed": [
+      "Idioma de la aplicación",
+      "Usar formato de 12 horas (am/pm)",
+      "Nivel de experiencia del usuario",
+      "Perfiles de usuario",
+      "Copia de seguridad y restauración",
+      "Hacer copia de seguridad de la configuración actual…",
+      "Integración con servicios externos",
+      "Ajustes del sistema",
+      "Restablecer todos los ajustes"
+    ],
+    "exact_match": true,
+    "missing": [],
+    "extra": [],
+    "t68_texts": [
+      "General",
+      "Idioma de la aplicación",
+      "Auto (detección automática)",
+      "Usar formato de 12 horas (am/pm)",
+      "01:00",
+      "Nivel de experiencia del usuario",
+      "Modo normal\nOcultar funciones avanzadas",
+      "Perfiles de usuario",
+      "Esta función requiere premium",
+      "Copia de seguridad y restauración",
+      "Hacer copia de seguridad de la configuración actual…",
+      "Integración con servicios externos",
+      "Ajustes del sistema",
+      "Restablecer todos los ajustes"
+    ]
+  },
+  "about": {
+    "expected": [
+      "Versión y número de instalación",
+      "Contactar con el desarrollador",
+      "Privacy Policy",
+      "Preguntas frecuentes",
+      "Canal de actualización",
+      "Buscar actualizaciones"
+    ],
+    "observed": [
+      "Versión y número de instalación",
+      "Contactar con el desarrollador",
+      "Privacy Policy",
+      "Preguntas frecuentes",
+      "Canal de actualización",
+      "Buscar actualizaciones"
+    ],
+    "exact_match": true,
+    "missing": [],
+    "extra": [],
+    "t68_texts": [
+      "Versión y número de instalación",
+      "v1.7.6.1 (34 días)\ncandy curtain entire special\nPremium no activado",
+      "Contactar con el desarrollador",
+      "Privacy Policy",
+      "Preguntas frecuentes",
+      "Canal de actualización",
+      "stable",
+      "Buscar actualizaciones",
+      "Acerca de la aplicación",
+      "v1.7.6.1"
+    ]
+  }
+}

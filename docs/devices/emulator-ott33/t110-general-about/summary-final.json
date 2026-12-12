@@ -1,0 +1,44 @@
+{
+  "task": "t110",
+  "result": "PASS",
+  "date": "2026-12-12T08:20:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t109-2CEBD6EAEC5C7E5A16596A39AA4D47A86B10FEC8DEC2FDCA7CBE9A6728171FCD.apk",
+    "bytes": 2545374,
+    "sha256": "2CEBD6EAEC5C7E5A16596A39AA4D47A86B10FEC8DEC2FDCA7CBE9A6728171FCD",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "2cebd6eaec5c7e5a16596a39aa4d47a86b10fec8dec2fdca7cbe9a6728171fcd"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-2CEB.md (names 2CEB and emulator-5568)",
+  "acceptance": [
+    {
+      "criterion": "Labels/orden t68; datos reales; UNKNOWN no enfocables",
+      "status": "passed",
+      "evidence": "t68-runtime-compare.json: general and about exact_match=true (9/6 rows, no missing/extra). Real data: version 0.1.0-phase1-base (1) matches dumpsys versionName/versionCode=1; locale es-ES matches system_locales=es-ES; store=uhd_profile_encrypted/cifrado=sí; perfil=7148e6dbc2fa9710; fallos probe=0. non-focusable.txt: no row has clickable/focusable ancestor."
+    },
+    {
+      "criterion": "0 valores/gates inventados; settings/player/APE/studio intactos",
+      "status": "passed",
+      "evidence": "GeneralAboutCatalog has no settingId/gateId and isEditable=false; version from PackageManager, locale from Locale, store/profile/probe from AppUiState; channel UNKNOWN + 't68 observado: stable (no editable)'; profiles note '(t68)'. changed-files.txt: only UI/catalog/tests/docs; settings/player/APE/provider untouched; studio.scillarium intact."
+    },
+    {
+      "criterion": "Tests/build ejecutados; geometría Home conservada",
+      "status": "passed",
+      "evidence": ":app:testBaseDebugUnitTest exit 0 → 141 tests/0 failures (GeneralAboutCatalogTest 4/0); :app:assembleBaseRelease exit 0; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]."
+    },
+    {
+      "criterion": "PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": "REPORT.md + summary-final.json + XML/PNG/JSON + EVIDENCE-SHA256.txt in docs/devices/emulator-ott33/t110-general-about/."
+    }
+  ],
+  "extra": {
+    "general_labels": ["Idioma de la aplicación","Usar formato de 12 horas (am/pm)","Nivel de experiencia del usuario","Perfiles de usuario","Copia de seguridad y restauración","Hacer copia de seguridad de la configuración actual…","Integración con servicios externos","Ajustes del sistema","Restablecer todos los ajustes"],
+    "about_labels": ["Versión y número de instalación","Contactar con el desarrollador","Privacy Policy","Preguntas frecuentes","Canal de actualización","Buscar actualizaciones"],
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160"
+  },
+  "evidence": "EVIDENCE-SHA256.txt"
+}
