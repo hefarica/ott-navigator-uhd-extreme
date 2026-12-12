@@ -21,3 +21,11 @@ keystore.properties
 *.log
 !docs/devices/evidence/logs/*.log
 /logs/
+
+# frozen APKs are test artifacts, never Git content (AGENTS.md)
+**/frozen/*.apk
+__pycache__/
+*.pyc
+
+# legacy UI dumps may embed provider credentials; keep them local, never Git
+docs/devices/evidence/emulator-ui-*

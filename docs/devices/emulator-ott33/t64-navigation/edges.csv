@@ -1,0 +1,10 @@
+timestamp,from_focus,key,expected,observed_focus,observed_desc,result,evidence
+
+
+2026-12-12T01:29:42.8182685-05:00,uhd_home_live,DOWN,uhd_home_search,uhd_home_live,Emisión en directo,FAIL,01_first_down.xml/png
+2026-12-12T01:29:42.8182685-05:00,uhd_home_live,RIGHT,uhd_home_guide,uhd_home_live,Emisión en directo,FAIL,02_search_right.xml/png
+2026-12-12T01:29:42.8182685-05:00,uhd_home_live,LEFT,rail_slot_7,uhd_home_live,Emisión en directo,FAIL,16_live_left.xml/png
+2026-12-12T01:29:42.8182685-05:00,uhd_home_live,UP,rail_slot_2,uhd_home_live,Emisión en directo,FAIL,17_live_up.xml/png
+2026-12-12T01:29:42.8182685-05:00,uhd_home_guide,BACK,restore uhd_home_guide,uhd_home_guide,Guía de TV,PASS,12_guide_back_focus.xml/png
+2026-12-12T01:29:42.8182685-05:00,uhd_home_library,BACK,restore uhd_home_library,uhd_home_library,Biblioteca multimedia,PASS,14_library_back_focus.xml/png
+2026-12-12T01:29:42.8182685-05:00,NO_FOCUS,BACK,stay in app,uhd_home_live,Emisión en directo,PASS(no exit)/focus reset,15_back_at_home.xml/png

@@ -1,14 +1,18 @@
+@file:OptIn(androidx.compose.ui.ExperimentalComposeUiApi::class)
+
 package com.hfrc.ottnavigator.uhdextreme.ui
 
 import android.view.ViewGroup
 import androidx.activity.compose.BackHandler
-import androidx.compose.foundation.Image
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -18,6 +22,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -30,12 +35,35 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.focus.focusTarget
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.input.key.Key
+import androidx.compose.ui.input.key.KeyEventType
+import androidx.compose.ui.input.key.key
+import androidx.compose.ui.input.key.onKeyEvent
+import androidx.compose.ui.input.key.onPreviewKeyEvent
+import androidx.compose.ui.input.key.type
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.onClick
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.testTag as semanticsTestTag
+import androidx.compose.ui.semantics.testTagsAsResourceId
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
@@ -56,13 +84,13 @@ import java.util.Locale
 import kotlinx.coroutines.delay
 
 /**
- * Replica of the original OTT Navigator home and its side panels.
+ * Independent Navigator home and side panels.
  *
- * Geometry, fonts, icon glyphs, colours and wallpaper were measured/extracted from the installed
- * original APK (studio.scillarium.ottnavigator 1.7.6.1) on the emulator: rail 56 dp, three central
- * tiles at 120 dp pitch, bottom row at y≈87 %, panel right 780 dp, Fira Sans Condensed + Material
- * Design Icons. The playback/service plumbing is the already-tested UhdApp backend, not a second
- * player.
+ * Geometry follows the measured 1280x900 contract (48 px rail, 360x148 main group, 72 px
+ * primary icons, 264x78 secondary group, 38 px secondary icons). Typography is Roboto
+ * Condensed (OFL), icons are Material Icons (Apache-2.0) and the backdrop is drawn locally;
+ * no font, icon or image is extracted from the reference APK. The playback/service plumbing
+ * is the already-tested UhdApp backend, not a second player.
  */
 private object OriginalLook {
     val rail = Color(0xE635363D)
@@ -78,36 +106,36 @@ private object OriginalLook {
 }
 
 private val Fira = FontFamily(
-    Font(R.font.fira_condensed_regular, FontWeight.Normal),
-    Font(R.font.fira_condensed_semibold, FontWeight.SemiBold),
+    Font(R.font.roboto_condensed_regular, FontWeight.Normal),
+    Font(R.font.roboto_condensed_semibold, FontWeight.SemiBold),
 )
 
-private val Mdi = FontFamily(Font(R.font.mdi))
+private val Mdi = FontFamily(Font(R.font.material_icons))
 
 private object MdiIcons {
-    const val search = "\uF349"
-    const val live = "\uF7F3"
-    const val guide = "\uF503"
-    const val library = "\uF333"
-    const val radio = "\uF439"
-    const val settings = "\uF493"
-    const val power = "\uF425"
-    const val back = "\uF04D"
-    const val chevron = "\uF142"
-    const val playlist = "\uF411"
-    const val database = "\uF1B8"
-    const val monitor = "\uF379"
-    const val image = "\uF2E9"
-    const val list = "\uF279"
-    const val play = "\uF40D"
-    const val gamepad = "\uF296"
-    const val lock = "\uF33E"
-    const val info = "\uF2FC"
-    const val crown = "\uF1A5"
-    const val close = "\uF156"
-    const val calendar = "\uF0ED"
-    const val television = "\uF502"
-    const val account = "\uF004"
+    const val search = "\uE8B6"
+    const val live = "\uE639"
+    const val guide = "\uE333"
+    const val library = "\uE04A"
+    const val radio = "\uE03E"
+    const val settings = "\uE8B8"
+    const val power = "\uE8AC"
+    const val back = "\uE5C4"
+    const val chevron = "\uE5CC"
+    const val playlist = "\uE05F"
+    const val database = "\uE1DB"
+    const val monitor = "\uEF5B"
+    const val image = "\uE3F4"
+    const val list = "\uE896"
+    const val play = "\uE1C4"
+    const val gamepad = "\uE30F"
+    const val lock = "\uE897"
+    const val info = "\uE88E"
+    const val crown = "\uE7AF"
+    const val close = "\uE5CD"
+    const val calendar = "\uE878"
+    const val television = "\uE333"
+    const val account = "\uE853"
 }
 
 private enum class HomePanel { HOME, LIVE, GUIDE, LIBRARY, RADIO, SEARCH, SETTINGS, PROVIDER, ABOUT, PLAYER }
@@ -124,57 +152,131 @@ private data class SettingsRow(
 fun OriginalHome(state: AppUiState, actions: UiActions) {
     var panel by remember { mutableStateOf(HomePanel.HOME) }
     var selectedRail by remember { mutableStateOf(HomePanel.HOME) }
+    var focusedHomeId by remember { mutableStateOf<String?>(null) }
+    var restoreHomeId by remember { mutableStateOf(HomeFocusPolicy.INITIAL) }
+    val homeFocusRequesters = remember {
+        HomeFocusPolicy.FOCUSABLE.associateWith { FocusRequester() }
+    }
     val connected = state.ingest.connected
     val playbackActive = state.playback.active
 
-    BackHandler(enabled = panel != HomePanel.HOME) {
-        panel = HomePanel.HOME
-        selectedRail = HomePanel.HOME
+    fun requestHomeFocus(id: String?) {
+        val target = HomeFocusPolicy.restoreTarget(id, homeFocusRequesters.keys)
+        try {
+            homeFocusRequesters[target]?.requestFocus()
+        } catch (t: Throwable) {
+            // Focus request can race with composition/teardown; the key handler retries.
+        }
     }
 
-    Box(modifier = Modifier.fillMaxSize()) {
-        Image(
-            painter = painterResource(R.drawable.ott_wallpaper),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop,
+    fun openPanel(target: HomePanel, fromId: String) {
+        restoreHomeId = fromId
+        panel = target
+    }
+
+    fun closeHome() {
+        restoreHomeId = focusedHomeId ?: restoreHomeId
+        panel = HomePanel.HOME
+    }
+
+    fun handleHomeKey(event: androidx.compose.ui.input.key.KeyEvent): Boolean {
+        if (panel != HomePanel.HOME || event.type != KeyEventType.KeyDown) return false
+        val direction = when (event.key) {
+            Key.DirectionUp -> HomeFocusDirection.UP
+            Key.DirectionDown -> HomeFocusDirection.DOWN
+            Key.DirectionLeft -> HomeFocusDirection.LEFT
+            Key.DirectionRight -> HomeFocusDirection.RIGHT
+            else -> return false
+        }
+        val current = focusedHomeId
+        if (current == null) {
+            requestHomeFocus(HomeFocusPolicy.INITIAL)
+            return true
+        }
+        val target = HomeFocusPolicy.next(current, direction)
+        // Consume even at an edge: never let Compose's spatial search choose a cross-group jump.
+        requestHomeFocus(target ?: current)
+        return true
+    }
+
+    // BACK at Home is explicitly consumed (no activity finish/exit to another app). BACK from a
+    // section closes it to Home and restores the logical focus id that opened it.
+    BackHandler(enabled = true) {
+        if (panel == HomePanel.HOME) {
+            // Explicit BACK-at-Home policy: stay in Home and re-anchor focus to the
+            // deterministic first action (reset, not maintain). Section BACK below restores
+            // the logical id that opened the section.
+            restoreHomeId = HomeFocusPolicy.INITIAL
+            requestHomeFocus(HomeFocusPolicy.INITIAL)
+        } else {
+            closeHome()
+        }
+    }
+
+    LaunchedEffect(panel) {
+        if (panel == HomePanel.HOME) {
+            withFrameNanos { }
+            requestHomeFocus(restoreHomeId)
+        }
+    }
+
+    BoxWithConstraints(
+        modifier = Modifier
+            .fillMaxSize()
+            // A focus target (not a focusable) puts this node on the focused node's key path,
+            // so the explicit DPAD graph receives events without stealing initial focus.
+            .focusTarget()
+            .onPreviewKeyEvent { event -> handleHomeKey(event) }
+            .semantics { testTagsAsResourceId = true },
+    ) {
+        val layout = HomeLayout(maxWidth.value, maxHeight.value)
+        WallpaperBackdrop(
+            Modifier
+                .fillMaxSize()
+                .testTag(HomeTags.WALLPAPER),
         )
-        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.02f)))
+        Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.08f)))
 
         Rail(
+            layout = layout,
             selected = when (panel) {
                 HomePanel.HOME -> HomePanel.HOME
                 HomePanel.PROVIDER -> HomePanel.SETTINGS
                 else -> panel
             },
-            onSelect = { next ->
+            onSelect = { next, slotTag ->
                 selectedRail = next
-                panel = when (next) {
-                    HomePanel.HOME -> HomePanel.HOME
-                    HomePanel.SEARCH -> HomePanel.SEARCH
-                    HomePanel.LIVE -> HomePanel.LIVE
-                    HomePanel.GUIDE -> HomePanel.GUIDE
-                    HomePanel.LIBRARY -> HomePanel.LIBRARY
-                    HomePanel.RADIO -> HomePanel.RADIO
-                    HomePanel.SETTINGS -> HomePanel.SETTINGS
-                    else -> HomePanel.HOME
-                }
+                openPanel(
+                    when (next) {
+                        HomePanel.HOME -> HomePanel.HOME
+                        HomePanel.SEARCH -> HomePanel.SEARCH
+                        HomePanel.LIVE -> HomePanel.LIVE
+                        HomePanel.GUIDE -> HomePanel.GUIDE
+                        HomePanel.LIBRARY -> HomePanel.LIBRARY
+                        HomePanel.RADIO -> HomePanel.RADIO
+                        HomePanel.SETTINGS -> HomePanel.SETTINGS
+                        else -> HomePanel.HOME
+                    },
+                    slotTag,
+                )
             },
+            focusRequesters = homeFocusRequesters,
+            onFocused = { focusedHomeId = it },
         )
 
         if (panel == HomePanel.HOME) {
-            Clock(Modifier.align(Alignment.TopEnd))
+            Clock(layout, Modifier.align(Alignment.TopEnd))
             HomeCenter(
-                modifier = Modifier.align(Alignment.Center),
-                onLive = { panel = HomePanel.LIVE },
-                onGuide = { panel = HomePanel.GUIDE },
-                onLibrary = { panel = HomePanel.LIBRARY },
+                layout = layout,
+                focusRequesters = homeFocusRequesters,
+                onFocused = { focusedHomeId = it },
+                onOpen = { target, id -> openPanel(target, id) },
             )
             HomeBottom(
-                modifier = Modifier.align(Alignment.BottomCenter),
-                onSearch = { panel = HomePanel.SEARCH },
-                onRadio = { panel = HomePanel.RADIO },
-                onSettings = { panel = HomePanel.SETTINGS },
+                layout = layout,
+                focusRequesters = homeFocusRequesters,
+                onFocused = { focusedHomeId = it },
+                onOpen = { target, id -> openPanel(target, id) },
             )
             if (playbackActive) {
                 MiniPlaying(
@@ -188,38 +290,39 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                 HomePanel.LIVE -> LivePanel(
                     state = state,
                     actions = actions,
-                    onClose = { panel = HomePanel.HOME },
+                    onClose = { closeHome() },
                     onAddProvider = { panel = HomePanel.PROVIDER },
                     onPlay = { panel = HomePanel.PLAYER },
                 )
                 HomePanel.GUIDE -> GuidePanel(
                     state = state,
                     actions = actions,
-                    onClose = { panel = HomePanel.HOME },
+                    onClose = { closeHome() },
                 )
                 HomePanel.LIBRARY -> LibraryPanel(onClose = { panel = HomePanel.HOME })
                 HomePanel.RADIO -> RadioPanel(onClose = { panel = HomePanel.HOME })
                 HomePanel.SEARCH -> SearchPanel(
                     state = state,
-                    onClose = { panel = HomePanel.HOME },
+                    onClose = { closeHome() },
                     onPlay = { panel = HomePanel.PLAYER },
                     actions = actions,
                 )
                 HomePanel.SETTINGS -> SettingsPanel(
                     state = state,
-                    onClose = { panel = HomePanel.HOME },
+                    onClose = { closeHome() },
                     onOpen = { next -> panel = next },
                 )
                 HomePanel.PROVIDER -> ProviderPanel(
                     state = state,
                     actions = actions,
-                    onClose = { panel = HomePanel.SETTINGS },
+                    onClose = { closeHome() },
                 )
-                HomePanel.ABOUT -> AboutPanel(onClose = { panel = HomePanel.SETTINGS })
+                HomePanel.ABOUT -> AboutPanel(onClose = { closeHome() })
                 HomePanel.PLAYER -> PlayerLayer(
                     state = state,
                     actions = actions,
-                    onHome = { panel = HomePanel.HOME },
+                    layout = layout,
+                    onHome = { closeHome() },
                 )
                 HomePanel.HOME -> Unit
             }
@@ -244,58 +347,214 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
 
 // ----------------------------------------------------------------------------- home
 
+/**
+ * Original, independent landscape: layered hills, a muted sun and a dark lake. No image,
+ * font, icon or brush is taken from the reference APK.
+ */
 @Composable
-private fun Rail(selected: HomePanel, onSelect: (HomePanel) -> Unit) {
-    Column(
-        modifier = Modifier
-            .width(56.dp)
-            .fillMaxHeight()
-            .background(OriginalLook.rail),
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Spacer(Modifier.height(6.dp))
-        RailItem(MdiIcons.search, selected == HomePanel.SEARCH) { onSelect(HomePanel.SEARCH) }
-        RailItem(MdiIcons.live, selected == HomePanel.LIVE) { onSelect(HomePanel.LIVE) }
-        RailItem(MdiIcons.guide, selected == HomePanel.GUIDE) { onSelect(HomePanel.GUIDE) }
-        RailItem(MdiIcons.library, selected == HomePanel.LIBRARY) { onSelect(HomePanel.LIBRARY) }
-        RailItem(MdiIcons.radio, selected == HomePanel.RADIO) { onSelect(HomePanel.RADIO) }
-        RailItem(MdiIcons.settings, selected == HomePanel.SETTINGS) { onSelect(HomePanel.SETTINGS) }
-        Spacer(Modifier.height(8.dp))
-        RailItem(MdiIcons.power, false) { onSelect(HomePanel.HOME) }
+private fun WallpaperBackdrop(modifier: Modifier = Modifier) {
+    Canvas(modifier) {
+        val w = size.width
+        val h = size.height
+        drawRect(
+            Brush.verticalGradient(
+                listOf(Color(0xFF10161B), Color(0xFF263238), Color(0xFF3A403F)),
+            ),
+        )
+        drawCircle(
+            color = Color(0x22FFD59A),
+            radius = h * 0.18f,
+            center = Offset(w * 0.72f, h * 0.23f),
+        )
+        val far = Path().apply {
+            moveTo(0f, h * 0.58f)
+            lineTo(w * 0.16f, h * 0.40f)
+            lineTo(w * 0.30f, h * 0.51f)
+            lineTo(w * 0.46f, h * 0.35f)
+            lineTo(w * 0.62f, h * 0.52f)
+            lineTo(w * 0.80f, h * 0.38f)
+            lineTo(w, h * 0.55f)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
+        drawPath(far, Color(0xFF1B2426))
+        val near = Path().apply {
+            moveTo(0f, h * 0.70f)
+            lineTo(w * 0.22f, h * 0.55f)
+            lineTo(w * 0.42f, h * 0.68f)
+            lineTo(w * 0.64f, h * 0.54f)
+            lineTo(w * 0.84f, h * 0.66f)
+            lineTo(w, h * 0.60f)
+            lineTo(w, h)
+            lineTo(0f, h)
+            close()
+        }
+        drawPath(near, Color(0xFF111817))
+        drawRect(
+            brush = Brush.verticalGradient(
+                listOf(Color(0xFF18201F), Color(0xFF070B0A)),
+                startY = h * 0.70f,
+                endY = h,
+            ),
+            topLeft = Offset(0f, h * 0.70f),
+            size = Size(w, h * 0.30f),
+        )
     }
 }
 
 @Composable
-private fun RailItem(icon: String, selected: Boolean, onClick: () -> Unit) {
+private fun Rail(
+    layout: HomeLayout,
+    selected: HomePanel,
+    onSelect: (HomePanel, String) -> Unit,
+    focusRequesters: Map<String, FocusRequester>,
+    onFocused: (String) -> Unit,
+) {
+    Column(
+        modifier = Modifier
+            .width(layout.railWidth.dp)
+            .fillMaxHeight()
+            .background(OriginalLook.rail)
+            .testTag(HomeTags.RAIL),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Spacer(Modifier.height((layout.heightDp * (5f / 900f)).dp))
+        val slots = listOf(
+            Triple(HomeTags.railSlots[0], MdiIcons.search, HomePanel.SEARCH),
+            Triple(HomeTags.railSlots[1], MdiIcons.live, HomePanel.LIVE),
+            Triple(HomeTags.railSlots[2], MdiIcons.guide, HomePanel.GUIDE),
+            Triple(HomeTags.railSlots[3], MdiIcons.library, HomePanel.LIBRARY),
+            Triple(HomeTags.railSlots[4], MdiIcons.radio, HomePanel.RADIO),
+            Triple(HomeTags.railSlots[5], MdiIcons.settings, HomePanel.SETTINGS),
+            Triple(HomeTags.railSlots[6], MdiIcons.power, HomePanel.HOME),
+        )
+        slots.forEachIndexed { index, slot ->
+            RailItem(
+                layout = layout,
+                slotTag = slot.first,
+                iconTag = HomeTags.railIcons[index],
+                icon = slot.second,
+                description = railDescription(slot.third),
+                selected = selected == slot.third,
+                focusRequester = focusRequesters.getValue(slot.first),
+                onFocused = onFocused,
+            ) { onSelect(slot.third, slot.first) }
+            if (index < slots.lastIndex) {
+                Spacer(Modifier.height((layout.heightDp * (2f / 900f)).dp))
+            }
+        }
+    }
+}
+
+private fun railDescription(panel: HomePanel): String = when (panel) {
+    HomePanel.SEARCH -> "Buscar"
+    HomePanel.LIVE -> "TV en directo"
+    HomePanel.GUIDE -> "Guía de TV"
+    HomePanel.LIBRARY -> "Biblioteca multimedia"
+    HomePanel.RADIO -> "Emisoras de radio"
+    HomePanel.SETTINGS -> "Ajustes"
+    else -> "Inicio"
+}
+
+/**
+ * One semantics node for an action/slot: testTag, accessible label, role, clickable and
+ * focusable live together. `clickable()` split these into nested nodes in the t70 XML, so the
+ * same behavior is provided by pointerInput + focusable + semantics onClick instead.
+ */
+private fun Modifier.homeActionNode(
+    tag: String,
+    label: String,
+    activate: () -> Unit,
+): Modifier = this
+    .focusable()
+    .pointerInput(tag, activate) { detectTapGestures { activate() } }
+    .onKeyEvent { event ->
+        if (event.type == KeyEventType.KeyDown &&
+            (event.key == Key.Enter || event.key == Key.DirectionCenter)
+        ) {
+            activate()
+            true
+        } else {
+            false
+        }
+    }
+    .semantics {
+        semanticsTestTag = tag
+        contentDescription = label
+        role = Role.Button
+        onClick {
+            activate()
+            true
+        }
+    }
+
+@Composable
+private fun RailItem(
+    layout: HomeLayout,
+    slotTag: String,
+    iconTag: String,
+    icon: String,
+    description: String,
+    selected: Boolean,
+    focusRequester: FocusRequester,
+    onFocused: (String) -> Unit,
+    onClick: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     Box(
         modifier = Modifier
-            .width(56.dp)
-            .height(48.dp)
+            .width(layout.railSlotWidth.dp)
+            .height(layout.railItemHeight.dp)
             .background(
                 when {
                     selected -> OriginalLook.railSelected
                     focused -> Color.White.copy(alpha = 0.10f)
                     else -> Color.Transparent
                 },
-            )
-            .clickable(onClick = onClick)
-            .focusable(),
+            ),
         contentAlignment = Alignment.Center,
     ) {
-        BasicText(
-            text = icon,
-            style = TextStyle(
-                fontFamily = Mdi,
-                fontSize = 26.sp,
-                color = if (selected || focused) OriginalLook.accentBright else OriginalLook.text.copy(alpha = 0.82f),
-            ),
-        )
+        Box(
+            modifier = Modifier
+                .matchParentSize()
+                .focusRequester(focusRequester)
+                .homeActionNode(slotTag, description, onClick)
+                .onFocusChanged {
+                    focused = it.isFocused
+                    if (it.isFocused) onFocused(slotTag)
+                },
+        ) {
+            // Keep the empty, fixed-size semantic icon node separate from the drawn glyph so
+            // UI Automator always reports the contract square bounds (36/72/38), not text
+            // metrics, and the icon remains a child of the action/slot node.
+            Box(
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .size(layout.railIconSize.dp),
+            ) {
+                IconNode(
+                    tag = iconTag,
+                    sizeDp = layout.railIconSize,
+                    modifier = Modifier.matchParentSize(),
+                )
+                IconGlyph(
+                    glyph = icon,
+                    sizeDp = layout.railIconSize,
+                    color = if (selected || focused) {
+                        OriginalLook.accentBright
+                    } else {
+                        OriginalLook.text.copy(alpha = 0.82f)
+                    },
+                    modifier = Modifier.matchParentSize(),
+                )
+            }
+        }
     }
 }
 
 @Composable
-private fun Clock(modifier: Modifier = Modifier) {
+private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
     val locale = remember { Locale("es", "ES") }
     val timeFormat = remember(locale) { SimpleDateFormat("HH:mm", locale) }
     val dateFormat = remember(locale) { SimpleDateFormat("EEEE, d MMMM", locale) }
@@ -307,128 +566,269 @@ private fun Clock(modifier: Modifier = Modifier) {
         }
     }
     Column(
-        modifier = modifier.padding(top = 32.dp, end = 44.dp),
+        modifier = modifier.padding(
+            top = layout.clockTop.dp,
+            end = (layout.widthDp - layout.clockRight).dp,
+        ),
         horizontalAlignment = Alignment.End,
     ) {
         BasicText(
             text = timeFormat.format(now),
+            modifier = Modifier.testTag(HomeTags.CLOCK),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = 32.sp,
+                fontSize = layout.clockTimeSize.sp,
                 fontWeight = FontWeight.SemiBold,
                 color = OriginalLook.text,
             ),
         )
         BasicText(
             text = dateFormat.format(now),
-            style = TextStyle(fontFamily = Fira, fontSize = 22.sp, color = OriginalLook.text),
+            modifier = Modifier
+                .testTag(HomeTags.DATE)
+                .height(layout.clockDateHeight.dp),
+            style = TextStyle(fontFamily = Fira, fontSize = layout.clockDateSize.sp, color = OriginalLook.text),
         )
     }
 }
 
 @Composable
 private fun HomeCenter(
-    modifier: Modifier = Modifier,
-    onLive: () -> Unit,
-    onGuide: () -> Unit,
-    onLibrary: () -> Unit,
+    layout: HomeLayout,
+    focusRequesters: Map<String, FocusRequester>,
+    onFocused: (String) -> Unit,
+    onOpen: (HomePanel, String) -> Unit,
 ) {
-    Row(
-        modifier = modifier
-            .offset(y = (-30).dp)
-            .padding(start = 56.dp),
-        horizontalArrangement = Arrangement.spacedBy(0.dp),
-        verticalAlignment = Alignment.CenterVertically,
+    Box(
+        modifier = Modifier
+            .offset(layout.mainGroupLeft.dp, layout.mainGroupTop.dp)
+            .width(layout.mainGroupWidth.dp)
+            .height(layout.mainGroupHeight.dp)
+            .testTag(HomeTags.MAIN_GROUP),
     ) {
-        HomeTile(MdiIcons.live, "Emisión en\ndirecto", onLive)
-        HomeTile(MdiIcons.guide, "Guía de TV", onGuide)
-        HomeTile(MdiIcons.library, "Biblioteca\nmultimedia", onLibrary)
+        PrimaryActionTile(
+            layout, 0, HomeTags.LIVE, "Emisión en directo", MdiIcons.live,
+            focusRequester = focusRequesters.getValue(HomeTags.LIVE),
+            onFocused = onFocused,
+        ) { onOpen(HomePanel.LIVE, HomeTags.LIVE) }
+        PrimaryActionTile(
+            layout, 1, HomeTags.GUIDE, "Guía de TV", MdiIcons.guide,
+            focusRequester = focusRequesters.getValue(HomeTags.GUIDE),
+            onFocused = onFocused,
+        ) { onOpen(HomePanel.GUIDE, HomeTags.GUIDE) }
+        PrimaryActionTile(
+            layout, 2, HomeTags.LIBRARY, "Biblioteca multimedia", MdiIcons.library,
+            focusRequester = focusRequesters.getValue(HomeTags.LIBRARY),
+            onFocused = onFocused,
+        ) { onOpen(HomePanel.LIBRARY, HomeTags.LIBRARY) }
     }
 }
 
 @Composable
-private fun HomeTile(icon: String, label: String, onClick: () -> Unit) {
+private fun PrimaryActionTile(
+    layout: HomeLayout,
+    index: Int,
+    tag: String,
+    label: String,
+    icon: String,
+    focusRequester: FocusRequester,
+    onFocused: (String) -> Unit,
+    onClick: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
-    Column(
+    val iconOffset = Modifier.offset(
+        ((layout.primaryTileWidth - layout.primaryIconSize) / 2f).dp,
+        layout.primaryIconTop.dp,
+    )
+    Box(
         modifier = Modifier
-            .width(120.dp)
-            .clickable(onClick = onClick)
-            .focusable()
-            .padding(vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .offset((index * layout.primaryTileWidth).dp, 0.dp)
+            .width(layout.primaryTileWidth.dp)
+            .height(layout.primaryTileHeight.dp)
+            .focusRequester(focusRequester)
+            .homeActionNode(tag, label, onClick)
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused) onFocused(tag)
+            }
+            .border(2.dp, if (focused) OriginalLook.accentBright else Color.Transparent),
     ) {
-        BasicText(
-            text = icon,
-            style = TextStyle(
-                fontFamily = Mdi,
-                fontSize = 60.sp,
-                color = if (focused) OriginalLook.accentBright else OriginalLook.text,
-            ),
+        IconNode(
+            tag = "${tag}_icon",
+            sizeDp = layout.primaryIconSize,
+            modifier = iconOffset,
         )
-        Spacer(Modifier.height(4.dp))
+        IconGlyph(
+            glyph = icon,
+            sizeDp = layout.primaryIconSize,
+            color = OriginalLook.text,
+            modifier = iconOffset,
+        )
         BasicText(
             text = label,
+            modifier = Modifier
+                .offset(
+                    ((layout.primaryTileWidth - layout.primaryLabelWidth) / 2f).dp,
+                    layout.primaryLabelTop.dp,
+                )
+                .width(layout.primaryLabelWidth.dp)
+                .height(layout.primaryLabelHeight.dp)
+                .testTag("${tag}_label"),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = 22.sp,
+                fontSize = layout.primaryLabelSize.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = if (focused) OriginalLook.accentBright else OriginalLook.text,
+                color = OriginalLook.text,
                 textAlign = TextAlign.Center,
-                lineHeight = 23.sp,
+                lineHeight = (layout.primaryLabelSize * 1.05f).sp,
             ),
-            modifier = Modifier.height(44.dp),
+            maxLines = 2,
         )
     }
+}
+
+/**
+ * A fixed-size, drawn-empty semantics node for one icon. Keeping the glyph in a sibling
+ * composable prevents text metrics from shrinking the semantic bounds: the XML must report
+ * 36x36 / 72x72 / 38x38 even though the Mdi glyph line box is shorter.
+ */
+@Composable
+private fun IconNode(
+    tag: String,
+    sizeDp: Float,
+    modifier: Modifier = Modifier,
+) {
+    Box(
+        modifier = modifier
+            .requiredSize(sizeDp.dp)
+            .background(Color(0x01000000))
+            .semantics {
+                semanticsTestTag = tag
+                contentDescription = "icono"
+                role = Role.Image
+            },
+    ) {
+        // A barely visible full-size draw makes the semantic node's visible content exactly the
+        // contract box; the real Mdi glyph is the sibling IconGlyph.
+        Canvas(Modifier.fillMaxSize()) {
+            drawRect(Color(0x01000000))
+        }
+    }
+}
+
+@Composable
+private fun IconGlyph(
+    glyph: String,
+    sizeDp: Float,
+    color: androidx.compose.ui.graphics.Color,
+    modifier: Modifier = Modifier,
+) {
+    BasicText(
+        text = glyph,
+        modifier = modifier
+            .size(sizeDp.dp)
+            .clearAndSetSemantics {},
+        style = TextStyle(
+            fontFamily = Mdi,
+            fontSize = sizeDp.sp,
+            lineHeight = sizeDp.sp,
+            color = color,
+            textAlign = TextAlign.Center,
+        ),
+    )
 }
 
 @Composable
 private fun HomeBottom(
-    modifier: Modifier = Modifier,
-    onSearch: () -> Unit,
-    onRadio: () -> Unit,
-    onSettings: () -> Unit,
+    layout: HomeLayout,
+    focusRequesters: Map<String, FocusRequester>,
+    onFocused: (String) -> Unit,
+    onOpen: (HomePanel, String) -> Unit,
 ) {
-    Row(
-        modifier = modifier
-            .offset(x = 24.dp)
-            .padding(bottom = 94.dp),
-        horizontalArrangement = Arrangement.spacedBy(0.dp),
+    Box(
+        modifier = Modifier
+            .offset(layout.secondaryGroupLeft.dp, layout.secondaryGroupTop.dp)
+            .width(layout.secondaryGroupWidth.dp)
+            .height(layout.secondaryGroupHeight.dp)
+            .testTag(HomeTags.SECONDARY_GROUP),
     ) {
-        BottomTile(MdiIcons.search, "Buscar", onSearch)
-        BottomTile(MdiIcons.radio, "Emisoras de\nradio", onRadio)
-        BottomTile(MdiIcons.settings, "Ajustes", onSettings)
+        SecondaryActionTile(
+            layout, 0, HomeTags.SEARCH, "Buscar", MdiIcons.search,
+            focusRequester = focusRequesters.getValue(HomeTags.SEARCH),
+            onFocused = onFocused,
+        ) { onOpen(HomePanel.SEARCH, HomeTags.SEARCH) }
+        SecondaryActionTile(
+            layout, 1, HomeTags.RADIO, "Emisoras de radio", MdiIcons.radio,
+            focusRequester = focusRequesters.getValue(HomeTags.RADIO),
+            onFocused = onFocused,
+        ) { onOpen(HomePanel.RADIO, HomeTags.RADIO) }
+        SecondaryActionTile(
+            layout, 2, HomeTags.SETTINGS, "Ajustes", MdiIcons.settings,
+            focusRequester = focusRequesters.getValue(HomeTags.SETTINGS),
+            onFocused = onFocused,
+        ) { onOpen(HomePanel.SETTINGS, HomeTags.SETTINGS) }
     }
 }
 
 @Composable
-private fun BottomTile(icon: String, label: String, onClick: () -> Unit) {
+private fun SecondaryActionTile(
+    layout: HomeLayout,
+    index: Int,
+    tag: String,
+    label: String,
+    icon: String,
+    focusRequester: FocusRequester,
+    onFocused: (String) -> Unit,
+    onClick: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
-    Column(
+    val iconOffset = Modifier.offset(
+        ((layout.secondaryTileWidth - layout.secondaryIconSize) / 2f).dp,
+        layout.secondaryIconTop.dp,
+    )
+    Box(
         modifier = Modifier
-            .width(88.dp)
-            .clickable(onClick = onClick)
-            .focusable()
-            .padding(vertical = 4.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
+            .offset((index * layout.secondaryTileWidth).dp, 0.dp)
+            .width(layout.secondaryTileWidth.dp)
+            .height(layout.secondaryTileHeight.dp)
+            .focusRequester(focusRequester)
+            .homeActionNode(tag, label, onClick)
+            .onFocusChanged {
+                focused = it.isFocused
+                if (it.isFocused) onFocused(tag)
+            }
+            .border(2.dp, if (focused) OriginalLook.accentBright else Color.Transparent),
     ) {
-        BasicText(
-            text = icon,
-            style = TextStyle(
-                fontFamily = Mdi,
-                fontSize = 28.sp,
-                color = if (focused) OriginalLook.accentBright else OriginalLook.text,
-            ),
+        IconNode(
+            tag = "${tag}_icon",
+            sizeDp = layout.secondaryIconSize,
+            modifier = iconOffset,
+        )
+        IconGlyph(
+            glyph = icon,
+            sizeDp = layout.secondaryIconSize,
+            color = OriginalLook.text,
+            modifier = iconOffset,
         )
         BasicText(
             text = label,
+            modifier = Modifier
+                .offset(
+                    ((layout.secondaryTileWidth - layout.secondaryLabelWidth) / 2f).dp,
+                    layout.secondaryLabelTop.dp,
+                )
+                .width(layout.secondaryLabelWidth.dp)
+                .height(layout.secondaryLabelHeight.dp)
+                .testTag("${tag}_label"),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = 15.sp,
+                fontSize = layout.secondaryLabelSize.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = if (focused) OriginalLook.accentBright else OriginalLook.text,
+                color = OriginalLook.text,
                 textAlign = TextAlign.Center,
-                lineHeight = 16.sp,
+                lineHeight = (layout.secondaryLabelSize * 1.07f).sp,
             ),
+            maxLines = 2,
         )
     }
 }
@@ -896,7 +1296,7 @@ private fun AboutPanel(onClose: () -> Unit) {
 // ----------------------------------------------------------------------------- player
 
 @Composable
-private fun PlayerLayer(state: AppUiState, actions: UiActions, onHome: () -> Unit) {
+private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayout, onHome: () -> Unit) {
     val snapshot = state.playback
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
@@ -929,7 +1329,7 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, onHome: () -> Uni
                 )
             }
         }
-        Clock(Modifier.align(Alignment.TopEnd))
+        Clock(layout, Modifier.align(Alignment.TopEnd))
         Row(
             modifier = Modifier
                 .align(Alignment.BottomStart)

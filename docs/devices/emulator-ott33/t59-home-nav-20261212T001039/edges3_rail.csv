@@ -1,0 +1,9 @@
+timestamp,from_focus,key,expected,observed_focus,observed_desc,screen
+2026-12-12T00:18:51.5713009-05:00,uhd_home_settings,UP,rail_next_up,uhd_home_library,Biblioteca multimedia,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_01.png
+2026-12-12T00:18:55.8624278-05:00,uhd_home_library,UP,rail_next_up,uhd_home_rail_slot_7,Inicio,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_02.png
+2026-12-12T00:19:24.3029241-05:00,uhd_home_rail_slot_7,UP,rail_next_up,uhd_home_rail_slot_6,Ajustes,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_03.png
+2026-12-12T00:19:29.5183156-05:00,uhd_home_rail_slot_6,UP,rail_next_up,uhd_home_rail_slot_5,Emisoras de radio,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_04.png
+2026-12-12T00:19:33.8341930-05:00,uhd_home_rail_slot_5,UP,rail_next_up,uhd_home_rail_slot_4,Biblioteca multimedia,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_05.png
+2026-12-12T00:19:38.4977893-05:00,uhd_home_rail_slot_4,UP,rail_next_up,uhd_home_rail_slot_3,Guía de TV,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_06.png
+2026-12-12T00:19:56.3035915-05:00,uhd_home_rail_slot_3,UP,rail_next_up,uhd_home_rail_slot_2,TV en directo,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_07.png
+2026-12-12T00:20:05.7081850-05:00,uhd_home_rail_slot_2,UP,rail_next_up,uhd_home_rail_slot_1,Buscar,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\rail_up_08.png

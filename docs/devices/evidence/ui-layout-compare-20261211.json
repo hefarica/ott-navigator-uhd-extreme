@@ -1,0 +1,129 @@
+{
+  "tool": "ui_layout_compare.py",
+  "original": "app\\port\\docs\\devices\\evidence\\original-home-20261211.xml",
+  "replica": "app\\port\\docs\\devices\\evidence\\replica-home-final-20261211.xml",
+  "surface": [
+    1280,
+    900
+  ],
+  "tolerancePercent": 1.0,
+  "checks": [
+    {
+      "id": "live",
+      "label": "Emisión en directo",
+      "expectedCenterXPercent": 42.5,
+      "expectedCenterYPercent": 47.5,
+      "status": "PASS",
+      "originalCenter": [
+        42.5,
+        50.667
+      ],
+      "replicaCenter": [
+        42.852,
+        51.389
+      ],
+      "deltaXPercent": 0.352,
+      "deltaYPercent": 0.722
+    },
+    {
+      "id": "guide",
+      "label": "Guía de TV",
+      "expectedCenterXPercent": 51.9,
+      "expectedCenterYPercent": 47.5,
+      "status": "PASS",
+      "originalCenter": [
+        51.875,
+        50.667
+      ],
+      "replicaCenter": [
+        52.188,
+        51.444
+      ],
+      "deltaXPercent": 0.312,
+      "deltaYPercent": 0.778
+    },
+    {
+      "id": "library",
+      "label": "Biblioteca multimedia",
+      "expectedCenterXPercent": 61.3,
+      "expectedCenterYPercent": 47.5,
+      "status": "PASS",
+      "originalCenter": [
+        61.25,
+        50.667
+      ],
+      "replicaCenter": [
+        61.602,
+        51.389
+      ],
+      "deltaXPercent": 0.352,
+      "deltaYPercent": 0.722
+    },
+    {
+      "id": "search",
+      "label": "Buscar",
+      "expectedCenterXPercent": 45.0,
+      "expectedCenterYPercent": 85.5,
+      "status": "FAIL",
+      "originalCenter": [
+        45.0,
+        87.444
+      ],
+      "replicaCenter": [
+        45.0,
+        86.333
+      ],
+      "deltaXPercent": 0.0,
+      "deltaYPercent": -1.111
+    },
+    {
+      "id": "radio",
+      "label": "Emisoras de radio",
+      "expectedCenterXPercent": 51.9,
+      "expectedCenterYPercent": 85.5,
+      "status": "PASS",
+      "originalCenter": [
+        51.875,
+        87.444
+      ],
+      "replicaCenter": [
+        51.914,
+        87.222
+      ],
+      "deltaXPercent": 0.039,
+      "deltaYPercent": -0.222
+    },
+    {
+      "id": "settings",
+      "label": "Ajustes",
+      "expectedCenterXPercent": 58.8,
+      "expectedCenterYPercent": 85.5,
+      "status": "FAIL",
+      "originalCenter": [
+        58.75,
+        87.444
+      ],
+      "replicaCenter": [
+        58.789,
+        86.333
+      ],
+      "deltaXPercent": 0.039,
+      "deltaYPercent": -1.111
+    },
+    {
+      "id": "clock",
+      "label": "HH:mm",
+      "expectedRightPercent": 96.6,
+      "replicaRightPercent": 96.562,
+      "replicaTopPercent": 3.556,
+      "status": "PASS"
+    }
+  ],
+  "summary": {
+    "total": 7,
+    "pass": 5,
+    "fail": 2,
+    "unknown": 0,
+    "status": "FAIL"
+  }
+}

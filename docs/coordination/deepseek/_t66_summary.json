@@ -1,0 +1,13 @@
+{
+ "cases": 22,
+ "kinds": {
+  "CONCRETE_CANDIDATE": 6,
+  "TEMPLATE": 4,
+  "SECTION_CAPTURE": 10,
+  "UNBOUND_KEY_RUNTIME": 1,
+  "DUPLICATE_KEY": 1
+ },
+ "sha256": "f7a10f109e53685308e9772f475d41d22759bd9c52fd6401ce203f76f60ad9b9",
+ "steps": "B0 captura base + D0 dump preferencias -> A1 accion -> B1/D1 -> A2 accion inversa -> B2/D2 -> F1 force-stop+relanzar -> B3/D3 -> R1 restaurar -> B4/D4 y comparar con B0/D0",
+ "path": "C:\\Users\\HFRC\\Documents\\Craft Anything\\ott-navigator-1-6-9-4-1\\app\\port\\docs\\coordination\\deepseek\\REA0-EFFECT-CASES.tsv"
+}

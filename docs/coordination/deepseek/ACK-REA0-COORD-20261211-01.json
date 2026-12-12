@@ -1,0 +1,18 @@
+{
+  "coordination_id": "REA0-COORD-20261211-01",
+  "schema_version": 1,
+  "example_only": false,
+  "acknowledged_by": "DeepSeek",
+  "acknowledged_at_utc": "2026-12-12T01:35:00Z",
+  "instructions_commit": "acc790b",
+  "branch": "fix/playback",
+  "head": "24eadac",
+  "ott33_state": "FREE",
+  "active_ui_jobs": [],
+  "provider_stream_state": "CLOSED",
+  "gradle_state": "IDLE",
+  "current_runs": [],
+  "accepted_tasks": ["DS-01", "DS-02", "DS-03"],
+  "handoff_effective_at_utc": "2026-12-12T01:35:00Z",
+  "notes": "No active DeepSeek jobs. Release home replica is foreground on emulator-5568; no provider stream, no soak, no build. Last ADB interaction was the release screenshot. No further ADB/UI input from DeepSeek. Working tree contains the visual/REA proposal patch; no new commit/push after AGENTS.md was read."
+}

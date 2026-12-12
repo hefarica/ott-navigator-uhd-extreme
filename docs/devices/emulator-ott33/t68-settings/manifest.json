@@ -1,0 +1,35 @@
+{
+  "kind": "rea0-settings-capture",
+  "task": "t68",
+  "captured_at": "2026-12-12T01:03:27.3637567-05:00",
+  "device": {
+    "serial": "emulator-5568",
+    "avd": "ott33",
+    "sdk": 33,
+    "viewport": "1280x900"
+  },
+  "app": {
+    "package": "studio.scillarium.ottnavigator",
+    "versionName": "1.7.6.1",
+    "versionCode": 26110708
+  },
+  "sections": [
+    "Grabaciones",
+    "Acceso y control parental",
+    "General",
+    "Premium",
+    "Acerca de la aplicación"
+  ],
+  "pages": 10,
+  "nodes": 548,
+  "controls": 104,
+  "observed_keys": 99,
+  "blocked_routes": [
+    "Grabaciones premium gate",
+    "Premium gate",
+    "parental subpages (PIN; not entered)",
+    "General backup/integration/system/restore (not invoked)",
+    "Acerca external links/update (not invoked)"
+  ],
+  "rule": "Observed UI state only; no defaults/effects/persistence claimed."
+}

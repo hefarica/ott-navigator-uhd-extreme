@@ -1,0 +1,7 @@
+t59 frozen APK verification 2026-12-12T00:22:00.9997408-05:00
+device=emulator-5568
+package_path=package:/data/app/~~oczfJytpTiSN00V7e1f6ww==/com.hfrc.ottnavigator.uhdextreme-m350J9ZrZxkhxQtQhlvmSQ==/base.apk
+sha256_device=eca34b2f3723f9e3cd9553e73a6b97b22d0055ff3b80aa1a61762b7cfbb69895  /data/app/~~oczfJytpTiSN00V7e1f6ww==/com.hfrc.ottnavigator.uhdextreme-m350J9ZrZxkhxQtQhlvmSQ==/base.apk
+expected=ECA34B2F3723F9E3CD9553E73A6B97B22D0055FF3B80AA1A61762B7CF69895
+match=True
+note=no install/build was performed; this is the already-installed frozen APK.

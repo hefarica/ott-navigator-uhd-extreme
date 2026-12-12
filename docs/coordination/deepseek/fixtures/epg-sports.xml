@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv generator-info-name="rea0-fixture">
+  <channel id="fixture.sports"><display-name>Fixture Sports</display-name></channel>
+  <programme start="20261211200000 +0000" stop="20261211201000 +0000" channel="fixture.sports">
+    <title lang="es">Partido de prueba</title>
+    <desc lang="es">Evento sintético para el caso DELTA-02.</desc>
+    <category lang="es">Deportes</category>
+  </programme>
+</tv>

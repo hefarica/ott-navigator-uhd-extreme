@@ -1,0 +1,17 @@
+t78 read-only candidate verification (no install) 2026-12-12T01:45:30.7904540-05:00
+apk=app\port\tools\rea0\frozen\uhd-extreme-home-t77-0755B4DCE89E9319545277A1E724B49B1291E041C56DB9487E744A5350410E57.apk
+size=2535028 expected=2535028
+sha256=0755B4DCE89E9319545277A1E724B49B1291E041C56DB9487E744A5350410E57
+expected=0755B4DCE89E9319545277A1E724B49B1291E041C56DB9487E744A5350410E57
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Number of signers: 1
+Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+
+DS-06 authorization files present:
+DS-06-LEAD-AUTHORIZATION-0755.md
+DS-06-LEAD-AUTHORIZATION-5CC5.md
+DS-06-LEAD-AUTHORIZATION-DC9C.md
+NO written authorization naming 0755 found; t77 output states authorization pending.

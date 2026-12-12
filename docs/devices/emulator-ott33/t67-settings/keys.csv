@@ -1,0 +1,189 @@
+page_id,observed_text
+00_settings_index,Emisión en directo
+00_settings_index,Guía de TV
+00_settings_index,Biblioteca multimedia
+00_settings_index,00:49
+00_settings_index,sábado; 12 diciembre
+00_settings_index,Buscar
+00_settings_index,Emisoras de radio
+00_settings_index,Ajustes
+00b_settings_retry,Ajustes
+00b_settings_retry,Proveedor
+00b_settings_retry,Datos del proveedor
+00b_settings_retry,Pantalla principal
+00b_settings_retry,Estilo visual
+00b_settings_retry,Ajustes de listas
+00b_settings_retry,Reproductor
+00b_settings_retry,Controles
+00b_settings_retry,Tele-guía EPG
+00b_settings_retry,Biblioteca multimedia
+00b_settings_retry,Grabaciones
+00b_settings_retry,Esta función requiere premium
+00b_settings_retry,Acceso y control parental
+00b_settings_retry,General
+00b_settings_retry,Premium
+00b_settings_retry,Acerca de la aplicación
+00b_settings_retry,v1.7.6.1 
+01b_controles_retry,Controles
+01b_controles_retry,Configurar el mando a distancia
+01b_controles_retry,🆗 ← ↑ → ↓
+01b_controles_retry,Configuración de zonas táctiles
+01b_controles_retry,Doble toque; deslizamiento horizontal; deslizamiento vertical
+01c_controles_scroll1,Controles
+01c_controles_scroll1,Configurar el mando a distancia
+01c_controles_scroll1,🆗 ← ↑ → ↓
+01c_controles_scroll1,Configuración de zonas táctiles
+01c_controles_scroll1,Doble toque; deslizamiento horizontal; deslizamiento vertical
+02_controles_sub_remote,Controles
+02_controles_sub_remote,Configurar el mando a distancia
+02_controles_sub_remote,🆗 OK
+02_controles_sub_remote,Abrir menú
+02_controles_sub_remote,← Izquierda
+02_controles_sub_remote,Cambiar al canal anterior
+02_controles_sub_remote,→ Derecha
+02_controles_sub_remote,Cambiar al canal siguiente
+02_controles_sub_remote,↑ Arriba
+02_controles_sub_remote,Abrir lista de canales
+02_controles_sub_remote,↓ Abajo
+02_controles_sub_remote,Muestra el archivo → Abrir programación
+02_controles_sub_remote,Acción para el botón rojo
+02_controles_sub_remote,Esta función requiere premium
+02_controles_sub_remote,Acción para el botón verde
+02_controles_sub_remote,Acción para el botón amarillo
+02_controles_sub_remote,Acción para el botón azul
+02_controles_sub_remote,🔉 VOL-
+02_controles_sub_remote,🔉 VOL+
+02_controles_sub_remote,🔎 Buscar
+02_controles_sub_remote,Búsqueda por voz
+02_controles_sub_remote,⌫ Retroceso
+03_controles_sub_touch,Controles
+03_controles_sub_touch,Configuración de zonas táctiles
+03_controles_sub_touch,Arriba a la izquierda
+03_controles_sub_touch,Esta función requiere premium
+03_controles_sub_touch,Arriba al centro
+03_controles_sub_touch,Arriba a la derecha
+03_controles_sub_touch,Centro
+03_controles_sub_touch,Abrir menú
+03_controles_sub_touch,Abajo a la izquierda
+03_controles_sub_touch,Abajo al centro
+03_controles_sub_touch,Abajo a la derecha
+03_controles_sub_touch,DOBLE TOQUE
+03_controles_sub_touch,Centro izquierda
+03_controles_sub_touch,Información sobre la emisión actual
+04_epg_top,Tele-guía EPG
+04_epg_top,Recargar tele-guía EPG…
+04_epg_top,Fuentes EPG proporcionadas por el usuario (xml; xml.gz)
+04_epg_top,AJUSTES EXTENDIDOS
+04_epg_top,Recargar datos cuando se detecten nuevos canales de vídeo
+04_epg_top,Esta función requiere premium
+04_epg_scroll1,Tele-guía EPG
+04_epg_scroll1,Recargar tele-guía EPG…
+04_epg_scroll1,Fuentes EPG proporcionadas por el usuario (xml; xml.gz)
+04_epg_scroll1,AJUSTES EXTENDIDOS
+04_epg_scroll1,Recargar datos cuando se detecten nuevos canales de vídeo
+04_epg_scroll1,Esta función requiere premium
+04_epg_scroll2,Tele-guía EPG
+04_epg_scroll2,Recargar tele-guía EPG…
+04_epg_scroll2,Fuentes EPG proporcionadas por el usuario (xml; xml.gz)
+04_epg_scroll2,AJUSTES EXTENDIDOS
+04_epg_scroll2,Recargar datos cuando se detecten nuevos canales de vídeo
+04_epg_scroll2,Esta función requiere premium
+10_epg_sub_fuentes,Fuentes EPG proporcionadas por el usuario
+10_epg_sub_fuentes,Las fuentes genéricas solo se buscan por nombre de canal. Si tiene una fuente hecha especialmente para su proveedor; configúrela en las propiedades del proveedor.
+10_epg_sub_fuentes,Añadir fuente proporcionada por el usuario
+05_biblioteca_top,Biblioteca multimedia
+05_biblioteca_top,Aspecto de la biblioteca multimedia
+05_biblioteca_top,Nuevo: pestañas y página de inicio
+05_biblioteca_top,Abrir series como carpetas
+05_biblioteca_top,Personalizar inicio
+05_biblioteca_top,Esta función requiere premium
+05_biblioteca_top,Restablecer recomendaciones
+05_biblioteca_top,Seleccionar reproductor para la reproducción
+05_biblioteca_top,Usar reproductor interno
+05_biblioteca_top,Fuentes de biblioteca multimedia proporcionadas por el usuario (json; m3u; otv; xml)
+05_biblioteca_top,SERVIDORES MULTIMEDIA DLNA
+05_biblioteca_top,Buscar fuentes UPnP/DLNA en la red local
+05_biblioteca_top,Añadir un servidor DLNA manualmente
+05_biblioteca_top,Opcional. Los servidores de su red se encuentran automáticamente; introduzca una dirección IP solo si el suyo no se encuentra
+05_biblioteca_top,CARPETAS DE RED
+05_biblioteca_top,Carpetas de red
+05_biblioteca_top,AJUSTES EXTENDIDOS
+05_biblioteca_top,Tamaño del búfer de la biblioteca multimedia
+05_biblioteca_top,Usar el mismo valor que para los flujos en directo
+05_biblioteca_top,Recargar datos
+05_biblioteca_scroll1,Biblioteca multimedia
+05_biblioteca_scroll1,Aspecto de la biblioteca multimedia
+05_biblioteca_scroll1,Nuevo: pestañas y página de inicio
+05_biblioteca_scroll1,Abrir series como carpetas
+05_biblioteca_scroll1,Personalizar inicio
+05_biblioteca_scroll1,Esta función requiere premium
+05_biblioteca_scroll1,Restablecer recomendaciones
+05_biblioteca_scroll1,Seleccionar reproductor para la reproducción
+05_biblioteca_scroll1,Usar reproductor interno
+05_biblioteca_scroll1,Fuentes de biblioteca multimedia proporcionadas por el usuario (json; m3u; otv; xml)
+05_biblioteca_scroll1,SERVIDORES MULTIMEDIA DLNA
+05_biblioteca_scroll1,Buscar fuentes UPnP/DLNA en la red local
+05_biblioteca_scroll1,Añadir un servidor DLNA manualmente
+05_biblioteca_scroll1,Opcional. Los servidores de su red se encuentran automáticamente; introduzca una dirección IP solo si el suyo no se encuentra
+05_biblioteca_scroll1,CARPETAS DE RED
+05_biblioteca_scroll1,Carpetas de red
+05_biblioteca_scroll1,AJUSTES EXTENDIDOS
+05_biblioteca_scroll1,Tamaño del búfer de la biblioteca multimedia
+05_biblioteca_scroll1,Usar el mismo valor que para los flujos en directo
+05_biblioteca_scroll1,Recargar datos
+05_biblioteca_scroll2,Biblioteca multimedia
+05_biblioteca_scroll2,Aspecto de la biblioteca multimedia
+05_biblioteca_scroll2,Nuevo: pestañas y página de inicio
+05_biblioteca_scroll2,Abrir series como carpetas
+05_biblioteca_scroll2,Personalizar inicio
+05_biblioteca_scroll2,Esta función requiere premium
+05_biblioteca_scroll2,Restablecer recomendaciones
+05_biblioteca_scroll2,Seleccionar reproductor para la reproducción
+05_biblioteca_scroll2,Usar reproductor interno
+05_biblioteca_scroll2,Fuentes de biblioteca multimedia proporcionadas por el usuario (json; m3u; otv; xml)
+05_biblioteca_scroll2,SERVIDORES MULTIMEDIA DLNA
+05_biblioteca_scroll2,Buscar fuentes UPnP/DLNA en la red local
+05_biblioteca_scroll2,Añadir un servidor DLNA manualmente
+05_biblioteca_scroll2,Opcional. Los servidores de su red se encuentran automáticamente; introduzca una dirección IP solo si el suyo no se encuentra
+05_biblioteca_scroll2,CARPETAS DE RED
+05_biblioteca_scroll2,Carpetas de red
+05_biblioteca_scroll2,AJUSTES EXTENDIDOS
+05_biblioteca_scroll2,Tamaño del búfer de la biblioteca multimedia
+05_biblioteca_scroll2,Usar el mismo valor que para los flujos en directo
+05_biblioteca_scroll2,Recargar datos
+06_biblioteca_sub_aspecto,Biblioteca multimedia
+06_biblioteca_sub_aspecto,Aspecto de la biblioteca multimedia
+06_biblioteca_sub_aspecto,Nuevo: pestañas y página de inicio
+06_biblioteca_sub_aspecto,Clásico: carpetas
+07_biblioteca_sub_reproductor,Biblioteca multimedia
+07_biblioteca_sub_reproductor,Seleccionar reproductor para la reproducción
+07_biblioteca_sub_reproductor,Usar reproductor interno
+07_biblioteca_sub_reproductor,Elegir manualmente cada vez
+07_biblioteca_sub_reproductor,Reproductor externo
+08_biblioteca_sub_fuentes,Añadir fuente proporcionada por el usuario
+08_biblioteca_sub_fuentes,Fuentes de biblioteca multimedia proporcionadas por el usuario
+09_biblioteca_sub_buffer,Biblioteca multimedia
+09_biblioteca_sub_buffer,Tamaño del búfer de la biblioteca multimedia
+09_biblioteca_sub_buffer,Usar el mismo valor que para los flujos en directo
+09_biblioteca_sub_buffer,Sin búfer de reproducción. Usa menos memoria y se recomienda si se ve contenido con proxy.
+09_biblioteca_sub_buffer,por defecto
+09_biblioteca_sub_buffer,Tamaño de búfer aumentado
+09_biblioteca_sub_buffer,Tamaño de búfer grande
+09_biblioteca_sub_buffer,Tamaño de búfer enorme
+11_settings_index_final,Ajustes
+11_settings_index_final,Proveedor
+11_settings_index_final,Datos del proveedor
+11_settings_index_final,Pantalla principal
+11_settings_index_final,Estilo visual
+11_settings_index_final,Ajustes de listas
+11_settings_index_final,Reproductor
+11_settings_index_final,Controles
+11_settings_index_final,Tele-guía EPG
+11_settings_index_final,Biblioteca multimedia
+11_settings_index_final,Grabaciones
+11_settings_index_final,Esta función requiere premium
+11_settings_index_final,Acceso y control parental
+11_settings_index_final,General
+11_settings_index_final,Premium
+11_settings_index_final,Acerca de la aplicación
+11_settings_index_final,v1.7.6.1 

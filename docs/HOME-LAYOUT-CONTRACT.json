@@ -1,0 +1,60 @@
+{
+  "contract": "ott-navigator-uhd-extreme-home",
+  "version": 1,
+  "reference": {
+    "app": "studio.scillarium.ottnavigator",
+    "versionName": "1.7.6.1",
+    "versionCode": 26110708,
+    "surface": {"width": 1280, "height": 900},
+    "tolerancePercent": 1.0
+  },
+  "elements": {
+    "rail": {
+      "horizontalPercent": [0.0, 3.8],
+      "verticalPercent": [0.0, 100.0],
+      "measuredHorizontalPercent": [0.0, 4.375],
+      "notes": "56 dp measured; target 3.8 % is within 1 point tolerance"
+    },
+    "clock": {
+      "rightPercent": 96.6,
+      "verticalPercent": [3.0, 12.0],
+      "content": "HH:mm + weekday, d month (es-ES)",
+      "alignment": "top-end"
+    },
+    "primary": [
+      {"id": "live", "centerHorizontalPercent": 42.5, "verticalPercent": [44.0, 51.0], "label": "Emisión en directo", "iconGlyph": "F7F3"},
+      {"id": "guide", "centerHorizontalPercent": 51.9, "verticalPercent": [44.0, 51.0], "label": "Guía de TV", "iconGlyph": "F503"},
+      {"id": "library", "centerHorizontalPercent": 61.3, "verticalPercent": [44.0, 51.0], "label": "Biblioteca multimedia", "iconGlyph": "F333"}
+    ],
+    "secondary": [
+      {"id": "search", "centerHorizontalPercent": 45.0, "verticalPercent": [83.0, 88.0], "label": "Buscar", "iconGlyph": "F349"},
+      {"id": "radio", "centerHorizontalPercent": 51.9, "verticalPercent": [83.0, 88.0], "label": "Emisoras de radio", "iconGlyph": "F439"},
+      {"id": "settings", "centerHorizontalPercent": 58.8, "verticalPercent": [83.0, 88.0], "label": "Ajustes", "iconGlyph": "F493"}
+    ]
+  },
+  "typography": {
+    "family": "Fira Sans Condensed",
+    "weights": ["regular", "semibold"],
+    "clockTimeSpAt900": 32,
+    "clockDateSpAt900": 22,
+    "primaryLabelSpAt900": 22,
+    "secondaryLabelSpAt900": 15,
+    "railIconSpAt900": 26,
+    "primaryIconSpAt900": 60
+  },
+  "colors": {
+    "rail": "#35363D",
+    "panel": "#171919",
+    "panelHeader": "#121316",
+    "accent": "#807663",
+    "accentBright": "#D7C49A",
+    "text": "#F2F0EA"
+  },
+  "resolutionPolicy": {
+    "supported": ["1280x720", "1920x1080", "2560x1440", "3840x2160"],
+    "positioning": "percent of usable app area, excluding OS bars and emulator frame",
+    "doNotStretch": ["icon aspect", "type tracking", "relative gaps"],
+    "test": ["normalized UI dump per resolution", "screenshot diff", "D-pad focus traversal"]
+  },
+  "status": "implemented-and-measured-on-1280x900; multi-resolution certification pending"
+}

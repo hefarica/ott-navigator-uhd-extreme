@@ -1,0 +1,337 @@
+page_id,observed_text
+00_initial,Emisión en directo
+00_initial,Guía de TV
+00_initial,Biblioteca multimedia
+00_initial,00:23
+00_initial,sábado; 12 diciembre
+00_initial,Buscar
+00_initial,Emisoras de radio
+00_initial,Ajustes
+01_settings_index,Ajustes
+01_settings_index,Proveedor
+01_settings_index,Datos del proveedor
+01_settings_index,Pantalla principal
+01_settings_index,Estilo visual
+01_settings_index,Ajustes de listas
+01_settings_index,Reproductor
+01_settings_index,Controles
+01_settings_index,Tele-guía EPG
+01_settings_index,Biblioteca multimedia
+01_settings_index,Grabaciones
+01_settings_index,Esta función requiere premium
+01_settings_index,Acceso y control parental
+01_settings_index,General
+01_settings_index,Premium
+01_settings_index,Acerca de la aplicación
+01_settings_index,v1.7.6.1 
+02_pantalla_principal,Pantalla principal
+02_pantalla_principal,Módulos activados
+02_pantalla_principal,Mostrar dirección IP
+02_pantalla_principal,Esta función requiere premium
+02_pantalla_principal,BOTONES DEL LANZADOR
+02_pantalla_principal,Botones del lanzador: Seleccionar orden
+02_pantalla_principal,Botones por fila
+02_pantalla_principal,Mostrar aplicación externa en la pantalla de inicio
+02_pantalla_principal,Botones a la izquierda
+02_pantalla_principal,Botones en la parte inferior
+02_pantalla_principal,INICIO Y SALIDA
+02_pantalla_principal,Iniciar automáticamente el último canal reproducido
+02_pantalla_principal,Iniciar la aplicación al encender el dispositivo
+02_pantalla_principal,Asegurar que la aplicación se descargue de la memoria al pulsar el botón atrás
+02_pantalla_scroll1,Pantalla principal
+02_pantalla_scroll1,Módulos activados
+02_pantalla_scroll1,Mostrar dirección IP
+02_pantalla_scroll1,Esta función requiere premium
+02_pantalla_scroll1,BOTONES DEL LANZADOR
+02_pantalla_scroll1,Botones del lanzador: Seleccionar orden
+02_pantalla_scroll1,Botones por fila
+02_pantalla_scroll1,Mostrar aplicación externa en la pantalla de inicio
+02_pantalla_scroll1,Botones a la izquierda
+02_pantalla_scroll1,Botones en la parte inferior
+02_pantalla_scroll1,INICIO Y SALIDA
+02_pantalla_scroll1,Iniciar automáticamente el último canal reproducido
+02_pantalla_scroll1,Iniciar la aplicación al encender el dispositivo
+02_pantalla_scroll1,Asegurar que la aplicación se descargue de la memoria al pulsar el botón atrás
+02_pantalla_scroll2,Pantalla principal
+02_pantalla_scroll2,Módulos activados
+02_pantalla_scroll2,Mostrar dirección IP
+02_pantalla_scroll2,Esta función requiere premium
+02_pantalla_scroll2,BOTONES DEL LANZADOR
+02_pantalla_scroll2,Botones del lanzador: Seleccionar orden
+02_pantalla_scroll2,Botones por fila
+02_pantalla_scroll2,Mostrar aplicación externa en la pantalla de inicio
+02_pantalla_scroll2,Botones a la izquierda
+02_pantalla_scroll2,Botones en la parte inferior
+02_pantalla_scroll2,INICIO Y SALIDA
+02_pantalla_scroll2,Iniciar automáticamente el último canal reproducido
+02_pantalla_scroll2,Iniciar la aplicación al encender el dispositivo
+02_pantalla_scroll2,Asegurar que la aplicación se descargue de la memoria al pulsar el botón atrás
+02_pantalla_scroll3,Pantalla principal
+02_pantalla_scroll3,Módulos activados
+02_pantalla_scroll3,Mostrar dirección IP
+02_pantalla_scroll3,Esta función requiere premium
+02_pantalla_scroll3,BOTONES DEL LANZADOR
+02_pantalla_scroll3,Botones del lanzador: Seleccionar orden
+02_pantalla_scroll3,Botones por fila
+02_pantalla_scroll3,Mostrar aplicación externa en la pantalla de inicio
+02_pantalla_scroll3,Botones a la izquierda
+02_pantalla_scroll3,Botones en la parte inferior
+02_pantalla_scroll3,INICIO Y SALIDA
+02_pantalla_scroll3,Iniciar automáticamente el último canal reproducido
+02_pantalla_scroll3,Iniciar la aplicación al encender el dispositivo
+02_pantalla_scroll3,Asegurar que la aplicación se descargue de la memoria al pulsar el botón atrás
+02_sub_modulos,Pantalla principal
+02_sub_modulos,Módulos activados
+02_sub_modulos,Emisión en directo
+02_sub_modulos,Esta función requiere premium
+02_sub_modulos,Guía de TV
+02_sub_modulos,Muestra el archivo
+02_sub_modulos,DVR
+02_sub_modulos,Biblioteca multimedia
+02_sub_modulos,Películas y series como entradas separadas
+02_sub_modulos,Centro deportivo
+02_sub_modulos,Modo Studio
+02_sub_modulos,Imagen en imagen
+02_sub_modulos,Chromecast
+02_sub_modulos,Emisiones recién iniciadas
+02_sub_modulos,Emisoras de radio
+02_sub_modulos,Carátulas de las canciones
+10_pantalla_sub_orden_botones,Iniciar sesión
+10_pantalla_sub_orden_botones,Registrarse
+10_pantalla_sub_orden_botones,Cree una cuenta para gestionar su cuenta premium
+04_estilo_top,Estilo visual
+04_estilo_top,Imagen de fondo (fondo de pantalla)
+04_estilo_top,elección aleatoria
+04_estilo_top,Esquema de paleta de colores
+04_estilo_top,elección aleatoria [Transparent]
+Eclectic Shades Transparent
+04_estilo_top,ESTILO DEL TEXTO
+04_estilo_top,Tamaño del texto
+04_estilo_top,Texto normal
+04_estilo_top,Tamaño de sombra del texto
+04_estilo_top,100%
+04_estilo_top,Grosor del texto
+04_estilo_top,Texto en negrita
+04_estilo_top,Colores del texto
+04_estilo_top,INTERFAZ
+04_estilo_top,Animaciones
+04_estilo_top,Sí
+04_estilo_top,No mostrar sugerencias
+04_estilo_scroll1,Estilo visual
+04_estilo_scroll1,Imagen de fondo (fondo de pantalla)
+04_estilo_scroll1,elección aleatoria
+04_estilo_scroll1,Esquema de paleta de colores
+04_estilo_scroll1,elección aleatoria [Transparent]
+Eclectic Shades Transparent
+04_estilo_scroll1,ESTILO DEL TEXTO
+04_estilo_scroll1,Tamaño del texto
+04_estilo_scroll1,Texto normal
+04_estilo_scroll1,Tamaño de sombra del texto
+04_estilo_scroll1,100%
+04_estilo_scroll1,Grosor del texto
+04_estilo_scroll1,Texto en negrita
+04_estilo_scroll1,Colores del texto
+04_estilo_scroll1,INTERFAZ
+04_estilo_scroll1,Animaciones
+04_estilo_scroll1,Sí
+04_estilo_scroll1,No mostrar sugerencias
+04_estilo_scroll2,Estilo visual
+04_estilo_scroll2,Imagen de fondo (fondo de pantalla)
+04_estilo_scroll2,elección aleatoria
+04_estilo_scroll2,Esquema de paleta de colores
+04_estilo_scroll2,elección aleatoria [Transparent]
+Eclectic Shades Transparent
+04_estilo_scroll2,ESTILO DEL TEXTO
+04_estilo_scroll2,Tamaño del texto
+04_estilo_scroll2,Texto normal
+04_estilo_scroll2,Tamaño de sombra del texto
+04_estilo_scroll2,100%
+04_estilo_scroll2,Grosor del texto
+04_estilo_scroll2,Texto en negrita
+04_estilo_scroll2,Colores del texto
+04_estilo_scroll2,INTERFAZ
+04_estilo_scroll2,Animaciones
+04_estilo_scroll2,Sí
+04_estilo_scroll2,No mostrar sugerencias
+11_estilo_sub_fondo,Sin fondo de pantalla
+11_estilo_sub_fondo,Elección aleatoria
+11_estilo_sub_fondo,Actualizar periódicamente
+11_estilo_sub_fondo,Esta función requiere premium
+11_estilo_sub_fondo,Fondo de pantalla desde un enlace
+11_estilo_sub_fondo,Seleccionar de la galería
+11_estilo_sub_fondo,Estilo visual
+11_estilo_sub_fondo,Imagen de fondo (fondo de pantalla)
+11_estilo_sub_fondo,elección aleatoria
+12_estilo_sub_paleta,Ejemplo
+12_estilo_sub_paleta,Darker
+12_estilo_sub_paleta,Normal
+12_estilo_sub_paleta,Highlight
+12_estilo_sub_paleta,On Background
+12_estilo_sub_paleta,elección aleatoria *
+12_estilo_sub_paleta,elección aleatoria solid
+12_estilo_sub_paleta,elección aleatoria glass
+12_estilo_sub_paleta,elección aleatoria transparent
+12_estilo_sub_paleta,Berry Blues
+12_estilo_sub_paleta,Berry Blues Glass
+12_estilo_sub_paleta,Berry Blues Transparent
+12_estilo_sub_paleta,Blue Gray
+12_estilo_sub_paleta,Blue Gray Glass
+12_estilo_sub_paleta,Blue Gray Transparent
+12_estilo_sub_paleta,Blue Mint Glass
+12_estilo_sub_paleta,Brilax
+12_estilo_sub_paleta,Brilax Glass
+12_estilo_sub_paleta,Brilax Transparent
+12_estilo_sub_paleta,Brown
+12_estilo_sub_paleta,Browny
+12_estilo_sub_paleta,Browny Glass
+12_estilo_sub_paleta,Browny Transparent
+12_estilo_sub_paleta,Charcoal Sienna
+06_listas_top,Ajustes de listas
+06_listas_top,Vista de lista
+06_listas_top,Posición de las listas en pantalla…
+06_listas_top,Seleccionar orden
+06_listas_top,Categorías
+06_listas_top,Canales
+06_listas_top,Combinar canales duplicados en un solo elemento…
+06_listas_top,DESCRIPCIÓN DEL ELEMENTO
+06_listas_top,Descripción del elemento
+06_listas_top,Transparencia del fondo…
+06_listas_top,Vista previa del vídeo
+06_listas_top,Esta función requiere premium
+06_listas_top,Cuadrícula de la EPG
+06_listas_scroll1,Ajustes de listas
+06_listas_scroll1,Vista de lista
+06_listas_scroll1,Posición de las listas en pantalla…
+06_listas_scroll1,Seleccionar orden
+06_listas_scroll1,Categorías
+06_listas_scroll1,Canales
+06_listas_scroll1,Combinar canales duplicados en un solo elemento…
+06_listas_scroll1,DESCRIPCIÓN DEL ELEMENTO
+06_listas_scroll1,Descripción del elemento
+06_listas_scroll1,Transparencia del fondo…
+06_listas_scroll1,Vista previa del vídeo
+06_listas_scroll1,Esta función requiere premium
+06_listas_scroll1,Cuadrícula de la EPG
+20_listas_sub_orden,Ajustes de listas
+20_listas_sub_orden,Seleccionar orden
+20_listas_sub_orden,Ordenar canales por
+20_listas_sub_orden,frecuencia (favoritos primero; luego los canales más frecuentes)
+20_listas_sub_orden,Ordenar canales por (con menor prioridad)
+20_listas_sub_orden,orden de la lista de reproducción del proveedor
+20_listas_sub_orden,Ordenar categorías por
+20_listas_sub_orden,Los elementos favoritos deben aparecer primero
+20_listas_sub_orden,AJUSTES EXTENDIDOS
+20_listas_sub_orden,Permitir cambiar el orden de las categorías del sistema
+20_listas_sub_orden,Esta función requiere premium
+20_listas_sub_orden,Restaurar el orden original de canales
+21_listas_sub_categorias,Iniciar sesión
+21_listas_sub_categorias,Registrarse
+21_listas_sub_categorias,Cree una cuenta para gestionar su cuenta premium
+21b_listas_sub_canales,Ajustes de listas
+21b_listas_sub_canales,Canales
+21b_listas_sub_canales,Mostrar números de canal
+21b_listas_sub_canales,Elegir automáticamente
+21b_listas_sub_canales,Mostrar el nombre del canal más grande que el EPG
+21b_listas_sub_canales,Esta función requiere premium
+21b_listas_sub_canales,Programa actual en la fila del canal
+21b_listas_sub_canales,CANALES EN DIRECTO
+21b_listas_sub_canales,Usar la posición del canal en la categoría como número de canal
+21b_listas_sub_canales,Asignar numeración automática a los canales favoritos
+08_reproductor_top2,Reproductor
+08_reproductor_top2,Interfaz del reproductor
+08_reproductor_top2,Imagen
+08_reproductor_top2,Sonido y subtítulos
+08_reproductor_top2,Configurar preferencias de códecs
+08_reproductor_top2,Ajustes de códecs…
+08_reproductor_top2,Red y errores
+08_reproductor_top2,Tamaño del búfer de emisión…
+08_reproductor_top2,REPRODUCCIÓN
+08_reproductor_top2,Atrás desde el reproductor
+08_reproductor_top2,Detener la reproducción
+08_reproductor_top2,⌂ Entrar automáticamente en el modo imagen en imagen del sistema al cambiar del reproductor a la pantalla de inicio
+08_reproductor_top2,Esta función requiere premium
+08_reproductor_top2,Sonido con la pantalla apagada
+08_reproductor_top2,Posición de la imagen en imagen
+08_reproductor_top2,Tamaño de la imagen en imagen
+08_reproductor_top2,Selección de códecs para imagen en imagen
+08_reproductor_top2,códec predeterminado del proveedor
+08_reproductor_top2,Retardo antes del cambio rápido de canal
+08_reproductor_top2,2 segundos
+08_reproductor_top2,Temporizador de apagado
+15_reproductor_sub_interfaz,Reproductor
+15_reproductor_sub_interfaz,Interfaz del reproductor
+15_reproductor_sub_interfaz,Estilo de la interfaz del reproductor
+15_reproductor_sub_interfaz,Esta función requiere premium
+15_reproductor_sub_interfaz,Estilo visual del menú
+15_reproductor_sub_interfaz,En la interfaz
+15_reproductor_sub_interfaz,Ocultar la interfaz durante la reproducción en
+15_reproductor_sub_interfaz,7 segundos
+15_reproductor_sub_interfaz,Mostrar calidad del flujo
+15_reproductor_sub_interfaz,SD / HD / FHD…
+15_reproductor_sub_interfaz,Tiempo para ocultar el menú
+15_reproductor_sub_interfaz,Reloj en el reproductor
+15_reproductor_sub_interfaz,Dónde mostrar el estado (búfer; volumen)
+15_reproductor_sub_interfaz,centro
+15_reproductor_sub_interfaz,No mostrar el estado de búfer
+15_reproductor_sub_interfaz,No mostrar la visualización de información al actualizarse una emisión
+16_reproductor_sub_imagen,Reproductor
+16_reproductor_sub_imagen,Imagen
+16_reproductor_sub_imagen,Relación de aspecto
+16_reproductor_sub_imagen,Rellenar el ancho
+16_reproductor_sub_imagen,Zoom; %
+16_reproductor_sub_imagen,100%
+16_reproductor_sub_imagen,TASA DE FOTOGRAMAS
+16_reproductor_sub_imagen,Cambiar automáticamente la tasa de fotogramas para igualar el vídeo
+16_reproductor_sub_imagen,Esta función requiere premium
+16_reproductor_sub_imagen,Usar resolución de pantalla fija
+16_reproductor_sub_imagen,Más opciones de tasa de fotogramas
+17_reproductor_sub_sonido,Reproductor
+17_reproductor_sub_sonido,Sonido y subtítulos
+17_reproductor_sub_sonido,Mostrar subtítulos
+17_reproductor_sub_sonido,Elegir automáticamente
+17_reproductor_sub_sonido,Idioma de la pista (Audio)
+17_reproductor_sub_sonido,Lista de códigos de idioma separados por comas (IETF BCP 47 / ISO3)
+17_reproductor_sub_sonido,Idioma de la pista (Subtítulos)
+17_reproductor_sub_sonido,Estilo de subtítulos
+17_reproductor_sub_sonido,Ajuste manual fino del volumen de audio (limitado por el volumen del sistema)
+17_reproductor_sub_sonido,Esta función requiere premium
+17_reproductor_sub_sonido,Usar decodificador de audio de software
+18_reproductor_sub_codecs,Reproductor
+18_reproductor_sub_codecs,Configurar preferencias de códecs
+18_reproductor_sub_codecs,Códec
+18_reproductor_sub_codecs,códec predeterminado del proveedor
+18_reproductor_sub_codecs,CÓDECS DE HARDWARE
+18_reproductor_sub_codecs,Usar decodificador de audio de software
+18_reproductor_sub_codecs,Calidad del códec de hardware
+18_reproductor_sub_codecs,Elegir automáticamente
+18_reproductor_sub_codecs,Activar corrección de resolución (AmLogic)
+18_reproductor_sub_codecs,Selección de pista por bitrate
+18_reproductor_sub_codecs,Esta función requiere premium
+18_reproductor_sub_codecs,Selección automática de pista de vídeo según la resolución
+18_reproductor_sub_codecs,REPRODUCTOR EXTERNO
+18_reproductor_sub_codecs,Reproductor externo
+19_reproductor_sub_red_errores,Reproductor
+19_reproductor_sub_red_errores,Red y errores
+19_reproductor_sub_red_errores,Tamaño del búfer de emisión
+19_reproductor_sub_red_errores,por defecto
+19_reproductor_sub_red_errores,Veces que reintentar la carga del vídeo cuando se produce un error
+19_reproductor_sub_red_errores,3
+19_reproductor_sub_red_errores,Eliminar canales rotos del cambio rápido
+19_reproductor_sub_red_errores,60 minutos
+09_settings_index_final,Ajustes
+09_settings_index_final,Proveedor
+09_settings_index_final,Datos del proveedor
+09_settings_index_final,Pantalla principal
+09_settings_index_final,Estilo visual
+09_settings_index_final,Ajustes de listas
+09_settings_index_final,Reproductor
+09_settings_index_final,Controles
+09_settings_index_final,Tele-guía EPG
+09_settings_index_final,Biblioteca multimedia
+09_settings_index_final,Grabaciones
+09_settings_index_final,Esta función requiere premium
+09_settings_index_final,Acceso y control parental
+09_settings_index_final,General
+09_settings_index_final,Premium
+09_settings_index_final,Acerca de la aplicación
+09_settings_index_final,v1.7.6.1 

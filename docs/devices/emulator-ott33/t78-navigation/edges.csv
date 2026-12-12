@@ -1,0 +1,6 @@
+timestamp,from,key,expected,observed,result,evidence
+2026-12-12T01:50:35.9576765-05:00,uhd_home_live,DOWN,uhd_home_search,uhd_home_live,FAIL,01_first_down.xml
+2026-12-12T01:50:35.9576765-05:00,uhd_home_live,RIGHT,uhd_home_guide,uhd_home_live,FAIL,02_search_right.xml
+2026-12-12T01:50:35.9576765-05:00,uhd_home_live,UP,rail_slot_2,uhd_home_live,FAIL,05_radio_up.xml
+2026-12-12T01:50:35.9576765-05:00,uhd_home_live,LEFT,rail_slot_7,uhd_home_live,FAIL,06_guide_left.xml
+2026-12-12T01:50:35.9576765-05:00,NO_FOCUS,BACK,stay/focus,NO_FOCUS,FAIL,15_back_home.xml

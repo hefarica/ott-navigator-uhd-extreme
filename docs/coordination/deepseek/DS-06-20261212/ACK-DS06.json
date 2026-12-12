@@ -1,0 +1,62 @@
+{
+  "coordination_id": "REA0-COORD-20261211-01",
+  "task": "DS-06",
+  "operator": "DeepSeek",
+  "timestamp_utc": "2026-12-12T04:44:19.7786103Z",
+  "ack_status": "PREFLIGHT_BLOCKED",
+  "execution": "NOT_RUN",
+  "lease": {
+    "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\RESOURCE-LEASES.json",
+    "sha256": "13554ACB266B3204828B78340C1F28C7BA3F39F5D3F7C9B22425E96DAFEF6DD9",
+    "state": "RESERVED",
+    "confirmed_owner": "DeepSeek",
+    "serial": "emulator-5568",
+    "provider_new_streams_allowed": false,
+    "ds06_grant": "ACTIVE"
+  },
+  "device": {
+    "serial": "emulator-5568",
+    "state": "device",
+    "avd": "ott33",
+    "sdk": 33,
+    "abi": "x86_64",
+    "focus": "com.hfrc.ottnavigator.uhdextreme/.MainActivity"
+  },
+  "apk_expected": {
+    "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\deepseek\\DS-05-20261212\\uhd-extreme-home-candidate-release.apk",
+    "bytes": 2516487,
+    "sha256": "632DFE4FBC56204B508176B30C6E9FB08477F8C9A3EC82ECA93CA88723814C27"
+  },
+  "apk_actual": {
+    "path": "C:\\Users\\HFRC\\Downloads\\UhdExtreme-Coordinacion\\deepseek\\DS-05-20261212\\uhd-extreme-home-candidate-release.apk",
+    "bytes": 2531175,
+    "sha256": "ECA34B2F3723F9E3CD9553E73A6B97B22D0055FF3B80AA1A61762B7CFBB69895"
+  },
+  "installed_app": {
+    "package": "com.hfrc.ottnavigator.uhdextreme",
+    "base_apk_sha256": "ECA34B2F3723F9E3CD9553E73A6B97B22D0055FF3B80AA1A61762B7CFBB69895",
+    "bytes": 2531175,
+    "note": "Build candidato posterior instalado antes de leer DS-06; no se sometió a la prueba DS-06 ni se declara verificado."
+  },
+  "original_app": {
+    "package": "studio.scillarium.ottnavigator",
+    "present": true,
+    "uninstalled": false,
+    "data_deleted": false
+  },
+  "provider": {
+    "state": "UNKNOWN",
+    "new_streams_allowed": false,
+    "connections_opened": 0,
+    "streams_opened": 0
+  },
+  "block_reason": "APK_HASH_MISMATCH: el APK inmutable 632D exigido por DS-06 ya no está en la bandeja; el archivo actual es ECA34 y la orden prohíbe instalar un build mutable cuando el hash no coincide.",
+  "actions_taken": [
+    "Lectura del lease operativo y verificación de reserva/owner/serial",
+    "Verificación de AVD, API, ABI, foco y paquete original",
+    "Hash del APK de bandeja y del base.apk instalado",
+    "Ninguna instalación durante DS-06",
+    "Ninguna conexión o stream al proveedor"
+  ],
+  "next_required": "Restaurar el APK 632D (2.516.487 B) o re-verificar/autorizar por escrito el APK ECA34 antes de ejecutar la captura DS-06."
+}

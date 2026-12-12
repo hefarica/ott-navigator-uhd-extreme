@@ -1,0 +1,4 @@
+timestamp,from_focus,key,expected,observed_focus,observed_desc,note,screen
+2026-12-12T00:21:27.9400405-05:00,uhd_home_rail_slot_1,OK,open_search,uhd_home_rail_slot_1,Search panel over Home,texts=Search|Buscar por canales o programas,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\okback_search_open.png
+2026-12-12T00:21:27.9421628-05:00,uhd_home_rail_slot_1,BACK,return_home_focus_recovery,uhd_home_rail_slot_1,Inicio (Search focus kept),focusable=13,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\okback_home_after_back.png
+2026-12-12T00:21:27.9431716-05:00,uhd_home_rail_slot_1,BACK,back_at_home,NO_FOCUS,Home exited to another app,left_app_to_studio.scillarium.ottnavigator,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\okback_back_at_home.png

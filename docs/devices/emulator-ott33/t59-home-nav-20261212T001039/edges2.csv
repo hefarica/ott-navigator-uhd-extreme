@@ -1,0 +1,10 @@
+2026-12-12T00:16:49.0116753-05:00,uhd_home_settings,UP,rail_slot_6,uhd_home_library,Biblioteca multimedia,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_01_UP.png
+2026-12-12T00:16:58.6669410-05:00,uhd_home_library,UP,rail_slot_5,uhd_home_rail_slot_7,Inicio,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_02_UP.png
+2026-12-12T00:17:21.4272143-05:00,uhd_home_rail_slot_7,DOWN,rail_slot_6,uhd_home_live,Emisión en directo,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_03_DOWN.png
+2026-12-12T00:17:25.3417967-05:00,uhd_home_live,DOWN,rail_slot_7,uhd_home_search,Buscar,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_04_DOWN.png
+2026-12-12T00:17:29.0793121-05:00,uhd_home_search,RIGHT,main_Live,uhd_home_radio,Emisoras de radio,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_05_RIGHT.png
+2026-12-12T00:17:32.6252387-05:00,uhd_home_radio,DOWN,secondary_Search,uhd_home_radio,Emisoras de radio,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_06_DOWN.png
+2026-12-12T00:17:43.2245616-05:00,uhd_home_radio,RIGHT,secondary_Radio,uhd_home_settings,Ajustes,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_07_RIGHT.png
+2026-12-12T00:18:01.4126201-05:00,uhd_home_settings,RIGHT,secondary_Settings,uhd_home_library,Biblioteca multimedia,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_08_RIGHT.png
+2026-12-12T00:18:05.6973731-05:00,uhd_home_library,OK,open_settings,NO_FOCUS,,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_ok_settings.png
+2026-12-12T00:18:09.8218842-05:00,NO_FOCUS,BACK,return_home_focus_recovery,NO_FOCUS,,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq2_back_home.png

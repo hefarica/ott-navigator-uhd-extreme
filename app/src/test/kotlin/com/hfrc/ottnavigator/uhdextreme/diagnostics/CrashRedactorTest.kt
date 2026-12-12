@@ -8,10 +8,10 @@ class CrashRedactorTest {
 
     @Test
     fun `redacts credentials embedded in an xtream url`() {
-        val input = "http://line.example/live/BSRTHN/SGCP46/894968.ts"
+        val input = "http://line.example/live/demo_user/demo_pass/894968.ts"
         val out = CrashRedactor.redact(input)
-        assertFalse(out.contains("BSRTHN"))
-        assertFalse(out.contains("SGCP46"))
+        assertFalse(out.contains("demo_user"))
+        assertFalse(out.contains("demo_pass"))
         assertTrue(out.contains("<redacted>"))
     }
 

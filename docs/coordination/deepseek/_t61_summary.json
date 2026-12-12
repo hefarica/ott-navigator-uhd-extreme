@@ -1,0 +1,1430 @@
+{
+ "summary": {
+  "observations": 256,
+  "observations_app_package": 256,
+  "distinct_elements_touched": 174,
+  "catalogued_control_rows_touched": 147,
+  "handoff_catalogued_rows": 147,
+  "handoff_rows_preserved": 147,
+  "handoff_rows_missing": [],
+  "handoff_elements_total": 181,
+  "viewport_duplicate_observations": 82,
+  "unmapped_observations": 0,
+  "non_app_package_observations": 0,
+  "by_category": {
+   "ACTION": {
+    "observations": 6,
+    "elements": 6
+   },
+   "CONTAINER": {
+    "observations": 18,
+    "elements": 18
+   },
+   "CONTROL": {
+    "observations": 203,
+    "elements": 131
+   },
+   "HEADER": {
+    "observations": 19,
+    "elements": 9
+   },
+   "MENU": {
+    "observations": 6,
+    "elements": 6
+   },
+   "NAVIGATION": {
+    "observations": 4,
+    "elements": 4
+   }
+  }
+ },
+ "evidence": {
+  "manifest_sha256": "fa84cc7639304f380bd1c7d5810bb4ad8286a6127844a3b7a9ca8715dde16265",
+  "pages_metrics_sha256": "372a925cc2b132c4d71d4df3ec94486e27ff632db89f26fe5a4f6e9e33c424a5",
+  "page_nodes_sha256": "982f7ef747e055f3741dd1aad72e5707cbbd1f083c55e15ed1923fa175ba8854",
+  "inventory_reproduced_sha256": "e7d384a68768cb4f0615f094672de4deeb8967cfdb45c03a02f849b65c6610e3",
+  "handoff_inventory_sha256": "1822763739d45b590c635ca0e0e020500c828c66dc0a3410e0cb306366506427",
+  "labels_sha256": "d670c2dbf64a463a1cf864f022921b18e06ef04ac1f659d2ee1cb301802fed1c",
+  "keys_sha256": "f23aedb8f690bfdf62da9d706d9fecf814dc7a7c1a4fdc61775af6d131e21cb8",
+  "review_sha256": "778af6b81fd19d66a4445dd00556ab2a6cdafd774771d2cd8bf67888413f46a1",
+  "audit_pages_sha256": "bd51abeabb2d292917de8d5d6a79c63ba6bf2917d33253c27222ba8cf17fd24a",
+  "reconcile_tool_sha256": "658ba5408f1208f3a6117a3dda1da09c35d519b56b9228c4663366e56447a7ea"
+ },
+ "captures": [
+  {
+   "ev_id": "REA1761-datos-del-proveedor-44_actualizacion",
+   "section": "datos-del-proveedor",
+   "page_id": "actualizacion",
+   "viewport": 1,
+   "observations": 14,
+   "elements": [
+    "REA1761-14c36c48003b",
+    "REA1761-4e758e1e1387",
+    "REA1761-5518f0dcee21",
+    "REA1761-6bfe97c98721",
+    "REA1761-6d8cdbdf37fe",
+    "REA1761-76d276a192df",
+    "REA1761-8117c504b75b",
+    "REA1761-822173a19adc",
+    "REA1761-89babc6454f5",
+    "REA1761-97c1664df658",
+    "REA1761-98bb5039b24c",
+    "REA1761-9cbfbdaabad0",
+    "REA1761-bb8258c2a473",
+    "REA1761-d67b2b706ec9"
+   ],
+   "catalogued_rows": [
+    "REA1761-14c36c48003b",
+    "REA1761-4e758e1e1387",
+    "REA1761-5518f0dcee21",
+    "REA1761-6bfe97c98721",
+    "REA1761-8117c504b75b",
+    "REA1761-89babc6454f5",
+    "REA1761-97c1664df658",
+    "REA1761-98bb5039b24c",
+    "REA1761-9cbfbdaabad0",
+    "REA1761-bb8258c2a473",
+    "REA1761-d67b2b706ec9"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 11,
+    "HEADER": 2
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-45_actualizacion_vp02",
+   "section": "datos-del-proveedor",
+   "page_id": "actualizacion",
+   "viewport": 2,
+   "observations": 14,
+   "elements": [
+    "REA1761-14c36c48003b",
+    "REA1761-388299c777e8",
+    "REA1761-4e758e1e1387",
+    "REA1761-5518f0dcee21",
+    "REA1761-6bfe97c98721",
+    "REA1761-6d8cdbdf37fe",
+    "REA1761-76d276a192df",
+    "REA1761-89babc6454f5",
+    "REA1761-97c1664df658",
+    "REA1761-98bb5039b24c",
+    "REA1761-9cbfbdaabad0",
+    "REA1761-bb8258c2a473",
+    "REA1761-d67b2b706ec9",
+    "REA1761-dbbf725edf79"
+   ],
+   "catalogued_rows": [
+    "REA1761-14c36c48003b",
+    "REA1761-4e758e1e1387",
+    "REA1761-5518f0dcee21",
+    "REA1761-6bfe97c98721",
+    "REA1761-89babc6454f5",
+    "REA1761-97c1664df658",
+    "REA1761-98bb5039b24c",
+    "REA1761-9cbfbdaabad0",
+    "REA1761-bb8258c2a473",
+    "REA1761-d67b2b706ec9",
+    "REA1761-dbbf725edf79"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 11,
+    "HEADER": 2
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-38_datos",
+   "section": "datos-del-proveedor",
+   "page_id": "ajustes",
+   "viewport": 1,
+   "observations": 7,
+   "elements": [
+    "REA1761-2b88dd7edc45",
+    "REA1761-327415ccd676",
+    "REA1761-592427c84fb4",
+    "REA1761-7c6ae324fee6",
+    "REA1761-9235031b4763",
+    "REA1761-cb1932cdaba1",
+    "REA1761-ff8fc24df020"
+   ],
+   "catalogued_rows": [
+    "REA1761-2b88dd7edc45",
+    "REA1761-327415ccd676",
+    "REA1761-592427c84fb4",
+    "REA1761-7c6ae324fee6",
+    "REA1761-9235031b4763",
+    "REA1761-ff8fc24df020"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 6
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-43_volver_datos",
+   "section": "datos-del-proveedor",
+   "page_id": "ajustes",
+   "viewport": 2,
+   "observations": 7,
+   "elements": [
+    "REA1761-2b88dd7edc45",
+    "REA1761-327415ccd676",
+    "REA1761-7c6ae324fee6",
+    "REA1761-9235031b4763",
+    "REA1761-9c876aa134c2",
+    "REA1761-da5c13912303",
+    "REA1761-ff8fc24df020"
+   ],
+   "catalogued_rows": [
+    "REA1761-2b88dd7edc45",
+    "REA1761-327415ccd676",
+    "REA1761-7c6ae324fee6",
+    "REA1761-9235031b4763",
+    "REA1761-9c876aa134c2",
+    "REA1761-ff8fc24df020"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 6
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-42_canales",
+   "section": "datos-del-proveedor",
+   "page_id": "canales",
+   "viewport": 1,
+   "observations": 8,
+   "elements": [
+    "REA1761-03841243660c",
+    "REA1761-3f5b2fce0c0b",
+    "REA1761-4787594e9fed",
+    "REA1761-67b53ce102fd",
+    "REA1761-8ae85306c753",
+    "REA1761-a41d00caaefe",
+    "REA1761-bae2e961ef4e",
+    "REA1761-bff8c83e6682"
+   ],
+   "catalogued_rows": [
+    "REA1761-03841243660c",
+    "REA1761-4787594e9fed",
+    "REA1761-67b53ce102fd",
+    "REA1761-8ae85306c753",
+    "REA1761-a41d00caaefe",
+    "REA1761-bae2e961ef4e",
+    "REA1761-bff8c83e6682"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 7
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-40_categorias",
+   "section": "datos-del-proveedor",
+   "page_id": "categorias",
+   "viewport": 1,
+   "observations": 5,
+   "elements": [
+    "REA1761-043ee9d45365",
+    "REA1761-1680ba4616b6",
+    "REA1761-54c82fa78c98",
+    "REA1761-764457eb92c0",
+    "REA1761-90cc117e1d4d"
+   ],
+   "catalogued_rows": [
+    "REA1761-043ee9d45365",
+    "REA1761-1680ba4616b6",
+    "REA1761-54c82fa78c98",
+    "REA1761-764457eb92c0"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 4
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-24_confirmacion",
+   "section": "datos-del-proveedor",
+   "page_id": "generico",
+   "viewport": 1,
+   "observations": 4,
+   "elements": [
+    "REA1761-0f3bce76110d",
+    "REA1761-126dc59e281c",
+    "REA1761-6d2db1cc185b",
+    "REA1761-f7e900d92da1"
+   ],
+   "catalogued_rows": [
+    "REA1761-0f3bce76110d",
+    "REA1761-126dc59e281c",
+    "REA1761-6d2db1cc185b",
+    "REA1761-f7e900d92da1"
+   ],
+   "categories": {
+    "CONTROL": 1,
+    "ACTION": 3
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-39_gestion",
+   "section": "datos-del-proveedor",
+   "page_id": "gestion_canales",
+   "viewport": 1,
+   "observations": 7,
+   "elements": [
+    "REA1761-01deb71ad74b",
+    "REA1761-507604976053",
+    "REA1761-51db554683c8",
+    "REA1761-6df7b75816f5",
+    "REA1761-7119e6bf3022",
+    "REA1761-8c138d211ae6",
+    "REA1761-95928f6889fc"
+   ],
+   "catalogued_rows": [
+    "REA1761-01deb71ad74b",
+    "REA1761-507604976053",
+    "REA1761-51db554683c8",
+    "REA1761-6df7b75816f5",
+    "REA1761-95928f6889fc"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 5,
+    "HEADER": 1
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-21_lista",
+   "section": "datos-del-proveedor",
+   "page_id": "m3u",
+   "viewport": 1,
+   "observations": 4,
+   "elements": [
+    "REA1761-169267b6da5e",
+    "REA1761-43ab6252e4bf",
+    "REA1761-476f1ae1c7c0",
+    "REA1761-974e61619fd4"
+   ],
+   "catalogued_rows": [
+    "REA1761-169267b6da5e",
+    "REA1761-43ab6252e4bf",
+    "REA1761-476f1ae1c7c0",
+    "REA1761-974e61619fd4"
+   ],
+   "categories": {
+    "CONTROL": 4
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-22_url_local",
+   "section": "datos-del-proveedor",
+   "page_id": "m3u",
+   "viewport": 2,
+   "observations": 4,
+   "elements": [
+    "REA1761-169267b6da5e",
+    "REA1761-974e61619fd4",
+    "REA1761-b1ac7d001c2a",
+    "REA1761-f02aeb2cf216"
+   ],
+   "catalogued_rows": [
+    "REA1761-169267b6da5e",
+    "REA1761-974e61619fd4",
+    "REA1761-b1ac7d001c2a",
+    "REA1761-f02aeb2cf216"
+   ],
+   "categories": {
+    "CONTROL": 4
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-47_procesamiento",
+   "section": "datos-del-proveedor",
+   "page_id": "procesamiento",
+   "viewport": 1,
+   "observations": 12,
+   "elements": [
+    "REA1761-1423f0e701a6",
+    "REA1761-154ba458f777",
+    "REA1761-32050b9a1afd",
+    "REA1761-3eb9022d2132",
+    "REA1761-3ff8d1412a5f",
+    "REA1761-573e48e6bc99",
+    "REA1761-62b5d7aaaa9e",
+    "REA1761-6e2da9f2933f",
+    "REA1761-73192a9dd993",
+    "REA1761-78a0eef118f8",
+    "REA1761-a9b608c3e724",
+    "REA1761-ae1aee9a3717"
+   ],
+   "catalogued_rows": [
+    "REA1761-1423f0e701a6",
+    "REA1761-32050b9a1afd",
+    "REA1761-3eb9022d2132",
+    "REA1761-3ff8d1412a5f",
+    "REA1761-573e48e6bc99",
+    "REA1761-62b5d7aaaa9e",
+    "REA1761-6e2da9f2933f",
+    "REA1761-73192a9dd993",
+    "REA1761-78a0eef118f8",
+    "REA1761-a9b608c3e724",
+    "REA1761-ae1aee9a3717"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 11
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-49_red",
+   "section": "datos-del-proveedor",
+   "page_id": "red",
+   "viewport": 1,
+   "observations": 6,
+   "elements": [
+    "REA1761-3f2c15d40137",
+    "REA1761-46e4c66e770e",
+    "REA1761-6116573a4267",
+    "REA1761-b596c14ec94b",
+    "REA1761-c831d610abb5",
+    "REA1761-deddafb06edc"
+   ],
+   "catalogued_rows": [
+    "REA1761-3f2c15d40137",
+    "REA1761-46e4c66e770e",
+    "REA1761-6116573a4267",
+    "REA1761-b596c14ec94b",
+    "REA1761-c831d610abb5"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 5
+   }
+  },
+  {
+   "ev_id": "REA1761-datos-del-proveedor-01_xtream_codes",
+   "section": "datos-del-proveedor",
+   "page_id": "xtream_codes",
+   "viewport": 1,
+   "observations": 7,
+   "elements": [
+    "REA1761-17825cdc443c",
+    "REA1761-2f42c614d2e8",
+    "REA1761-3e25f6c1cf7e",
+    "REA1761-bb49230603ab",
+    "REA1761-cc47219df45f",
+    "REA1761-ebf4bf7f3f35",
+    "REA1761-fd0ed32e4e16"
+   ],
+   "catalogued_rows": [
+    "REA1761-17825cdc443c",
+    "REA1761-2f42c614d2e8",
+    "REA1761-3e25f6c1cf7e",
+    "REA1761-bb49230603ab",
+    "REA1761-cc47219df45f",
+    "REA1761-ebf4bf7f3f35",
+    "REA1761-fd0ed32e4e16"
+   ],
+   "categories": {
+    "CONTROL": 4,
+    "ACTION": 1,
+    "NAVIGATION": 2
+   }
+  },
+  {
+   "ev_id": "REA1761-indice-28_indice",
+   "section": "indice",
+   "page_id": "ajustes",
+   "viewport": 1,
+   "observations": 17,
+   "elements": [
+    "REA1761-0ec1a0fd389e",
+    "REA1761-3d7be6ee1676",
+    "REA1761-636180503be9",
+    "REA1761-a679914fd39f",
+    "REA1761-a816ed6aed00",
+    "REA1761-b50232f30b76",
+    "REA1761-b97f32ec5a18",
+    "REA1761-c2cc34a0b17b",
+    "REA1761-ca78e0998def",
+    "REA1761-d4ca964748ef",
+    "REA1761-d56d108221dc",
+    "REA1761-e449d0f175f9",
+    "REA1761-e499a7421123",
+    "REA1761-e7d08d1502f0",
+    "REA1761-e9fef0805dfd",
+    "REA1761-edc46e554bbe",
+    "REA1761-ee52ae8d556b"
+   ],
+   "catalogued_rows": [
+    "REA1761-0ec1a0fd389e",
+    "REA1761-3d7be6ee1676",
+    "REA1761-636180503be9",
+    "REA1761-a679914fd39f",
+    "REA1761-a816ed6aed00",
+    "REA1761-b50232f30b76",
+    "REA1761-b97f32ec5a18",
+    "REA1761-c2cc34a0b17b",
+    "REA1761-ca78e0998def",
+    "REA1761-d4ca964748ef",
+    "REA1761-d56d108221dc",
+    "REA1761-e499a7421123",
+    "REA1761-e7d08d1502f0",
+    "REA1761-e9fef0805dfd",
+    "REA1761-edc46e554bbe",
+    "REA1761-ee52ae8d556b"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 16
+   }
+  },
+  {
+   "ev_id": "REA1761-indice-37_indice",
+   "section": "indice",
+   "page_id": "ajustes",
+   "viewport": 2,
+   "observations": 17,
+   "elements": [
+    "REA1761-0ec1a0fd389e",
+    "REA1761-3d7be6ee1676",
+    "REA1761-47a503275d99",
+    "REA1761-636180503be9",
+    "REA1761-8c8bfbf0d19a",
+    "REA1761-a816ed6aed00",
+    "REA1761-b50232f30b76",
+    "REA1761-b97f32ec5a18",
+    "REA1761-c2cc34a0b17b",
+    "REA1761-ca78e0998def",
+    "REA1761-d4ca964748ef",
+    "REA1761-d56d108221dc",
+    "REA1761-e499a7421123",
+    "REA1761-e7d08d1502f0",
+    "REA1761-e9fef0805dfd",
+    "REA1761-edc46e554bbe",
+    "REA1761-ee52ae8d556b"
+   ],
+   "catalogued_rows": [
+    "REA1761-0ec1a0fd389e",
+    "REA1761-3d7be6ee1676",
+    "REA1761-47a503275d99",
+    "REA1761-636180503be9",
+    "REA1761-a816ed6aed00",
+    "REA1761-b50232f30b76",
+    "REA1761-b97f32ec5a18",
+    "REA1761-c2cc34a0b17b",
+    "REA1761-ca78e0998def",
+    "REA1761-d4ca964748ef",
+    "REA1761-d56d108221dc",
+    "REA1761-e499a7421123",
+    "REA1761-e7d08d1502f0",
+    "REA1761-e9fef0805dfd",
+    "REA1761-edc46e554bbe",
+    "REA1761-ee52ae8d556b"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 16
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-01_anadir",
+   "section": "proveedor",
+   "page_id": "anadir",
+   "viewport": 1,
+   "observations": 13,
+   "elements": [
+    "REA1761-14f460063fd4",
+    "REA1761-1aa617f04a4f",
+    "REA1761-31efbcef7958",
+    "REA1761-56dd77e0f871",
+    "REA1761-8c96c8fce6c8",
+    "REA1761-9dd562f4f785",
+    "REA1761-a82aa11d3eca",
+    "REA1761-b93481510b65",
+    "REA1761-e499a06040b1",
+    "REA1761-eabb9028ec29",
+    "REA1761-eaff38acea26",
+    "REA1761-edba8112da9c",
+    "REA1761-fdca1c57b9c7"
+   ],
+   "catalogued_rows": [
+    "REA1761-14f460063fd4",
+    "REA1761-1aa617f04a4f",
+    "REA1761-56dd77e0f871",
+    "REA1761-9dd562f4f785",
+    "REA1761-b93481510b65",
+    "REA1761-e499a06040b1",
+    "REA1761-eabb9028ec29",
+    "REA1761-eaff38acea26",
+    "REA1761-edba8112da9c",
+    "REA1761-fdca1c57b9c7"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "NAVIGATION": 2,
+    "MENU": 6,
+    "HEADER": 2,
+    "ACTION": 2
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-33_conexiones",
+   "section": "proveedor",
+   "page_id": "conexiones_maximas",
+   "viewport": 1,
+   "observations": 21,
+   "elements": [
+    "REA1761-24f076576884",
+    "REA1761-3552e0a5cfd6",
+    "REA1761-496100203484",
+    "REA1761-4ba27f4dda4c",
+    "REA1761-4fffb3365c26",
+    "REA1761-592e0b5b3fd0",
+    "REA1761-6822d6dd1b11",
+    "REA1761-779ff28adc29",
+    "REA1761-85117cfb9325",
+    "REA1761-8660eb42e15d",
+    "REA1761-8bc6fed699d1",
+    "REA1761-92f8f2d80566",
+    "REA1761-9d360e5608ac",
+    "REA1761-9e6f31cc3560",
+    "REA1761-a8bb918710f1",
+    "REA1761-ac0bcee8332d",
+    "REA1761-ca7573e62363",
+    "REA1761-d8a335a8e398",
+    "REA1761-e1317dd1e66e",
+    "REA1761-e3d09a8f0d96",
+    "REA1761-f776a330f81f"
+   ],
+   "catalogued_rows": [
+    "REA1761-24f076576884",
+    "REA1761-3552e0a5cfd6",
+    "REA1761-496100203484",
+    "REA1761-4fffb3365c26",
+    "REA1761-592e0b5b3fd0",
+    "REA1761-6822d6dd1b11",
+    "REA1761-779ff28adc29",
+    "REA1761-85117cfb9325",
+    "REA1761-8660eb42e15d",
+    "REA1761-8bc6fed699d1",
+    "REA1761-92f8f2d80566",
+    "REA1761-9d360e5608ac",
+    "REA1761-9e6f31cc3560",
+    "REA1761-a8bb918710f1",
+    "REA1761-ac0bcee8332d",
+    "REA1761-ca7573e62363",
+    "REA1761-d8a335a8e398",
+    "REA1761-e1317dd1e66e",
+    "REA1761-e3d09a8f0d96",
+    "REA1761-f776a330f81f"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 20
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-34_conexiones_vp02",
+   "section": "proveedor",
+   "page_id": "conexiones_maximas",
+   "viewport": 2,
+   "observations": 21,
+   "elements": [
+    "REA1761-1d3bc11a02ed",
+    "REA1761-24f076576884",
+    "REA1761-3552e0a5cfd6",
+    "REA1761-496100203484",
+    "REA1761-4fffb3365c26",
+    "REA1761-592e0b5b3fd0",
+    "REA1761-6822d6dd1b11",
+    "REA1761-779ff28adc29",
+    "REA1761-85117cfb9325",
+    "REA1761-8660eb42e15d",
+    "REA1761-8bc6fed699d1",
+    "REA1761-92f8f2d80566",
+    "REA1761-9d360e5608ac",
+    "REA1761-9e6f31cc3560",
+    "REA1761-a8bb918710f1",
+    "REA1761-ac0bcee8332d",
+    "REA1761-ca7573e62363",
+    "REA1761-d8a335a8e398",
+    "REA1761-dec974842109",
+    "REA1761-e3d09a8f0d96",
+    "REA1761-f776a330f81f"
+   ],
+   "catalogued_rows": [
+    "REA1761-24f076576884",
+    "REA1761-3552e0a5cfd6",
+    "REA1761-496100203484",
+    "REA1761-4fffb3365c26",
+    "REA1761-592e0b5b3fd0",
+    "REA1761-6822d6dd1b11",
+    "REA1761-779ff28adc29",
+    "REA1761-85117cfb9325",
+    "REA1761-8660eb42e15d",
+    "REA1761-8bc6fed699d1",
+    "REA1761-92f8f2d80566",
+    "REA1761-9d360e5608ac",
+    "REA1761-9e6f31cc3560",
+    "REA1761-a8bb918710f1",
+    "REA1761-ac0bcee8332d",
+    "REA1761-ca7573e62363",
+    "REA1761-d8a335a8e398",
+    "REA1761-dec974842109",
+    "REA1761-e3d09a8f0d96",
+    "REA1761-f776a330f81f"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 20
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-30_detalle",
+   "section": "proveedor",
+   "page_id": "detalle",
+   "viewport": 1,
+   "observations": 8,
+   "elements": [
+    "REA1761-2496ec87494a",
+    "REA1761-258b001084f0",
+    "REA1761-52d6b9d8e7fe",
+    "REA1761-5c5dc9617b81",
+    "REA1761-7728baeee274",
+    "REA1761-83d2dba7c4ff",
+    "REA1761-86987c86f00f",
+    "REA1761-e1ff923b2b44"
+   ],
+   "catalogued_rows": [
+    "REA1761-258b001084f0",
+    "REA1761-52d6b9d8e7fe",
+    "REA1761-5c5dc9617b81",
+    "REA1761-7728baeee274",
+    "REA1761-83d2dba7c4ff",
+    "REA1761-86987c86f00f",
+    "REA1761-e1ff923b2b44"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 7
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-29_proveedor",
+   "section": "proveedor",
+   "page_id": "lista",
+   "viewport": 1,
+   "observations": 6,
+   "elements": [
+    "REA1761-2839474998dd",
+    "REA1761-7e91ef967755",
+    "REA1761-830d13ba2090",
+    "REA1761-a6e8439ed129",
+    "REA1761-d7600aa4b438",
+    "REA1761-eda5911131ec"
+   ],
+   "catalogued_rows": [
+    "REA1761-2839474998dd",
+    "REA1761-7e91ef967755",
+    "REA1761-830d13ba2090",
+    "REA1761-a6e8439ed129",
+    "REA1761-d7600aa4b438",
+    "REA1761-eda5911131ec"
+   ],
+   "categories": {
+    "CONTROL": 6
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-31_propiedades",
+   "section": "proveedor",
+   "page_id": "propiedades",
+   "viewport": 1,
+   "observations": 18,
+   "elements": [
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-2e2b8a85ceac",
+    "REA1761-3feec2505dae",
+    "REA1761-7cce2994da96",
+    "REA1761-7f3f199d8a55",
+    "REA1761-8d745b3e5863",
+    "REA1761-96be139b7c85",
+    "REA1761-9e1b820c1200",
+    "REA1761-9f3126c14b45",
+    "REA1761-9fb2561b4116",
+    "REA1761-bb96e428f5df",
+    "REA1761-dd26218c26b7",
+    "REA1761-e849cb8a46e0",
+    "REA1761-e87127c44c39",
+    "REA1761-eb974c9f8cc2"
+   ],
+   "catalogued_rows": [
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-3feec2505dae",
+    "REA1761-7cce2994da96",
+    "REA1761-8d745b3e5863",
+    "REA1761-96be139b7c85",
+    "REA1761-9f3126c14b45",
+    "REA1761-9fb2561b4116",
+    "REA1761-dd26218c26b7",
+    "REA1761-e849cb8a46e0",
+    "REA1761-eb974c9f8cc2"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 13,
+    "HEADER": 4
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-32_propiedades_vp02",
+   "section": "proveedor",
+   "page_id": "propiedades",
+   "viewport": 2,
+   "observations": 18,
+   "elements": [
+    "REA1761-0c074c76ef58",
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-2e2b8a85ceac",
+    "REA1761-6fc83d78d9a5",
+    "REA1761-7cce2994da96",
+    "REA1761-7f3f199d8a55",
+    "REA1761-96be139b7c85",
+    "REA1761-9a7655fc0f47",
+    "REA1761-9e1b820c1200",
+    "REA1761-9fb2561b4116",
+    "REA1761-bb96e428f5df",
+    "REA1761-bff739d6a516",
+    "REA1761-c9354a918742",
+    "REA1761-e6481002fdfb",
+    "REA1761-e849cb8a46e0"
+   ],
+   "catalogued_rows": [
+    "REA1761-0c074c76ef58",
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-6fc83d78d9a5",
+    "REA1761-7cce2994da96",
+    "REA1761-96be139b7c85",
+    "REA1761-9fb2561b4116",
+    "REA1761-bff739d6a516",
+    "REA1761-c9354a918742",
+    "REA1761-e6481002fdfb",
+    "REA1761-e849cb8a46e0"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 13,
+    "HEADER": 4
+   }
+  },
+  {
+   "ev_id": "REA1761-proveedor-35_cancelar_conexiones",
+   "section": "proveedor",
+   "page_id": "propiedades",
+   "viewport": 3,
+   "observations": 18,
+   "elements": [
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-2e2b8a85ceac",
+    "REA1761-3feec2505dae",
+    "REA1761-7cce2994da96",
+    "REA1761-7f3f199d8a55",
+    "REA1761-8d745b3e5863",
+    "REA1761-96be139b7c85",
+    "REA1761-9e1b820c1200",
+    "REA1761-9f3126c14b45",
+    "REA1761-9fb2561b4116",
+    "REA1761-b1bb208d2f6e",
+    "REA1761-bb96e428f5df",
+    "REA1761-dd26218c26b7",
+    "REA1761-e849cb8a46e0",
+    "REA1761-eb974c9f8cc2"
+   ],
+   "catalogued_rows": [
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-3feec2505dae",
+    "REA1761-7cce2994da96",
+    "REA1761-8d745b3e5863",
+    "REA1761-96be139b7c85",
+    "REA1761-9f3126c14b45",
+    "REA1761-9fb2561b4116",
+    "REA1761-dd26218c26b7",
+    "REA1761-e849cb8a46e0",
+    "REA1761-eb974c9f8cc2"
+   ],
+   "categories": {
+    "CONTAINER": 1,
+    "CONTROL": 13,
+    "HEADER": 4
+   }
+  }
+ ],
+ "pages": [
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "actualizacion",
+   "viewports": [
+    1,
+    2
+   ],
+   "observations": 28,
+   "elements": [
+    "REA1761-14c36c48003b",
+    "REA1761-388299c777e8",
+    "REA1761-4e758e1e1387",
+    "REA1761-5518f0dcee21",
+    "REA1761-6bfe97c98721",
+    "REA1761-6d8cdbdf37fe",
+    "REA1761-76d276a192df",
+    "REA1761-8117c504b75b",
+    "REA1761-822173a19adc",
+    "REA1761-89babc6454f5",
+    "REA1761-97c1664df658",
+    "REA1761-98bb5039b24c",
+    "REA1761-9cbfbdaabad0",
+    "REA1761-bb8258c2a473",
+    "REA1761-d67b2b706ec9",
+    "REA1761-dbbf725edf79"
+   ],
+   "catalogued_rows": [
+    "REA1761-14c36c48003b",
+    "REA1761-4e758e1e1387",
+    "REA1761-5518f0dcee21",
+    "REA1761-6bfe97c98721",
+    "REA1761-8117c504b75b",
+    "REA1761-89babc6454f5",
+    "REA1761-97c1664df658",
+    "REA1761-98bb5039b24c",
+    "REA1761-9cbfbdaabad0",
+    "REA1761-bb8258c2a473",
+    "REA1761-d67b2b706ec9",
+    "REA1761-dbbf725edf79"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "ajustes",
+   "viewports": [
+    1,
+    2
+   ],
+   "observations": 14,
+   "elements": [
+    "REA1761-2b88dd7edc45",
+    "REA1761-327415ccd676",
+    "REA1761-592427c84fb4",
+    "REA1761-7c6ae324fee6",
+    "REA1761-9235031b4763",
+    "REA1761-9c876aa134c2",
+    "REA1761-cb1932cdaba1",
+    "REA1761-da5c13912303",
+    "REA1761-ff8fc24df020"
+   ],
+   "catalogued_rows": [
+    "REA1761-2b88dd7edc45",
+    "REA1761-327415ccd676",
+    "REA1761-592427c84fb4",
+    "REA1761-7c6ae324fee6",
+    "REA1761-9235031b4763",
+    "REA1761-9c876aa134c2",
+    "REA1761-ff8fc24df020"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "canales",
+   "viewports": [
+    1
+   ],
+   "observations": 8,
+   "elements": [
+    "REA1761-03841243660c",
+    "REA1761-3f5b2fce0c0b",
+    "REA1761-4787594e9fed",
+    "REA1761-67b53ce102fd",
+    "REA1761-8ae85306c753",
+    "REA1761-a41d00caaefe",
+    "REA1761-bae2e961ef4e",
+    "REA1761-bff8c83e6682"
+   ],
+   "catalogued_rows": [
+    "REA1761-03841243660c",
+    "REA1761-4787594e9fed",
+    "REA1761-67b53ce102fd",
+    "REA1761-8ae85306c753",
+    "REA1761-a41d00caaefe",
+    "REA1761-bae2e961ef4e",
+    "REA1761-bff8c83e6682"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "categorias",
+   "viewports": [
+    1
+   ],
+   "observations": 5,
+   "elements": [
+    "REA1761-043ee9d45365",
+    "REA1761-1680ba4616b6",
+    "REA1761-54c82fa78c98",
+    "REA1761-764457eb92c0",
+    "REA1761-90cc117e1d4d"
+   ],
+   "catalogued_rows": [
+    "REA1761-043ee9d45365",
+    "REA1761-1680ba4616b6",
+    "REA1761-54c82fa78c98",
+    "REA1761-764457eb92c0"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "generico",
+   "viewports": [
+    1
+   ],
+   "observations": 4,
+   "elements": [
+    "REA1761-0f3bce76110d",
+    "REA1761-126dc59e281c",
+    "REA1761-6d2db1cc185b",
+    "REA1761-f7e900d92da1"
+   ],
+   "catalogued_rows": [
+    "REA1761-0f3bce76110d",
+    "REA1761-126dc59e281c",
+    "REA1761-6d2db1cc185b",
+    "REA1761-f7e900d92da1"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "gestion_canales",
+   "viewports": [
+    1
+   ],
+   "observations": 7,
+   "elements": [
+    "REA1761-01deb71ad74b",
+    "REA1761-507604976053",
+    "REA1761-51db554683c8",
+    "REA1761-6df7b75816f5",
+    "REA1761-7119e6bf3022",
+    "REA1761-8c138d211ae6",
+    "REA1761-95928f6889fc"
+   ],
+   "catalogued_rows": [
+    "REA1761-01deb71ad74b",
+    "REA1761-507604976053",
+    "REA1761-51db554683c8",
+    "REA1761-6df7b75816f5",
+    "REA1761-95928f6889fc"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "m3u",
+   "viewports": [
+    1,
+    2
+   ],
+   "observations": 8,
+   "elements": [
+    "REA1761-169267b6da5e",
+    "REA1761-43ab6252e4bf",
+    "REA1761-476f1ae1c7c0",
+    "REA1761-974e61619fd4",
+    "REA1761-b1ac7d001c2a",
+    "REA1761-f02aeb2cf216"
+   ],
+   "catalogued_rows": [
+    "REA1761-169267b6da5e",
+    "REA1761-43ab6252e4bf",
+    "REA1761-476f1ae1c7c0",
+    "REA1761-974e61619fd4",
+    "REA1761-b1ac7d001c2a",
+    "REA1761-f02aeb2cf216"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "procesamiento",
+   "viewports": [
+    1
+   ],
+   "observations": 12,
+   "elements": [
+    "REA1761-1423f0e701a6",
+    "REA1761-154ba458f777",
+    "REA1761-32050b9a1afd",
+    "REA1761-3eb9022d2132",
+    "REA1761-3ff8d1412a5f",
+    "REA1761-573e48e6bc99",
+    "REA1761-62b5d7aaaa9e",
+    "REA1761-6e2da9f2933f",
+    "REA1761-73192a9dd993",
+    "REA1761-78a0eef118f8",
+    "REA1761-a9b608c3e724",
+    "REA1761-ae1aee9a3717"
+   ],
+   "catalogued_rows": [
+    "REA1761-1423f0e701a6",
+    "REA1761-32050b9a1afd",
+    "REA1761-3eb9022d2132",
+    "REA1761-3ff8d1412a5f",
+    "REA1761-573e48e6bc99",
+    "REA1761-62b5d7aaaa9e",
+    "REA1761-6e2da9f2933f",
+    "REA1761-73192a9dd993",
+    "REA1761-78a0eef118f8",
+    "REA1761-a9b608c3e724",
+    "REA1761-ae1aee9a3717"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "red",
+   "viewports": [
+    1
+   ],
+   "observations": 6,
+   "elements": [
+    "REA1761-3f2c15d40137",
+    "REA1761-46e4c66e770e",
+    "REA1761-6116573a4267",
+    "REA1761-b596c14ec94b",
+    "REA1761-c831d610abb5",
+    "REA1761-deddafb06edc"
+   ],
+   "catalogued_rows": [
+    "REA1761-3f2c15d40137",
+    "REA1761-46e4c66e770e",
+    "REA1761-6116573a4267",
+    "REA1761-b596c14ec94b",
+    "REA1761-c831d610abb5"
+   ]
+  },
+  {
+   "section": "datos-del-proveedor",
+   "page_id": "xtream_codes",
+   "viewports": [
+    1
+   ],
+   "observations": 7,
+   "elements": [
+    "REA1761-17825cdc443c",
+    "REA1761-2f42c614d2e8",
+    "REA1761-3e25f6c1cf7e",
+    "REA1761-bb49230603ab",
+    "REA1761-cc47219df45f",
+    "REA1761-ebf4bf7f3f35",
+    "REA1761-fd0ed32e4e16"
+   ],
+   "catalogued_rows": [
+    "REA1761-17825cdc443c",
+    "REA1761-2f42c614d2e8",
+    "REA1761-3e25f6c1cf7e",
+    "REA1761-bb49230603ab",
+    "REA1761-cc47219df45f",
+    "REA1761-ebf4bf7f3f35",
+    "REA1761-fd0ed32e4e16"
+   ]
+  },
+  {
+   "section": "indice",
+   "page_id": "ajustes",
+   "viewports": [
+    1,
+    2
+   ],
+   "observations": 34,
+   "elements": [
+    "REA1761-0ec1a0fd389e",
+    "REA1761-3d7be6ee1676",
+    "REA1761-47a503275d99",
+    "REA1761-636180503be9",
+    "REA1761-8c8bfbf0d19a",
+    "REA1761-a679914fd39f",
+    "REA1761-a816ed6aed00",
+    "REA1761-b50232f30b76",
+    "REA1761-b97f32ec5a18",
+    "REA1761-c2cc34a0b17b",
+    "REA1761-ca78e0998def",
+    "REA1761-d4ca964748ef",
+    "REA1761-d56d108221dc",
+    "REA1761-e449d0f175f9",
+    "REA1761-e499a7421123",
+    "REA1761-e7d08d1502f0",
+    "REA1761-e9fef0805dfd",
+    "REA1761-edc46e554bbe",
+    "REA1761-ee52ae8d556b"
+   ],
+   "catalogued_rows": [
+    "REA1761-0ec1a0fd389e",
+    "REA1761-3d7be6ee1676",
+    "REA1761-47a503275d99",
+    "REA1761-636180503be9",
+    "REA1761-a679914fd39f",
+    "REA1761-a816ed6aed00",
+    "REA1761-b50232f30b76",
+    "REA1761-b97f32ec5a18",
+    "REA1761-c2cc34a0b17b",
+    "REA1761-ca78e0998def",
+    "REA1761-d4ca964748ef",
+    "REA1761-d56d108221dc",
+    "REA1761-e499a7421123",
+    "REA1761-e7d08d1502f0",
+    "REA1761-e9fef0805dfd",
+    "REA1761-edc46e554bbe",
+    "REA1761-ee52ae8d556b"
+   ]
+  },
+  {
+   "section": "proveedor",
+   "page_id": "anadir",
+   "viewports": [
+    1
+   ],
+   "observations": 13,
+   "elements": [
+    "REA1761-14f460063fd4",
+    "REA1761-1aa617f04a4f",
+    "REA1761-31efbcef7958",
+    "REA1761-56dd77e0f871",
+    "REA1761-8c96c8fce6c8",
+    "REA1761-9dd562f4f785",
+    "REA1761-a82aa11d3eca",
+    "REA1761-b93481510b65",
+    "REA1761-e499a06040b1",
+    "REA1761-eabb9028ec29",
+    "REA1761-eaff38acea26",
+    "REA1761-edba8112da9c",
+    "REA1761-fdca1c57b9c7"
+   ],
+   "catalogued_rows": [
+    "REA1761-14f460063fd4",
+    "REA1761-1aa617f04a4f",
+    "REA1761-56dd77e0f871",
+    "REA1761-9dd562f4f785",
+    "REA1761-b93481510b65",
+    "REA1761-e499a06040b1",
+    "REA1761-eabb9028ec29",
+    "REA1761-eaff38acea26",
+    "REA1761-edba8112da9c",
+    "REA1761-fdca1c57b9c7"
+   ]
+  },
+  {
+   "section": "proveedor",
+   "page_id": "conexiones_maximas",
+   "viewports": [
+    1,
+    2
+   ],
+   "observations": 42,
+   "elements": [
+    "REA1761-1d3bc11a02ed",
+    "REA1761-24f076576884",
+    "REA1761-3552e0a5cfd6",
+    "REA1761-496100203484",
+    "REA1761-4ba27f4dda4c",
+    "REA1761-4fffb3365c26",
+    "REA1761-592e0b5b3fd0",
+    "REA1761-6822d6dd1b11",
+    "REA1761-779ff28adc29",
+    "REA1761-85117cfb9325",
+    "REA1761-8660eb42e15d",
+    "REA1761-8bc6fed699d1",
+    "REA1761-92f8f2d80566",
+    "REA1761-9d360e5608ac",
+    "REA1761-9e6f31cc3560",
+    "REA1761-a8bb918710f1",
+    "REA1761-ac0bcee8332d",
+    "REA1761-ca7573e62363",
+    "REA1761-d8a335a8e398",
+    "REA1761-dec974842109",
+    "REA1761-e1317dd1e66e",
+    "REA1761-e3d09a8f0d96",
+    "REA1761-f776a330f81f"
+   ],
+   "catalogued_rows": [
+    "REA1761-24f076576884",
+    "REA1761-3552e0a5cfd6",
+    "REA1761-496100203484",
+    "REA1761-4fffb3365c26",
+    "REA1761-592e0b5b3fd0",
+    "REA1761-6822d6dd1b11",
+    "REA1761-779ff28adc29",
+    "REA1761-85117cfb9325",
+    "REA1761-8660eb42e15d",
+    "REA1761-8bc6fed699d1",
+    "REA1761-92f8f2d80566",
+    "REA1761-9d360e5608ac",
+    "REA1761-9e6f31cc3560",
+    "REA1761-a8bb918710f1",
+    "REA1761-ac0bcee8332d",
+    "REA1761-ca7573e62363",
+    "REA1761-d8a335a8e398",
+    "REA1761-dec974842109",
+    "REA1761-e1317dd1e66e",
+    "REA1761-e3d09a8f0d96",
+    "REA1761-f776a330f81f"
+   ]
+  },
+  {
+   "section": "proveedor",
+   "page_id": "detalle",
+   "viewports": [
+    1
+   ],
+   "observations": 8,
+   "elements": [
+    "REA1761-2496ec87494a",
+    "REA1761-258b001084f0",
+    "REA1761-52d6b9d8e7fe",
+    "REA1761-5c5dc9617b81",
+    "REA1761-7728baeee274",
+    "REA1761-83d2dba7c4ff",
+    "REA1761-86987c86f00f",
+    "REA1761-e1ff923b2b44"
+   ],
+   "catalogued_rows": [
+    "REA1761-258b001084f0",
+    "REA1761-52d6b9d8e7fe",
+    "REA1761-5c5dc9617b81",
+    "REA1761-7728baeee274",
+    "REA1761-83d2dba7c4ff",
+    "REA1761-86987c86f00f",
+    "REA1761-e1ff923b2b44"
+   ]
+  },
+  {
+   "section": "proveedor",
+   "page_id": "lista",
+   "viewports": [
+    1
+   ],
+   "observations": 6,
+   "elements": [
+    "REA1761-2839474998dd",
+    "REA1761-7e91ef967755",
+    "REA1761-830d13ba2090",
+    "REA1761-a6e8439ed129",
+    "REA1761-d7600aa4b438",
+    "REA1761-eda5911131ec"
+   ],
+   "catalogued_rows": [
+    "REA1761-2839474998dd",
+    "REA1761-7e91ef967755",
+    "REA1761-830d13ba2090",
+    "REA1761-a6e8439ed129",
+    "REA1761-d7600aa4b438",
+    "REA1761-eda5911131ec"
+   ]
+  },
+  {
+   "section": "proveedor",
+   "page_id": "propiedades",
+   "viewports": [
+    1,
+    2,
+    3
+   ],
+   "observations": 54,
+   "elements": [
+    "REA1761-0c074c76ef58",
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-2e2b8a85ceac",
+    "REA1761-3feec2505dae",
+    "REA1761-6fc83d78d9a5",
+    "REA1761-7cce2994da96",
+    "REA1761-7f3f199d8a55",
+    "REA1761-8d745b3e5863",
+    "REA1761-96be139b7c85",
+    "REA1761-9a7655fc0f47",
+    "REA1761-9e1b820c1200",
+    "REA1761-9f3126c14b45",
+    "REA1761-9fb2561b4116",
+    "REA1761-b1bb208d2f6e",
+    "REA1761-bb96e428f5df",
+    "REA1761-bff739d6a516",
+    "REA1761-c9354a918742",
+    "REA1761-dd26218c26b7",
+    "REA1761-e6481002fdfb",
+    "REA1761-e849cb8a46e0",
+    "REA1761-e87127c44c39",
+    "REA1761-eb974c9f8cc2"
+   ],
+   "catalogued_rows": [
+    "REA1761-0c074c76ef58",
+    "REA1761-0f904846572a",
+    "REA1761-11dd46e6011d",
+    "REA1761-18531dfd2ac6",
+    "REA1761-21faa7c2ec22",
+    "REA1761-3feec2505dae",
+    "REA1761-6fc83d78d9a5",
+    "REA1761-7cce2994da96",
+    "REA1761-8d745b3e5863",
+    "REA1761-96be139b7c85",
+    "REA1761-9f3126c14b45",
+    "REA1761-9fb2561b4116",
+    "REA1761-bff739d6a516",
+    "REA1761-c9354a918742",
+    "REA1761-dd26218c26b7",
+    "REA1761-e6481002fdfb",
+    "REA1761-e849cb8a46e0",
+    "REA1761-eb974c9f8cc2"
+   ]
+  }
+ ],
+ "by_category": {
+  "ACTION": {
+   "observations": 6,
+   "elements": 6
+  },
+  "CONTAINER": {
+   "observations": 18,
+   "elements": 18
+  },
+  "CONTROL": {
+   "observations": 203,
+   "elements": 131
+  },
+  "HEADER": {
+   "observations": 19,
+   "elements": 9
+  },
+  "MENU": {
+   "observations": 6,
+   "elements": 6
+  },
+  "NAVIGATION": {
+   "observations": 4,
+   "elements": 4
+  }
+ }
+}

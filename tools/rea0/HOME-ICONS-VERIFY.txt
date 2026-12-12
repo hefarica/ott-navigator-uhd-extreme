@@ -1,0 +1,48 @@
+HOME ICONS FIX — t57 verification receipt
+Date: 2026-12-12 (America/Bogota)
+Input home candidate (frozen ECA34, not overwritten):
+  docs/coordination/deepseek/DS-06-20261212/frozen/uhd-extreme-home-candidate-ECA34B2F3723F9E3CD9553E73A6B97B22D0055FF3B80AA1A61762B7CFBB69895.apk
+  size=2531175 sha256=ECA34B2F3723F9E3CD9553E73A6B97B22D0055FF3B80AA1A61762B7CFBB69895 (same before and after this task)
+
+TEST (serialized Gradle)
+  pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:testBaseDebugUnitTest" -ExtraArguments "--console=plain"
+  exit=0, BUILD SUCCESSFUL
+  tests=121, failures=0, errors=0
+  HomeIconSemanticsTest=5/0 (13 icon tags, parent relation, rail pairing, square sizes, ratio)
+  HomeTagsTest=4/0 (exactly 38 unique tags)
+  HomeLayoutTest=5/0 (measured geometry at 1280x900)
+
+RELEASE BUILD (signed)
+  pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBaseRelease" -ExtraArguments "--console=plain"
+  exit=0, BUILD SUCCESSFUL
+  app/port/app/build/outputs/apk/base/release/app-base-x86_64-release.apk
+  size=2531201 sha256=9674052D29DE4039E4027C221EE78F067E8B82DA55AFE1EB06461F3567469A02
+  (arm64-v8a and armeabi-v7a builds had the same bytes/hash in this run)
+
+SIGNATURE
+  powershell -NoProfile -Command "& (Join-Path $env:ANDROID_HOME 'build-tools\36.0.0\apksigner.bat') verify --verbose app/port/app/build/outputs/apk/base/release/app-base-x86_64-release.apk"
+  exit=0
+  Verifies
+  Verified using v1 scheme (JAR signing): true
+  Verified using v2 scheme (APK Signature Scheme v2): true
+  Number of signers: 1
+
+FREEZE (content-addressed copy, verified after copy)
+  app/port/tools/rea0/frozen/uhd-extreme-home-icons-9674052D29DE4039E4027C221EE78F067E8B82DA55AFE1EB06461F3567469A02.apk
+  size=2531201 sha256=9674052D29DE4039E4027C221EE78F067E8B82DA55AFE1EB06461F3567469A02
+  SHA256SUMS.txt in the same directory
+
+SCOPE
+  t57 changed only:
+    app/port/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
+    app/port/app/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/HomeIconSemanticsTest.kt
+    app/port/tools/rea0/HOME-ICONS-FIX.md
+    app/port/tools/rea0/HOME-ICONS-VERIFY.txt
+    app/port/tools/rea0/frozen/* (new APK + SHA256SUMS)
+  No player, core, APE/provider, asset or studio.scillarium file was changed by this task.
+  ECA34 was not overwritten.
+
+LIMIT
+  Independent UI Automator/visual capture is t60. This receipt proves source/tests/build/signature
+  and freeze only; it does not claim visual PASS. t59 already reported focus/DPAD/BACK issues,
+  which belong to t63 and are not changed here.

@@ -1,0 +1,814 @@
+{
+  "schema_version": 1,
+  "state": "REFERENCE_MEASURED_CANDIDATE_UNTESTED",
+  "date": "2026-12-11",
+  "source": {
+    "package": "studio.scillarium.ottnavigator",
+    "version": "1.7.6.1",
+    "build": 26110708,
+    "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+    "ev_id": "REA1761-preparacion-27_inicio",
+    "xml_path": "docs/pages/1761/preparacion/27_inicio.xml",
+    "png_path": "docs/pages/1761/preparacion/27_inicio.png",
+    "xml_sha256": "762c5c3b304ca08e6b7e07a19f0bf60214a3bbcd7e1b4530e7d5b9485cc8aea9",
+    "png_sha256": "100654e3064c387fa5e7be1500bb50481a92beccac22e14425d98f1ddcf51999",
+    "captured_at_utc": "2026-12-11T23:03:54.557563+00:00",
+    "viewport_px": [
+      1280,
+      900
+    ],
+    "session": "rea0-20261211-ott33-1761",
+    "pairing": "fresh_xml_then_screenshot_non_atomic",
+    "user_reference_sha256": "7a1e4d08c60ec0cfd47e0dc9e00b0f070b31f32a3f344b2038100a1e419fb8f6"
+  },
+  "target": {
+    "package": "com.hfrc.ottnavigator.uhdextreme",
+    "source_tree": "c74a93d3e3dd2b4212530f517d196a9cc44ed7ba",
+    "audit_checkpoint": "acc790b7c4f06918412e616be53fd01abed620f4",
+    "assets": "own_or_authorized_only",
+    "test_tags_as_resource_ids": true,
+    "locale_for_comparison": "es-ES"
+  },
+  "policy": {
+    "absolute_normalized_edge_tolerance": 0.01,
+    "absolute_normalized_size_tolerance": 0.01,
+    "same_aspect_relative_tolerance": 0.005,
+    "square_icon_ratio_tolerance": 0.02,
+    "primary_secondary_icon_ratio_relative_tolerance": 0.05,
+    "dynamic_text_compare": "right_edge_and_vertical_bounds; ignore text width and changing time/date",
+    "different_aspect": "BLOCKED_NEEDS_NEW_REFERENCE",
+    "note": "Proposed acceptance tolerances, not observed factory constants. Non-geometry effects, colors, focus edges and persistence require independent tests."
+  },
+  "elements": [
+    {
+      "id": "wallpaper",
+      "role": "background",
+      "bounds_px": [
+        0,
+        0,
+        1280,
+        900
+      ],
+      "bounds_normalized": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ],
+      "source": "app_wallpaper",
+      "candidate_test_tag": "uhd_home_wallpaper"
+    },
+    {
+      "id": "rail",
+      "role": "container",
+      "bounds_px": [
+        0,
+        0,
+        48,
+        900
+      ],
+      "bounds_normalized": [
+        0.0,
+        0.0,
+        0.0375,
+        1.0
+      ],
+      "source": "side_menu_holder",
+      "candidate_test_tag": "uhd_home_rail"
+    },
+    {
+      "id": "rail_slot_1",
+      "role": "action",
+      "bounds_px": [
+        5,
+        5,
+        43,
+        53
+      ],
+      "bounds_normalized": [
+        0.00390625,
+        0.005555556,
+        0.03359375,
+        0.058888889
+      ],
+      "source": "side_menu descendant focusable parent",
+      "candidate_test_tag": "uhd_home_rail_slot_1",
+      "ordinal": 1,
+      "action_semantics": "UNKNOWN: sequence to verify with DPAD",
+      "parent": "rail"
+    },
+    {
+      "id": "rail_icon_1",
+      "role": "icon",
+      "bounds_px": [
+        6,
+        11,
+        42,
+        47
+      ],
+      "bounds_normalized": [
+        0.0046875,
+        0.012222222,
+        0.0328125,
+        0.052222222
+      ],
+      "source": "menu_button_icon",
+      "candidate_test_tag": "uhd_home_rail_icon_1",
+      "ordinal": 1,
+      "parent": "rail_slot_1"
+    },
+    {
+      "id": "rail_slot_2",
+      "role": "action",
+      "bounds_px": [
+        5,
+        55,
+        43,
+        103
+      ],
+      "bounds_normalized": [
+        0.00390625,
+        0.061111111,
+        0.03359375,
+        0.114444444
+      ],
+      "source": "side_menu descendant focusable parent",
+      "candidate_test_tag": "uhd_home_rail_slot_2",
+      "ordinal": 2,
+      "action_semantics": "UNKNOWN: sequence to verify with DPAD",
+      "parent": "rail"
+    },
+    {
+      "id": "rail_icon_2",
+      "role": "icon",
+      "bounds_px": [
+        6,
+        61,
+        42,
+        97
+      ],
+      "bounds_normalized": [
+        0.0046875,
+        0.067777778,
+        0.0328125,
+        0.107777778
+      ],
+      "source": "menu_button_icon",
+      "candidate_test_tag": "uhd_home_rail_icon_2",
+      "ordinal": 2,
+      "parent": "rail_slot_2"
+    },
+    {
+      "id": "rail_slot_3",
+      "role": "action",
+      "bounds_px": [
+        5,
+        105,
+        43,
+        153
+      ],
+      "bounds_normalized": [
+        0.00390625,
+        0.116666667,
+        0.03359375,
+        0.17
+      ],
+      "source": "side_menu descendant focusable parent",
+      "candidate_test_tag": "uhd_home_rail_slot_3",
+      "ordinal": 3,
+      "action_semantics": "UNKNOWN: sequence to verify with DPAD",
+      "parent": "rail"
+    },
+    {
+      "id": "rail_icon_3",
+      "role": "icon",
+      "bounds_px": [
+        6,
+        111,
+        42,
+        147
+      ],
+      "bounds_normalized": [
+        0.0046875,
+        0.123333333,
+        0.0328125,
+        0.163333333
+      ],
+      "source": "menu_button_icon",
+      "candidate_test_tag": "uhd_home_rail_icon_3",
+      "ordinal": 3,
+      "parent": "rail_slot_3"
+    },
+    {
+      "id": "rail_slot_4",
+      "role": "action",
+      "bounds_px": [
+        5,
+        155,
+        43,
+        203
+      ],
+      "bounds_normalized": [
+        0.00390625,
+        0.172222222,
+        0.03359375,
+        0.225555556
+      ],
+      "source": "side_menu descendant focusable parent",
+      "candidate_test_tag": "uhd_home_rail_slot_4",
+      "ordinal": 4,
+      "action_semantics": "UNKNOWN: sequence to verify with DPAD",
+      "parent": "rail"
+    },
+    {
+      "id": "rail_icon_4",
+      "role": "icon",
+      "bounds_px": [
+        6,
+        161,
+        42,
+        197
+      ],
+      "bounds_normalized": [
+        0.0046875,
+        0.178888889,
+        0.0328125,
+        0.218888889
+      ],
+      "source": "menu_button_icon",
+      "candidate_test_tag": "uhd_home_rail_icon_4",
+      "ordinal": 4,
+      "parent": "rail_slot_4"
+    },
+    {
+      "id": "rail_slot_5",
+      "role": "action",
+      "bounds_px": [
+        5,
+        205,
+        43,
+        253
+      ],
+      "bounds_normalized": [
+        0.00390625,
+        0.227777778,
+        0.03359375,
+        0.281111111
+      ],
+      "source": "side_menu descendant focusable parent",
+      "candidate_test_tag": "uhd_home_rail_slot_5",
+      "ordinal": 5,
+      "action_semantics": "UNKNOWN: sequence to verify with DPAD",
+      "parent": "rail"
+    },
+    {
+      "id": "rail_icon_5",
+      "role": "icon",
+      "bounds_px": [
+        6,
+        211,
+        42,
+        247
+      ],
+      "bounds_normalized": [
+        0.0046875,
+        0.234444444,
+        0.0328125,
+        0.274444444
+      ],
+      "source": "menu_button_icon",
+      "candidate_test_tag": "uhd_home_rail_icon_5",
+      "ordinal": 5,
+      "parent": "rail_slot_5"
+    },
+    {
+      "id": "rail_slot_6",
+      "role": "action",
+      "bounds_px": [
+        5,
+        255,
+        43,
+        303
+      ],
+      "bounds_normalized": [
+        0.00390625,
+        0.283333333,
+        0.03359375,
+        0.336666667
+      ],
+      "source": "side_menu descendant focusable parent",
+      "candidate_test_tag": "uhd_home_rail_slot_6",
+      "ordinal": 6,
+      "action_semantics": "UNKNOWN: sequence to verify with DPAD",
+      "parent": "rail"
+    },
+    {
+      "id": "rail_icon_6",
+      "role": "icon",
+      "bounds_px": [
+        6,
+        261,
+        42,
+        297
+      ],
+      "bounds_normalized": [
+        0.0046875,
+        0.29,
+        0.0328125,
+        0.33
+      ],
+      "source": "menu_button_icon",
+      "candidate_test_tag": "uhd_home_rail_icon_6",
+      "ordinal": 6,
+      "parent": "rail_slot_6"
+    },
+    {
+      "id": "rail_slot_7",
+      "role": "action",
+      "bounds_px": [
+        5,
+        305,
+        43,
+        353
+      ],
+      "bounds_normalized": [
+        0.00390625,
+        0.338888889,
+        0.03359375,
+        0.392222222
+      ],
+      "source": "side_menu descendant focusable parent",
+      "candidate_test_tag": "uhd_home_rail_slot_7",
+      "ordinal": 7,
+      "action_semantics": "UNKNOWN: sequence to verify with DPAD",
+      "parent": "rail"
+    },
+    {
+      "id": "rail_icon_7",
+      "role": "icon",
+      "bounds_px": [
+        6,
+        311,
+        42,
+        347
+      ],
+      "bounds_normalized": [
+        0.0046875,
+        0.345555556,
+        0.0328125,
+        0.385555556
+      ],
+      "source": "menu_button_icon",
+      "candidate_test_tag": "uhd_home_rail_icon_7",
+      "ordinal": 7,
+      "parent": "rail_slot_7"
+    },
+    {
+      "id": "main_group",
+      "role": "container",
+      "bounds_px": [
+        484,
+        346,
+        844,
+        494
+      ],
+      "bounds_normalized": [
+        0.378125,
+        0.384444444,
+        0.659375,
+        0.548888889
+      ],
+      "source": "home_grid",
+      "candidate_test_tag": "uhd_home_main_group"
+    },
+    {
+      "id": "secondary_group",
+      "role": "container",
+      "bounds_px": [
+        532,
+        730,
+        796,
+        808
+      ],
+      "bounds_normalized": [
+        0.415625,
+        0.811111111,
+        0.621875,
+        0.897777778
+      ],
+      "source": "home_btm_grid",
+      "candidate_test_tag": "uhd_home_secondary_group"
+    },
+    {
+      "id": "live",
+      "role": "action",
+      "bounds_px": [
+        484,
+        346,
+        604,
+        494
+      ],
+      "bounds_normalized": [
+        0.378125,
+        0.384444444,
+        0.471875,
+        0.548888889
+      ],
+      "source": "item_holder enclosing item_title",
+      "candidate_test_tag": "uhd_home_live",
+      "label_es": "Emisión en directo",
+      "parent": "main_group"
+    },
+    {
+      "id": "live_label",
+      "role": "label",
+      "bounds_px": [
+        488,
+        430,
+        600,
+        482
+      ],
+      "bounds_normalized": [
+        0.38125,
+        0.477777778,
+        0.46875,
+        0.535555556
+      ],
+      "source": "item_title",
+      "candidate_test_tag": "uhd_home_live_label",
+      "label_es": "Emisión en directo",
+      "parent": "live"
+    },
+    {
+      "id": "live_icon",
+      "role": "icon",
+      "bounds_px": [
+        508,
+        366,
+        580,
+        438
+      ],
+      "bounds_normalized": [
+        0.396875,
+        0.406666667,
+        0.453125,
+        0.486666667
+      ],
+      "source": "item_icon",
+      "candidate_test_tag": "uhd_home_live_icon",
+      "parent": "live"
+    },
+    {
+      "id": "guide",
+      "role": "action",
+      "bounds_px": [
+        604,
+        346,
+        724,
+        494
+      ],
+      "bounds_normalized": [
+        0.471875,
+        0.384444444,
+        0.565625,
+        0.548888889
+      ],
+      "source": "item_holder enclosing item_title",
+      "candidate_test_tag": "uhd_home_guide",
+      "label_es": "Guía de TV",
+      "parent": "main_group"
+    },
+    {
+      "id": "guide_label",
+      "role": "label",
+      "bounds_px": [
+        608,
+        430,
+        720,
+        482
+      ],
+      "bounds_normalized": [
+        0.475,
+        0.477777778,
+        0.5625,
+        0.535555556
+      ],
+      "source": "item_title",
+      "candidate_test_tag": "uhd_home_guide_label",
+      "label_es": "Guía de TV",
+      "parent": "guide"
+    },
+    {
+      "id": "guide_icon",
+      "role": "icon",
+      "bounds_px": [
+        628,
+        366,
+        700,
+        438
+      ],
+      "bounds_normalized": [
+        0.490625,
+        0.406666667,
+        0.546875,
+        0.486666667
+      ],
+      "source": "item_icon",
+      "candidate_test_tag": "uhd_home_guide_icon",
+      "parent": "guide"
+    },
+    {
+      "id": "library",
+      "role": "action",
+      "bounds_px": [
+        724,
+        346,
+        844,
+        494
+      ],
+      "bounds_normalized": [
+        0.565625,
+        0.384444444,
+        0.659375,
+        0.548888889
+      ],
+      "source": "item_holder enclosing item_title",
+      "candidate_test_tag": "uhd_home_library",
+      "label_es": "Biblioteca multimedia",
+      "parent": "main_group"
+    },
+    {
+      "id": "library_label",
+      "role": "label",
+      "bounds_px": [
+        728,
+        430,
+        840,
+        482
+      ],
+      "bounds_normalized": [
+        0.56875,
+        0.477777778,
+        0.65625,
+        0.535555556
+      ],
+      "source": "item_title",
+      "candidate_test_tag": "uhd_home_library_label",
+      "label_es": "Biblioteca multimedia",
+      "parent": "library"
+    },
+    {
+      "id": "library_icon",
+      "role": "icon",
+      "bounds_px": [
+        748,
+        366,
+        820,
+        438
+      ],
+      "bounds_normalized": [
+        0.584375,
+        0.406666667,
+        0.640625,
+        0.486666667
+      ],
+      "source": "item_icon",
+      "candidate_test_tag": "uhd_home_library_icon",
+      "parent": "library"
+    },
+    {
+      "id": "search",
+      "role": "action",
+      "bounds_px": [
+        532,
+        730,
+        620,
+        808
+      ],
+      "bounds_normalized": [
+        0.415625,
+        0.811111111,
+        0.484375,
+        0.897777778
+      ],
+      "source": "item_holder enclosing item_title",
+      "candidate_test_tag": "uhd_home_search",
+      "label_es": "Buscar",
+      "parent": "secondary_group"
+    },
+    {
+      "id": "search_label",
+      "role": "label",
+      "bounds_px": [
+        534,
+        768,
+        618,
+        806
+      ],
+      "bounds_normalized": [
+        0.4171875,
+        0.853333333,
+        0.4828125,
+        0.895555556
+      ],
+      "source": "item_title",
+      "candidate_test_tag": "uhd_home_search_label",
+      "label_es": "Buscar",
+      "parent": "search"
+    },
+    {
+      "id": "search_icon",
+      "role": "icon",
+      "bounds_px": [
+        557,
+        732,
+        595,
+        770
+      ],
+      "bounds_normalized": [
+        0.43515625,
+        0.813333333,
+        0.46484375,
+        0.855555556
+      ],
+      "source": "item_icon",
+      "candidate_test_tag": "uhd_home_search_icon",
+      "parent": "search"
+    },
+    {
+      "id": "radio",
+      "role": "action",
+      "bounds_px": [
+        620,
+        730,
+        708,
+        808
+      ],
+      "bounds_normalized": [
+        0.484375,
+        0.811111111,
+        0.553125,
+        0.897777778
+      ],
+      "source": "item_holder enclosing item_title",
+      "candidate_test_tag": "uhd_home_radio",
+      "label_es": "Emisoras de radio",
+      "parent": "secondary_group"
+    },
+    {
+      "id": "radio_label",
+      "role": "label",
+      "bounds_px": [
+        622,
+        768,
+        706,
+        806
+      ],
+      "bounds_normalized": [
+        0.4859375,
+        0.853333333,
+        0.5515625,
+        0.895555556
+      ],
+      "source": "item_title",
+      "candidate_test_tag": "uhd_home_radio_label",
+      "label_es": "Emisoras de radio",
+      "parent": "radio"
+    },
+    {
+      "id": "radio_icon",
+      "role": "icon",
+      "bounds_px": [
+        645,
+        732,
+        683,
+        770
+      ],
+      "bounds_normalized": [
+        0.50390625,
+        0.813333333,
+        0.53359375,
+        0.855555556
+      ],
+      "source": "item_icon",
+      "candidate_test_tag": "uhd_home_radio_icon",
+      "parent": "radio"
+    },
+    {
+      "id": "settings",
+      "role": "action",
+      "bounds_px": [
+        708,
+        730,
+        796,
+        808
+      ],
+      "bounds_normalized": [
+        0.553125,
+        0.811111111,
+        0.621875,
+        0.897777778
+      ],
+      "source": "item_holder enclosing item_title",
+      "candidate_test_tag": "uhd_home_settings",
+      "label_es": "Ajustes",
+      "parent": "secondary_group"
+    },
+    {
+      "id": "settings_label",
+      "role": "label",
+      "bounds_px": [
+        710,
+        768,
+        794,
+        806
+      ],
+      "bounds_normalized": [
+        0.5546875,
+        0.853333333,
+        0.6203125,
+        0.895555556
+      ],
+      "source": "item_title",
+      "candidate_test_tag": "uhd_home_settings_label",
+      "label_es": "Ajustes",
+      "parent": "settings"
+    },
+    {
+      "id": "settings_icon",
+      "role": "icon",
+      "bounds_px": [
+        733,
+        732,
+        771,
+        770
+      ],
+      "bounds_normalized": [
+        0.57265625,
+        0.813333333,
+        0.60234375,
+        0.855555556
+      ],
+      "source": "item_icon",
+      "candidate_test_tag": "uhd_home_settings_icon",
+      "parent": "settings"
+    },
+    {
+      "id": "clock",
+      "role": "dynamic_text",
+      "bounds_px": [
+        1161,
+        32,
+        1236,
+        70
+      ],
+      "bounds_normalized": [
+        0.90703125,
+        0.035555556,
+        0.965625,
+        0.077777778
+      ],
+      "source": "home_time",
+      "candidate_test_tag": "uhd_home_clock"
+    },
+    {
+      "id": "date",
+      "role": "dynamic_text",
+      "bounds_px": [
+        1030,
+        70,
+        1236,
+        108
+      ],
+      "bounds_normalized": [
+        0.8046875,
+        0.077777778,
+        0.965625,
+        0.12
+      ],
+      "source": "home_date",
+      "candidate_test_tag": "uhd_home_date"
+    }
+  ],
+  "invariants": {
+    "rail_fraction": 0.0375,
+    "content_center_x_px": 664,
+    "main_group_center_y_px": 420,
+    "secondary_group_center_y_px": 769,
+    "primary_to_secondary_icon_ratio": 1.894736842105263,
+    "clock_right_margin_px": 44,
+    "main_label_count": 3,
+    "secondary_label_count": 3,
+    "rail_slots": 7,
+    "visible_technical_header": false
+  },
+  "coverage": {
+    "reference_geometry": "READ_FROM_XML",
+    "reference_binary_assets": "NOT_INCLUDED",
+    "candidate_geometry": "NOT_RUN",
+    "candidate_dpad": "NOT_RUN",
+    "candidate_effects": "NOT_RUN",
+    "candidate_other_aspects": "NOT_RUN",
+    "gate": "OPEN"
+  }
+}

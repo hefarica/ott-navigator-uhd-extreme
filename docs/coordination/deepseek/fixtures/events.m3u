@@ -1,0 +1,5 @@
+#EXTM3U
+#EXTINF:-1 tvg-id="event.a" event-start="2026-12-11T20:00:00Z" event-end="2026-12-11T20:10:00Z" expires="2026-12-11T20:15:00Z",Event A
+http://127.0.0.1:18080/fixture-event-a.ts
+#EXTINF:-1 tvg-id="event.b" event-start="2026-12-11T20:10:00Z" event-end="2026-12-11T20:20:00Z" expires="2026-12-11T20:25:00Z",Event B
+http://127.0.0.1:18080/fixture-event-b.ts

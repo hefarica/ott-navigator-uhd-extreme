@@ -1,0 +1,12 @@
+timestamp,from_focus,key,expected,observed_focus,observed_desc,screen
+2026-12-12T00:15:18.0408871-05:00,uhd_home_library,LEFT,main_Guide,uhd_home_guide,Guía de TV,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_01_LEFT.png
+2026-12-12T00:15:21.5850164-05:00,uhd_home_guide,LEFT,main_Live,uhd_home_live,Emisión en directo,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_02_LEFT.png
+2026-12-12T00:15:24.9704884-05:00,uhd_home_live,DOWN,secondary_under_live,uhd_home_search,Buscar,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_03_DOWN.png
+2026-12-12T00:15:28.2158726-05:00,uhd_home_search,LEFT,secondary_Radio,uhd_home_live,Emisión en directo,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_04_LEFT.png
+2026-12-12T00:15:31.5082410-05:00,uhd_home_live,LEFT,secondary_Search,uhd_home_rail_slot_7,Inicio,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_05_LEFT.png
+2026-12-12T00:15:43.6349929-05:00,uhd_home_rail_slot_7,UP,main_Live,uhd_home_rail_slot_6,Ajustes,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_06_UP.png
+2026-12-12T00:15:58.5045527-05:00,uhd_home_rail_slot_6,DOWN,secondary_Search,uhd_home_rail_slot_7,Inicio,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_07_DOWN.png
+2026-12-12T00:16:01.9301254-05:00,uhd_home_rail_slot_7,RIGHT,secondary_Radio,uhd_home_live,Emisión en directo,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_08_RIGHT.png
+2026-12-12T00:16:05.2337107-05:00,uhd_home_live,RIGHT,secondary_Settings,uhd_home_guide,Guía de TV,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_09_RIGHT.png
+2026-12-12T00:16:09.0515014-05:00,uhd_home_guide,OK,open_settings,NO_FOCUS,,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_ok_settings.png
+2026-12-12T00:16:12.9044495-05:00,NO_FOCUS,BACK,return_home_focus_recovery,NO_FOCUS,,app\port\docs\devices\emulator-ott33\t59-home-nav-20261212T001039\seq_back_home.png

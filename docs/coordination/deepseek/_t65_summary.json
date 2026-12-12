@@ -1,0 +1,75 @@
+{
+ "keys": 285,
+ "has_binding": 94,
+ "no_binding": 191,
+ "proposed": 6,
+ "high": 2,
+ "medium": 4,
+ "low": 0,
+ "unknown_with_binding": 88,
+ "index_rows_excluded": 34,
+ "bindings_definitions": 95,
+ "unique_binding_keys": 94,
+ "candidates": [
+  {
+   "key": "doh",
+   "candidate_confidence": "MEDIUM",
+   "candidate_section": "datos-del-proveedor",
+   "candidate_page_id": "red",
+   "candidate_row_label_es": "Usar DNS sobre HTTPS",
+   "candidate_observed_row_text": "Esta función requiere premium",
+   "signals": "LABEL_RESOURCE_IDENTITY;SINGLE_ELEMENT;ROW_AFFORDANCE_MENU_ITEM;OBSERVED_ROW_TEXT;PREMIUM_LOCKED"
+  },
+  {
+   "key": "epg_reread",
+   "candidate_confidence": "MEDIUM",
+   "candidate_section": "datos-del-proveedor",
+   "candidate_page_id": "actualizacion",
+   "candidate_row_label_es": "EPG: actualizar cada",
+   "candidate_observed_row_text": "Esta función requiere premium",
+   "signals": "LABEL_RESOURCE_IDENTITY;SINGLE_ELEMENT;ROW_AFFORDANCE_MENU_ITEM;OBSERVED_ROW_TEXT;PREMIUM_LOCKED"
+  },
+  {
+   "key": "live_reread",
+   "candidate_confidence": "HIGH",
+   "candidate_section": "datos-del-proveedor",
+   "candidate_page_id": "actualizacion",
+   "candidate_row_label_es": "Lista de canales: actualizar cada",
+   "candidate_observed_row_text": "20 horas",
+   "signals": "LABEL_RESOURCE_IDENTITY;SINGLE_ELEMENT;ROW_AFFORDANCE_MENU_ITEM;OBSERVED_ROW_TEXT"
+  },
+  {
+   "key": "studio_cdc",
+   "candidate_confidence": "HIGH",
+   "candidate_section": "proveedor",
+   "candidate_page_id": "propiedades",
+   "candidate_row_label_es": "Ajustes de códecs",
+   "candidate_observed_row_text": "códec predeterminado del proveedor",
+   "signals": "LABEL_RESOURCE_IDENTITY;SINGLE_ELEMENT;ROW_AFFORDANCE_MENU_ITEM;OBSERVED_ROW_TEXT"
+  },
+  {
+   "key": "proxy_url",
+   "candidate_confidence": "MEDIUM",
+   "candidate_section": "datos-del-proveedor",
+   "candidate_page_id": "red",
+   "candidate_row_label_es": "Servidor proxy",
+   "candidate_observed_row_text": "Esta función requiere premium",
+   "signals": "LABEL_RESOURCE_IDENTITY;SINGLE_ELEMENT;ROW_AFFORDANCE_MENU_ITEM;OBSERVED_ROW_TEXT;PREMIUM_LOCKED"
+  },
+  {
+   "key": "vod_reread",
+   "candidate_confidence": "MEDIUM",
+   "candidate_section": "datos-del-proveedor",
+   "candidate_page_id": "actualizacion",
+   "candidate_row_label_es": "Biblioteca multimedia: actualizar cada",
+   "candidate_observed_row_text": "Esta función requiere premium",
+   "signals": "LABEL_RESOURCE_IDENTITY;SINGLE_ELEMENT;ROW_AFFORDANCE_MENU_ITEM;OBSERVED_ROW_TEXT;PREMIUM_LOCKED"
+  }
+ ],
+ "hashes": {
+  "observations_tsv": "8e449d49dcec4aad9c4ecf3547f03a4ae453b669b81715e7e6ec7f1fbfd1c69d",
+  "keys_tsv": "f23aedb8f690bfdf62da9d706d9fecf814dc7a7c1a4fdc61775af6d131e21cb8",
+  "labels_tsv": "d670c2dbf64a463a1cf864f022921b18e06ef04ac1f659d2ee1cb301802fed1c",
+  "bindings_v2_tsv": "53a83cb08aae22447c8bf846fb84a924e0ea17d243bc0ebd1b3541adf14c446d"
+ }
+}
