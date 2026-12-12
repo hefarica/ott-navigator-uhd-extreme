@@ -57,6 +57,7 @@ import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.contentDescription
@@ -67,10 +68,12 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.testTag as semanticsTestTag
 import androidx.compose.ui.semantics.testTagsAsResourceId
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
@@ -84,7 +87,6 @@ import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingKind
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingsCatalog
-import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.delay
@@ -635,15 +637,50 @@ private fun RailItem(
 
 @Composable
 private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
-    val locale = remember { Locale("es", "ES") }
-    val timeFormat = remember(locale) { SimpleDateFormat("HH:mm", locale) }
-    val dateFormat = remember(locale) { SimpleDateFormat("EEEE, d MMMM", locale) }
     var now by remember { mutableStateOf(Date()) }
     LaunchedEffect(Unit) {
         while (true) {
             now = Date()
             delay(1000)
         }
+    }
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val timeText = ClockTextFormatter.formatTime(now)
+    val dateText = ClockTextFormatter.formatDate(now)
+    val baseTimeSize = HomeVisualSpec.clockTimeSize(layout)
+    val baseDateSize = HomeVisualSpec.dateFontSize(layout)
+    val clockWidthPx = with(density) { layout.clockWidth.dp.toPx() }
+    val dateWidthPx = with(density) { layout.dateWidth.dp.toPx() }
+    val timeStyle = TextStyle(
+        fontFamily = Fira,
+        fontSize = baseTimeSize.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = HomeVisualSpec.clockInk,
+    )
+    val dateStyle = TextStyle(
+        fontFamily = Fira,
+        fontSize = baseDateSize.sp,
+        letterSpacing = HomeVisualSpec.DATE_LETTER_SPACING.sp,
+        color = HomeVisualSpec.clockInk,
+    )
+    val timeScale = remember(timeText, clockWidthPx, density.density, density.fontScale, baseTimeSize) {
+        val measured = measurer.measure(
+            text = AnnotatedString(timeText),
+            style = timeStyle,
+            maxLines = 1,
+            softWrap = false,
+        )
+        ClockTextFormatter.fitScale(measured.size.width.toFloat(), clockWidthPx)
+    }
+    val dateScale = remember(dateText, dateWidthPx, density.density, density.fontScale, baseDateSize) {
+        val measured = measurer.measure(
+            text = AnnotatedString(dateText),
+            style = dateStyle,
+            maxLines = 1,
+            softWrap = false,
+        )
+        ClockTextFormatter.fitScale(measured.size.width.toFloat(), dateWidthPx)
     }
     Column(
         modifier = modifier.padding(
@@ -660,14 +697,15 @@ private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
             contentAlignment = Alignment.CenterEnd,
         ) {
             BasicText(
-                text = timeFormat.format(now),
+                text = timeText,
                 modifier = Modifier.clearAndSetSemantics {},
-                style = TextStyle(
-                    fontFamily = Fira,
-                    fontSize = HomeVisualSpec.clockTimeSize(layout).sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = HomeVisualSpec.clockInk,
+                style = timeStyle.copy(
+                    fontSize = (baseTimeSize * timeScale).coerceAtLeast(10f).sp,
+                    lineHeight = (baseTimeSize * timeScale).coerceAtLeast(10f).sp,
                 ),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Clip,
             )
         }
         Box(
@@ -678,14 +716,15 @@ private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
             contentAlignment = Alignment.CenterEnd,
         ) {
             BasicText(
-                text = dateFormat.format(now),
+                text = dateText,
                 modifier = Modifier.clearAndSetSemantics {},
-                style = TextStyle(
-                    fontFamily = Fira,
-                    fontSize = HomeVisualSpec.dateFontSize(layout).sp,
-                    letterSpacing = HomeVisualSpec.DATE_LETTER_SPACING.sp,
-                    color = HomeVisualSpec.clockInk,
+                style = dateStyle.copy(
+                    fontSize = (baseDateSize * dateScale).coerceAtLeast(10f).sp,
+                    letterSpacing = (HomeVisualSpec.DATE_LETTER_SPACING * dateScale).sp,
                 ),
+                maxLines = 1,
+                softWrap = false,
+                overflow = TextOverflow.Clip,
             )
         }
     }

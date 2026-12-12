@@ -1,0 +1,6 @@
+apk_sha=91ADD8736D0AA22285CD7241F6700E701356B8CE74182DCA4635F865F81F413C size=2566985
+Success
+Performing Streamed Install
+Success
+path=/data/app/~~jA_uozjWSZGOnkbql5Y_1Q==/com.hfrc.ottnavigator.uhdextreme-Unp0SOW6gMGVG6--RV9LRw==/base.apk
+91add8736d0aa22285cd7241f6700e701356b8ce74182dca4635f865f81f413c  /data/app/~~jA_uozjWSZGOnkbql5Y_1Q==/com.hfrc.ottnavigator.uhdextreme-Unp0SOW6gMGVG6--RV9LRw==/base.apk

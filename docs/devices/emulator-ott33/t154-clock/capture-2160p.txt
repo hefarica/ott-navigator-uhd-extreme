@@ -1,0 +1,11 @@
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2529
+WaitTime: 2539
+Complete
+UI hierchary dumped to: /sdcard/t154-2160p.xml
+/sdcard/t154-2160p.xml: 1 file pulled, 0 skipped. 2.8 MB/s (16668 bytes in 0.006s)
+png=3840x2160
+tags=38 clock='' bounds=[3558,96][3708,171] date='' bounds=[3207,171][3708,267]
+focus=uhd_home_live
+oob=0
