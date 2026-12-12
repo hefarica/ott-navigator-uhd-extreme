@@ -65,4 +65,46 @@ class PlaybackBufferPlanTest {
         assertEquals(plan.bufferForPlaybackMs, plan.bufferForPlaybackAfterRebufferMs)
         assertTrue(plan.bufferForPlaybackMs <= plan.minBufferMs)
     }
+
+    @Test
+    fun `persisted buffer seconds 30 60 90 drive maxBufferMs`() {
+        for (seconds in listOf(30, 60, 90)) {
+            val plan = PlaybackBufferPlan.forProfile(twoGigabyte, 24_000_000L, seconds)
+            assertEquals(seconds * 1000, plan.maxBufferMs)
+            assertEquals(30_000, plan.minBufferMs)
+            assertEquals(15_000, plan.bufferForPlaybackMs)
+            assertEquals(15_000, plan.bufferForPlaybackAfterRebufferMs)
+            assertTrue("targetBufferBytes must stay positive", plan.targetBufferBytes > 0)
+            assertNotEquals("Media3 -1 is forbidden", -1, plan.targetBufferBytes)
+        }
+    }
+
+    @Test
+    fun `missing invalid and out-of-range values use default or clamp`() {
+        val defaultPlan = PlaybackBufferPlan.forProfile(twoGigabyte, 24_000_000L)
+        assertEquals(
+            defaultPlan.maxBufferMs,
+            PlaybackBufferPlan.forProfile(twoGigabyte, 24_000_000L, null).maxBufferMs,
+        )
+        assertEquals(30_000, PlaybackBufferPlan.forProfile(twoGigabyte, 24_000_000L, 10).maxBufferMs)
+        assertEquals(90_000, PlaybackBufferPlan.forProfile(twoGigabyte, 24_000_000L, 120).maxBufferMs)
+
+        assertEquals(null, PlaybackBufferPlan.parsePersistedSeconds(null))
+        assertEquals(null, PlaybackBufferPlan.parsePersistedSeconds(""))
+        assertEquals(null, PlaybackBufferPlan.parsePersistedSeconds("UNKNOWN"))
+        assertEquals(null, PlaybackBufferPlan.parsePersistedSeconds("abc"))
+        assertEquals(60, PlaybackBufferPlan.parsePersistedSeconds(" 60 "))
+    }
+
+    @Test
+    fun `requested seconds are honoured on a four gigabyte plan`() {
+        val fourGigabytes = twoGigabyte.copy(
+            ramClass = RamClass.FOUR_GB_PLUS,
+            cacheBudgetBytes = 64L * 1024L * 1024L,
+            targetBufferBytes = 64L * 1024L * 1024L,
+        )
+        val plan = PlaybackBufferPlan.forProfile(fourGigabytes, 4_000_000L, 60)
+        assertEquals(60_000, plan.maxBufferMs)
+        assertTrue(plan.targetBufferBytes > 0)
+    }
 }

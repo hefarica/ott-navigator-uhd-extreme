@@ -29,6 +29,7 @@ import androidx.media3.exoplayer.source.ProgressiveMediaSource
 import androidx.media3.exoplayer.trackselection.AdaptiveTrackSelection
 import androidx.media3.exoplayer.trackselection.DefaultTrackSelector
 import com.hfrc.ottnavigator.uhdextreme.compat.AudioEncoding
+import com.hfrc.ottnavigator.uhdextreme.AppGraph
 import com.hfrc.ottnavigator.uhdextreme.compat.DeviceProfile
 import com.hfrc.ottnavigator.uhdextreme.compat.ThermalStatus
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
@@ -83,6 +84,15 @@ class PlaybackController(
     private val externalHeaders: () -> Map<String, String> = { emptyMap() },
     /** Optional token refresher; invoked on 401/403 before one retry with the same URL. */
     private val externalTokenRefresh: (() -> Boolean)? = null,
+    /**
+     * Persisted `buffer_seconds` (30/60/90). Only a persisted value is read: a missing/invalid
+     * setting keeps the pre-setting plan. Null is the default test/injection path.
+     */
+    private val persistedBufferSeconds: () -> Int? = {
+        runCatching {
+            PlaybackBufferPlan.parsePersistedSeconds(AppGraph.settingsStore.readAll()["buffer_seconds"])
+        }.getOrNull()
+    },
 ) {
 
     private val mainHandler = Handler(Looper.getMainLooper())
@@ -455,7 +465,11 @@ class PlaybackController(
     }
 
     private fun buildLoadControl(): DefaultLoadControl {
-        val plan = PlaybackBufferPlan.forProfile(profile.budget, TARGET_BITRATE_BPS)
+        val plan = PlaybackBufferPlan.forProfile(
+            profile.budget,
+            TARGET_BITRATE_BPS,
+            persistedBufferSeconds(),
+        )
         return DefaultLoadControl.Builder()
             .setBufferDurationsMs(
                 plan.minBufferMs,

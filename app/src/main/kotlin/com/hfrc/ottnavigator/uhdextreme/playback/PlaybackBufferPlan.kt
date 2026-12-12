@@ -27,11 +27,28 @@ data class LoadControlPlan(
 
 object PlaybackBufferPlan {
 
-    fun forProfile(budget: PlaybackBudget, targetBitrateBps: Long): LoadControlPlan {
+    /** A persisted value is usable only when it is a decimal integer; UNKNOWN invalid => null. */
+    fun parsePersistedSeconds(raw: String?): Int? = raw?.trim()?.toIntOrNull()
+
+    fun forProfile(
+        budget: PlaybackBudget,
+        targetBitrateBps: Long,
+        requestedSeconds: Int? = null,
+    ): LoadControlPlan {
         val plan = BudgetPolicy.bufferPlan(budget, targetBitrateBps)
-        val floorMs = Mechanics.Budget.target_buffer_seconds_floor * MILLIS_PER_SECOND
-        val capMs = Mechanics.Budget.target_buffer_seconds_cap * MILLIS_PER_SECOND
-        val maxMs = minOf(plan.targetBufferSeconds * MILLIS_PER_SECOND, capMs).coerceAtLeast(floorMs)
+        val floorSeconds = Mechanics.Budget.target_buffer_seconds_floor
+        val capSeconds = Mechanics.Budget.target_buffer_seconds_cap
+        val floorMs = floorSeconds * MILLIS_PER_SECOND
+        val capMs = capSeconds * MILLIS_PER_SECOND
+        val defaultMaxMs = minOf(plan.targetBufferSeconds * MILLIS_PER_SECOND, capMs)
+            .coerceAtLeast(floorMs)
+        // Persisted setting wins when it is numeric; clamp it to the contract floor/cap.
+        // Missing/non-numeric/UNKNOWN keeps the pre-setting plan (today's default).
+        val maxMs = if (requestedSeconds == null) {
+            defaultMaxMs
+        } else {
+            requestedSeconds.coerceIn(floorSeconds, capSeconds) * MILLIS_PER_SECOND
+        }
         val preRollMs = plan.panicBufferSeconds * MILLIS_PER_SECOND
         require(plan.targetBufferBytes > 0L) {
             "BudgetPolicy produced a non-positive targetBufferBytes"

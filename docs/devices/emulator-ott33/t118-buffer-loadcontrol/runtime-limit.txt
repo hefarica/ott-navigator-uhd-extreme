@@ -1,0 +1,4 @@
+Runtime limitation (declared):
+- UHDSTATS exposes current bufferMs, not DefaultLoadControl.maxBufferMs, and t117/t118 do not allow provider/streams or player instrumentation.
+- Device checks therefore verify the persisted input path (90/30/60 survive force-stop+relaunch, Reproductor shows the value) and Home geometry.
+- The 30/60/90 -> maxBufferMs mapping and default fallback are proven by the JVM suite (PlaybackBufferPlanTest 6/0) and the code path buildLoadControl -> setBufferDurationsMs.

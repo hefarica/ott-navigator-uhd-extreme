@@ -1,0 +1,5 @@
+21	4	app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackBufferPlan.kt
+15	1	app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackController.kt
+42	0	app/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/PlaybackBufferPlanTest.kt
+26	0	docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-FCD8.md
+1	0	tools/rea0/frozen/SHA256SUMS.txt

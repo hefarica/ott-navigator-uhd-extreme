@@ -1,0 +1,38 @@
+{
+  "task": "t118",
+  "result": "PASS",
+  "date": "2026-12-12T10:50:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t117-FCD8BDB4ED13B8B8650A225967A5EEC3632CD467FF30AAFD83E195BAEFE83678.apk",
+    "bytes": 2550682,
+    "sha256": "FCD8BDB4ED13B8B8650A225967A5EEC3632CD467FF30AAFD83E195BAEFE83678",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1
+  },
+  "acceptance": [
+    {
+      "criterion": "30/60/90 mapean a maxBufferMs; invalid/UNKNOWN default",
+      "status": "passed",
+      "evidence": "PlaybackBufferPlan.forProfile: 30/60/90 -> 30000/60000/90000; null -> default plan (2 GB 30000); parsePersistedSeconds(null/\"\"/UNKNOWN/abc)=null. PlaybackBufferPlanTest 6/0 asserts the exact values; mapping-evidence.txt."
+    },
+    {
+      "criterion": "Clamp floor/cap y bytes positivos; tests verdes",
+      "status": "passed",
+      "evidence": "10 -> 30000, 120 -> 90000; minBufferMs=30000; pre-roll=15000; targetBufferBytes>0 and <= Int.MAX; require checks. Suite 152 tests/0 failures; PlaybackBufferPlanTest 6/0."
+    },
+    {
+      "criterion": "Sin settings/app original/proveedor/studio",
+      "status": "passed",
+      "evidence": "diff-scope.txt: only playback/PlaybackBufferPlan.kt, playback/PlaybackController.kt, playback test, auth/doc and SHA256SUMS; no settings/, no provider/APE/studio changes; studio.scillarium intact."
+    },
+    {
+      "criterion": "Suite/build con PASS/FAIL",
+      "status": "passed",
+      "evidence": ":app:testBaseDebugUnitTest exit 0 (152/0); :app:assembleBaseRelease exit 0; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]; buffer_seconds 90/30/60 persisted across relaunch (buffer-persistence.txt)."
+    }
+  ],
+  "limit": "UHDSTATS exposes current bufferMs, not DefaultLoadControl.maxBufferMs; without provider/streams/player instrumentation the effective maxBufferMs is not readable at runtime. Mapping is proven by the JVM suite and code path, device only proves the persisted input path.",
+  "evidence": "EVIDENCE-SHA256.txt"
+}

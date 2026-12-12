@@ -1,0 +1,5 @@
+Media3 contract check:
+- setBufferDurationsMs(minBufferMs, maxBufferMs, bufferForPlaybackMs, bufferForPlaybackAfterRebufferMs) in that order.
+- setTargetBufferBytes(plan.targetBufferBytes) explicit positive (never -1).
+- Tunnel/passthrough contract untouched: PlaybackController diff only adds the persistedBufferSeconds lambda + import AppGraph and changes buildLoadControl's forProfile call; no tunnel/passthrough/style lines changed.
+- No settings/ edit; store read-only.

@@ -1,0 +1,18 @@
+Mapping evidence (code + tests):
+- PlaybackBufferPlan.forProfile: requestedSeconds 30/60/90 -> maxBufferMs 30_000/60_000/90_000 (requestedSeconds.coerceIn(floor=30, cap=90) * 1000).
+- null requestedSeconds -> default plan maxBufferMs = min(plan.targetBufferSeconds*1000, 90_000) coerced >= 30_000.
+- parsePersistedSeconds: null/""/"UNKNOWN"/"abc" -> null; " 60 " -> 60.
+- out of range: 10 -> 30_000; 120 -> 90_000.
+- minBufferMs = 30_000; bufferForPlayback/AfterRebuffer = plan.panicBufferSeconds*1000 = 15_000; require preRoll <= floor.
+- targetBufferBytes = BudgetPolicy positive byte count; require > 0 and <= Int.MAX_VALUE; setTargetBufferBytes uses it.
+- PlaybackController default persistedBufferSeconds reads ONLY AppGraph.settingsStore.readAll()["buffer_seconds"]; parse null => default.
+- buildLoadControl passes plan.minBufferMs, plan.maxBufferMs, plan.bufferForPlaybackMs, plan.bufferForPlaybackAfterRebufferMs to DefaultLoadControl.Builder.setBufferDurationsMs and setTargetBufferBytes.
+
+Tests (JVM): PlaybackBufferPlanTest 6/0:
+- two gigabyte plan explicit (30k/30k/15k/15k, positive bytes)
+- 90s four Gigabytes plan
+- real policy safe
+- persisted 30/60/90 drive maxBufferMs
+- missing/invalid/out-of-range default or clamp
+- requested 60 on four Gigabytes
+Total suite 152/0.

@@ -1,0 +1,7 @@
+Scope: changed paths from t117 (git diff/status):
+- app/src/main/kotlin/.../playback/PlaybackBufferPlan.kt
+- app/src/main/kotlin/.../playback/PlaybackController.kt
+- app/src/test/kotlin/.../playback/PlaybackBufferPlanTest.kt
+- docs/coordination/.../DS-06-LEAD-AUTHORIZATION-FCD8.md (new)
+- tools/rea0/frozen/SHA256SUMS.txt
+No settings/, no app original/studio, no APE/provider/player contract files changed.
