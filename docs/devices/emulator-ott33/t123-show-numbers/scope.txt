@@ -1,0 +1,2 @@
+Scope (git status/diff): only OriginalHome.kt modified + ChannelRowFormatter.kt/test + T122-SHOW-NUMBERS.md + frozen/SHA256SUMS.txt. No settings/, provider, player, APE or studio files changed. Device test used a local synthetic Xtream fixture (synthetic fixture account, host 10.0.2.2:8080, no real provider/credentials), forgotten afterward; app returned to "Añadir proveedor".
+

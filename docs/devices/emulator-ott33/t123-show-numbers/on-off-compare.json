@@ -1,0 +1,27 @@
+{
+  "live": {
+    "on": [
+      "7  Canal Siete",
+      "101  Noticias"
+    ],
+    "off": [
+      "Canal Siete",
+      "Noticias"
+    ]
+  },
+  "search": {
+    "on": [
+      "7  Canal Siete"
+    ],
+    "off": [
+      "Canal Siete"
+    ]
+  },
+  "exact": {
+    "on_live": true,
+    "off_live": true,
+    "on_search": true,
+    "off_search": true
+  },
+  "quality_hits": []
+}

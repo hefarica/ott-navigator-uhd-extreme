@@ -1,0 +1,2 @@
+Local fixture note: synthetic Xtream API server served categories/streams with names "Canal Siete" (num 7) and "Noticias" (num 101); no quality tag in names; synthetic fixture account (not a real credential) only. Provider was forgotten after the run; no real provider, no external stream, no real credentials.
+

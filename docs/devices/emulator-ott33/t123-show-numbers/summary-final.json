@@ -1,0 +1,53 @@
+{
+  "task": "t123",
+  "result": "PASS",
+  "date": "2026-12-12T11:55:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t122-1CED8B14808952B83AEE2777F53CBD303A5F3FCA59612CFEB375EA9B39D41936.apk",
+    "bytes": 2551638,
+    "sha256": "1CED8B14808952B83AEE2777F53CBD303A5F3FCA59612CFEB375EA9B39D41936",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "1ced8b14808952b83aee2777f53cbd303a5f3fca59612cfeb375ea9b39d41936"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-1CED.md",
+  "acceptance": [
+    {
+      "criterion": "ON/OFF visible en Live/Search con stream.num",
+      "status": "passed",
+      "evidence": "Live ON: '7  Canal Siete', '101  Noticias'; Live OFF: 'Canal Siete', 'Noticias'; Search ON: '7  Canal Siete'; Search OFF: 'Canal Siete'. on-off-compare.json exact=true for all four."
+    },
+    {
+      "criterion": "Sin calidad inferida; tests/build y geometría",
+      "status": "passed",
+      "evidence": "quality_hits=[]; ChannelRowFormatterTest 4/0; suite 160 tests/0 failures; assembleBaseRelease exit 0; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]."
+    },
+    {
+      "criterion": "Sin settings/provider/player/APE/studio",
+      "status": "passed",
+      "evidence": "scope.txt: only OriginalHome.kt, ChannelRowFormatter.kt/test, T122 doc and SHA256SUMS changed; studio intact. Local synthetic Xtream fixture synthetic fixture account (not a real credential) used and forgotten; no real provider/credentials."
+    },
+    {
+      "criterion": "PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": "REPORT.md, summary-final.json, on-off-compare.json, XML/PNG, prefs before/after, Home geometry verifies, EVIDENCE-SHA256.txt."
+    }
+  ],
+  "deviceChecks": {
+    "showNumbersOnLive": ["7  Canal Siete", "101  Noticias"],
+    "showNumbersOffLive": ["Canal Siete", "Noticias"],
+    "showNumbersOnSearch": ["7  Canal Siete"],
+    "showNumbersOffSearch": ["Canal Siete"],
+    "fixture": "local synthetic Xtream API host:8080 synthetic fixture account (not a real credential); provider forgotten after run",
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160"
+  },
+  "limitations": [
+    "Local synthetic Xtream fixture, not a real provider; cleaned/forgotten.",
+    "show_numbers toggled via persisted prefs + restart (no Home UI row for it); recomposition keyed on settingsRevision is static evidence.",
+    "Only emulator-5568; no physical-device PASS."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}
+

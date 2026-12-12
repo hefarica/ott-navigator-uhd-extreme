@@ -1,0 +1,1 @@
+Release evidence selection for t124: all t123 files except the provider-form/connected XMLs that contained the synthetic fixture account fields. The full 41-file evidence remains in Downloads\UhdExtreme-Coordinacion\deepseek\DS-06-20261212\t123-show-numbers. No real credentials are included.
