@@ -1,0 +1,140 @@
+[
+  {
+    "check": "cold-focus",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_live",
+    "ok": true
+  },
+  {
+    "check": "first-down",
+    "expected": "uhd_home_search",
+    "focused": "uhd_home_search",
+    "ok": true
+  },
+  {
+    "check": "access-radio",
+    "expected": "uhd_home_radio",
+    "focused": "uhd_home_radio",
+    "ok": true
+  },
+  {
+    "check": "access-settings",
+    "expected": "uhd_home_settings",
+    "focused": "uhd_home_settings",
+    "ok": true
+  },
+  {
+    "check": "access-search-return",
+    "expected": "uhd_home_search",
+    "focused": "uhd_home_search",
+    "ok": true
+  },
+  {
+    "check": "access-live",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_live",
+    "ok": true
+  },
+  {
+    "check": "access-guide",
+    "expected": "uhd_home_guide",
+    "focused": "uhd_home_guide",
+    "ok": true
+  },
+  {
+    "check": "access-library",
+    "expected": "uhd_home_library",
+    "focused": "uhd_home_library",
+    "ok": true
+  },
+  {
+    "check": "rail-7",
+    "expected": "uhd_home_rail_slot_7",
+    "focused": "uhd_home_rail_slot_7",
+    "ok": true
+  },
+  {
+    "check": "rail-6",
+    "expected": "uhd_home_rail_slot_6",
+    "focused": "uhd_home_rail_slot_6",
+    "ok": true
+  },
+  {
+    "check": "rail-5",
+    "expected": "uhd_home_rail_slot_5",
+    "focused": "uhd_home_rail_slot_5",
+    "ok": true
+  },
+  {
+    "check": "rail-4",
+    "expected": "uhd_home_rail_slot_4",
+    "focused": "uhd_home_rail_slot_4",
+    "ok": true
+  },
+  {
+    "check": "rail-3",
+    "expected": "uhd_home_rail_slot_3",
+    "focused": "uhd_home_rail_slot_3",
+    "ok": true
+  },
+  {
+    "check": "rail-2",
+    "expected": "uhd_home_rail_slot_2",
+    "focused": "uhd_home_rail_slot_2",
+    "ok": true
+  },
+  {
+    "check": "rail-1",
+    "expected": "uhd_home_rail_slot_1",
+    "focused": "uhd_home_rail_slot_1",
+    "ok": true
+  },
+  {
+    "check": "rail-7-down",
+    "expected": "uhd_home_rail_slot_7",
+    "focused": "uhd_home_rail_slot_7",
+    "ok": true
+  },
+  {
+    "check": "back1-1s",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_live",
+    "ok": true
+  },
+  {
+    "check": "back1-2s",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_live",
+    "ok": true
+  },
+  {
+    "check": "back2",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_live",
+    "ok": true
+  },
+  {
+    "check": "back-guide-1s",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_guide",
+    "ok": false
+  },
+  {
+    "check": "back-guide-2s",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_guide",
+    "ok": false
+  },
+  {
+    "check": "back-library-1s",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_library",
+    "ok": false
+  },
+  {
+    "check": "back-library-2s",
+    "expected": "uhd_home_live",
+    "focused": "uhd_home_library",
+    "ok": false
+  }
+]

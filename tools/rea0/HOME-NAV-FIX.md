@@ -16,8 +16,10 @@ Candidato t77: APK nuevo tras `focusTarget` + iconos cuadrados (ver T77-REPAIR.m
   siempre una dirección en un borde para que Compose no salte de grupo.
 - **BACK:** `BackHandler(enabled = true)` (`OriginalHome.kt:198`).
   - En HOME: consume BACK, **no sale** de la app y **re-ancla el foco a `uhd_home_live`**
-    (reset explícito, no mantiene el id anterior; `BACK_AT_HOME_EXITS = false`). Es el
-    comportamiento observado en t64 y queda como política estable.
+    (reset explícito, no mantiene el id anterior; `BACK_AT_HOME_EXITS = false`). La petición
+    se hace en el **mismo evento BACK**, tras el frame, y se reintenta a **600/1200/2000 ms**
+    (t83) para cubrir el teardown de foco; el root también restaura si Android pierde el foco.
+    `retryHomeFocus` no roba foco si el usuario ya movió. Es la política estable.
   - En una sección: cierra a HOME y restaura el último id lógico del Home (`restoreTarget`), o
     `uhd_home_live` si el id ya no existe.
 

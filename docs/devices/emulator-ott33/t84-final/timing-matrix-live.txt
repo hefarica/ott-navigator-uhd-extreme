@@ -1,0 +1,6 @@
+baseline focus=[uhd_home_live]
+live-back-0s: BACK then dump-start offset=0s host_ms=2239 focus=[uhd_home_live]
+live-back-1s: BACK then dump-start offset=1s host_ms=7248 focus=[uhd_home_live]
+live-back-2s: BACK then dump-start offset=2s host_ms=7846 focus=[uhd_home_live]
+live-back-1s.png device-side BACK+screencap offset=1s bytes=70824
+live-back-2s.png device-side BACK+screencap offset=2s bytes=70824

@@ -1,0 +1,7 @@
+timing-back-0s: device-side BACK then dump-start offset=0s host_command_ms=2305 focus=[uhd_home_library]
+timing-back-1s: device-side BACK then dump-start offset=1s host_command_ms=6342 focus=[uhd_home_live,uhd_home_library]
+timing-back-2s: device-side BACK then dump-start offset=2s host_command_ms=6783 focus=[uhd_home_library]
+timing-back-1s.png: device-side BACK then screencap start offset=1s host_command_ms=3372 bytes=70295
+timing-back-2s.png: device-side BACK then screencap start offset=2s host_command_ms=4767 bytes=70295
+cold-start-retry: resumed_after_ms=
+cold-retry focus=[uhd_home_live]

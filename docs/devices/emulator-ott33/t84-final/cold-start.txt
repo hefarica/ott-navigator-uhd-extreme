@@ -1,0 +1,7 @@
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: timeout
+LaunchState: UNKNOWN (-1)
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+WaitTime: 13127
+Complete
+

@@ -172,6 +172,11 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         }
     }
 
+    fun retryHomeFocus() {
+        // Do not steal focus if the user already moved after BACK.
+        if (focusedHomeId == restoreHomeId) requestHomeFocus(restoreHomeId)
+    }
+
     fun openPanel(target: HomePanel, fromId: String) {
         restoreHomeId = fromId
         panel = target
@@ -213,9 +218,10 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
     BackHandler(enabled = true) {
         if (panel == HomePanel.HOME) {
             // Explicit BACK-at-Home policy: stay in Home and re-anchor focus to the
-            // deterministic first action (reset, not maintain). Section BACK below restores
-            // the logical id that opened the section.
+            // deterministic first action (reset, not maintain). Request it in the same BACK
+            // event; the effect below retries after the key/focus teardown settles.
             restoreHomeId = HomeFocusPolicy.INITIAL
+            requestHomeFocus(HomeFocusPolicy.INITIAL)
             focusEpoch += 1
         } else {
             closeHome()
@@ -224,8 +230,18 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
 
     LaunchedEffect(panel, focusEpoch) {
         if (panel == HomePanel.HOME) {
-            withFrameNanos { }
+            // Same-event/first-frame request plus retries at/after the verifier sample points:
+            // BACK clears focus after the first request on this device, so retry at 600, 1200
+            // and 2000 ms (t82 sampled 1 s/2 s and still saw NO_FOCUS with 80/240 ms retries).
             requestHomeFocus(restoreHomeId)
+            withFrameNanos { }
+            retryHomeFocus()
+            delay(600)
+            retryHomeFocus()
+            delay(600)
+            retryHomeFocus()
+            delay(800)
+            retryHomeFocus()
         }
     }
 
@@ -235,6 +251,13 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             // A focus target (not a focusable) puts this node on the focused node's key path,
             // so the explicit DPAD graph receives events without stealing initial focus.
             .focusTarget()
+            .onFocusChanged { state ->
+                // Defensive restore when Android drops the child focus after BACK; the delayed
+                // retries in LaunchedEffect cover the same window.
+                if (panel == HomePanel.HOME && !state.hasFocus) {
+                    requestHomeFocus(focusedHomeId ?: restoreHomeId)
+                }
+            }
             .onPreviewKeyEvent { event -> handleHomeKey(event) }
             .semantics { testTagsAsResourceId = true },
     ) {

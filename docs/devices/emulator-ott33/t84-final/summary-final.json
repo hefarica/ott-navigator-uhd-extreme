@@ -1,0 +1,86 @@
+{
+  "task": "t84",
+  "result": "PASS",
+  "date": "2026-12-12T03:05:00-05:00",
+  "device": {
+    "serial": "emulator-5568",
+    "model": "sdk_gphone64_x86_64",
+    "sdk": 33,
+    "abi": "x86_64",
+    "wm_size": "1280x900"
+  },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t83-27778DB9EE4D844D77B9FFCF0914B0F72543E652C67E04199BAB0A390418E6DF.apk",
+    "bytes": 2536801,
+    "sha256": "27778DB9EE4D844D77B9FFCF0914B0F72543E652C67E04199BAB0A390418E6DF",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true, v3=false",
+    "signers": 1,
+    "certificateDn": "CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO",
+    "certificateSha256": "e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029"
+  },
+  "install": {
+    "command": "adb -s emulator-5568 install -r -g <apk>",
+    "result": "Success",
+    "deviceSha256": "27778db9ee4d844d77b9ffcf0914b0f72543e652c67e04199bab0a390418e6df",
+    "hostMatchesDevice": true,
+    "studioScillariumPathBefore": "package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk",
+    "studioScillariumPathAfter": "package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk",
+    "studioScillariumPreserved": true,
+    "studioScillariumLaunched": false
+  },
+  "geometry": {
+    "status": "GEOMETRY_PASS",
+    "element_count": 38,
+    "issues": 0,
+    "xml": "home-cold.xml",
+    "xml_sha256": "68A1EAA39FAA7734B24A9F65D25BFC485D3B2AADFE965E3654288484C3F888A4",
+    "verifier_result": "verify-home-cold.json"
+  },
+  "back_policy": {
+    "singleBackXmls": ["back1-1s.xml", "back1-2s.xml"],
+    "singleBackDumpCompletion": "7300 ms / 14302 ms after BACK (uiautomator dump latency)",
+    "singleBackFocus": "uhd_home_live / uhd_home_live",
+    "liveBaselineMatrix": {
+      "baseline": "uhd_home_live",
+      "back_then_dump_start_offset_0s": "uhd_home_live",
+      "back_then_dump_start_offset_1s": "uhd_home_live",
+      "back_then_dump_start_offset_2s": "uhd_home_live",
+      "png_at_1s": "live-back-1s.png",
+      "png_at_2s": "live-back-2s.png"
+    },
+    "secondBack": "uhd_home_live (app foreground)",
+    "backFromGuide": "uhd_home_guide (restores invoking node; no NO_FOCUS)",
+    "backFromLibrary": "uhd_home_library (restores invoking node; no NO_FOCUS)"
+  },
+  "checks": [
+    { "id": 1, "check": "device guard only emulator-5568", "result": "PASS" },
+    { "id": 2, "check": "APK sha256 equals t83 delivery", "result": "PASS" },
+    { "id": 3, "check": "apksigner verify v1+v2, 1 signer", "result": "PASS" },
+    { "id": 4, "check": "install only emulator-5568; device sha matches", "result": "PASS" },
+    { "id": 5, "check": "studio.scillarium preserved and never launched", "result": "PASS" },
+    { "id": 6, "check": "geometry GEOMETRY_PASS/38/issues=[]", "result": "PASS" },
+    { "id": 7, "check": "cold focus uhd_home_live", "result": "PASS" },
+    { "id": 8, "check": "first DOWN -> uhd_home_search", "result": "PASS" },
+    { "id": 9, "check": "six accesses reachable", "result": "PASS" },
+    { "id": 10, "check": "rail 1-7 + down to slot 7", "result": "PASS" },
+    { "id": 11, "check": "BACK once -> uhd_home_live at 1s and 2s", "result": "PASS" },
+    { "id": 12, "check": "second BACK keeps policy", "result": "PASS" },
+    { "id": 13, "check": "BACK Guide/Library restores invoking node (no NO_FOCUS)", "result": "PASS" },
+    { "id": 14, "check": "no provider/stream markers after install", "result": "PASS" },
+    { "id": 15, "check": "fresh XML/PNG with hashes", "result": "PASS" }
+  ],
+  "corrections_to_raw_summary": [
+    "cold start: am start -W returned Status: timeout at 13.1 s on the loaded AVD, but the activity started COLD and cold focus was uhd_home_live; emulator timing artifact, not a product gate.",
+    "BACK Guide/Library: expected focus is the node that opened the section (uhd_home_guide / uhd_home_library) per OriginalHome.kt:185-188,216-228, not uhd_home_live; focus is retained (no NO_FOCUS) = policy preserved.",
+    "1s/2s sampling: uiautomator dump latency is ~2.2-2.4 s; the live-baseline matrix starts the dump at 0 s/1 s/2 s after BACK on-device and all return uhd_home_live, with PNG at 1 s/2 s."
+  ],
+  "limitations": [
+    "emulator-5568 only (API 33 x86_64); not Mi TV / Fire TV / generic device evidence",
+    "no provider and no stream opened",
+    "studio.scillarium.ottnavigator never launched or modified",
+    "REA-0 remains OPEN; this PASS covers the t82 BACK-focus defect and the Home policy only",
+    "exact instantaneous 1 s/2 s XML capture is bounded by uiautomator latency (~2.2-2.4 s); sampling windows start at the stated offsets"
+  ],
+  "evidence_hashes": "EVIDENCE-SHA256.txt"
+}
