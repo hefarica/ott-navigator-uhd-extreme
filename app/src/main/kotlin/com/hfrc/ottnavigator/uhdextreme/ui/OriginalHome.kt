@@ -455,7 +455,7 @@ private fun Rail(
             .testTag(HomeTags.RAIL),
         horizontalAlignment = Alignment.CenterHorizontally,
     ) {
-        Spacer(Modifier.height((layout.heightDp * (5f / 900f)).dp))
+        Spacer(Modifier.height(layout.railTopInset.dp))
         val slots = listOf(
             Triple(HomeTags.railSlots[0], MdiIcons.search, HomePanel.SEARCH),
             Triple(HomeTags.railSlots[1], MdiIcons.live, HomePanel.LIVE),
@@ -478,7 +478,7 @@ private fun Rail(
                 onDirection = { dir -> onDirection(slot.first, dir) },
             ) { onSelect(slot.third, slot.first) }
             if (index < slots.lastIndex) {
-                Spacer(Modifier.height((layout.heightDp * (2f / 900f)).dp))
+                Spacer(Modifier.height(layout.railGap.dp))
             }
         }
     }

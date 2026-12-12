@@ -1,0 +1,13 @@
+{
+  "label": "h1080-1920x1080",
+  "wm": "x@",
+  "viewport": "1920x1080",
+  "png": "1920x1080",
+  "tags": 38,
+  "focus": "uhd_home_live",
+  "status": "GEOMETRY_PASS",
+  "elementCount": 38,
+  "issues": 0,
+  "verifierExit": 0,
+  "verdict": "PASS_16X9"
+}

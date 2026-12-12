@@ -1,0 +1,10 @@
+{
+  "label": "control-1280x900",
+  "viewport": "1280x900",
+  "png": "1280x900",
+  "status": "GEOMETRY_PASS",
+  "elementCount": 38,
+  "issues": 0,
+  "verifierExit": 0,
+  "verdict": "PASS_CONTROL"
+}

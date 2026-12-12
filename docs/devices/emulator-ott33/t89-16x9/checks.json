@@ -1,0 +1,132 @@
+[
+  {
+    "check": "device emulator-5568/API33/x86_64",
+    "ok": true,
+    "detail": "model=sdk_gphone64_x86_64 sdk=33 abi=x86_64"
+  },
+  {
+    "check": "APK sha256 matches t88 delivery",
+    "ok": true,
+    "detail": "expected=7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB actual=7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB"
+  },
+  {
+    "check": "apksigner verify exit 0 / Verifies / v1+v2 / 1 signer",
+    "ok": true,
+    "detail": "exit=0"
+  },
+  {
+    "check": "certificate continuity (e1885ea2…c9d4029)",
+    "ok": true,
+    "detail": "expected release cert"
+  },
+  {
+    "check": "DS-06 authorization names this APK sha256",
+    "ok": true,
+    "detail": "auth=app/port/docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-7CB5.md sha=B3E16E15D1E14D180EA829000E2EBC867478C7063202C332BB57FDA16F679F1D"
+  },
+  {
+    "check": "DS-06 authorization names emulator-5568",
+    "ok": true,
+    "detail": "scope"
+  },
+  {
+    "check": "install -r -g reported Success",
+    "ok": true,
+    "detail": "exit=0"
+  },
+  {
+    "check": "installed sha256 equals host APK",
+    "ok": true,
+    "detail": "device=7cb565c0eb728fd81b27a0aa18e6cf8ac7140c7eb29260c77393eeb1db8d29ab host=7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB"
+  },
+  {
+    "check": "studio.scillarium preserved",
+    "ok": true,
+    "detail": "before=package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk after=package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk"
+  },
+  {
+    "check": "16:9  GEOMETRY_PASS/38/issues=[]/tags=38",
+    "ok": true,
+    "detail": "status=GEOMETRY_PASS elements=38 issues=0 tags=38 exit=0"
+  },
+  {
+    "check": "h720 DPAD DOWN -> uhd_home_search",
+    "ok": true,
+    "detail": "focus=[uhd_home_search]"
+  },
+  {
+    "check": "h720 BACK -> uhd_home_live at ~1s",
+    "ok": false,
+    "detail": "focus=[uhd_home_search]"
+  },
+  {
+    "check": "h720 BACK -> uhd_home_live at ~2s",
+    "ok": false,
+    "detail": "focus=[uhd_home_search]"
+  },
+  {
+    "check": "h720 second BACK keeps uhd_home_live",
+    "ok": true,
+    "detail": "focus=[uhd_home_live,uhd_home_search]"
+  },
+  {
+    "check": "16:9  GEOMETRY_PASS/38/issues=[]/tags=38",
+    "ok": true,
+    "detail": "status=GEOMETRY_PASS elements=38 issues=0 tags=38 exit=0"
+  },
+  {
+    "check": "16:9  GEOMETRY_PASS/38/issues=[]/tags=38",
+    "ok": true,
+    "detail": "status=GEOMETRY_PASS elements=38 issues=0 tags=38 exit=0"
+  },
+  {
+    "check": "16:9  GEOMETRY_PASS/38/issues=[]/tags=38",
+    "ok": true,
+    "detail": "status=GEOMETRY_PASS elements=38 issues=0 tags=38 exit=0"
+  },
+  {
+    "check": "control 1280x900 GEOMETRY_PASS/38/issues=[]",
+    "ok": true,
+    "detail": "status=GEOMETRY_PASS elements=38 issues=0"
+  },
+  {
+    "check": "control DPAD DOWN -> uhd_home_search",
+    "ok": true,
+    "detail": "focus=[uhd_home_search]"
+  },
+  {
+    "check": "control BACK -> uhd_home_live at ~1s",
+    "ok": false,
+    "detail": "focus=[uhd_home_search]"
+  },
+  {
+    "check": "control BACK -> uhd_home_live at ~2s",
+    "ok": false,
+    "detail": "focus=[uhd_home_search]"
+  },
+  {
+    "check": "control second BACK keeps uhd_home_live",
+    "ok": true,
+    "detail": "focus=[uhd_home_live,uhd_home_search]"
+  },
+  {
+    "check": "no provider/stream markers",
+    "ok": true,
+    "detail": "0 markers"
+  },
+  {
+    "check": "studio.scillarium intact at end",
+    "ok": true,
+    "detail": "path=package:/data/app/~~NdNvmTY0fdb4zBOy9R75wA==/studio.scillarium.ottnavigator-WpzsI5pnPYWmN3Th7N7lrQ==/base.apk"
+  },
+  {
+    "check": "wm restored (Physical 1280x900 / density 160)",
+    "ok": true,
+    "detail": "size=Physical size: 1280x900 density=Physical density: 160"
+  },
+  {
+    "check": "device APK sha unchanged at end (this t88 APK)",
+    "ok": true,
+    "detail": "device=7cb565c0eb728fd81b27a0aa18e6cf8ac7140c7eb29260c77393eeb1db8d29ab"
+  }
+]

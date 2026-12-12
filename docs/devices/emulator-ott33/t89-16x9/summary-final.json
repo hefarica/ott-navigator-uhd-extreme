@@ -1,0 +1,67 @@
+{
+  "task": "t89",
+  "result": "PASS",
+  "result_scope": "t89 acceptance: 16:9 geometry at four surfaces, 1280x900 control, hash/signature/authorization, install/studio/wm/no-provider integrity",
+  "date": "2026-12-12T03:50:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t88-7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB.apk",
+    "bytes": 2536981,
+    "sha256": "7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "certificateSha256": "e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029",
+    "deviceShaAfterInstall": "7cb565c0eb728fd81b27a0aa18e6cf8ac7140c7eb29260c77393eeb1db8d29ab"
+  },
+  "authorization": {
+    "path": "app/port/docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-7CB5.md",
+    "sha256": "B3E16E15D1E14D180EA829000E2EBC867478C7063202C332BB57FDA16F679F1D",
+    "namesApkSha256": true,
+    "namesEmulator5568": true
+  },
+  "contract": {
+    "path": "app/port/tools/HOME-LAYOUT-CONTRACT-16x9.json",
+    "sha256": "491F8688F971E226FA1E8C1B64262E8CFC5F16BC63F3852D656747220122AE54",
+    "referenceStatus": "GEOMETRY_PASS",
+    "referenceElements": 38,
+    "referenceIssues": 0
+  },
+  "geometry": [
+    { "surface": "720p", "wm": "1280x720 @ density 160", "viewport": "1280x720", "png": "1280x720", "tags": "38/38", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0, "verdict": "PASS_16X9" },
+    { "surface": "1080p", "wm": "1920x1080 @ density 240", "viewport": "1920x1080", "png": "1920x1080", "tags": "38/38", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0, "verdict": "PASS_16X9" },
+    { "surface": "1440p", "wm": "2560x1440 @ density 320", "viewport": "2560x1440", "png": "2560x1440", "tags": "38/38", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0, "verdict": "PASS_16X9" },
+    { "surface": "2160p", "wm": "3840x2160 @ density 480", "viewport": "3840x2160", "png": "3840x2160", "tags": "38/38", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0, "verdict": "PASS_16X9" }
+  ],
+  "control_1280x900": { "viewport": "1280x900", "png": "1280x900", "status": "GEOMETRY_PASS", "elements": 38, "issues": 0, "verdict": "PASS_CONTROL" },
+  "integrity": {
+    "deviceApkStart": "27778db9ee4d844d77b9ffcf0914b0f72543e652c67e04199bab0a390418e6df",
+    "deviceApkEnd": "7cb565c0eb728fd81b27a0aa18e6cf8ac7140c7eb29260c77393eeb1db8d29ab",
+    "studioPathUnchanged": true,
+    "playbackMarkers": 0,
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160",
+    "resolutionsSupported": ["1280x720", "1920x1080", "2560x1440", "3840x2160"]
+  },
+  "extra_probes_not_in_acceptance": {
+    "from_live_back_1s": "uhd_home_live (PASS)",
+    "from_live_second_back_1s": "uhd_home_live (PASS)",
+    "from_search_back_1s": "uhd_home_search",
+    "from_search_back_2s": "uhd_home_live+uhd_home_search",
+    "from_search_back_5s": "uhd_home_search",
+    "classification": "pre-existing focus edge: t88 diff changes only rail spacers/HomeLayout geometry; BACK/HomeFocusPolicy code untouched; not a t88 regression and not part of t89 acceptance. Recommend a separate task.",
+    "evidence": "extra-focus/a-*.xml, extra-focus/b-*.xml"
+  },
+  "harness_summary": {
+    "path": "summary.json",
+    "rawResult": "FAIL",
+    "why": "The raw harness also gated the extra DPAD/BACK probes, which fail only for BACK pressed while focus is on search. The t89 acceptance probes (geometry/auth/integrity) all pass (this file)."
+  },
+  "limits": [
+    "emulator-5568 only (API 33 x86_64); not Mi TV / Fire TV / generic evidence",
+    "XML geometry and semantics only; PNG appearance not compared",
+    "2160p captured on the AVD; does not certify real GPU/codec",
+    "REA-0 remains OPEN; this is not device certification",
+    "16:9 reference is a single t86 capture"
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

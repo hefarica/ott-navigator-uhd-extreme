@@ -1,14 +1,16 @@
 package com.hfrc.ottnavigator.uhdextreme.ui
 
 /**
- * Pure geometry for the Navigator home contract measured from the original 1.7.6.1 XML at
- * 1280x900. Everything is a fraction of the usable app area; no fixed dp is used for positions.
- * The candidate verifier tolerances live in HOME-LAYOUT-CONTRACT.json.
+ * Pure geometry for the Navigator home contracts.
  *
- * Reference rectangles (px at 1280x900):
- * rail 48x900; main group 360x148 at (484,346); primary tile 120x148; icon 72x72;
- * label 112x52; secondary group 264x78 at (532,730); tile 88x78; icon 38x38; label 84x38;
- * clock/date right margin 44; 7 rail slots of 48 with 50 px center pitch.
+ * 1280x900 keeps the fractions measured from the original XML (rail 48x900; main 360x148 at
+ * 484,346; primary tile 120x148; icon 72; label 112x52; secondary 264x78 at 532,730; tile
+ * 88x78; icon 38; label 84x38; clock/date right 1236).
+ *
+ * 16:9 uses the fixed t86 measurements at 1280x720 and scales them with width/1280: rail 48,
+ * pitch 50 (slot 38x48) and icon 36; main 360x139 at 484,260 with tile 120x139, icon 72 and
+ * label 112x43 at y+84; secondary 264x70 at 532,558 with tile 88x70, icon 38 and label 84x30
+ * at y+38; clock/date right 1236, top 32/64. The same branch serves 1920x1080 and 3840x2160.
  */
 data class HomeLayout(
     val widthDp: Float,
@@ -19,45 +21,54 @@ data class HomeLayout(
         require(heightDp > 0f) { "heightDp must be positive" }
     }
 
-    val railWidth: Float = widthDp * RAIL
-    val railSlotWidth: Float = widthDp * RAIL_SLOT_WIDTH
-    val railItemHeight: Float = heightDp * RAIL_ITEM_HEIGHT
-    val railIconSize: Float = heightDp * RAIL_ICON_SIZE
+    private val is16x9: Boolean = kotlin.math.abs(widthDp * 9f - heightDp * 16f) <= 8f
+    private val wideScale: Float = widthDp / 1280f
 
-    val clockRight: Float = widthDp * CLOCK_RIGHT
-    val clockTop: Float = heightDp * CLOCK_TOP
-    val clockTimeSize: Float = heightDp * CLOCK_TIME
-    val clockDateSize: Float = heightDp * CLOCK_DATE
-    val clockDateHeight: Float = heightDp * CLOCK_DATE_HEIGHT
+    /** 16:9 uses the fixed px measurements of t86 at 1280x720; 1280x900 keeps the old fractions. */
+    private fun wide(px720: Float, legacy: Float): Float =
+        if (is16x9) px720 * wideScale else legacy
 
-    val mainGroupLeft: Float = widthDp * MAIN_GROUP_LEFT
-    val mainGroupTop: Float = heightDp * MAIN_GROUP_TOP
-    val mainGroupWidth: Float = widthDp * MAIN_GROUP_WIDTH
-    val mainGroupHeight: Float = heightDp * MAIN_GROUP_HEIGHT
+    val railWidth: Float = wide(48f, widthDp * RAIL)
+    val railSlotWidth: Float = wide(38f, widthDp * RAIL_SLOT_WIDTH)
+    val railItemHeight: Float = wide(48f, heightDp * RAIL_ITEM_HEIGHT)
+    val railIconSize: Float = wide(36f, heightDp * RAIL_ICON_SIZE)
+    val railTopInset: Float = wide(5f, heightDp * (5f / 900f))
+    val railGap: Float = wide(2f, heightDp * (2f / 900f))
 
-    val primaryTileWidth: Float = widthDp * PRIMARY_TILE_WIDTH
-    val primaryTileHeight: Float = heightDp * PRIMARY_TILE_HEIGHT
-    val primaryIconSize: Float = heightDp * PRIMARY_ICON
-    val primaryLabelWidth: Float = widthDp * PRIMARY_LABEL_WIDTH
-    val primaryLabelHeight: Float = heightDp * PRIMARY_LABEL_HEIGHT
-    val primaryLabelSize: Float = heightDp * PRIMARY_LABEL_SIZE
+    val clockRight: Float = wide(1236f, widthDp * CLOCK_RIGHT)
+    val clockTop: Float = wide(32f, heightDp * CLOCK_TOP)
+    val clockTimeSize: Float = wide(32f, heightDp * CLOCK_TIME)
+    val clockDateSize: Float = wide(22f, heightDp * CLOCK_DATE)
+    val clockDateHeight: Float = wide(32f, heightDp * CLOCK_DATE_HEIGHT)
 
-    val secondaryGroupLeft: Float = widthDp * SECONDARY_GROUP_LEFT
-    val secondaryGroupTop: Float = heightDp * SECONDARY_GROUP_TOP
-    val secondaryGroupWidth: Float = widthDp * SECONDARY_GROUP_WIDTH
-    val secondaryGroupHeight: Float = heightDp * SECONDARY_GROUP_HEIGHT
+    val mainGroupLeft: Float = wide(484f, widthDp * MAIN_GROUP_LEFT)
+    val mainGroupTop: Float = wide(260f, heightDp * MAIN_GROUP_TOP)
+    val mainGroupWidth: Float = wide(360f, widthDp * MAIN_GROUP_WIDTH)
+    val mainGroupHeight: Float = wide(139f, heightDp * MAIN_GROUP_HEIGHT)
 
-    val secondaryTileWidth: Float = widthDp * SECONDARY_TILE_WIDTH
-    val secondaryTileHeight: Float = heightDp * SECONDARY_TILE_HEIGHT
-    val secondaryIconSize: Float = heightDp * SECONDARY_ICON
-    val secondaryLabelWidth: Float = widthDp * SECONDARY_LABEL_WIDTH
-    val secondaryLabelHeight: Float = heightDp * SECONDARY_LABEL_HEIGHT
-    val secondaryLabelSize: Float = heightDp * SECONDARY_LABEL_SIZE
+    val primaryTileWidth: Float = wide(120f, widthDp * PRIMARY_TILE_WIDTH)
+    val primaryTileHeight: Float = wide(139f, heightDp * PRIMARY_TILE_HEIGHT)
+    val primaryIconSize: Float = wide(72f, heightDp * PRIMARY_ICON)
+    val primaryLabelWidth: Float = wide(112f, widthDp * PRIMARY_LABEL_WIDTH)
+    val primaryLabelHeight: Float = wide(43f, heightDp * PRIMARY_LABEL_HEIGHT)
+    val primaryLabelSize: Float = wide(20f, heightDp * PRIMARY_LABEL_SIZE)
 
-    val primaryIconTop: Float = heightDp * PRIMARY_ICON_TOP
-    val primaryLabelTop: Float = heightDp * PRIMARY_LABEL_TOP
-    val secondaryIconTop: Float = heightDp * SECONDARY_ICON_TOP
-    val secondaryLabelTop: Float = heightDp * SECONDARY_LABEL_TOP
+    val secondaryGroupLeft: Float = wide(532f, widthDp * SECONDARY_GROUP_LEFT)
+    val secondaryGroupTop: Float = wide(558f, heightDp * SECONDARY_GROUP_TOP)
+    val secondaryGroupWidth: Float = wide(264f, widthDp * SECONDARY_GROUP_WIDTH)
+    val secondaryGroupHeight: Float = wide(70f, heightDp * SECONDARY_GROUP_HEIGHT)
+
+    val secondaryTileWidth: Float = wide(88f, widthDp * SECONDARY_TILE_WIDTH)
+    val secondaryTileHeight: Float = wide(70f, heightDp * SECONDARY_TILE_HEIGHT)
+    val secondaryIconSize: Float = wide(38f, heightDp * SECONDARY_ICON)
+    val secondaryLabelWidth: Float = wide(84f, widthDp * SECONDARY_LABEL_WIDTH)
+    val secondaryLabelHeight: Float = wide(30f, heightDp * SECONDARY_LABEL_HEIGHT)
+    val secondaryLabelSize: Float = wide(15f, heightDp * SECONDARY_LABEL_SIZE)
+
+    val primaryIconTop: Float = wide(20f, heightDp * PRIMARY_ICON_TOP)
+    val primaryLabelTop: Float = wide(84f, heightDp * PRIMARY_LABEL_TOP)
+    val secondaryIconTop: Float = wide(2f, heightDp * SECONDARY_ICON_TOP)
+    val secondaryLabelTop: Float = wide(38f, heightDp * SECONDARY_LABEL_TOP)
 
     fun primaryCenterX(index: Int): Float {
         require(index in PRIMARY_CENTERS.indices)

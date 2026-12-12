@@ -1,0 +1,90 @@
+{
+  "task": "t89",
+  "serial": "emulator-5568",
+  "at": "2026-12-12T03:44:28.3212009-05:00",
+  "apk": "C:\\Users\\HFRC\\Documents\\Craft Anything\\ott-navigator-1-6-9-4-1\\app\\port\\tools\\rea0\\frozen\\uhd-extreme-home-t88-7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB.apk",
+  "apkSha256": "7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB",
+  "apkBytes": 2536981,
+  "expectedSha256": "7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB",
+  "authorization": "app/port/docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-7CB5.md",
+  "apksignerExit": 0,
+  "preApkSha": "27778db9ee4d844d77b9ffcf0914b0f72543e652c67e04199bab0a390418e6df",
+  "installedApkSha": "7cb565c0eb728fd81b27a0aa18e6cf8ac7140c7eb29260c77393eeb1db8d29ab",
+  "results": [
+    {
+      "label": "h720-1280x720",
+      "wm": "x@",
+      "viewport": "1280x720",
+      "png": "1280x720",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elementCount": 38,
+      "issues": 0,
+      "verifierExit": 0,
+      "verdict": "PASS_16X9"
+    },
+    {
+      "label": "h1080-1920x1080",
+      "wm": "x@",
+      "viewport": "1920x1080",
+      "png": "1920x1080",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elementCount": 38,
+      "issues": 0,
+      "verifierExit": 0,
+      "verdict": "PASS_16X9"
+    },
+    {
+      "label": "h1440-2560x1440",
+      "wm": "x@",
+      "viewport": "2560x1440",
+      "png": "2560x1440",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elementCount": 38,
+      "issues": 0,
+      "verifierExit": 0,
+      "verdict": "PASS_16X9"
+    },
+    {
+      "label": "h2160-3840x2160",
+      "wm": "x@",
+      "viewport": "3840x2160",
+      "png": "3840x2160",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elementCount": 38,
+      "issues": 0,
+      "verifierExit": 0,
+      "verdict": "PASS_16X9"
+    }
+  ],
+  "control": {
+    "label": "control-1280x900",
+    "viewport": "1280x900",
+    "png": "1280x900",
+    "status": "GEOMETRY_PASS",
+    "elementCount": 38,
+    "issues": 0,
+    "verifierExit": 0,
+    "verdict": "PASS_CONTROL"
+  },
+  "failures": [
+    "h720 BACK -> uhd_home_live at ~1s: focus=[uhd_home_search]",
+    "h720 BACK -> uhd_home_live at ~2s: focus=[uhd_home_search]",
+    "control BACK -> uhd_home_live at ~1s: focus=[uhd_home_search]",
+    "control BACK -> uhd_home_live at ~2s: focus=[uhd_home_search]"
+  ],
+  "result": "FAIL",
+  "limits": [
+    "emulator-5568 only",
+    "no provider/stream opened",
+    "studio.scillarium never launched",
+    "GSI/AVD evidence only"
+  ]
+}

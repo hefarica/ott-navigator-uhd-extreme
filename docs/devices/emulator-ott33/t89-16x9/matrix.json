@@ -1,0 +1,75 @@
+{
+  "apk": "7CB565C0EB728FD81B27A0AA18E6CF8AC7140C7EB29260C77393EEB1DB8D29AB",
+  "contract_sha256": "491F8688F971E226FA1E8C1B64262E8CFC5F16BC63F3852D656747220122AE54",
+  "rows": [
+    {
+      "label": "h720-1280x720",
+      "wm_size": "Physical size: 1280x900; Override size: 1280x720;",
+      "wm_density": "Physical density: 160;",
+      "viewport": "1280x720",
+      "png": "1280x720",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elements": 38,
+      "issues": 0,
+      "verdict": "PASS_16X9",
+      "xml_sha256": "78C466F63CFAC6C2A5C32CC9461D1CE8182A8903D3673D6DF9320045933A9F23",
+      "png_sha256": "6DA7F4AF123994F10DFD24938E55F87CCE9B10AC61CD7A81C90E20F973A4616A"
+    },
+    {
+      "label": "h1080-1920x1080",
+      "wm_size": "Physical size: 1280x900; Override size: 1920x1080;",
+      "wm_density": "Physical density: 160; Override density: 240;",
+      "viewport": "1920x1080",
+      "png": "1920x1080",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elements": 38,
+      "issues": 0,
+      "verdict": "PASS_16X9",
+      "xml_sha256": "6454B6FEB18D94B5E36C3E3BC73F344771EB56C6D33660DD220C7EC97B7BF154",
+      "png_sha256": "CD145D9D6A07A4A70F27779323506D9FF6C0A4B097269EF349EDFBACABFA52B5"
+    },
+    {
+      "label": "h1440-2560x1440",
+      "wm_size": "Physical size: 1280x900; Override size: 2560x1440;",
+      "wm_density": "Physical density: 160; Override density: 320;",
+      "viewport": "2560x1440",
+      "png": "2560x1440",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elements": 38,
+      "issues": 0,
+      "verdict": "PASS_16X9",
+      "xml_sha256": "700734D59B4FB782D35B4A4264313F6CA3B185761C7F0485636AF4B421A86885",
+      "png_sha256": "C36D78621582061137DD7B3E228C03FC377567A67ADAAB4C914F8214781714CA"
+    },
+    {
+      "label": "h2160-3840x2160",
+      "wm_size": "Physical size: 1280x900; Override size: 3840x2160;",
+      "wm_density": "Physical density: 160; Override density: 480;",
+      "viewport": "3840x2160",
+      "png": "3840x2160",
+      "tags": 38,
+      "focus": "uhd_home_live",
+      "status": "GEOMETRY_PASS",
+      "elements": 38,
+      "issues": 0,
+      "verdict": "PASS_16X9",
+      "xml_sha256": "C6E3E517EAE63060B1B7180B695CE0E3F431C1CEBB2F7946AE57F3B509786D98",
+      "png_sha256": "47C58D08840C640D50BB27C859C8AA7ED75A655303AA0DCB876FFDB5154B3B7D"
+    }
+  ],
+  "control": {
+    "label": "control-1280x900",
+    "viewport": "1280x900",
+    "png": "1280x900",
+    "status": "GEOMETRY_PASS",
+    "elements": 38,
+    "issues": 0,
+    "verdict": "PASS_CONTROL"
+  }
+}

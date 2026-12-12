@@ -6,6 +6,9 @@ import org.junit.Test
 
 class HomeLayoutTest {
 
+    private fun is16x9(w: Int, h: Int): Boolean =
+        kotlin.math.abs(w * 9f - h * 16f) <= 8f
+
     private val resolutions = listOf(
         1280 to 720,
         1920 to 1080,
@@ -42,7 +45,12 @@ class HomeLayoutTest {
             (0..2).forEach { i ->
                 assertEquals(layout.mainGroupLeft + pitch * (i + 0.5f), layout.primaryCenterX(i), 0.001f)
             }
-            assertEquals(h * (420f / 900f), layout.primaryCenterY, 0.001f)
+            val expectedCenterY = if (is16x9(w, h)) {
+                (260f + 139f / 2f) * (h / 720f)
+            } else {
+                h * (420f / 900f)
+            }
+            assertEquals(expectedCenterY, layout.primaryCenterY, 0.001f)
         }
     }
 
@@ -58,7 +66,12 @@ class HomeLayoutTest {
                     0.001f,
                 )
             }
-            assertEquals(h * (769f / 900f), layout.secondaryCenterY, 0.001f)
+            val expectedCenterY = if (is16x9(w, h)) {
+                593f * (h / 720f)
+            } else {
+                h * (769f / 900f)
+            }
+            assertEquals(expectedCenterY, layout.secondaryCenterY, 0.001f)
         }
     }
 
