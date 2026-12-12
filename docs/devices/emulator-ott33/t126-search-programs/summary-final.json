@@ -1,0 +1,45 @@
+{
+  "task": "t126",
+  "result": "PASS",
+  "date": "2026-12-12T12:28:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t125-8992AFD05988B9833EFE8CAEC5644C073523F0115FE7B4F3A037021CC0BD9C34.apk",
+    "bytes": 2552835,
+    "sha256": "8992AFD05988B9833EFE8CAEC5644C073523F0115FE7B4F3A037021CC0BD9C34",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "8992afd05988b9833efe8caec5644c073523f0115fe7b4f3a037021cc0bd9c34"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-8992.md (fixture local permitido)",
+  "acceptance": [
+    {
+      "criterion": "Búsqueda de canal y programa EPG; selección reproduce canal",
+      "status": "passed",
+      "evidence": "Channel ON: '7  Canal Siete'; program ON: '7  Canal Siete · Documental Nocturno'; selecting program opened player with 'Canal Siete'/'playing live · Canal Siete' and UHDSWITCH result=requested format=MPEG_TS. search-compare.json exact=true."
+    },
+    {
+      "criterion": "Matcher vacío/duplicados testeado",
+      "status": "passed",
+      "evidence": "Blank query shows only hint; fixture 3 streams/2 EPG listings produced 1 channel and 1 program result (dedup_ok=true); SearchMatcherTest 6/0."
+    },
+    {
+      "criterion": "show_numbers/geometría; sin settings/player/APE/studio",
+      "status": "passed",
+      "evidence": "OFF labels 'Canal Siete' and 'Canal Siete · Documental Nocturno'; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]; scope-fixture.txt only UI/matcher/test/docs/SHA256SUMS."
+    },
+    {
+      "criterion": "PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": "REPORT.md, summary-final.json, search-compare.json, selection.txt, XML/PNG, prefs, Home verifies, EVIDENCE-SHA256.txt."
+    }
+  ],
+  "fixture": "local synthetic Xtream server host:8080; 3 streams (duplicate 1001), 2 EPG listings for c7; synthetic account only; provider forgotten; server stopped",
+  "limitations": [
+    "Local synthetic fixture, not a real provider; EPG data synthetic.",
+    "show_numbers OFF via prefs + restart (no Home row for it).",
+    "Only emulator-5568; no physical-device PASS."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

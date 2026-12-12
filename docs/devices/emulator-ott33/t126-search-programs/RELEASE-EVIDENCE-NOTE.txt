@@ -1,0 +1,1 @@
+Release evidence selection for t127: all t126 files except provider-*.xml (synthetic fixture account fields) and the full EVIDENCE-SHA256. The full 33-file evidence remains under Downloads\...\t126-search-programs\excluded-evidence. No real credentials are included.

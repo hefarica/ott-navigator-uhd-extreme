@@ -1,0 +1,35 @@
+{
+  "empty": [
+    "",
+    "Buscar",
+    "",
+    "Buscar por canales o programas"
+  ],
+  "channel_on": [
+    "7  Canal Siete"
+  ],
+  "program_on": [
+    "7  Canal Siete · Documental Nocturno"
+  ],
+  "channel_off": [
+    "Canal Siete"
+  ],
+  "program_off": [
+    "Canal Siete · Documental Nocturno"
+  ],
+  "exact": {
+    "channel_on": true,
+    "program_on": true,
+    "channel_off": true,
+    "program_off": true,
+    "empty_hint": true
+  },
+  "quality_hits": [],
+  "duplicates": {
+    "fixture_streams": 3,
+    "fixture_epg_listings": 2,
+    "channel_results": 1,
+    "program_results": 1,
+    "dedup_ok": true
+  }
+}

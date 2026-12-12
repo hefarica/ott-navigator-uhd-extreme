@@ -1,0 +1,2 @@
+Scope: OriginalHome.kt modified + SearchMatcher.kt/test + T125-SEARCH-PROGRAMS.md + frozen/SHA256SUMS.txt. No settings/, player, APE, provider, studio files changed.
+Fixture: local synthetic Xtream server (host:8080, synthetic account, not real) with 3 stream rows (duplicate 1001) and 2 EPG listings for c7 (duplicate p1); provider forgotten after the run. No real provider/streams.

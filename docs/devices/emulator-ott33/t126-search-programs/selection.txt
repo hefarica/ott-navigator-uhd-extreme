@@ -1,0 +1,15 @@
+player-after-program:
+Canal Siete
+Conectando…
+12:21
+sábado, 12 diciembre
+‹  Inicio
+Play/Pausa
+Calidad
+Siguiente
+Canal Siete
+playing live · Canal Siete
+UHDSWITCH:
+I/UHDSWITCH( 8813): switch result=requested reason=url format=MPEG_TS
+W/UHDSWITCH( 8813): switch result=retry count=1 code=4001
+I/UHDSWITCH( 8813): switch result=requested reason=retry_1 format=MPEG_TS
