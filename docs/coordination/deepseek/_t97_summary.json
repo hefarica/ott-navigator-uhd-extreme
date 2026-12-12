@@ -1,0 +1,29 @@
+{
+ "keys": 285,
+ "controls_indexed": 846,
+ "by_state": {
+  "unknown": 47,
+  "no_binding": 191,
+  "reconciled": 46,
+  "candidate": 1
+ },
+ "by_section_reconciled": {
+  "Reproductor": 29,
+  "Ajustes de listas": 7,
+  "Acceso y control parental": 1,
+  "Biblioteca multimedia": 3,
+  "Datos del proveedor": 5,
+  "Proveedor": 1
+ },
+ "evidence": {
+  "labels": "d670c2dbf64a463a1cf864f022921b18e06ef04ac1f659d2ee1cb301802fed1c",
+  "keys": "f23aedb8f690bfdf62da9d706d9fecf814dc7a7c1a4fdc61775af6d131e21cb8",
+  "bindings_v2": "53a83cb08aae22447c8bf846fb84a924e0ea17d243bc0ebd1b3541adf14c446d",
+  "observations": "8e449d49dcec4aad9c4ecf3547f03a4ae453b669b81715e7e6ec7f1fbfd1c69d",
+  "t62_pages": "540698baf529ab006b1c6d3a1e8ab6ba893249fab6b7cd1494adf1659d18e84d",
+  "t67_pages": "145d6bc6e6207e4586027327ca91f62b21801d688f6b7d4b5cedef3b22bd37df",
+  "t68_pages": "d5c67fdd0ed68cb08b5b6b8759bf2ec5461c90c66e6062177fc50943d1e12077",
+  "tsv": "4d6e241a706c6c4b4baa00684a7e321c04443c25c4ecba54c540feeaf10b645f"
+ },
+ "tsv_bytes": 67702
+}
