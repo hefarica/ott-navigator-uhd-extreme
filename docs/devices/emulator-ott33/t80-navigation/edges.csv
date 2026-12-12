@@ -1,0 +1,8 @@
+timestamp,from,key,expected,observed,result,evidence
+2026-12-12T02:19:34.3514646-05:00,uhd_home_live,DOWN,uhd_home_search,uhd_home_search,PASS,01_first_down.xml
+2026-12-12T02:19:34.3514646-05:00,uhd_home_search,LEFT,edge,uhd_home_search,PASS,19_search_left_edge.xml
+2026-12-12T02:19:34.3514646-05:00,uhd_home_settings,RIGHT,edge,uhd_home_settings,PASS,22_settings_right_edge.xml
+2026-12-12T02:19:34.3514646-05:00,uhd_home_radio,DOWN,uhd_home_guide,uhd_home_guide,PASS,24_radio_down_guide.xml
+2026-12-12T02:19:34.3514646-05:00,uhd_home_rail_slot_7,DOWN,edge,uhd_home_rail_slot_7,PASS,16_rail7_down_return.xml
+2026-12-12T02:19:34.3514646-05:00,uhd_home_library,BACK,restore library,uhd_home_library,PASS,29_library_back.xml
+2026-12-12T02:19:34.3514646-05:00,uhd_home_library,BACK at Home,focus live,NO_FOCUS,FAIL,30_back_home.xml

@@ -1,0 +1,17 @@
+t80 read-only candidate verification (no install) 2026-12-12T02:11:54.6472831-05:00
+apk=app\port\tools\rea0\frozen\uhd-extreme-home-t79-511F7D3C3103A01CF353DB15FA82B421C220B515816666A917C431D58D9DCA30.apk
+size=2535635 expected=2535635
+sha256=511F7D3C3103A01CF353DB15FA82B421C220B515816666A917C431D58D9DCA30
+expected=511F7D3C3103A01CF353DB15FA82B421C220B515816666A917C431D58D9DCA30
+Verifies
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Number of signers: 1
+Signer #1 certificate DN: CN=OTT Navigator UHD Extreme, OU=Release, O=HFRC, L=Bogota, ST=Cundinamarca, C=CO
+Signer #1 certificate SHA-256 digest: e1885ea23dad500fa0fc0960d7e43d16a38ab776d2eff28e390ec23bfc9d4029
+
+DS-06 authorization files present:
+DS-06-LEAD-AUTHORIZATION-0755.md
+DS-06-LEAD-AUTHORIZATION-5CC5.md
+DS-06-LEAD-AUTHORIZATION-DC9C.md
+NO written authorization naming 511F found; t79 output states authorization pending.
