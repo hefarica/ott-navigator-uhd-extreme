@@ -9,10 +9,13 @@
 ## Lo que SÍ es 4K
 
 - `mBaseDisplayInfo`: **3840×2160**.
-- `mActiveModeId=25`: **3840×2160 @ 50 Hz**.
-- Modos 4K disponibles: 23/24/25/26/27/28/29/30.
+- `mActiveModeId=25`: **3840×2160 @ 50 Hz** (4K50, no 4K60).
+- Modos 4K disponibles: 23/24/25/26/27/28/29/30; hay modos 4K60 (23/24) pero el
+  modo activo medido es 25, 4K50.
 - Panel/HDMI: **4K real**; decodificadores AV1/HEVC/Dolby Vision presentes.
 - **No se pone en duda la salida 4K del stick.**
+- **4K50 no certifica 4K60.** Si la especificación exige 4K60, este setup no la cumple;
+  si exige “hasta 4K”, se documenta el modo real 4K50.
 
 ## Lo que NO es 4K: composición de UI
 
@@ -42,8 +45,11 @@
 
 - Requiere panel 4K real + modo HDMI 3840×2160 confirmado + contenido 4K
   (AV1/HEVC) y medición de frames/decoder.
-- El Xiaomi cumple panel/modo; **la calidad 4K de contenido no se ha medido**.
+- El Xiaomi cumple panel/modo a **4K50**. El 4K de vídeo va por el plano de overlay,
+  fuera del buffer gráfico de SurfaceFlinger; es certificable **por separado** de la UI.
+- **La calidad/frames 4K de contenido aún no se ha medido**; no se extrapola a 4K60.
 - t147/t148 siguen siendo **tier-1080p CAS/RCAS**, sin claim de 4K.
+- t155 es la medición específica del eje vídeo 4K; sin su recibo no hay PASS 4K.
 
 ### Eje certificación de dispositivo
 
@@ -55,8 +61,15 @@
 
 ## Decisiones
 
-- **No se pide Fire TV “para desbloquear 4K UI”**: no lo desbloquea.
-- **No se acepta un 4K falso**: panel/HDMI 4K se documenta; UI 1080 se declara.
+- **No se pide Fire TV “para desbloquear 4K UI”**: no lo desbloquea; comparte el
+  modelo de composición 1080 y no aporta evidencia 4K de UI.
+- **Root/firmware no es una vía** en este stick de 2025 con bootloader bloqueado;
+  no se intenta ni se recomienda.
+- **No se acepta un 4K falso**: panel/HDMI 4K50 se documenta; UI 1080 se declara.
+- **Layout 1440/2160**: solo emulador (override aceptado); ya en PASS. No es
+  evidencia física de UI 4K.
+- **Vídeo 4K**: certificable por el plano de vídeo/overlay, no por la UI; requiere
+  el recibo de t155 y no se extiende a 4K60.
 - **Biblioteca**: `IngestUiState` sin VOD es **ausencia de fuente**, no bug; no se
   inventan películas/series.
 - REA-0 permanece **OPEN**.
