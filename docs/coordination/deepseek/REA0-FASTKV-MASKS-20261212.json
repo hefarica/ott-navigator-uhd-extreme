@@ -1,0 +1,74 @@
+{
+ "task": "t102",
+ "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+ "dex_sha256": {
+  "classes.dex": "84ced4d9220db8d05eeb541e9b06324ab513fb3cd8a177cd1c3a6446cd3cbc01",
+  "classes2.dex": "ff8452a9a61ce054b8bd98b477c026270f26f240ada52e52e18e9440a4eefde8",
+  "classes3.dex": "cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d",
+  "classes4.dex": "d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78"
+ },
+ "masks": [
+  {
+   "index": 0,
+   "hex": "3725110468035144",
+   "length": 8,
+   "sha256": "47725be60ec2b920264c99a89038ffe0833a7da6a28b20bb415340bc85b985a5",
+   "classes4_offset": "0x0758f8"
+  },
+  {
+   "index": 1,
+   "hex": "78127f4b4f326a",
+   "length": 7,
+   "sha256": "1fab4fc69619456e3a750c98c5f94547bbff16c4b38c1e68621e8efc2bf18138",
+   "classes4_offset": "0x075908"
+  },
+  {
+   "index": 2,
+   "hex": "3f5e7d6c7b7e7c3879",
+   "length": 9,
+   "sha256": "8462d6e4de6756c07bfc543c81164396c452fd5603b3d06dcea5355b80afc0aa",
+   "classes4_offset": "0x075918"
+  },
+  {
+   "index": 3,
+   "hex": "445a334f0806",
+   "length": 6,
+   "sha256": "8a5646b9a6c279117ed0647a7141e9ca7e8e883ccf76de54428fa1e3c78e072d",
+   "classes4_offset": "0x07592c"
+  },
+  {
+   "index": 4,
+   "hex": "5badcafebeefbabe",
+   "length": 8,
+   "sha256": "f2ab0e06a2434e66e63dd19803d5cf0e285e814e5a665d9eb619c5671b23e951",
+   "classes4_offset": "0x07593c"
+  }
+ ],
+ "transform": "out[i]=in[i]^mask[i%len]; mask=TABLES[hash(String.valueOf(len))%5]",
+ "decoder_sha256": "8c97a25e547a47b8dfe7378d676bc4c1643295e741dc785b162fbe8e40d36bbe",
+ "md_sha256": "08853b323e39888890de9c9c5ae3c2fb4c59e7168c94ed02ae4641988de2c72e",
+ "tsv_sha256": "33013d94b481499b17fbc8e3b6e78bd6227cb95db9577ddf3d8e5a21e75b915e",
+ "store_prf2_kva": {
+  "size": 4096,
+  "sha256": "1649F6934087581DB6764D8716AB6C3EBB37B7BED6021B29D67098F32A1FBB58",
+  "data_length": 265,
+  "bytes_preserved": false,
+  "state": "BLOCKED"
+ },
+ "offline_scans": {
+  "userdata-qemu.img.qcow2": {
+   "size": 1864105984,
+   "header_hits": 0,
+   "sha256_matches": 0
+  },
+  "userdata-qemu.img": {
+   "size": 6488064,
+   "header_hits": 0,
+   "sha256_matches": 0
+  },
+  "snapshots/default_boot/ram.img": {
+   "size": 2147549184,
+   "header_hits": 0
+  }
+ }
+}

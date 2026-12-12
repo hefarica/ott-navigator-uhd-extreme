@@ -1,0 +1,22 @@
+row_id	row_type	element	value	detail	dex	evidence_pc	evidence_offset	artifact_sha256	state	note
+M-001	MASK	mascara[1]	3725110468035144	len=8; payload classes4.dex 0x0758f8	classes4.dex	0x4b8 (Lt6.invoke case 10)	0x0758f8	d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78	KNOWN	extraida del payload array-data del DEX
+M-002	MASK	mascara[2]	78127f4b4f326a	len=7; payload classes4.dex 0x075908	classes4.dex	0x4b8 (Lt6.invoke case 10)	0x075908	d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78	KNOWN	extraida del payload array-data del DEX
+M-003	MASK	mascara[3]	3f5e7d6c7b7e7c3879	len=9; payload classes4.dex 0x075918	classes4.dex	0x4b8 (Lt6.invoke case 10)	0x075918	d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78	KNOWN	extraida del payload array-data del DEX
+M-004	MASK	mascara[4]	445a334f0806	len=6; payload classes4.dex 0x07592c	classes4.dex	0x4b8 (Lt6.invoke case 10)	0x07592c	d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78	KNOWN	extraida del payload array-data del DEX
+M-005	MASK	mascara[5]	5badcafebeefbabe	len=8; payload classes4.dex 0x07593c	classes4.dex	0x4b8 (Lt6.invoke case 10)	0x07593c	d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78	KNOWN	extraida del payload array-data del DEX
+P-001	PROOF	packed-switch case 10	0x4b8	29 casos, first_key 0; case 10 -> pc 0x4b8 (rama [[B)	classes4.dex	0x07587c (payload)	0x07587c	d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78	KNOWN	el 10 de Lt6(10) es el selector, no el numero de tablas
+X-001	TRANSFORM	XOR de claves	out[i]=in[i]^mask[i%len]; mask=TABLES[hash(String.valueOf(len))%5]	Lzl1.a([B)[B]; 5 tablas	classes3.dex	0x208970		cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	hashCode del texto decimal de la longitud, modulo 5
+H-001	HEADER	dataLen | 0x40000000	u32 LE	bit30 = transformador presente	classes3.dex	0x209d3e		cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	header observado 0x40000109 = 265 B
+H-002	HEADER	checksum XOR	u64 LE	XOR de los bytes codificados	classes3.dex	0x20a57e		cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	verificado por el self-test del decoder
+H-003	HEADER	inicio de datos	12	DATA_START	classes3.dex	0x20ba94		cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	
+T-001	TYPE	1	boolean	putBoolean pc 0x208b88 (const 1) + Lxl1.j(B)	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	
+T-002	TYPE	2	int	putInt pc 0x208d6c (const 2) + Lxl1.l(I)	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	
+T-003	TYPE	3	float	putFloat pc 0x208c54 (const 3) + floatToRawIntBits + l(I)	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	
+T-004	TYPE	4	long	putLong pc 0x208e7c (const 4) + Lxl1.n(IJ)	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	
+T-005	TYPE	5	UNKNOWN	no observado en put* ni en lectores	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	UNKNOWN	
+T-006	TYPE	6 / 9	String (clave larga / corta)	putString const 6 pc 0x209020; Bm1.a 6->Lhd0 pc 0x209c58; remapeo 6->9 pc 0x2095a8	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	remapeo +3 para claves cortas
+T-007	TYPE	7 / 10	byte[]	Bm1.a 7->Lzc0 pc 0x209c6c; remapeo 7->10 pc 0x2095ae	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	remapeo +3 para claves cortas
+T-008	TYPE	8 / 11	StringSet	putStringSet pc 0x20915e; remapeo 8->11 pc 0x2095b4	classes3.dex			cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d	KNOWN	remapeo +3 para claves cortas
+D-001	DECODER	REA0-FASTKV-DECODER-20261212.py	sha256	decoder reproducible (header/entries/XOR/tipos/redaccion)				8c97a25e547a47b8dfe7378d676bc4c1643295e741dc785b162fbe8e40d36bbe	KNOWN	selftest OK: 6 entradas, checksum, control negativo
+S-001	STORE	prf2.kva (t100)	4096 B	sha256 1649F693…FBB58; 265 B de datos; bytes NO conservados				1649F6934087581DB6764D8716AB6C3EBB37B7BED6021B29D67098F32A1FBB58	BLOCKED	decode real bloqueado: t100 borro copias; AVD dataPartition=<temp> perdida; barrido qcow2/raw/ram sin cabecera ni sha256
+V-001	VALIDATION	decoder selftest	OK	roundtrip 6 entradas, checksum verificado, mascara erronea rechazada				8c97a25e547a47b8dfe7378d676bc4c1643295e741dc785b162fbe8e40d36bbe	KNOWN	valida el algoritmo, NO el store real
