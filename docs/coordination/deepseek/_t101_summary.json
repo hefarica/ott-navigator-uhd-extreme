@@ -1,0 +1,21 @@
+{
+ "apk_sha256": "407d4cbb28325e4980071c17e03810ebdbe90e4331d9ad1e72fba97108f27570",
+ "rows": 314,
+ "by_type": {
+  "SCHEMA": 29,
+  "KEY": 285
+ },
+ "by_state": {
+  "KNOWN": 24,
+  "INFERRED": 3,
+  "UNKNOWN": 287
+ },
+ "dex_sha256": {
+  "classes.dex": "84ced4d9220db8d05eeb541e9b06324ab513fb3cd8a177cd1c3a6446cd3cbc01",
+  "classes2.dex": "ff8452a9a61ce054b8bd98b477c026270f26f240ada52e52e18e9440a4eefde8",
+  "classes3.dex": "cc8c9f25bc365cf34c154a66e02caac4e1b2a8d13a52000b0774dd009c75549d",
+  "classes4.dex": "d03a490f12bf869a384c078679c7e5ccdd77ad4bc46d2970962774fe4795fc78"
+ },
+ "tsv_sha256": "a04f2aee32c0d4699d1b93e7aa1354f438560087e6cb8527891b642d382ceb40",
+ "tsv_bytes": 117592
+}
