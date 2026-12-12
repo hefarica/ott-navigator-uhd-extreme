@@ -1,0 +1,60 @@
+{
+  "task": "t135",
+  "result": "PASS",
+  "scope": "verification of t134 evidence; prototype remains FAIL/BLOCKED",
+  "date": "2026-12-12T13:30:00-05:00",
+  "reproduction": {
+    "runs": 2,
+    "exitCodes": [0, 0],
+    "byteIdentical": true,
+    "matchesDeliveredMetrics": true,
+    "jsonBytes": 26470,
+    "jsonSha256": "783d6cc0b91e5439a0c0dd6a8471dccddd75ce6a12f9e7acdecc049fe25fddeb",
+    "deterministicDigest": "fecfe6c669620c0033888a8f1552f0bec8d1affcc46fa8224d42bce1776cf9fa",
+    "digestMatch": true
+  },
+  "metrics": {
+    "raw_psnr_db": 27.9539,
+    "fair_spatial_psnr_db": 32.1098,
+    "full_history_psnr_db": 30.6348,
+    "fair_delta_psnr_db": -1.4751,
+    "fair_error_temporal_variance_reduction_pct": -44.7358,
+    "post_cut_delta_psnr_db": -1.3957,
+    "best_history_ablation": {"name": "history_motion_no_confidence", "psnr_db": 32.0166, "delta_vs_fair_db": -0.0932},
+    "on_device_4k_lower_bound_ms_per_frame": 4205.261,
+    "synthetic_quality": "FAIL",
+    "on_device_realtime_2160p": "BLOCKED",
+    "overall": "FAIL/BLOCKED"
+  },
+  "cleanRoom": {
+    "imports": ["__future__", "argparse", "dataclasses", "hashlib", "json", "math", "numpy", "platform", "sys", "time"],
+    "onlyStdlibNumpy": true,
+    "weightsFiles": [],
+    "networkImports": false,
+    "sLabCodeOrWeightsUsed": false,
+    "sLabRepositoryExecuted": false,
+    "license": "MIT",
+    "prototypeBytes": 32806,
+    "prototypeSha256": "ebfb177bca351574037363ad90df75e58bec3d297c394919d29e346059401867"
+  },
+  "integration": {
+    "trackedDiffFiles": 0,
+    "untrackedOnly": ["tools/ape/crystal_temporal_history_prototype.py", "tools/ape/crystal_temporal_history_metrics.json", "tools/ape/CRYSTAL_TEMPORAL_HISTORY.md", "docs/verification/t135-temporal-history/"],
+    "appCrystalCanaryPlayerApeStudioChanges": false,
+    "commits": false
+  },
+  "claims": {
+    "noRealImprovementClaim": true,
+    "syntheticOnlyDeclared": true,
+    "costLowerBoundDeclared": true,
+    "noIntegrationDeclared": true,
+    "mdSizeDiscrepancy": {"reportedBytes": 11553, "actualBytes": 11580, "actualSha256": "68ac7d79feaeaf00b82bb23674b05556a5669bfafc96f0958c63d452b01d6413", "verdictUnchanged": true}
+  },
+  "artifactVerdict": "FAIL/BLOCKED — do not integrate",
+  "limitations": [
+    "Synthetic benchmark only; no real video or perceptual quality.",
+    "No device/APK/Crystal/Canary/player/APE/studio integration.",
+    "MD byte-count discrepancy documented; prototype/metrics bytes match."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

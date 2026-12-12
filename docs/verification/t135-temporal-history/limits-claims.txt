@@ -1,0 +1,7 @@
+Limits/claims verified from CRYSTAL_TEMPORAL_HISTORY.md:
+- Status: prototype measured -> FAIL/BLOCKED for integration.
+- Quality: FAIL vs fair spatial baseline; cost: BLOCKED (4K lower bound ~4.2 s/frame; scaled ~7 s/frame).
+- Synthetic only (integer camera translation, Gaussian noise, one hard cut); no real video/codec.
+- No integration into APK/Crystal/Canary/player/APE/studio.
+- No S-Lab code/weights/repo execution; only public concept re-derived.
+- No claim of real-world quality improvement or on-device feasibility.

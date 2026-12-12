@@ -1,0 +1,4 @@
+Integration check:
+- git diff --name-only (tracked changes): EMPTY.
+- git status -uall: only untracked tools/ape prototype/docs and t135 evidence, plus one foreign UPSCALE audit; no app/, Crystal, Canary, player, APE production or studio modifications.
+- No commits were made during t134/t135.

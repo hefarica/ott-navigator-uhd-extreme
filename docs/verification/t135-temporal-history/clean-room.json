@@ -1,0 +1,21 @@
+{
+  "imports": [
+    "__future__",
+    "argparse",
+    "dataclasses",
+    "hashlib",
+    "json",
+    "math",
+    "numpy",
+    "platform",
+    "sys",
+    "time"
+  ],
+  "only_stdlib_numpy": true,
+  "bytes": 32806,
+  "sha256": "ebfb177bca351574037363ad90df75e58bec3d297c394919d29e346059401867",
+  "metrics_bytes": 26470,
+  "metrics_sha256": "783d6cc0b91e5439a0c0dd6a8471dccddd75ce6a12f9e7acdecc049fe25fddeb",
+  "md_bytes": 11580,
+  "md_sha256": "68ac7d79feaeaf00b82bb23674b05556a5669bfafc96f0958c63d452b01d6413"
+}
