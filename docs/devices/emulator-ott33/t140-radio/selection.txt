@@ -1,0 +1,14 @@
+player:
+Canal
+Conectando…
+‹  Inicio
+Play/Pausa
+Calidad
+Siguiente
+Canal
+playing live · Radio Dos
+UHDSWITCH:
+W/UHDSWITCH(11807): switch result=retry count=1 code=3003
+I/UHDSWITCH(11807): switch result=requested reason=retry_1 format=MPEG_TS
+W/UHDSWITCH(11807): switch result=retry count=1 code=3003
+I/UHDSWITCH(11807): switch result=requested reason=retry_1 format=MPEG_TS

@@ -1,0 +1,1 @@
+Fixture IDs: Radio Uno streamId=1002 categoryId=201 num=7; Radio Dos streamId=1003 categoryIds=["202"] num=101; TV streamId=1001 categoryId=101. Duplicate category 201 and duplicate Radio Uno row were served to test dedup. Local only; no real provider.

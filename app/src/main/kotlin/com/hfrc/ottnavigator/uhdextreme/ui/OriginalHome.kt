@@ -353,7 +353,12 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                     onClose = { closeHome() },
                 )
                 HomePanel.LIBRARY -> LibraryPanel(onClose = { panel = HomePanel.HOME })
-                HomePanel.RADIO -> RadioPanel(onClose = { panel = HomePanel.HOME })
+                HomePanel.RADIO -> RadioPanel(
+                    state = state,
+                    actions = actions,
+                    onClose = { panel = HomePanel.HOME },
+                    onPlay = { panel = HomePanel.PLAYER },
+                )
                 HomePanel.SEARCH -> SearchPanel(
                     state = state,
                     onClose = { closeHome() },
@@ -1533,7 +1538,16 @@ private fun LibraryPanel(onClose: () -> Unit) {
 }
 
 @Composable
-private fun RadioPanel(onClose: () -> Unit) {
+private fun RadioPanel(
+    state: AppUiState,
+    actions: UiActions,
+    onClose: () -> Unit,
+    onPlay: () -> Unit,
+) {
+    val stations = RadioCatalog.stations(state.ingest.categories, state.ingest.streams)
+    val showNumbers = remember(state.settingsRevision) {
+        state.settingsModel?.isOn("show_numbers") != false
+    }
     Box(Modifier.fillMaxSize()) {
         Column(
             Modifier
@@ -1548,11 +1562,26 @@ private fun RadioPanel(onClose: () -> Unit) {
                 BasicText("Favoritas", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
                 BasicText("Recientes", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
             }
-            BasicText(
-                text = "Sin emisoras cargadas.",
-                modifier = Modifier.padding(horizontal = 16.dp),
-                style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim),
-            )
+            if (stations.isEmpty()) {
+                BasicText(
+                    text = "Sin emisoras cargadas.",
+                    modifier = Modifier.padding(horizontal = 16.dp),
+                    style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim),
+                )
+            } else {
+                LazyColumn(Modifier.fillMaxSize()) {
+                    items(stations, key = { it.streamId }) { station ->
+                        PanelRow(
+                            MdiIcons.radio,
+                            RadioCatalog.label(station, showNumbers),
+                            onClick = {
+                                actions.ingestPlayLive(station.streamId)
+                                onPlay()
+                            },
+                        )
+                    }
+                }
+            }
         }
     }
 }

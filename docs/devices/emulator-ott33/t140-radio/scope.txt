@@ -1,0 +1,2 @@
+t139 changes: OriginalHome.kt (RadioPanel), RadioCatalog.kt/test, T139-RADIO.md, frozen/SHA256SUMS.txt. No settings/, APE, provider production or studio changes. Concurrent worktree changes to PlaybackController/IngestionPlayerEngine/shaders belong to another task and were not touched by t139/t140.
+Local synthetic Xtream fixture only (TV-only + Radio categories); no real provider/credentials; provider forgotten and local server stopped.

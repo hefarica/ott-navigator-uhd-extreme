@@ -1,0 +1,62 @@
+{
+  "task": "t140",
+  "result": "PASS",
+  "date": "2026-12-12T13:50:00-05:00",
+  "device": {"serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64"},
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t139-AE2A4687FCEA8C94D5D3E30428086E42F50837231449F3824D3F11237CA70E64.apk",
+    "bytes": 2555712,
+    "sha256": "AE2A4687FCEA8C94D5D3E30428086E42F50837231449F3824D3F11237CA70E64",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "ae2a4687fcea8c94d5d3e30428086e42f50837231449f3824d3f11237ca70e64"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-AE2A.md (fixture local permitido)",
+  "acceptance": [
+    {
+      "criterion": "Solo categorías/streams Radio; vacío conservado",
+      "status": "passed",
+      "evidence": "TV-only fixture shows exactly 'Sin emisoras cargadas.'; Radio fixture lists only '7  Radio Uno' and '101  Radio Dos'; TV stream and duplicated category/stream are excluded (radio-compare.json exact=true, dedup_ok=true)."
+    },
+    {
+      "criterion": "Selección reproduce streamId; show_numbers",
+      "status": "passed",
+      "evidence": "Selecting Radio Dos opens player with 'playing live · Radio Dos' and UHDSWITCH result=requested format=MPEG_TS; RadioCatalogTest asserts streamId 1003. ON labels '7  Radio Uno'/'101  Radio Dos'; OFF labels 'Radio Uno'/'Radio Dos'."
+    },
+    {
+      "criterion": "Sin red/proveedor/calidad; tests/geometría",
+      "status": "passed",
+      "evidence": "Local synthetic Xtream fixture only; no real provider/credentials; provider forgotten and server stopped; quality_hits=[]; 176 tests/0 failures; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]."
+    },
+    {
+      "criterion": "Sin settings/player/APE/studio",
+      "status": "passed",
+      "evidence": "t139 changes only OriginalHome.kt (RadioPanel), RadioCatalog.kt/test, T139 doc, SHA256SUMS; no settings/APE/provider/studio. Concurrent shader/player worktree changes belong to another task and were not touched."
+    }
+  ],
+  "fixture": {
+    "categories": 4,
+    "streams": 4,
+    "radioResults": 2,
+    "radioIds": [1002, 1003],
+    "tvId": 1001,
+    "dedup": true
+  },
+  "checks": {
+    "emptyState": true,
+    "onlyRadio": true,
+    "noTv": true,
+    "showNumbersOn": true,
+    "showNumbersOff": true,
+    "selection": "Radio Dos / streamId 1003",
+    "qualityHits": 0,
+    "geometry": {"900": "GEOMETRY_PASS/38/[]", "720": "GEOMETRY_PASS/38/[]"}
+  },
+  "limitations": [
+    "Local synthetic fixture, not a real provider; fixture media absent so player retries (selection/streamId verified).",
+    "show_numbers OFF via prefs + restart.",
+    "Only emulator-5568; no commits."
+  ],
+  "evidence": "EVIDENCE-SHA256.txt"
+}

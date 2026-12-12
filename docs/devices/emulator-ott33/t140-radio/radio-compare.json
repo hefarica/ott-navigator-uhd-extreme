@@ -1,0 +1,41 @@
+{
+  "empty": {
+    "has_empty": true,
+    "texts": [
+      "",
+      "Emisoras de radio",
+      "",
+      "Todas",
+      "Favoritas",
+      "Recientes",
+      "Sin emisoras cargadas."
+    ]
+  },
+  "on": [
+    "7  Radio Uno",
+    "101  Radio Dos"
+  ],
+  "off": [
+    "Radio Uno",
+    "Radio Dos"
+  ],
+  "player": [
+    "playing live · Radio Dos"
+  ],
+  "exact": {
+    "empty": true,
+    "on": true,
+    "off": true,
+    "no_tv_on": true,
+    "selection": true
+  },
+  "quality_hits": [],
+  "fixture": {
+    "categories": 4,
+    "streams": 4,
+    "tv_rows": 1,
+    "duplicate_radio_rows": 2,
+    "radio_results": 2,
+    "dedup_ok": true
+  }
+}
