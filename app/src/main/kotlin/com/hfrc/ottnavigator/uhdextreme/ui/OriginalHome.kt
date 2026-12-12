@@ -949,6 +949,9 @@ private fun LivePanel(
     val ingest = state.ingest
     val categories = ingest.categories
     val streams = ingest.streams
+    val showNumbers = remember(state.settingsRevision) {
+        state.settingsModel?.isOn("show_numbers") != false
+    }
     Box(Modifier.fillMaxSize()) {
         Spacer(Modifier.width(56.dp))
         Column(
@@ -1015,7 +1018,7 @@ private fun LivePanel(
                     items(streams.take(200), key = { it.streamId }) { stream ->
                         PanelRow(
                             MdiIcons.live,
-                            stream.name,
+                            ChannelRowFormatter.format(stream.name, stream.num, showNumbers),
                             onClick = {
                                 actions.ingestPlayLive(stream.streamId)
                                 onPlay()
@@ -1429,6 +1432,9 @@ private fun SearchPanel(
 ) {
     var query by remember { mutableStateOf("") }
     val results = state.ingest.streams.filter { it.name.contains(query, ignoreCase = true) }
+    val showNumbers = remember(state.settingsRevision) {
+        state.settingsModel?.isOn("show_numbers") != false
+    }
     Box(
         Modifier
             .fillMaxSize()
@@ -1459,10 +1465,14 @@ private fun SearchPanel(
             }
             LazyColumn(Modifier.fillMaxSize().padding(top = 8.dp)) {
                 items(results.take(100), key = { it.streamId }) { stream ->
-                    PanelRow(MdiIcons.live, stream.name, onClick = {
-                        actions.ingestPlayLive(stream.streamId)
-                        onPlay()
-                    })
+                    PanelRow(
+                        MdiIcons.live,
+                        ChannelRowFormatter.format(stream.name, stream.num, showNumbers),
+                        onClick = {
+                            actions.ingestPlayLive(stream.streamId)
+                            onPlay()
+                        },
+                    )
                 }
             }
         }
