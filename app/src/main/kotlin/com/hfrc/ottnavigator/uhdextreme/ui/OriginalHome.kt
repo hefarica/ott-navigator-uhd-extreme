@@ -1431,10 +1431,16 @@ private fun SearchPanel(
     actions: UiActions,
 ) {
     var query by remember { mutableStateOf("") }
-    val results = state.ingest.streams.filter { it.name.contains(query, ignoreCase = true) }
     val showNumbers = remember(state.settingsRevision) {
         state.settingsModel?.isOn("show_numbers") != false
     }
+    val results = SearchMatcher.search(
+        query = query,
+        streams = state.ingest.streams,
+        epgListings = state.ingest.epgListings,
+        selectedStream = state.ingest.selectedStream,
+        showNumbers = showNumbers,
+    )
     Box(
         Modifier
             .fillMaxSize()
@@ -1464,12 +1470,12 @@ private fun SearchPanel(
                 )
             }
             LazyColumn(Modifier.fillMaxSize().padding(top = 8.dp)) {
-                items(results.take(100), key = { it.streamId }) { stream ->
+                items(results, key = { it.key }) { result ->
                     PanelRow(
-                        MdiIcons.live,
-                        ChannelRowFormatter.format(stream.name, stream.num, showNumbers),
+                        if (result.program) MdiIcons.calendar else MdiIcons.live,
+                        result.label,
                         onClick = {
-                            actions.ingestPlayLive(stream.streamId)
+                            actions.ingestPlayLive(result.stream.streamId)
                             onPlay()
                         },
                     )
