@@ -1,0 +1,120 @@
+12-12 16:07:42.740 I/C2VdecBlockPoolUtil(  615): Fetch the new block(ino:56166 fd:101 dup fd:104 id:7) and append.
+12-12 16:07:42.741 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:07:42.741 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:07:42.757 I/C2VdecBlockPoolUtil(  615): Fetch the new block(ino:56168 fd:109 dup fd:112 id:8) and append.
+12-12 16:07:42.757 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:07:42.758 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:07:42.775 I/C2VdecBlockPoolUtil(  615): Fetch the new block(ino:56170 fd:117 dup fd:120 id:9) and append.
+12-12 16:07:42.775 I/C2VdecComponent(  615): [0##39]"Update dequeue buffer num: 11 -> 3 out delay buffer margin:0"
+12-12 16:07:42.775 D/Codec2-OutputBufferQueue( 8032): set max dequeue count 10 from update
+12-12 16:07:42.775 I/C2VdecDequeueThreadUtil(  615): [0##39]"StartRunDequeueTask task loop:1 alloc loop:0 duration:33333 minfetchinterval:8333"
+12-12 16:07:42.775 I/C2VdecComponentIntfImpl(  615): [10##0]config picture w:3840 h:2160
+12-12 16:07:42.775 I/C2VdecDequeueThreadUtil(  615): debug.vendor.media.c2.vdec.priority is not set used def = 0
+12-12 16:07:42.775 E/C2VdecCodecConfig(  615): can not support 8K
+12-12 16:07:42.775 E/C2VdecCodecConfig(  615): c2.amlogic.avc.decoder can support 4K
+12-12 16:07:42.776 I/C2VdecComponent(  615): video size changed
+12-12 16:07:42.777 D/CCodecConfig( 8032): c2 config diff is   c2::u32 raw.crop.height = 2160
+12-12 16:07:42.777 D/CCodecConfig( 8032):   c2::u32 raw.crop.left = 0
+12-12 16:07:42.777 D/CCodecConfig( 8032):   c2::u32 raw.crop.top = 0
+12-12 16:07:42.777 D/CCodecConfig( 8032):   c2::u32 raw.crop.width = 3840
+12-12 16:07:42.826 I/VDA     (  615): [0##39]"VIDIOC_G_FMT format.fmt.pix.width 3840\n"
+12-12 16:07:42.826 I/VDA     (  615): [0##39]"[GetVisibleSize] visible width 3840, height 2160\n"
+12-12 16:07:42.827 I/C2VdecComponent(  615): NotifyEvent:event:2
+12-12 16:07:42.980 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":485,"playerState":"BUFFERING","rssMb":90,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:44.077 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1594,"playerState":"BUFFERING","rssMb":91,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:45.174 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2298,"playerState":"BUFFERING","rssMb":89,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:46.276 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2746,"playerState":"BUFFERING","rssMb":90,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:47.379 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3919,"playerState":"BUFFERING","rssMb":92,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:48.507 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":4623,"playerState":"BUFFERING","rssMb":92,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:49.604 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":6031,"playerState":"BUFFERING","rssMb":94,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:50.706 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":7439,"playerState":"BUFFERING","rssMb":94,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:51.812 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":8143,"playerState":"BUFFERING","rssMb":95,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:52.905 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":9786,"playerState":"BUFFERING","rssMb":97,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:54.001 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":11429,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:55.104 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":12133,"playerState":"BUFFERING","rssMb":100,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:56.199 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":12837,"playerState":"BUFFERING","rssMb":100,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:57.313 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14010,"playerState":"BUFFERING","rssMb":102,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:58.466 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14788,"playerState":"PLAYING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 16:07:59.584 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14362,"playerState":"PLAYING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:00.685 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14653,"playerState":"PLAYING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:01.787 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14257,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:02.909 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14559,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:04.042 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14140,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:05.176 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":14635,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:06.302 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13729,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:07.433 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13546,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:08.582 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13782,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:09.715 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13567,"playerState":"PLAYING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:10.853 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13607,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:11.966 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13643,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:13.106 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13465,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:14.238 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13498,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:15.371 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":12785,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:16.512 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":11653,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:17.649 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":10515,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:18.773 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":9375,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:19.903 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":8251,"playerState":"PLAYING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:21.049 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":7126,"playerState":"PLAYING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:22.043 I/MediaCodec( 8032): [c2.amlogic.avc.decoder] setting surface generation to 8224770
+12-12 16:08:22.044 D/Codec2-OutputBufferQueue( 8032): C2SurfaceSyncMemory created 20(20)
+12-12 16:08:22.044 D/Codec2-OutputBufferQueue( 8032): remote graphic buffer migration 7/7
+12-12 16:08:22.045 D/Codec2Client( 8032): setOutputSurface -- generation=8224770 consumer usage=0x900 sync
+12-12 16:08:22.046 D/Codec2Client( 8032): Surface configure completed
+12-12 16:08:22.054 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:08:22.054 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:08:22.074 I/C2VdecBlockPoolUtil(  615): Fetch the new block(ino:56799 fd:53 dup fd:61 id:10) and append.
+12-12 16:08:22.109 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:08:22.109 I/mali_gralloc(  361): am_gralloc_get_uvm_decoder_para: parameters:[slot_id=0,w*h(3840*2176),w_align=64,h_align=64,size=0,compress=0]
+12-12 16:08:22.121 I/SystemControl(  455): SystemControlHal frameRateDisplay 1,[0 0 3840 2160]
+12-12 16:08:22.121 D/SystemControl(  455): axis is 3840x2160
+12-12 16:08:22.121 E/SystemControl(  455): inScreen  3840 2160 [ 0 0 3840 2160]
+12-12 16:08:22.122 D/SystemControl(  455): axis is 3840x2160
+12-12 16:08:22.122 E/SystemControl(  455): inScreen  3840 2160 [ 0 0 3840 2160]
+12-12 16:08:22.122 V/MesonDisplayServer(  396): GetDisplayMode:2160p60hz
+12-12 16:08:22.123 V/MesonDisplayServer(  396): GetDisplayMode:2160p60hz
+12-12 16:08:22.134 D/SystemControl(  455): [CPQControl]:CheckOutPutMode: current output mode:2160p60hz
+12-12 16:08:22.134 D/SystemControl(  455): [CPQControl]:CheckOutPutMode: outputFrameHeight:2160 mDisplayMode120_100Hz:0
+12-12 16:08:22.134 I/C2VdecBlockPoolUtil(  615): Fetch the new block(ino:56801 fd:90 dup fd:98 id:11) and append.
+12-12 16:08:22.134 I/SystemControl(  455): [CPQControl]:Cpq_GetInputVideoFrameHeight: inputFrameHeight is 2160!
+12-12 16:08:22.134 D/SystemControl(  455): [CPQControl]:MapDbTvoutWithIOResolution inputFrameHeight 2160 outputFrameHeight 2160
+12-12 16:08:22.255 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":5874,"playerState":"PLAYING","rssMb":108,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:22.267 I/UHDGLES ( 8032): status=ACTIVE chain=tier-1080p effects=2 passthrough= reason=profile is not coherent (probe failed or facts contradicted): conservative 1080p ceiling, sharpen-only chain (CAS/RCAS, no SR); hold_native only if the GPU probe fails
+12-12 16:08:23.418 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":4767,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:24.562 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3603,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:25.711 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2463,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:26.864 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1318,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:27.408 I/C2VdecComponent(  615): [0##39]"Input EOS"
+12-12 16:08:27.707 I/C2VdecComponent(  615): [0##39]"[NotifyFlushDone]"
+12-12 16:08:27.707 I/C2VdecComponent(  615): [0##39]"[onDrainDone]"
+12-12 16:08:27.707 I/C2VdecComponent(  615): [0##39]"[onDrainDone@1565]Return EOS work."
+12-12 16:08:27.707 I/C2VdecComponent(  615): [0##39]"reportEOSWork"
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.716 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:27.732 E/C2VdecDequeueThreadUtil(  615): [0##39]"the flag of fetch block is false. cancel dequeue task."
+12-12 16:08:28.004 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":166,"playerState":"PLAYING","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:29.110 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:30.214 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:31.317 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:32.417 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:33.514 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:34.604 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":108,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:35.707 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":107,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:36.810 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:37.905 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:39.001 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:40.102 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:41.208 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:42.310 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:43.412 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:43.839 W/screencap(10753): type=1400 audit(0.0:722): avc:  denied  { read } for  name="heap-cached-codecmm" dev="tmpfs" ino=602 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-12 16:08:43.839 W/screencap(10753): type=1400 audit(0.0:724): avc:  denied  { read } for  name="heap-codecmm" dev="tmpfs" ino=734 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-12 16:08:44.514 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:45.611 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:46.708 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}
+12-12 16:08:47.807 I/UHDSTATS( 8032): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"ENDED","rssMb":111,"rung":0,"codecMime":"video/avc"}

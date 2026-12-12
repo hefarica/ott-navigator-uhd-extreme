@@ -1,0 +1,3 @@
+tap=272,1001
+mCurrentFocus=Window{758c079 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+UI hierchary dumped to: /sdcard/t155-player.xml
