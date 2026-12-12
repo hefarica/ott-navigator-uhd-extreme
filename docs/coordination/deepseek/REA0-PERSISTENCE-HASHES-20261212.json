@@ -1,0 +1,446 @@
+{
+  "task": "t99",
+  "captured_at": "2026-12-12T05:08:07.8501001-05:00",
+  "device": "emulator-5568",
+  "package": "studio.scillarium.ottnavigator",
+  "version": "1.7.6.1",
+  "shell": "uid=0(root)",
+  "read_only": true,
+  "values_redacted": true,
+  "shared_prefs": [
+    {
+      "file": "studio.scillarium.ottnavigator_preferences.xml",
+      "size": 390,
+      "sha256": "b11b5c330c542de74e8cdbf60ec2c917574d2bda6d3480e51eb3e33d5eb3b1e9",
+      "keys": [
+        {
+          "key": "vod_look",
+          "type": "string",
+          "value": "<REDACTED>"
+        },
+        {
+          "key": "inst_id",
+          "type": "string",
+          "value": "<REDACTED>"
+        },
+        {
+          "key": "providers",
+          "type": "string",
+          "value": "<REDACTED>"
+        }
+      ]
+    },
+    {
+      "file": "HiAdConsent_spnull.xml",
+      "size": 158,
+      "sha256": "8c807c52ab1ee4d4585798b3df6f3756f5caae0d8c85654a59fb3afe19784c94",
+      "keys": [
+        {
+          "key": "consent_test_device_id",
+          "type": "string",
+          "value": "<REDACTED>"
+        }
+      ]
+    },
+    {
+      "file": "app_set_id_storage.xml",
+      "size": 281,
+      "sha256": "58fbeeb4b0c47799c68bd82184aca81a4a1cbbd1c8c2a1d88398b29a91b477bc",
+      "keys": [
+        {
+          "key": "app_set_id_creation_time",
+          "type": "long",
+          "value": "<REDACTED>"
+        },
+        {
+          "key": "app_set_id_last_used_time",
+          "type": "long",
+          "value": "<REDACTED>"
+        },
+        {
+          "key": "app_set_id",
+          "type": "string",
+          "value": "<REDACTED>"
+        }
+      ]
+    }
+  ],
+  "sqlite": [
+    {
+      "file": "no_backup/androidx.work.workdb",
+      "size": 4096,
+      "sha256": "b9a8194b71a046e8c0eb30995827b582b4bea834f630a5df2483b778a7d7d8a4",
+      "tables": [
+        {
+          "table": "Dependency",
+          "row_count": 0,
+          "columns": [
+            {
+              "name": "work_spec_id",
+              "type": "TEXT"
+            },
+            {
+              "name": "prerequisite_id",
+              "type": "TEXT"
+            }
+          ]
+        },
+        {
+          "table": "WorkName",
+          "row_count": 0,
+          "columns": [
+            {
+              "name": "name",
+              "type": "TEXT"
+            },
+            {
+              "name": "work_spec_id",
+              "type": "TEXT"
+            }
+          ]
+        },
+        {
+          "table": "WorkTag",
+          "row_count": 0,
+          "columns": [
+            {
+              "name": "tag",
+              "type": "TEXT"
+            },
+            {
+              "name": "work_spec_id",
+              "type": "TEXT"
+            }
+          ]
+        },
+        {
+          "table": "Preference",
+          "row_count": 0,
+          "columns": [
+            {
+              "name": "key",
+              "type": "TEXT"
+            },
+            {
+              "name": "long_value",
+              "type": "INTEGER"
+            }
+          ]
+        },
+        {
+          "table": "WorkProgress",
+          "row_count": 0,
+          "columns": [
+            {
+              "name": "work_spec_id",
+              "type": "TEXT"
+            },
+            {
+              "name": "progress",
+              "type": "BLOB"
+            }
+          ]
+        },
+        {
+          "table": "android_metadata",
+          "row_count": 1,
+          "columns": [
+            {
+              "name": "locale",
+              "type": "TEXT"
+            }
+          ]
+        },
+        {
+          "table": "SystemIdInfo",
+          "row_count": 0,
+          "columns": [
+            {
+              "name": "work_spec_id",
+              "type": "TEXT"
+            },
+            {
+              "name": "system_id",
+              "type": "INTEGER"
+            }
+          ]
+        },
+        {
+          "table": "WorkSpec",
+          "row_count": 0,
+          "columns": [
+            {
+              "name": "id",
+              "type": "TEXT"
+            },
+            {
+              "name": "state",
+              "type": "INTEGER"
+            },
+            {
+              "name": "worker_class_name",
+              "type": "TEXT"
+            },
+            {
+              "name": "input_merger_class_name",
+              "type": "TEXT"
+            },
+            {
+              "name": "input",
+              "type": "BLOB"
+            },
+            {
+              "name": "output",
+              "type": "BLOB"
+            },
+            {
+              "name": "initial_delay",
+              "type": "INTEGER"
+            },
+            {
+              "name": "interval_duration",
+              "type": "INTEGER"
+            },
+            {
+              "name": "flex_duration",
+              "type": "INTEGER"
+            },
+            {
+              "name": "run_attempt_count",
+              "type": "INTEGER"
+            },
+            {
+              "name": "backoff_policy",
+              "type": "INTEGER"
+            },
+            {
+              "name": "backoff_delay_duration",
+              "type": "INTEGER"
+            },
+            {
+              "name": "period_start_time",
+              "type": "INTEGER"
+            },
+            {
+              "name": "minimum_retention_duration",
+              "type": "INTEGER"
+            },
+            {
+              "name": "schedule_requested_at",
+              "type": "INTEGER"
+            },
+            {
+              "name": "run_in_foreground",
+              "type": "INTEGER"
+            },
+            {
+              "name": "out_of_quota_policy",
+              "type": "INTEGER"
+            },
+            {
+              "name": "required_network_type",
+              "type": "INTEGER"
+            },
+            {
+              "name": "requires_charging",
+              "type": "INTEGER"
+            },
+            {
+              "name": "requires_device_idle",
+              "type": "INTEGER"
+            },
+            {
+              "name": "requires_battery_not_low",
+              "type": "INTEGER"
+            },
+            {
+              "name": "requires_storage_not_low",
+              "type": "INTEGER"
+            },
+            {
+              "name": "trigger_content_update_delay",
+              "type": "INTEGER"
+            },
+            {
+              "name": "trigger_max_content_delay",
+              "type": "INTEGER"
+            },
+            {
+              "name": "content_uri_triggers",
+              "type": "BLOB"
+            }
+          ]
+        },
+        {
+          "table": "room_master_table",
+          "row_count": 1,
+          "columns": [
+            {
+              "name": "id",
+              "type": "INTEGER"
+            },
+            {
+              "name": "identity_hash",
+              "type": "TEXT"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "files": [
+    {
+      "path": "shared_prefs/studio.scillarium.ottnavigator_preferences.xml",
+      "size": 390,
+      "sha256": "b11b5c330c542de74e8cdbf60ec2c917574d2bda6d3480e51eb3e33d5eb3b1e9"
+    },
+    {
+      "path": "shared_prefs/HiAdConsent_spnull.xml",
+      "size": 158,
+      "sha256": "8c807c52ab1ee4d4585798b3df6f3756f5caae0d8c85654a59fb3afe19784c94"
+    },
+    {
+      "path": "shared_prefs/app_set_id_storage.xml",
+      "size": 281,
+      "sha256": "58fbeeb4b0c47799c68bd82184aca81a4a1cbbd1c8c2a1d88398b29a91b477bc"
+    },
+    {
+      "path": "no_backup/androidx.work.workdb",
+      "size": 4096,
+      "sha256": "b9a8194b71a046e8c0eb30995827b582b4bea834f630a5df2483b778a7d7d8a4"
+    },
+    {
+      "path": "no_backup/androidx.work.workdb-wal",
+      "size": 115392,
+      "sha256": "22186c1638ed7de2d92411007aa0c763d43b8adc10d8be5e519723d4dd908d2f"
+    },
+    {
+      "path": "no_backup/androidx.work.workdb-shm",
+      "size": 32768,
+      "sha256": "0d3fabf513134e6e35f75da026f1866478d1ea2110dde5fb8624bdae6b2384a4"
+    },
+    {
+      "path": "no_backup/vod_sidecar/1qxplah4ig5ap.vsc",
+      "size": 24,
+      "sha256": "33e9db895287784431bb7ad972327000a32a0fb90d84586c6caa1e6cb8e27a1e"
+    },
+    {
+      "path": "files/tracer/device_id.txt",
+      "size": 36,
+      "sha256": "68e85088b2189d353f7378a4b17863fb7bc334175a781e60cc45e77be2132c1c"
+    },
+    {
+      "path": "files/prf2/prf2.kva",
+      "size": 4096,
+      "sha256": "1649f6934087581db6764d8716ab6c3ebb37b7bed6021b29d67098f32a1fbb58"
+    },
+    {
+      "path": "files/prf2/prf2.kvb",
+      "size": 4096,
+      "sha256": "1649f6934087581db6764d8716ab6c3ebb37b7bed6021b29d67098f32a1fbb58"
+    },
+    {
+      "path": "files/blob2/ttl2.bl",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "files/blob2/486.1",
+      "size": 27,
+      "sha256": "9b60a41b540150318bfd4e0082ac076a8783ea683b4ccd61cad575e75d3a2986"
+    },
+    {
+      "path": "files/blob2/id.bl",
+      "size": 621,
+      "sha256": "da55aad3b3be0309bc5c669eadae028cd5f74d651ac25c4fb98eab55231e2f51"
+    },
+    {
+      "path": "files/blob2/286.1",
+      "size": 68,
+      "sha256": "d9f41e4e7a7b29da2e41169f044d4ef0f9031b774e6b370687db1098062c3e2e"
+    },
+    {
+      "path": "files/blob2/232.1",
+      "size": 717,
+      "sha256": "2e8a5a925f985c29ede96ae163b929d0a9a8ea0872cd2e567d0392e4d8dfd16a"
+    },
+    {
+      "path": "files/blob2/430.1",
+      "size": 31,
+      "sha256": "e0e768a95d1c3bef516752a069484e438c298d9f97b97ce7e6029ddfd7c25486"
+    },
+    {
+      "path": "files/blob2/123.1",
+      "size": 201,
+      "sha256": "f4406423415346e9e49e016b6ac81a08817de73723259f8f7045826661c0946f"
+    },
+    {
+      "path": "files/blob2/459.1",
+      "size": 207,
+      "sha256": "fe3318521989ee7160ec3ec2105295b3e6dde9c73a2a79c0b39f66f7912ce1df"
+    },
+    {
+      "path": "files/blob2/354.1",
+      "size": 193,
+      "sha256": "a5dd8aefe0fb2e15499c2a6a4aea7ad0b6660c18aa749bd6e5d25a521f0cda0e"
+    },
+    {
+      "path": "files/blob2/324.1",
+      "size": 182,
+      "sha256": "998809c02741793a6c13ac028a154446957d32c185ad6878143ea9f3f38521b9"
+    },
+    {
+      "path": "files/blob2/009.1",
+      "size": 191,
+      "sha256": "7c7c47778e104766158171f7df2f8d5809d56719c6236feb8e94346f777e412a"
+    },
+    {
+      "path": "files/blob2/452.1",
+      "size": 100,
+      "sha256": "41157a919879e9605584c02cc336386c3923d915a0579f61add0a5626412e323"
+    },
+    {
+      "path": "files/blob2/478.1",
+      "size": 73,
+      "sha256": "965496bb58f5764fa0040a83899ea28bb2d048a2860bfd4c579fabda05450414"
+    },
+    {
+      "path": "files/blob2/060.1",
+      "size": 37,
+      "sha256": "2ad7ebecf943254e26c39fd8589410e8fd0aa34c83657da526162f144c0c6439"
+    },
+    {
+      "path": "files/blob2/107.1",
+      "size": 88,
+      "sha256": "2f30fe08dfe68d06965dd864153a4c44b3439a1a3336df9eb88fa435158d27b5"
+    },
+    {
+      "path": "files/profileinstaller_profileWrittenFor_lastUpdateTime.dat",
+      "size": 8,
+      "sha256": "173d5d76cd04897974845dd6dff3b041afaacf25b51ffcf64db173d086c6fac9"
+    },
+    {
+      "path": "files/profileInstalled",
+      "size": 24,
+      "sha256": "08360e8917f43397c8c3ce5f2c25d11d822f700984133d62940071a2e7b96ccb"
+    }
+  ],
+  "deliverables": {
+    "md": {
+      "file": "REA0-PERSISTENCE-READONLY-20261212.md",
+      "size": 7947,
+      "sha256": "B48BC85779AEE77A44EDDA39AAB73DBCC4AF5A4D6E5D50C8AE0197D6522C3A20"
+    },
+    "tsv": {
+      "file": "REA0-PERSISTENCE-READONLY-20261212.tsv",
+      "size": 59887,
+      "sha256": "63493DED2CF65A839F4D91524FFD505C53D7EE6021C04D7DBBC170A8EEE8DBD6"
+    }
+  },
+  "rea0_key_source": {
+    "file": "REA0-KEY-MAP-20261212.tsv",
+    "sha256": "4D6E241A706C6C4B4BAA00684A7E321C04443C25C4ECBA54C540FEEAF10B645F",
+    "rows": 285
+  },
+  "notes": "No values/provider/credential/cookie/token content included. Row content of SQLite not read. REA-0 remains OPEN."
+}
