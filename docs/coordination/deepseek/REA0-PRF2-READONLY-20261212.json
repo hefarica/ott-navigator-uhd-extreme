@@ -1,0 +1,277 @@
+{
+  "task": "t100",
+  "captured_at": "2026-12-12T06:00:12.2843904-05:00",
+  "device": "emulator-5568",
+  "package": "studio.scillarium.ottnavigator",
+  "version": "1.7.6.1",
+  "shell": "root",
+  "read_only": true,
+  "values_published": false,
+  "method": "adb pull read-only; zstd decompression offline (Node zlib); protobuf/CBOR scans; exact 285-key byte scan",
+  "files": [
+    {
+      "artifact": "no_backup/androidx.work.workdb",
+      "format": "sqlite",
+      "size": 4096,
+      "sha256": "B9A8194B71A046E8C0EB30995827B582B4BEA834F630A5DF2483B778A7D7D8A4",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "SQLITE_SCHEMA_ONLY (t99)"
+    },
+    {
+      "artifact": "no_backup/androidx.work.workdb-wal",
+      "format": "sqlite-wal",
+      "size": 115392,
+      "sha256": "22186C1638ED7DE2D92411007AA0C763D43B8ADC10D8BE5E519723D4DD908D2F",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "no_backup/androidx.work.workdb-shm",
+      "format": "sqlite-shm",
+      "size": 32768,
+      "sha256": "0D3FABF513134E6E35F75DA026F1866478D1EA2110DDE5FB8624BDAE6B2384A4",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "no_backup/vod_sidecar/1qxplah4ig5ap.vsc",
+      "format": "OVSC-v1",
+      "size": 24,
+      "sha256": "33E9DB895287784431BB7AD972327000A32A0FB90D84586C6CAA1E6CB8E27A1E",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/tracer/device_id.txt",
+      "format": "text-redacted",
+      "size": 36,
+      "sha256": "68E85088B2189D353F7378A4B17863FB7BC334175A781E60CC45E77BE2132C1C",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "TEXT_REDACTED"
+    },
+    {
+      "artifact": "files/prf2/prf2.kva",
+      "format": "custom-prf2-binary",
+      "size": 4096,
+      "sha256": "1649F6934087581DB6764D8716AB6C3EBB37B7BED6021B29D67098F32A1FBB58",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/prf2/prf2.kvb",
+      "format": "custom-prf2-binary",
+      "size": 4096,
+      "sha256": "1649F6934087581DB6764D8716AB6C3EBB37B7BED6021B29D67098F32A1FBB58",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/ttl2.bl",
+      "format": "empty",
+      "size": 0,
+      "sha256": "E3B0C44298FC1C149AFBF4C8996FB92427AE41E4649B934CA495991B7852B855",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "EMPTY_FILE"
+    },
+    {
+      "artifact": "files/blob2/486.1",
+      "format": "zstd",
+      "size": 27,
+      "sha256": "9B60A41B540150318BFD4E0082AC076A8783EA683B4CCD61CAD575E75D3A2986",
+      "decompressed_size": "18",
+      "decompressed_sha256": "B4E9D7A07824D701D3366819ACE32B3DB64EBB3F0BFE2D26655BBD21EC86540C",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/id.bl",
+      "format": "custom-id-binary",
+      "size": 621,
+      "sha256": "DA55AAD3B3BE0309BC5C669EADAE028CD5F74D651AC25C4FB98EAB55231E2F51",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/286.1",
+      "format": "zstd",
+      "size": 68,
+      "sha256": "D9F41E4E7A7B29DA2E41169F044D4EF0F9031B774E6B370687DB1098062C3E2E",
+      "decompressed_size": "59",
+      "decompressed_sha256": "5558FB5D1F9747C7B8D1FAAA28C4A6DC39E7E23318831130A6DE354393D4BAC4",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/232.1",
+      "format": "zstd",
+      "size": 717,
+      "sha256": "2E8A5A925F985C29EDE96AE163B929D0A9A8EA0872CD2E567D0392E4D8DFD16A",
+      "decompressed_size": "173",
+      "decompressed_sha256": "61636E0ECF32796B92356CEE29F2DC4FA6853D89802AABDC234918917C9960A3",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/430.1",
+      "format": "zstd",
+      "size": 31,
+      "sha256": "E0E768A95D1C3BEF516752A069484E438C298D9F97B97CE7E6029DDFD7C25486",
+      "decompressed_size": "39",
+      "decompressed_sha256": "C074673729C1AA027E6AE187878C9B3970C4D5D24A1D15335217134AD235ADF6",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/123.1",
+      "format": "zstd",
+      "size": 201,
+      "sha256": "F4406423415346E9E49E016B6AC81A08817DE73723259F8F7045826661C0946F",
+      "decompressed_size": "401",
+      "decompressed_sha256": "1101B552169AE8BDF59211113F367303FC73EA51BFF9AB58C8F5B446A0C9CBD3",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/459.1",
+      "format": "zstd",
+      "size": 207,
+      "sha256": "FE3318521989EE7160EC3EC2105295B3E6DDE9C73A2A79C0B39F66F7912CE1DF",
+      "decompressed_size": "411",
+      "decompressed_sha256": "7BFD247FC2D7978CE698A296D21B720AC45B81A30368B2C81954DDDD4F6E7C06",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/354.1",
+      "format": "zstd",
+      "size": 193,
+      "sha256": "A5DD8AEFE0FB2E15499C2A6A4AEA7AD0B6660C18AA749BD6E5D25A521F0CDA0E",
+      "decompressed_size": "391",
+      "decompressed_sha256": "677E2285A67FCE2E327A6D681C3839B49F718C2280000AD1F17586C646DD851A",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/324.1",
+      "format": "zstd",
+      "size": 182,
+      "sha256": "998809C02741793A6C13AC028A154446957D32C185AD6878143EA9F3F38521B9",
+      "decompressed_size": "201",
+      "decompressed_sha256": "BF987E3A4BCD83E387A78E0BE0F836014F40CEF767C768A5BEF9977824260D04",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/009.1",
+      "format": "zstd",
+      "size": 191,
+      "sha256": "7C7C47778E104766158171F7DF2F8D5809D56719C6236FEB8E94346F777E412A",
+      "decompressed_size": "221",
+      "decompressed_sha256": "644F7B6808C79A73248C05CE522AC94B29B94FEEF22CB14BB635657B6C6131E1",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/452.1",
+      "format": "zstd",
+      "size": 100,
+      "sha256": "41157A919879E9605584C02CC336386C3923D915A0579F61ADD0A5626412E323",
+      "decompressed_size": "91",
+      "decompressed_sha256": "96300F5468A3C77A7A419688A4B3FC324A73D2AE9A625FC82FF3BCFE80C607FC",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/478.1",
+      "format": "zstd",
+      "size": 73,
+      "sha256": "965496BB58F5764FA0040A83899EA28BB2D048A2860BFD4C579FABDA05450414",
+      "decompressed_size": "64",
+      "decompressed_sha256": "52AFF9027BD2078D930F90D8D0DBE26D50466FB5F60227CD8143734F53894E54",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/060.1",
+      "format": "zstd",
+      "size": 37,
+      "sha256": "2AD7EBECF943254E26C39FD8589410E8FD0AA34C83657DA526162F144C0C6439",
+      "decompressed_size": "28",
+      "decompressed_sha256": "1556C903BE5E8A009F35101AD270514BBABE2D5E5AAC82CF2FD1C3C4690A429C",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/blob2/107.1",
+      "format": "zstd",
+      "size": 88,
+      "sha256": "2F30FE08DFE68D06965DD864153A4C44B3439A1A3336DF9EB88FA435158D27B5",
+      "decompressed_size": "92",
+      "decompressed_sha256": "35B5B8A0C8159FEA80190C9F603F1B674C5F9A18FE93ED0F871111AE98CBC872",
+      "parse_status": "DECOMPRESS_OK; PAYLOAD_NOT_PROTOBUF/CBOR/JSON/SQLITE; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/profileInstalled",
+      "format": "binary-flag",
+      "size": 24,
+      "sha256": "08360E8917F43397C8C3CE5F2C25D11D822F700984133D62940071A2E7B96CCB",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    },
+    {
+      "artifact": "files/profileinstaller_profileWrittenFor_lastUpdateTime.dat",
+      "format": "binary-flag",
+      "size": 8,
+      "sha256": "173D5D76CD04897974845DD6DFF3B041AFAACF25B51FFCF64DB173D086C6FAC9",
+      "decompressed_size": "",
+      "decompressed_sha256": "",
+      "parse_status": "BINARY_HEADER_ONLY; STRUCTURE_UNKNOWN"
+    }
+  ],
+  "literal_matches": [
+    {
+      "artifact": "232.1 (decompressed)",
+      "key": "recent",
+      "key_status": "STANDALONE_LENGTH_PREFIX_CANDIDATE",
+      "persistence_match": "CANDIDATE_BYTES",
+      "status": "UNKNOWN; EFFECT/DEFAULT=UNKNOWN"
+    },
+    {
+      "artifact": "232.1 (decompressed)",
+      "key": "favorite",
+      "key_status": "SUBSTRING_NOT_KEY",
+      "persistence_match": "SUBSTRING_ONLY",
+      "status": "UNKNOWN; EFFECT/DEFAULT=UNKNOWN"
+    },
+    {
+      "artifact": "009.1 (decompressed)",
+      "key": "sub",
+      "key_status": "SUBSTRING_NOT_KEY",
+      "persistence_match": "SUBSTRING_ONLY",
+      "status": "UNKNOWN; EFFECT/DEFAULT=UNKNOWN"
+    },
+    {
+      "artifact": "478.1 (decompressed)",
+      "key": "sub",
+      "key_status": "SUBSTRING_NOT_KEY",
+      "persistence_match": "SUBSTRING_ONLY",
+      "status": "UNKNOWN; EFFECT/DEFAULT=UNKNOWN"
+    }
+  ],
+  "confirmed_serialized_keys": 0,
+  "candidate_keys": [
+    "recent"
+  ],
+  "unknown_keys": 284,
+  "deliverables": {
+    "md": {
+      "file": "REA0-PRF2-READONLY-20261212.md",
+      "size": 4584,
+      "sha256": "B9C092E49EB2D8C9075FC1371A257A47A08ADC7CAEBFDAECD2199F650271DD10"
+    },
+    "tsv": {
+      "file": "REA0-PRF2-READONLY-20261212.tsv",
+      "size": 73617,
+      "sha256": "78AAEF56C6F9D08DEE208440A96DAE9BDCFD2E8ABE63B9432D114F90B3226092"
+    }
+  },
+  "notes": "No values/credentials/tokens/provider data published. Binary payload structure unknown; literal candidate only. REA-0 remains OPEN."
+}
