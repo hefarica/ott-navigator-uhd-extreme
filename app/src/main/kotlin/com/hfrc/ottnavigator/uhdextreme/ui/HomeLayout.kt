@@ -37,6 +37,10 @@ data class HomeLayout(
 
     val clockRight: Float = wide(1236f, widthDp * CLOCK_RIGHT)
     val clockTop: Float = wide(32f, heightDp * CLOCK_TOP)
+    val clockWidth: Float = wide(50f, widthDp * CLOCK_WIDTH)
+    val clockHeight: Float = wide(25f, heightDp * CLOCK_HEIGHT)
+    val dateWidth: Float = wide(167f, widthDp * CLOCK_DATE_WIDTH)
+    val dateHeight: Float = wide(32f, 32f)
     val clockTimeSize: Float = wide(32f, heightDp * CLOCK_TIME)
     val clockDateSize: Float = wide(22f, heightDp * CLOCK_DATE)
     val clockDateHeight: Float = wide(32f, heightDp * CLOCK_DATE_HEIGHT)
@@ -91,6 +95,9 @@ data class HomeLayout(
 
         const val CLOCK_RIGHT = 1236f / 1280f
         const val CLOCK_TOP = 32f / 900f
+        const val CLOCK_WIDTH = 72f / 1280f
+        const val CLOCK_HEIGHT = 38f / 900f
+        const val CLOCK_DATE_WIDTH = 187f / 1280f
         const val CLOCK_TIME = 32f / 900f
         const val CLOCK_DATE = 22f / 900f
         const val CLOCK_DATE_HEIGHT = 38f / 900f

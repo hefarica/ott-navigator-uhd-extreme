@@ -497,6 +497,7 @@ private fun Rail(
                 slotTag = slot.first,
                 iconTag = HomeTags.railIcons[index],
                 icon = slot.second,
+                glyphSizeDp = HomeVisualSpec.railGlyphSize(index, layout),
                 description = railDescription(slot.third),
                 selected = selected == slot.third,
                 focusRequester = focusRequesters.getValue(slot.first),
@@ -566,6 +567,7 @@ private fun RailItem(
     slotTag: String,
     iconTag: String,
     icon: String,
+    glyphSizeDp: Float,
     description: String,
     selected: Boolean,
     focusRequester: FocusRequester,
@@ -613,10 +615,11 @@ private fun RailItem(
                 IconGlyph(
                     glyph = icon,
                     sizeDp = layout.railIconSize,
+                    fontSizeDp = glyphSizeDp,
                     color = if (selected || focused) {
                         OriginalLook.accentBright
                     } else {
-                        OriginalLook.text.copy(alpha = 0.82f)
+                        HomeVisualSpec.railInk
                     },
                     modifier = Modifier.matchParentSize(),
                 )
@@ -644,23 +647,42 @@ private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
         ),
         horizontalAlignment = Alignment.End,
     ) {
-        BasicText(
-            text = timeFormat.format(now),
-            modifier = Modifier.testTag(HomeTags.CLOCK),
-            style = TextStyle(
-                fontFamily = Fira,
-                fontSize = layout.clockTimeSize.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = OriginalLook.text,
-            ),
-        )
-        BasicText(
-            text = dateFormat.format(now),
+        Box(
             modifier = Modifier
-                .testTag(HomeTags.DATE)
-                .height(layout.clockDateHeight.dp),
-            style = TextStyle(fontFamily = Fira, fontSize = layout.clockDateSize.sp, color = OriginalLook.text),
-        )
+                .width(layout.clockWidth.dp)
+                .height(layout.clockHeight.dp)
+                .testTag(HomeTags.CLOCK),
+            contentAlignment = Alignment.CenterEnd,
+        ) {
+            BasicText(
+                text = timeFormat.format(now),
+                modifier = Modifier.clearAndSetSemantics {},
+                style = TextStyle(
+                    fontFamily = Fira,
+                    fontSize = HomeVisualSpec.clockTimeSize(layout).sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = HomeVisualSpec.clockInk,
+                ),
+            )
+        }
+        Box(
+            modifier = Modifier
+                .width(layout.dateWidth.dp)
+                .height(layout.dateHeight.dp)
+                .testTag(HomeTags.DATE),
+            contentAlignment = Alignment.CenterEnd,
+        ) {
+            BasicText(
+                text = dateFormat.format(now),
+                modifier = Modifier.clearAndSetSemantics {},
+                style = TextStyle(
+                    fontFamily = Fira,
+                    fontSize = HomeVisualSpec.dateFontSize(layout).sp,
+                    letterSpacing = HomeVisualSpec.DATE_LETTER_SPACING.sp,
+                    color = HomeVisualSpec.clockInk,
+                ),
+            )
+        }
     }
 }
 
@@ -738,7 +760,7 @@ private fun PrimaryActionTile(
         IconGlyph(
             glyph = icon,
             sizeDp = layout.primaryIconSize,
-            color = OriginalLook.text,
+            color = HomeVisualSpec.primaryInk,
             modifier = iconOffset,
         )
         BasicText(
@@ -755,7 +777,7 @@ private fun PrimaryActionTile(
                 fontFamily = Fira,
                 fontSize = layout.primaryLabelSize.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = OriginalLook.text,
+                color = HomeVisualSpec.primaryInk,
                 textAlign = TextAlign.Center,
                 lineHeight = (layout.primaryLabelSize * 1.05f).sp,
             ),
@@ -800,6 +822,7 @@ private fun IconGlyph(
     sizeDp: Float,
     color: androidx.compose.ui.graphics.Color,
     modifier: Modifier = Modifier,
+    fontSizeDp: Float = sizeDp,
 ) {
     BasicText(
         text = glyph,
@@ -810,7 +833,7 @@ private fun IconGlyph(
             .clearAndSetSemantics {},
         style = TextStyle(
             fontFamily = Mdi,
-            fontSize = sizeDp.sp,
+            fontSize = fontSizeDp.sp,
             lineHeight = sizeDp.sp,
             color = color,
             textAlign = TextAlign.Center,
@@ -892,7 +915,7 @@ private fun SecondaryActionTile(
         IconGlyph(
             glyph = icon,
             sizeDp = layout.secondaryIconSize,
-            color = OriginalLook.text,
+            color = HomeVisualSpec.secondaryInk,
             modifier = iconOffset,
         )
         BasicText(
@@ -909,7 +932,7 @@ private fun SecondaryActionTile(
                 fontFamily = Fira,
                 fontSize = layout.secondaryLabelSize.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = OriginalLook.text,
+                color = HomeVisualSpec.secondaryInk,
                 textAlign = TextAlign.Center,
                 lineHeight = (layout.secondaryLabelSize * 1.07f).sp,
             ),
