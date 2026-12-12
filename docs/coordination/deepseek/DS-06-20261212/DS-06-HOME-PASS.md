@@ -38,6 +38,11 @@ EVIDENCE-SHA256.txt, XML/PNG/JSON). Copia compartida en
   están presentes, pero no se extrapola el PASS.
 - Falta capturar el Home del original 1.6.1 a 1280×720 (XML/PNG/hashes) para ampliar el contrato
   16:9; después se podrá ejecutar la verificación 16:9 sin cambiar la presentación.
+- **t86 completada**: Home original capturado a **1280×720@160** (XML `48F14791…B0754`,
+  PNG `E51182E1…33F06`), display restaurado a 1280×900@160, `studio.scillarium` intacto.
+  Referencia en `docs/devices/emulator-ott33/t86-home-16x9/`.
+- **t87**: extender el contrato/verifier con esa referencia y verificar 2777 en
+  720p/1080p/1440p/2160p; no extrapolar 1280×900.
 - Evidencia: `docs/devices/emulator-ott33/t85-multires/` (64 archivos, matriz y hashes).
 
 ## Siguiente
