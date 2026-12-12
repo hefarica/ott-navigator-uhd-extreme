@@ -381,7 +381,7 @@ is BLOCKED with the command and physical action required to unblock it.**
 
 ## 7. Rebuild 2026-12-11 (post-G4 + t50 + t52 + t54 + t55 + fixes panel/datasource/ENDED/redirect/crash/quality) — hashes vigentes
 
-Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `4fec8d9`,
+Build de las 4 variantes con `gradle_locked.ps1` sobre `fix/playback` (HEAD `e2f2166`,
 crash reporting + comando debug `quality`; redirect 302 con headers; auto-recovery tras ENDED;
 shapes reales del panel + HTTP + auto-login; ABR dual-EWMA + sidecar metadata + JWT):
 **BUILD SUCCESSFUL, exit 0**, 7m26s. Los hashes de §0.2 y §1.3 quedan **históricos**; los
@@ -389,10 +389,10 @@ vigentes de este rebuild son:
 
 | artifact | ABI | bytes | sha256 |
 |---|---|---:|---|
-| base debug | arm64/v7a/x86_64 (idénticos) | 12.560.460 | `D23FF545EB09FC77150B43928183F3B626A9C5EB8730101DFEF9765EA6E3C437` |
-| full debug | arm64/v7a/x86_64 (idénticos) | 15.797.605 | `20EE0D3F111FE9220C5179DAF1079279C211540686F1A1815C0C77B8583524DC` |
-| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.152.630 | `AEC78F187FEC4F0A27267D841E2EBFF801C50B4A1B9138149E6B779164CD345B` |
-| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.152.631 | `186B6906088E5C3E8F2679B6751C830BD106E3A3EEB31839C4DB13A99158017C` |
+| base debug | arm64/v7a/x86_64 (idénticos) | 13.164.972 | `1750A10E02335102D7C17138BBE3BB4DE0AF2AD8D507FF78CD81C7AB8B2BCF97` |
+| full debug | arm64/v7a/x86_64 (idénticos) | 13.010.364 | `89944B7981B2599D75445DD04602B079F61564BF97E9A12E2B1E81B58B4A5746` |
+| base release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.971.791 | `C02C841BCEFD47473647122F97864CCB40623E4D695A5C9ECF454C4ECA407057` |
+| full release **firmada** | arm64/v7a/x86_64 (idénticos) | 2.971.801 | `D8BD13023DDBAC2946F295762711B775CFBA4094BB459CC0D8E0FB2B2A9689AA` |
 
 - `dist/app-{base,full}-<abi>-release-signed.apk`; `apksigner verify` exit 0 (cert `e1885ea2…`).
 - `audit_no_gms.ps1` PASS; `check_apk_size.ps1` PASS (2,05 MiB/ABI).
@@ -405,5 +405,7 @@ vigentes de este rebuild son:
 - **t55 incluido**: playlist externo con headers/`Authorization`, token/refresh en 401/403 y
   recuperación de manifest. El endpoint real de 16,7 MB **no se contactó** (no hay host/token en
   el repo): descarga/refresh reales quedan INDETERMINADOS hasta validación en dispositivo.
+
+
 
 

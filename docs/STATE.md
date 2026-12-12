@@ -237,28 +237,29 @@ persistencia de sesión tras reinicio = INDETERMINADAS** (dispositivo pendiente)
 Evidencia: [G3_LOGIN_HOST.md](G3_LOGIN_HOST.md) apéndice 2026-12-11; commit
 `g3: post-cooldown host retry`. No se commitean credenciales.
 
-## 12. Rebuild de APK (2026-12-11, HEAD 4fec8d9 + quality command + crash reporting)
+## 12. Rebuild de APK (2026-12-11, HEAD e2f2166 + réplica UI original)
 
-Build completo de las 4 variantes sobre el árbol actual (G4 + t50 + t52 + t54 + t55 + fixes
-datasource/shapes/HTTP/ENDED/redirect + crash reporting + **comando debug `quality`**), con el
-wrapper serializado:
+Build completo de las 4 variantes sobre el árbol actual (playback probado + **home réplica
+de OTT Navigator 1.7.6.1**, fondos/fuentes/iconos originales), con el wrapper serializado:
 
 `pwsh -NoProfile -File app/port/scripts/gradle_locked.ps1 -Tasks ":app:assembleBaseDebug :app:assembleFullDebug :app:assembleBaseRelease :app:assembleFullRelease"`
 
-Resultado: **BUILD SUCCESSFUL in 7m 26s, exit 0**, 636 tareas. APK (las 3 ABI de un
+Resultado: **BUILD SUCCESSFUL in 14m 23s, exit 0**, 636 tareas. APK (las 3 ABI de un
 flavour son byte-idénticas hoy porque aún no hay `.so` empaquetadas):
 
 | flavour | variante | bytes | sha256 |
 |---|---|---:|---|
-| base | debug | 12.560.460 | `D23FF545EB09FC77150B43928183F3B626A9C5EB8730101DFEF9765EA6E3C437` |
-| full | debug | 15.797.605 | `20EE0D3F111FE9220C5179DAF1079279C211540686F1A1815C0C77B8583524DC` |
-| base | release **firmada** | 2.152.630 | `AEC78F187FEC4F0A27267D841E2EBFF801C50B4A1B9138149E6B779164CD345B` |
-| full | release **firmada** | 2.152.631 | `186B6906088E5C3E8F2679B6751C830BD106E3A3EEB31839C4DB13A99158017C` |
+| base | debug | 13.164.972 | `1750A10E02335102D7C17138BBE3BB4DE0AF2AD8D507FF78CD81C7AB8B2BCF97` |
+| full | debug | 13.010.364 | `89944B7981B2599D75445DD04602B079F61564BF97E9A12E2B1E81B58B4A5746` |
+| base | release **firmada** | 2.971.791 | `C02C841BCEFD47473647122F97864CCB40623E4D695A5C9ECF454C4ECA407057` |
+| full | release **firmada** | 2.971.801 | `D8BD13023DDBAC2946F295762711B775CFBA4094BB459CC0D8E0FB2B2A9689AA` |
 
 - `dist/`: `app-{base,full}-<abi>-release-signed.apk` (3 ABI cada uno).
 - `apksigner verify` → **exit 0** en los 6 release; certificado `e1885ea2…c9d4029` (mismo keystore de G7-a).
 - `audit_no_gms.ps1` → **AUDIT PASS** (6 debug APK, 2 escaneados, 13 dex/APK; 254 fuentes, 1 allowlist).
-- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.152.630 B = **2,05 MiB** ≤ 45 MiB.
+- `check_apk_size.ps1 -SkipBuild` → **SIZE GATE PASS**: 3 release base de 2.971.791 B = **2,83 MiB** ≤ 45 MiB.
+- **UI réplica**: home/rail/tiles/paneles medidos del original 1.7.6.1; fuentes, iconos y fondo
+  extraídos; ver [UI_REPLICA.md](UI_REPLICA.md). Captura final `replica-home-final2-20261211.png`.
 - **Panel real en emulador**: login 737/26.525 persistente; TS >30 min con ENDED recuperado;
   HLS 10 min tras redirect; **50 zaps + 20 cambios de calidad** sin error/crash; corte de red
   10 s superado. Primer `PLAYING` ~6,2 s (no <4 s). **Xiaomi/Fire TV físico**: INDETERMINADOS;

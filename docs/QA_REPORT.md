@@ -17,12 +17,12 @@ de reanudación.
 | **G6 agresión / 2 h** | **PARCIAL (corte de red OK; 403/404/timeout y 2 h pendientes)** | **Corte de red 10 s** durante HLS real: siguió PLAYING, buffer ~30→27→34 s, sin diálogo/error/crash. Reintentos 5xx/timeout y refresh 401/403 están testeados con loopback; 403/404 reales forzados y 2 h en cada stick **no ejecutados**. |
 | **G7 cierre / endurecimiento** | **PARCIAL (CI + crash reporting OK; device/2 h pendientes)** | APK release firmada y verificada (6 APK, cert `e1885ea2…`); CI GitHub Actions ejecutado en verde (runs `48749755779`/`48758367236`, retry ante 429); **crash reporting local ejecutado**: `UHDCRASH` escribió `files/crashes/crash-*.txt` con stack redactado y test JVM 3/3 (`docs/CRASH_REPORTING.md`); 26 `@Ignore` como ESTIMADO (`docs/UNRESOLVED.md`). **Falta**: 2 h en sticks y confirmación de esos 26 valores contra el original. |
 
-## APK de referencia (HEAD `4fec8d9`, fixes panel + datasource + ENDED + redirect + crash + quality)
+## APK de referencia (HEAD `e2f2166`, home réplica + fixes panel/datasource/ENDED/redirect/crash/quality)
 
 | Variante | Bytes | sha256 |
 |---|---:|---|
-| base release firmada | 2.152.630 | `AEC78F187FEC4F0A27267D841E2EBFF801C50B4A1B9138149E6B779164CD345B` |
-| full release firmada | 2.152.631 | `186B6906088E5C3E8F2679B6751C830BD106E3A3EEB31839C4DB13A99158017C` |
+| base release firmada | 2.971.791 | `C02C841BCEFD47473647122F97864CCB40623E4D695A5C9ECF454C4ECA407057` |
+| full release firmada | 2.971.801 | `D8BD13023DDBAC2946F295762711B775CFBA4094BB459CC0D8E0FB2B2A9689AA` |
 
 `apksigner verify` exit 0; `audit_no_gms` PASS; size gate 2,05 MiB/ABI. Detalle en
 `ACCEPTANCE.md` §7 y `STATE.md` §12.
@@ -35,3 +35,5 @@ de reanudación.
    30 min + zap 50 + corte de red 10 s (G4–G6) con `scripts/device/acceptance.ps1`.
 4. Fire TV/genérico: mismas pruebas cuando aparezcan en LAN/USB.
 5. Panel real: HTTPS :25463 sigue sin listener; app login/sesión requiere dispositivo.
+
+
