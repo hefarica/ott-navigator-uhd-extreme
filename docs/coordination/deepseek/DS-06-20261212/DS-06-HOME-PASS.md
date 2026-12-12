@@ -29,6 +29,17 @@ EVIDENCE-SHA256.txt, XML/PNG/JSON). Copia compartida en
 - El primer pase automático de t84 falló por timeout de `am start -W` y una expectativa errónea
   de BACK; el veredicto PASS se basa en la matriz limpia documentada por build-engineer.
 
+## Multirresolución (t85)
+
+- **PASS_EQUIVALENT** en 640×450@80, 960×675@120, 1920×1350@240 y 2560×1800@320:
+  `GEOMETRY_PASS`, 38/38 tags, `issues=[]`. Sonda 1920×1350@160 también PASS.
+- **16:9** (1280×720, 1920×1080, 2560×1440, 3840×2160): **BLOCKED_NEEDS_NEW_REFERENCE**;
+  el contrato rechaza otra relación de aspecto. La app ocupa toda la superficie y los 38 tags
+  están presentes, pero no se extrapola el PASS.
+- Falta capturar el Home del original 1.6.1 a 1280×720 (XML/PNG/hashes) para ampliar el contrato
+  16:9; después se podrá ejecutar la verificación 16:9 sin cambiar la presentación.
+- Evidencia: `docs/devices/emulator-ott33/t85-multires/` (64 archivos, matriz y hashes).
+
 ## Siguiente
 
 1. Capturas multirresolución con superficies equivalentes; 16:9 → BLOCKED_NEEDS_NEW_REFERENCE si

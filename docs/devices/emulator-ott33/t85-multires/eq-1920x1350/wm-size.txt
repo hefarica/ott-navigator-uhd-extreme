@@ -1,0 +1,2 @@
+Physical size: 1280x900
+Override size: 1920x1350

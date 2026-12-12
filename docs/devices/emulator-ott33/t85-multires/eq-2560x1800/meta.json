@@ -1,0 +1,19 @@
+{
+  "label": "eq-2560x1800",
+  "requested": "x@dpi",
+  "kind": "same-aspect",
+  "at": "2026-12-12T03:10:10.0968395-05:00",
+  "wmSize": "Physical size: 1280x900\r\nOverride size: 2560x1800",
+  "wmDensity": "Physical density: 160\r\nOverride density: 320",
+  "viewport": "2560x1800",
+  "pngSize": "2560x1800",
+  "focus": "uhd_home_live",
+  "tagsPresent": 38,
+  "tagsTotal": 38,
+  "tagsMissing": "",
+  "verifierExit": 0,
+  "status": "GEOMETRY_PASS",
+  "reason": "",
+  "elementCount": 38,
+  "verdict": "PASS_EQUIVALENT"
+}

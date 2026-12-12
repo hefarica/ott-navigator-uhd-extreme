@@ -1,0 +1,19 @@
+{
+  "label": "eq-640x450",
+  "requested": "x@dpi",
+  "kind": "same-aspect",
+  "at": "2026-12-12T03:09:07.0452766-05:00",
+  "wmSize": "Physical size: 1280x900\r\nOverride size: 640x450",
+  "wmDensity": "Physical density: 160\r\nOverride density: 80",
+  "viewport": "640x450",
+  "pngSize": "640x450",
+  "focus": "uhd_home_live",
+  "tagsPresent": 38,
+  "tagsTotal": 38,
+  "tagsMissing": "",
+  "verifierExit": 0,
+  "status": "GEOMETRY_PASS",
+  "reason": "",
+  "elementCount": 38,
+  "verdict": "PASS_EQUIVALENT"
+}

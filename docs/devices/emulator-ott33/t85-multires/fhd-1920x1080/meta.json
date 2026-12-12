@@ -1,0 +1,19 @@
+{
+  "label": "fhd-1920x1080",
+  "requested": "x@dpi",
+  "kind": "video-16-9",
+  "at": "2026-12-12T03:10:49.0422470-05:00",
+  "wmSize": "Physical size: 1280x900\r\nOverride size: 1920x1080",
+  "wmDensity": "Physical density: 160\r\nOverride density: 240",
+  "viewport": "",
+  "pngSize": "1920x1080",
+  "focus": "uhd_home_live",
+  "tagsPresent": 38,
+  "tagsTotal": 38,
+  "tagsMissing": "",
+  "verifierExit": 2,
+  "status": "BLOCKED",
+  "reason": "different aspect ratio: new runtime reference needed",
+  "elementCount": null,
+  "verdict": "BLOCKED_NEEDS_NEW_REFERENCE"
+}
