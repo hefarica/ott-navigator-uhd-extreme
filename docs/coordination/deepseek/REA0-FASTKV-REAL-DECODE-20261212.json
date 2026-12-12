@@ -1,0 +1,86 @@
+{
+ "store_size": 4096,
+ "store_sha256": "1649f6934087581db6764d8716ab6c3ebb37b7bed6021b29d67098f32a1fbb58",
+ "data_sha256": "4c381c64176045a240b4098138e030a7417aa755fbdcf58373ea653b2bdc3a5f",
+ "entry_count": 11,
+ "entries": [
+  {
+   "key": "p/fl",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 10,
+   "value_sha256": "c8be909876c63fac7f083e4fb8f73ba7ef244460e72f63da6cf7d0a36fac126a"
+  },
+  {
+   "key": "p/sys/device-defaults",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 3,
+   "value_sha256": "4ae1d3963dc7fe4d2b8b3bdb1367643511061bff599ee31eb5df2c79717b88de"
+  },
+  {
+   "key": "*/137",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 7,
+   "value_sha256": "9631ce2304e0cf959749571fa1a2d0055581c3140d2f8b4d2862478858bee79f"
+  },
+  {
+   "key": "p/mod/upd/check",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 10,
+   "value_sha256": "1184c434fbf41d1da516d2f53e417d498ebf55a6d2585632c4ffa3705ca613d5"
+  },
+  {
+   "key": "p/ccp",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 1,
+   "value_sha256": "8254c329a92850f6d539dd376f4816ee2764517da5e0235514af433164480d7a"
+  },
+  {
+   "key": "p/sys/dver",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 7,
+   "value_sha256": "616fe43c2b1b19badff58f5b5a993ff274de16e6f2d6b27764b1fd4198dbd29f"
+  },
+  {
+   "key": "*/140",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 10,
+   "value_sha256": "797a3971eccfe9f8b123342988c67170a3bd220a9cab2048c0876b82b8d75f64"
+  },
+  {
+   "key": "*/114",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 13,
+   "value_sha256": "2503d6f9f17f183444e8764988b2c55ea903bfd8ef00c454726d0390c87e1342"
+  },
+  {
+   "key": "*/138",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 13,
+   "value_sha256": "2503d6f9f17f183444e8764988b2c55ea903bfd8ef00c454726d0390c87e1342"
+  },
+  {
+   "key": "p/radio/last",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 23,
+   "value_sha256": "73c84232164a6439a77a8274ba8a885b45a05c9c2c665a6f441c867be4e9e376"
+  },
+  {
+   "key": "p/radio/recent",
+   "type": "String",
+   "type_code": 6,
+   "value_len": 23,
+   "value_sha256": "73c84232164a6439a77a8274ba8a885b45a05c9c2c665a6f441c867be4e9e376"
+  }
+ ],
+ "claim": "0/285 registry keys confirmed; values redacted"
+}
