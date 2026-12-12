@@ -1,0 +1,14 @@
+t149 1440p 2560 x 1440 2026-12-12T14:44:08.1295827-05:00
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1487
+WaitTime: 1500
+Complete
+UI hierchary dumped to: /sdcard/t149-1440p.xml
+/sdcard/t149-1440p.xml: 1 file pulled, 0 skipped. 0.8 MB/s (16591 bytes in 0.020s)
+tags=38
+clock_text='' clock_bounds=[1779,48][1854,86] date_text='' date_bounds=[1603,86][1854,134]
+oob=0
+focus=uhd_home_live
+down_focus=uhd_home_search
+back_focus=uhd_home_live

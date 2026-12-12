@@ -1,0 +1,13 @@
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1683
+WaitTime: 1692
+Complete
+UI hierchary dumped to: /sdcard/t149-1080.xml
+/sdcard/t149-1080.xml: 1 file pulled, 0 skipped. 1.1 MB/s (16591 bytes in 0.014s)
+mCurrentFocus=Window{66707bb u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+tags=38
+texts=Emisión en directo | Guía de TV | Biblioteca multimedia | Buscar | Emisoras de radio | Ajustes
+focus=uhd_home_live
+down_focus=uhd_home_search
+back_focus=uhd_home_live
