@@ -1,0 +1,6 @@
+No keycodes/actions/values/gates invented:
+- ControlRow(label, value, premium, header) has no keycode/action/mutation field.
+- ControlsCatalog uses only t67-observed labels/values; premium rows without observed value show UNKNOWN + "Esta función requiere premium".
+- 8 observed values (OK/Abrir menú; ← canal anterior; → canal siguiente; ↑ lista canales; ↓ archivo→programación; Buscar/Búsqueda por voz; Centro/Abrir menú; Centro/Información actual), 17 UNKNOWN, 1 DOBLE TOQUE header.
+- No settingId/gateId/no network action; all data rows display-only.
+- ControlsCatalogTest 4/0.

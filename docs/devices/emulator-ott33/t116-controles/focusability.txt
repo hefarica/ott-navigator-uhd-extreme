@@ -1,0 +1,7 @@
+index 'Configurar el mando a distancia' focusable_ancestor=True
+index 'Configuración de zonas táctiles' focusable_ancestor=True
+remote '🆗 OK' focusable_ancestor=False
+remote 'Acción para el botón rojo' focusable_ancestor=False
+remote '⌫ Retroceso' focusable_ancestor=False
+touch 'Centro' focusable_ancestor=False
+touch 'DOBLE TOQUE' focusable_ancestor=False

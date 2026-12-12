@@ -1,0 +1,90 @@
+{
+  "index": {
+    "expected": [
+      "Configurar el mando a distancia",
+      "🆗 ← ↑ → ↓",
+      "Configuración de zonas táctiles",
+      "Doble toque, deslizamiento horizontal, deslizamiento vertical"
+    ],
+    "observed": [
+      "",
+      "",
+      "Configurar el mando a distancia",
+      "🆗 ← ↑ → ↓",
+      "›",
+      "Configuración de zonas táctiles",
+      "Doble toque; deslizamiento horizontal; deslizamiento vertical",
+      "›"
+    ],
+    "summary_match": false,
+    "observed_summary": [
+      "Doble toque; deslizamiento horizontal; deslizamiento vertical"
+    ]
+  },
+  "remote": {
+    "expected_labels": [
+      "🆗 OK",
+      "← Izquierda",
+      "→ Derecha",
+      "↑ Arriba",
+      "↓ Abajo",
+      "Acción para el botón rojo",
+      "Acción para el botón verde",
+      "Acción para el botón amarillo",
+      "Acción para el botón azul",
+      "🔉 VOL-",
+      "🔉 VOL+",
+      "🔎 Buscar",
+      "⌫ Retroceso"
+    ],
+    "observed_labels": [
+      "🆗 OK",
+      "← Izquierda",
+      "→ Derecha",
+      "↑ Arriba",
+      "↓ Abajo",
+      "Acción para el botón rojo",
+      "Acción para el botón verde",
+      "Acción para el botón amarillo",
+      "Acción para el botón azul",
+      "🔉 VOL-",
+      "🔉 VOL+",
+      "🔎 Buscar",
+      "⌫ Retroceso"
+    ],
+    "exact": true
+  },
+  "touch": {
+    "expected_labels": [
+      "Arriba a la izquierda",
+      "Arriba al centro",
+      "Arriba a la derecha",
+      "Centro",
+      "Abajo a la izquierda",
+      "Abajo al centro",
+      "Abajo a la derecha",
+      "DOBLE TOQUE",
+      "Arriba a la izquierda",
+      "Arriba al centro",
+      "Arriba a la derecha",
+      "Centro izquierda",
+      "Centro"
+    ],
+    "observed_labels": [
+      "Arriba a la izquierda",
+      "Arriba al centro",
+      "Arriba a la derecha",
+      "Centro",
+      "Abajo a la izquierda",
+      "Abajo al centro",
+      "Abajo a la derecha",
+      "DOBLE TOQUE",
+      "Arriba a la izquierda",
+      "Arriba al centro",
+      "Arriba a la derecha",
+      "Centro izquierda",
+      "Centro"
+    ],
+    "exact": true
+  }
+}

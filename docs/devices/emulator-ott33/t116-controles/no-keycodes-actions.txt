@@ -1,0 +1,6 @@
+No keycodes/actions/values/gates invented:
+- ControlRow(label,value,premium,header) has no keycode/action/mutation field.
+- 8 observed values, 17 UNKNOWN, 1 DOBLE TOQUE header (same as t67).
+- Only ControlsCatalog.pages[1].summary changed in t115 to the exact t67 string with commas.
+- No settingId/gateId; only the 2 index rows navigate; data rows display-only.
+- ControlsCatalogTest 4/0.

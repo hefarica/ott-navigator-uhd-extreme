@@ -144,7 +144,7 @@ private object MdiIcons {
     const val account = "\uE853"
 }
 
-private enum class HomePanel { HOME, LIVE, GUIDE, LIBRARY, RADIO, SEARCH, SETTINGS, REPRODUCTOR, GENERAL, PROVIDER_DATA, PROVIDER, ABOUT, PLAYER }
+private enum class HomePanel { HOME, LIVE, GUIDE, LIBRARY, RADIO, SEARCH, SETTINGS, REPRODUCTOR, GENERAL, PROVIDER_DATA, CONTROLES, PROVIDER, ABOUT, PLAYER }
 
 private data class SettingsRow(
     val label: String,
@@ -372,6 +372,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                 )
                 HomePanel.GENERAL -> GeneralPanel(state = state, onClose = { closeHome() })
                 HomePanel.PROVIDER_DATA -> ProviderDataPanel(state = state, onClose = { closeHome() })
+                HomePanel.CONTROLES -> ControlsPanel(onClose = { closeHome() })
                 HomePanel.PROVIDER -> ProviderPanel(
                     state = state,
                     actions = actions,
@@ -1261,7 +1262,7 @@ private fun SettingsPanel(
                                 "Datos del proveedor" -> onOpen(HomePanel.PROVIDER_DATA)
                                 "Reproductor" -> onOpen(HomePanel.REPRODUCTOR)
                                 "General" -> onOpen(HomePanel.GENERAL)
-                                "Controles" -> Unit
+                                "Controles" -> onOpen(HomePanel.CONTROLES)
                                 "Tele-guía EPG" -> onOpen(HomePanel.GUIDE)
                                 "Biblioteca multimedia" -> onOpen(HomePanel.LIBRARY)
                                 "Acerca de la aplicación" -> onOpen(HomePanel.ABOUT)
@@ -1513,6 +1514,136 @@ private fun RadioPanel(onClose: () -> Unit) {
                 modifier = Modifier.padding(horizontal = 16.dp),
                 style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim),
             )
+        }
+    }
+}
+
+@Composable
+private fun ControlsPanel(onClose: () -> Unit) {
+    var page by remember { mutableStateOf<ControlPage?>(null) }
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .padding(start = 500.dp)
+            .background(OriginalLook.panel.copy(alpha = 0.96f)),
+    ) {
+        Column(Modifier.fillMaxSize()) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(44.dp)
+                    .background(OriginalLook.panelHeader)
+                    .padding(start = 200.dp, end = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                IconText(
+                    MdiIcons.back,
+                    20,
+                    OriginalLook.text,
+                    onClick = { if (page == null) onClose() else page = null },
+                )
+                Spacer(Modifier.weight(1f))
+                BasicText(
+                    text = page?.title ?: ControlsCatalog.TITLE,
+                    style = TextStyle(
+                        fontFamily = Fira,
+                        fontSize = 18.sp,
+                        fontWeight = FontWeight.SemiBold,
+                        color = OriginalLook.text,
+                    ),
+                )
+                Spacer(Modifier.weight(1f))
+                BasicText(
+                    text = MdiIcons.gamepad,
+                    style = TextStyle(fontFamily = Mdi, fontSize = 18.sp, color = OriginalLook.dim),
+                )
+            }
+            val current = page
+            if (current == null) {
+                LazyColumn(Modifier.fillMaxSize()) {
+                    items(ControlsCatalog.pages) { target ->
+                        var focused by remember { mutableStateOf(false) }
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(52.dp)
+                                .background(if (focused) Color.White.copy(alpha = 0.07f) else Color.Transparent)
+                                .clickable { page = target }
+                                .focusable()
+                                .onFocusChanged { focused = it.isFocused }
+                                .padding(start = 240.dp, end = 18.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(14.dp),
+                        ) {
+                            Column(Modifier.weight(1f)) {
+                                BasicText(
+                                    text = target.title,
+                                    style = TextStyle(fontFamily = Fira, fontSize = 17.sp, color = OriginalLook.text),
+                                )
+                                BasicText(
+                                    text = target.summary,
+                                    style = TextStyle(fontFamily = Fira, fontSize = 12.sp, color = OriginalLook.dim),
+                                )
+                            }
+                            BasicText(
+                                text = "›",
+                                style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.dim),
+                            )
+                        }
+                    }
+                }
+            } else {
+                LazyColumn(Modifier.fillMaxSize()) {
+                    items(current.rows) { row ->
+                        if (row.header) {
+                            BasicText(
+                                text = row.label,
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(34.dp)
+                                    .padding(start = 240.dp, end = 18.dp),
+                                style = TextStyle(
+                                    fontFamily = Fira,
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = OriginalLook.dim,
+                                ),
+                            )
+                        } else {
+                            Row(
+                                modifier = Modifier
+                                    .fillMaxWidth()
+                                    .height(if (row.premium) 46.dp else 36.dp)
+                                    .padding(start = 240.dp, end = 18.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            ) {
+                                Column(Modifier.weight(1f)) {
+                                    BasicText(
+                                        text = row.label,
+                                        style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.text),
+                                    )
+                                    if (row.premium) {
+                                        BasicText(
+                                            text = "Esta función requiere premium",
+                                            style = TextStyle(fontFamily = Fira, fontSize = 11.sp, color = OriginalLook.dim),
+                                        )
+                                    }
+                                }
+                                BasicText(
+                                    text = row.value ?: "UNKNOWN",
+                                    style = TextStyle(
+                                        fontFamily = Fira,
+                                        fontSize = 13.sp,
+                                        color = if (row.value == null) OriginalLook.dim else OriginalLook.text,
+                                    ),
+                                )
+                            }
+                        }
+                    }
+                }
+            }
         }
     }
 }

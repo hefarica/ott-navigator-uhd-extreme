@@ -1,0 +1,8 @@
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
+docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-4373.md
+docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-ADCD.md
+tools/rea0/frozen/SHA256SUMS.txt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/ControlsCatalog.kt
+app/src/test/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/ControlsCatalogTest.kt
+tools/rea0/T113-CONTROLES.md
+tools/rea0/T115-CONTROLES-FIX.md

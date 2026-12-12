@@ -1,0 +1,47 @@
+{
+  "task": "t114",
+  "result": "FAIL",
+  "date": "2026-12-12T08:40:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t113-43736B537258C1BE9FA14AD3A26444405A2CB755F56C2FBCA33E07CB648070F9.apk",
+    "bytes": 2549721,
+    "sha256": "43736B537258C1BE9FA14AD3A26444405A2CB755F56C2FBCA33E07CB648070F9",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "43736b537258c1be9fa14ad3a26444405a2cb755f56c2fbca33e07cb648070f9"
+  },
+  "authorization": "DS-06-LEAD-AUTHORIZATION-4373.md (shared delivery; names 4373 and emulator-5568)",
+  "acceptance": [
+    {
+      "criterion": "Labels/orden t67; UNKNOWN no enfocable",
+      "status": "failed",
+      "evidence": "Remote and touch pages exact (labels-order-compare.json: remote exact=true, touch exact=true; 13+13 rows incl. DOBLE TOQUE). Index summary mismatch: runtime 'Doble toque; deslizamiento horizontal; deslizamiento vertical' vs t67 'Doble toque, deslizamiento horizontal, deslizamiento vertical'. UNKNOWN rows non-focusable: focusability.txt shows data rows focusable_ancestor=False; only the 2 index rows navigate."
+    },
+    {
+      "criterion": "0 controles/valores/gates inventados; sin settings/player/APE/studio",
+      "status": "passed",
+      "evidence": "ControlRow(label,value,premium,header) has no keycode/action field; 8 observed values, 17 UNKNOWN, 1 header; no settingId/gateId; ControlsCatalogTest 4/0. changed-files.txt only UI/ControlsCatalog/tests/docs; studio intact."
+    },
+    {
+      "criterion": "Tests/build y geometría Home",
+      "status": "passed",
+      "evidence": ":app:testBaseDebugUnitTest exit 0 → 149 tests/0 failures (ControlsCatalogTest 4/0); :app:assembleBaseRelease exit 0; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]."
+    },
+    {
+      "criterion": "PASS/FAIL con evidencia",
+      "status": "failed",
+      "evidence": "REPORT.md/report with the one defect (index summary punctuation); 22 evidence files and hashes in EVIDENCE-SHA256.txt."
+    }
+  ],
+  "finding": "ControlsCatalog index summary uses ';' where t67 has ','; change to exact t67 string.",
+  "integrity": {
+    "hostSha": "43736B537258C1BE9FA14AD3A26444405A2CB755F56C2FBCA33E07CB648070F9",
+    "deviceSha": "43736b537258c1be9fa14ad3a26444405a2cb755f56c2fbca33e07cb648070f9",
+    "studioPathUnchanged": true,
+    "playbackMarkers": 0,
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160"
+  },
+  "evidence": "EVIDENCE-SHA256.txt"
+}

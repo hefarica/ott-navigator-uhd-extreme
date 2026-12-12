@@ -1,0 +1,46 @@
+{
+  "task": "t116",
+  "result": "PASS",
+  "date": "2026-12-12T08:50:00-05:00",
+  "device": { "serial": "emulator-5568", "model": "sdk_gphone64_x86_64", "sdk": 33, "abi": "x86_64" },
+  "apk": {
+    "path": "app/port/tools/rea0/frozen/uhd-extreme-home-t115-ADCDA362C320C2A3853E149FE9CBC1F075B0CA99C26E08CD10CBD1EB223D50F8.apk",
+    "bytes": 2549723,
+    "sha256": "ADCDA362C320C2A3853E149FE9CBC1F075B0CA99C26E08CD10CBD1EB223D50F8",
+    "apksignerExit": 0,
+    "schemes": "v1=true, v2=true",
+    "signers": 1,
+    "deviceShaAfterInstall": "adcda362c320c2a3853e149fe9cbc1f075b0ca99c26e08cd10cbd1eb223d50f8"
+  },
+  "authorization": "docs/coordination/deepseek/DS-06-20261212/DS-06-LEAD-AUTHORIZATION-ADCD.md (names ADCD and emulator-5568)",
+  "acceptance": [
+    {
+      "criterion": "Labels/orden t67; UNKNOWN no enfocable",
+      "status": "passed",
+      "evidence": "labels-order-compare.json: summary_present=true ('Doble toque, deslizamiento horizontal, deslizamiento vertical'), remote_exact=true, touch_exact=true. focusability.txt: only the 2 index rows have a focusable ancestor; all data rows False."
+    },
+    {
+      "criterion": "0 controles/valores/gates inventados; sin settings/player/APE/studio",
+      "status": "passed",
+      "evidence": "no-keycodes-actions.txt: ControlRow has no keycode/action; 8 observed values, 17 UNKNOWN, 1 DOBLE TOQUE header; no settingId/gateId; changed-files.txt only UI/ControlsCatalog/tests/docs; studio intact."
+    },
+    {
+      "criterion": "Tests/build y geometría Home",
+      "status": "passed",
+      "evidence": ":app:testBaseDebugUnitTest exit 0 → 149 tests/0 failures (ControlsCatalogTest 4/0); :app:assembleBaseRelease exit 0; Home 1280x900 and 1280x720 GEOMETRY_PASS/38/issues=[]."
+    },
+    {
+      "criterion": "PASS/FAIL con evidencia",
+      "status": "passed",
+      "evidence": "REPORT.md, summary-final.json, XML/PNG/JSON and EVIDENCE-SHA256.txt (24 files); host sha = device sha; auth ADCD; apksigner v1/v2 1 signer; 0 playback; wm restored."
+    }
+  ],
+  "integrity": {
+    "hostSha": "ADCDA362C320C2A3853E149FE9CBC1F075B0CA99C26E08CD10CBD1EB223D50F8",
+    "deviceSha": "adcda362c320c2a3853e149fe9cbc1f075b0ca99c26e08cd10cbd1eb223d50f8",
+    "studioPathUnchanged": true,
+    "playbackMarkers": 0,
+    "wmRestored": "Physical size: 1280x900 / Physical density: 160"
+  },
+  "evidence": "EVIDENCE-SHA256.txt"
+}

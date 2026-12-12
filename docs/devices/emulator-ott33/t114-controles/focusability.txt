@@ -1,0 +1,4 @@
+Focusability (ancestor scan):
+Index: "Configurar el mando a distancia" focusable_ancestor=True, "Configuración de zonas táctiles" focusable_ancestor=True
+Data pages (remote/touch): every data row focusable_ancestor=False (e.g. 🆗 OK, Acción para el botón rojo, ⌫ Retroceso, Centro, DOBLE TOQUE).
+Only the two index rows navigate/open a page; data rows are display-only.
