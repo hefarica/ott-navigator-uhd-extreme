@@ -1,0 +1,7 @@
+Physical size: 1280x900
+Physical density: 160
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1340
+WaitTime: 1342
+Complete
+baseline_tags=38 clock='' bounds=[1164,32][1236,70] date='' bounds=[1049,70][1236,102]

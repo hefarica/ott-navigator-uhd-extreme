@@ -1,0 +1,18 @@
+t149 2160p 3840x2160 2026-12-12T14:53:05.5927571-05:00
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 3458
+WaitTime: 3521
+Complete
+UI hierchary dumped to: /sdcard/t149-2160p.xml
+/sdcard/t149-2160p.xml: 1 file pulled, 0 skipped. 1.6 MB/s (16668 bytes in 0.010s)
+Physical size: 1280x900
+Override size: 3840x2160
+Physical density: 160
+png=3840x2160
+tags=38
+clock='' bounds=[3558,96][3708,171] date='' bounds=[3207,171][3708,267]
+oob=0
+focus=uhd_home_live
+down=uhd_home_search
+back=uhd_home_live
