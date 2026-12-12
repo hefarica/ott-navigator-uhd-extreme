@@ -23,6 +23,7 @@ import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.playback.FixtureChannels
 import com.hfrc.ottnavigator.uhdextreme.playback.KeyAction
 import com.hfrc.ottnavigator.uhdextreme.playback.KeyMapping
+import com.hfrc.ottnavigator.uhdextreme.playback.PipBlockReason
 import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackController
 import com.hfrc.ottnavigator.uhdextreme.playback.TestHooks
 import com.hfrc.ottnavigator.uhdextreme.player.ContentMeta
@@ -466,8 +467,13 @@ class MainActivity : ComponentActivity() {
     // ------------------------------------------------------------------ PiP / notifications
 
     private fun enterPipIfPossible() {
-        if (!AppGraph.ui.playback.active) {
-            AppGraph.ui.message = "PiP needs an active playback session"
+        val decision = AppGraph.pipDecision()
+        if (!decision.allowed) {
+            AppGraph.ui.message = when (decision.reason) {
+                PipBlockReason.SETTING_OFF -> "PiP disabled in settings"
+                PipBlockReason.PROFILE_DISALLOWS -> "PiP not supported by this device profile"
+                PipBlockReason.NO_PLAYBACK, null -> "PiP needs an active playback session"
+            }
             return
         }
         try {

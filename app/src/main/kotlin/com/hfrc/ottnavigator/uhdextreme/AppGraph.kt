@@ -10,6 +10,8 @@ import com.hfrc.ottnavigator.uhdextreme.ingest.IngestSettingsStore
 import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
 import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistSession
+import com.hfrc.ottnavigator.uhdextreme.playback.PipDecision
+import com.hfrc.ottnavigator.uhdextreme.playback.PipPolicy
 import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackController
 import com.hfrc.ottnavigator.uhdextreme.playback.TestHooks
 import com.hfrc.ottnavigator.uhdextreme.profile.ProfileRepository
@@ -235,8 +237,15 @@ object AppGraph {
         settingsStore.writeDebugSnapshot(model.snapshotJson(profile))
     }
 
-    /** PiP is on when the persisted setting says so (not capability-gated in this slice). */
-    fun pipEnabled(): Boolean = settings?.value("pip") != "false"
+    /** PiP requires the persisted setting, the profile gate and active playback. */
+    fun pipDecision(): PipDecision = PipPolicy.decide(
+        pipSettingEnabled = settings?.value("pip") != "false",
+        profileAllowsPip = ui.profile?.budget?.allowPip == true,
+        playbackActive = ui.playback.active,
+    )
+
+    /** Kept for callers that only need the boolean; the decision carries the refusal reason. */
+    fun pipEnabled(): Boolean = pipDecision().allowed
 
     /**
      * Estimate the internal-storage need for a full-length recording at the contract's maximum
