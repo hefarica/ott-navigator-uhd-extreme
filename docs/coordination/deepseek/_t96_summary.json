@@ -1,0 +1,22 @@
+{
+ "rows": 380,
+ "by_type": {
+  "SECTION": 14,
+  "PAGE": 69,
+  "KEY": 285,
+  "ACTION": 12
+ },
+ "evidence_hashes": {
+  "t58/t61": "8e449d49dcec4aad9c4ecf3547f03a4ae453b669b81715e7e6ec7f1fbfd1c69d",
+  "t65": "828eb15e8f5f7ab5d52100641180f979f86bb8e53c196abe491025cae0be09e4",
+  "t66": "95160d240c1179ab924e51f539e5cf57a621f077e8a67da7c2ea3a6f9b5f82b2",
+  "t62": "540698baf529ab006b1c6d3a1e8ab6ba893249fab6b7cd1494adf1659d18e84d",
+  "t67": "145d6bc6e6207e4586027327ca91f62b21801d688f6b7d4b5cedef3b22bd37df",
+  "t68": "d5c67fdd0ed68cb08b5b6b8759bf2ec5461c90c66e6062177fc50943d1e12077",
+  "t62_manifest": "fc6629396bde2cef12b80f820dd82ff2c7e7d3e654fe1b538d20e8293be4dddf",
+  "t67_manifest": "9094e6292c72ed762c24cea55197a61dd85d54c6af13e9b6f4f47d507fa467da",
+  "t68_manifest": "71483f5031f0eb4632c3ffb5f16645cd9cc76faa483261174a43aa214dda2a67"
+ },
+ "tsv_sha256": "320b26c88a6ecd6c80e32f2eb986d0ff24bc6c8a6b63047f26f36bfe1119d762",
+ "tsv_bytes": 216315
+}
