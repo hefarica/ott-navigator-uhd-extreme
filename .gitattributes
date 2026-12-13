@@ -1,0 +1,2 @@
+# Preserve the vendored digest contract on Windows too.
+module/shaders/src/main/assets/shaders/** -text

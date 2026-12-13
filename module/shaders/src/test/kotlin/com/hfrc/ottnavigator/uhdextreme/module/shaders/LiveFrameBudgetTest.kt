@@ -1,0 +1,64 @@
+package com.hfrc.ottnavigator.uhdextreme.module.shaders
+import com.hfrc.ottnavigator.uhdextreme.module.shaders.LiveFrameBudget.Level
+import org.junit.Test
+import org.junit.Assert.*
+
+class LiveFrameBudgetTest {
+    @Test fun estimatesMissingRateFromSteadyPtsOnly() {
+        val b = LiveFrameBudget()
+        b.newStream(-1f)
+        repeat(9) { b.frame(it * 20_000L) }
+        assertEquals(16_000_000L,b.limitNs)
+        b.newStream(25f)
+        repeat(15) { b.frame(it * 20_000L) }
+        assertEquals(32_000_000L,b.limitNs)
+    }
+    @Test fun twoConsecutiveOverBudgetAnd120Stable() {
+        val b = LiveFrameBudget(50f)
+        assertEquals(16_000_000L,b.limitNs)
+        b.sample(16_000_001)
+        b.sample(16_000_000)
+        b.sample(16_000_001)
+        assertEquals(Level.MOBILE,b.level)
+        b.sample(16_000_001)
+        assertEquals(Level.FIT,b.level)
+        repeat(119) { b.sample(200_000) }
+        assertEquals(Level.FIT,b.level)
+        b.sample(200_000)
+        assertEquals(Level.MOBILE,b.level)
+        repeat(120) { b.sample(200_000) }
+        assertEquals(Level.DETAIL,b.level)
+    }
+    @Test fun thermalCapsDoNotOscillateOrPromoteOnCooling() {
+        val b = LiveFrameBudget()
+        repeat(120) { b.sample(1) }
+        b.thermalStatus(3)
+        b.thermalStatus(3)
+        repeat(240) { b.sample(1) }
+        assertEquals(Level.MOBILE,b.level)
+        b.thermalStatus(4)
+        repeat(120) { b.sample(1) }
+        assertEquals(Level.FIT,b.level)
+        b.thermalStatus(0)
+        assertEquals(Level.FIT,b.level)
+        repeat(120) { b.sample(1) }
+        assertEquals(Level.MOBILE,b.level)
+    }
+    @Test fun missingTimingCannotPromoteAndNewStreamResetsHistory() {
+        val b = LiveFrameBudget(60f)
+        repeat(119) { b.sample(800) }
+        b.sample(null)
+        b.sample(800)
+        assertEquals(Level.MOBILE,b.level)
+        b.dropped(2)
+        assertEquals(Level.FIT,b.level)
+        b.newStream(24f)
+        assertEquals(33_333_333L,b.limitNs)
+        b.newStream(Float.NaN)
+        assertEquals(26_666_666L,b.limitNs)
+        b.sample(Long.MAX_VALUE)
+        b.sample(null)
+        b.sample(Long.MAX_VALUE)
+        assertEquals(Level.MOBILE,b.level)
+    }
+}

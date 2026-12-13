@@ -254,4 +254,20 @@ class PlaybackShaderControllerTest {
         assertEquals(ShaderMode.ACTIVE, controller.status().mode)
         assertFalse(controller.status().effects == 0)
     }
+
+    @Test
+    fun `preparing the next channel with the same profile and no override leaves the GL graph intact`() {
+        val sink = RecordingSink()
+        val (controller, _) = controller(sink = sink)
+        val profile = TestFacts.twoGigabyteProfile()
+        controller.setProfile(profile)
+        controller.onVideoSizeChanged(1280, 720)
+        assertEquals(1, sink.applied.size)
+        repeat(3) {
+            controller.setProfile(profile)
+            controller.setChain(null)
+        }
+        assertEquals(1, sink.applied.size)
+        assertEquals(ShaderMode.ACTIVE, controller.status().mode)
+    }
 }

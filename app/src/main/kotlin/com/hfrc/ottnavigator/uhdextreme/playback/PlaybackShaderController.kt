@@ -60,6 +60,28 @@ class PlaybackShaderController(
     private var sourceSar: AspectRatio = AspectRatio(1, 1)
     private var uhdRoute: UhdPolicyDecision? = null
     private var uhdHdr: Boolean = false
+    private var inputRevision = 0
+    private var installedRevision = -1
+    val liveBudget = com.hfrc.ottnavigator.uhdextreme.module.shaders.LiveFrameBudget { level, cause ->
+        log("live level=" + level.name + " cause=" + cause)
+    }
+    private var realtime = false
+    fun beginSource(realtime: Boolean) {
+        this.realtime = realtime
+        applied = false
+        uhdRoute = null
+        installedRevision = -1
+        videoWidth = 0
+        videoHeight = 0
+        hold("waiting for input track")
+    }
+    fun updateInput(width: Int, height: Int, sar: Float) {
+        val ratio = sarFor(sar)
+        if (width != videoWidth || height != videoHeight || sourceSar != ratio) inputRevision++
+        videoWidth = width
+        videoHeight = height
+        sourceSar = ratio
+    }
     private var applied: Boolean = false
     private var current: ShaderEffectStatus = ShaderEffectStatus(ShaderMode.CLEARED)
 
@@ -73,13 +95,18 @@ class PlaybackShaderController(
 
     /** New resolved profile: reselect the chain and apply (or hold) immediately. */
     fun setProfile(profile: DeviceProfile) {
+        // IngestionPlayerEngine.prepare delivers the same settings on every zap.
+        // Re-registering a running graph twice can block the Media3 playback looper.
+        val sameProfile = this.profile == profile
         this.profile = profile
+        if (applied && (sameProfile || (realtime && uhdRoute != null && explicitChain == null))) return
         apply()
     }
 
     /** Explicit chain from the `:core:player` contract; null clears it and falls back to the profile. */
     fun setChain(chain: PlayerShaderChain?) {
         if (chain == null) {
+            if (applied && explicitChain == null) return
             explicitChain = null
             apply()
             return
@@ -89,6 +116,7 @@ class PlaybackShaderController(
             hold("explicit chain '" + chain.id + "' is not a known tier; hold_native")
             return
         }
+        if (applied && explicitChain == resolved) return
         explicitChain = resolved
         apply()
     }
@@ -125,6 +153,8 @@ class PlaybackShaderController(
             videoWidth = width
             videoHeight = height
         }
+        if (applied && installedRevision == inputRevision && uhdHdr == hdr &&
+            decision == uhdRoute && current.chainId?.startsWith("uhd-") == true) return
         uhdHdr = hdr
         if (decision.path == UhdPresentationPath.TUNNEL) {
             uhdRoute = null
@@ -133,6 +163,7 @@ class PlaybackShaderController(
         }
         uhdRoute = decision
         apply()
+        installedRevision = inputRevision
     }
 
     /** Force a re-evaluation (e.g. after a settings change). */
@@ -247,7 +278,27 @@ class PlaybackShaderController(
             hold("UHD effect plan refused: " + (plan.reason ?: "unsupported"))
             return
         }
-        if (!applyEffects(plan.effects)) {
+        // Preserve full quality for non-live sources. The measured cost of 5 separable
+        // convolutions on twilight was 2,000 drops in 49 seconds at 720p50.
+        val light = realtime && !uhdHdr
+        // The costly edge-aware reconstruction is bounded by the intermediate raster.
+        // Media3 then performs the final fit directly in its surface output pass.
+        val adaptive = light && geometry.squareHeight <= 1080
+        val effective = if (light) buildList<androidx.media3.common.Effect> {
+            if (adaptive) {
+                val first = geometry.ladder.firstOrNull()?.takeIf { it.toHeight <= 1080 }
+                add(com.hfrc.ottnavigator.uhdextreme.module.shaders.UhdRealtime.edge(
+                    first?.toWidth ?: geometry.squareWidth,
+                    first?.toHeight ?: geometry.squareHeight, liveBudget))
+                for (step in geometry.ladder.drop(if (first != null) 1 else 0)) {
+                    add(com.hfrc.ottnavigator.uhdextreme.module.shaders.UhdRealtime.fit(step.toWidth,step.toHeight))
+                }
+            } else for (step in geometry.ladder) {
+                add(com.hfrc.ottnavigator.uhdextreme.module.shaders.UhdRealtime.fit(step.toWidth,step.toHeight))
+            }
+            add(com.hfrc.ottnavigator.uhdextreme.module.shaders.UhdRealtime.fit(geometry.canvasWidth,geometry.canvasHeight))
+        } else plan.effects
+        if (!applyEffects(effective)) {
             hold("the player refused setVideoEffects; hold_native")
             return
         }
@@ -256,10 +307,10 @@ class PlaybackShaderController(
             ShaderEffectStatus(
                 mode = ShaderMode.ACTIVE,
                 chainId = "uhd-" + geometry.band.label + "-" + chain.scaleStageCount + "s",
-                effects = plan.effects.size,
-                passthroughPasses = plan.passthroughKinds.map { it.name },
+                effects = effective.size,
+                passthroughPasses = if (light) chain.stages.map { it.kind.name }.filter { it != "SCALE" } else plan.passthroughKinds.map { it.name },
                 reason = decision.path.name + ": resolver " + geometry.band.label +
-                    " (" + chain.scaleStageCount + " scale stages), CAS after scale",
+                    " (" + chain.scaleStageCount + " scale stages), " + when { adaptive -> "adaptive edge reconstruction + Media3 presentation"; light -> "live GPU budget, fit to UHD"; else -> "CAS after scale" },
                 canvasWidth = geometry.canvasWidth,
                 canvasHeight = geometry.canvasHeight,
                 activeWidth = geometry.activeRegion.width,

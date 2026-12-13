@@ -129,6 +129,28 @@ class PlaybackController(
     private var lastStatsLine = ""
     private var lastSwitch = ""
     private var errorMessage: String? = null
+    private val liveProgress = LiveProgress()
+    private var playbackGeneration = 0L
+    private var liveStream = false
+    private var waitingForTracks = false
+    private var startupLogged = false
+    private var streamRate = Float.NaN
+    private var startupAt = -1L
+    private var unbindThermal: (() -> Unit)? = null
+    private fun bindLiveThermal() {
+        if (Build.VERSION.SDK_INT < 29) return
+        val pm = context.getSystemService(Context.POWER_SERVICE) as? PowerManager ?: return
+        val listener = PowerManager.OnThermalStatusChangedListener { raw ->
+            if (!released) shaderEffects.liveBudget.thermalStatus(raw)
+        }
+        try {
+            pm.addThermalStatusListener(listener)
+            unbindThermal = { pm.removeThermalStatusListener(listener) }
+            shaderEffects.liveBudget.thermalStatus(pm.currentThermalStatus)
+        } catch (t: RuntimeException) {
+            Log.w(TAG_GLES,"Thermal listener unavailable: " + t.javaClass.simpleName)
+        }
+    }
     private var retryCount = 0
     private var liveReloads = 0
     private var endedRetries = 0
@@ -230,6 +252,7 @@ class PlaybackController(
     private val statsRunnable = object : Runnable {
         override fun run() {
             if (released) return
+            monitorProgress()
             emitStats()
             publish()
             mainHandler.postDelayed(this, STATS_INTERVAL_MS)
@@ -314,29 +337,23 @@ class PlaybackController(
             }
 
             override fun onTracksChanged(tracks: Tracks) {
+                if (tracks.isTypeSelected(androidx.media3.common.C.TRACK_TYPE_VIDEO)) waitingForTracks = false
                 syncSourceFromFormat()
                 applyTunnelRoute()
                 publish()
             }
 
             override fun onVideoSizeChanged(videoSize: VideoSize) {
-                sourceWidth = videoSize.width
-                sourceHeight = videoSize.height
-                // The SR passes need the decoded video size; the policy also needs the real
-                // surface size, which arrives through onSurfaceSizeChanged.
-                shaderEffects.onVideoSizeChanged(
-                    videoSize.width,
-                    videoSize.height,
-                    videoSize.pixelWidthHeightRatio,
-                )
+                // VideoSize can describe the processed output. Never feed it back as input.
+                syncSourceFromFormat()
                 applyTunnelRoute()
                 publish()
             }
 
             override fun onSurfaceSizeChanged(width: Int, height: Int) {
-                if (width <= 0 || height <= 0) return
                 surfaceWidth = width
                 surfaceHeight = height
+                if (width <= 0 || height <= 0) return
                 applyTunnelRoute()
                 publish()
             }
@@ -352,6 +369,8 @@ class PlaybackController(
                 elapsedMs: Long,
             ) {
                 droppedFrameCount += droppedFrames.toLong()
+                if (liveStream && renderedFirstFrame && exoPlayer.currentPosition >= 3_000L)
+                    shaderEffects.liveBudget.dropped(droppedFrames)
                 publish()
             }
 
@@ -360,6 +379,7 @@ class PlaybackController(
                 output: Any,
                 renderTimeMs: Long,
             ) {
+                startupAt = -1L
                 renderedFirstFrame = true
                 publish()
             }
@@ -373,6 +393,7 @@ class PlaybackController(
             exoPlayer.addListener(qoeListener)
             exoPlayer.addAnalyticsListener(qoeListener)
         }
+        bindLiveThermal()
         applyPreset(governor.rung)
         logTunnelFacts()
         val gles = GlesSupportCheck.from(context)
@@ -509,6 +530,8 @@ class PlaybackController(
     }
 
     fun stop() {
+        playbackGeneration++
+        liveProgress.reset()
         qoe?.onPlaybackStopped("stop")
         active = false
         retryCount = 0
@@ -530,6 +553,8 @@ class PlaybackController(
     fun release() {
         qoe?.onPlaybackStopped("release")
         released = true
+        runCatching { unbindThermal?.invoke() }
+        unbindThermal = null
         shaderEffects.clear()
         mainHandler.removeCallbacks(statsRunnable)
         mainHandler.removeCallbacks(thermalRunnable)
@@ -551,30 +576,46 @@ class PlaybackController(
     }
 
     private fun startPlayback(url: String, format: StreamFormat, reason: String) {
+        playbackGeneration++
+        val request = playbackGeneration
+        if (!reason.startsWith("retry_") && !reason.startsWith("live_")) {
+            liveProgress.reset()
+            retryCount = 0
+        }
         currentUrl = url
         currentFormat = format
         active = true
         renderedFirstFrame = false
         errorMessage = null
-        retryCount = 0
         if (!reason.startsWith("live_ended_retry")) endedRetries = 0
         // The placeholder is published before the switch runs; the actual ExoPlayer mutation is
         // serialized so a rapid zap can never overlap two sources/connections.
         publish()
         switchQueue.submit("play:" + reason + "@" + SystemClock.elapsedRealtime()) {
-            applyPlayback(url, format, reason)
+            if (request == playbackGeneration && active && !released) applyPlayback(url, format, reason)
         }
     }
 
     private fun applyPlayback(url: String, format: StreamFormat, reason: String) {
         try {
-            // Release the previous source and its HTTP connection before opening the next one.
-            // With max_connections = 1 the resilient limiter would otherwise wait on the old slot.
-            try {
-                exoPlayer.stop()
-            } catch (ignored: Throwable) {
-                // Stopping an idle player is not an error.
+            // Replace the playlist once. Repeated stop, clear and empty FX transitions
+            // also flush the running video graph, even on a simple live-to-live switch.
+            // The shared connection permit still serializes old and new HTTP bodies.
+            val wasLive = liveStream
+            liveStream = !testMode && url.contains("/live/")
+            val keepGraph = wasLive && liveStream && !tunnelHookEnabled &&
+                Build.MODEL == "MiTV-AFMU1" && exoPlayer.playbackState != Player.STATE_IDLE
+            startupAt = SystemClock.elapsedRealtime()
+            streamRate = Float.NaN
+            sourceWidth = 0
+            sourceHeight = 0
+            if (!keepGraph) {
+                shaderEffects.beginSource(liveStream && Build.MODEL == "MiTV-AFMU1")
+                if (!tunnelHookEnabled) exoPlayer.setVideoEffects(emptyList())
             }
+            // Avoid using the previous channel's videoFormat until the new tracks arrive.
+            waitingForTracks = true
+            startupLogged = false
             exoPlayer.setMediaSource(buildMediaSource(url, format))
             exoPlayer.prepare()
             exoPlayer.play()
@@ -656,6 +697,7 @@ class PlaybackController(
 
     /** Ask the public Media3 API for the tunnel; never touches the renderer. */
     private fun setTunnelingParameter(enabled: Boolean) {
+        if (trackSelector.parameters.tunnelingEnabled == enabled) return
         try {
             trackSelector.setParameters(
                 trackSelector.buildUponParameters()
@@ -669,20 +711,21 @@ class PlaybackController(
 
     /** Fallback for players whose VideoSize listener arrives before the service listener is bound. */
     private fun syncSourceFromFormat() {
+        if (waitingForTracks) return
         val format = exoPlayer.videoFormat ?: return
         if (format.width <= 0 || format.height <= 0) return
+        if (liveStream && streamRate != format.frameRate) {
+            streamRate = format.frameRate
+            shaderEffects.liveBudget.newStream(streamRate)
+        }
         sourceWidth = format.width
         sourceHeight = format.height
-        shaderEffects.onVideoSizeChanged(
-            format.width,
-            format.height,
-            format.pixelWidthHeightRatio,
-        )
+        shaderEffects.updateInput(format.width, format.height, format.pixelWidthHeightRatio)
     }
 
     /** Route decided only by UhdPresentationPolicy; GL and tunnel are exclusive over the video. */
-    private fun applyTunnelRoute() {        if (sourceWidth <= 0 || sourceHeight <= 0) {
-            shaderEffects.onSurfaceUnavailable("decoded source size not known; N_D")
+    private fun applyTunnelRoute() {
+        if (sourceWidth <= 0 || sourceHeight <= 0) {
             return
         }
         if (surfaceWidth <= 0 || surfaceHeight <= 0) {
@@ -799,8 +842,9 @@ class PlaybackController(
         val delay = Mechanics.Buffering.quick_switch.toLong() * endedRetries
         lastSwitch = "live ended retry " + endedRetries
         Log.i(TAG_SWITCH, "switch result=live_ended_retry count=" + endedRetries)
+        val expected = playbackGeneration
         mainHandler.postDelayed({
-            if (active && !released) {
+            if (active && !released && expected == playbackGeneration) {
                 startPlayback(url, currentFormat, "live_ended_retry_" + endedRetries)
             }
         }, delay)
@@ -808,6 +852,7 @@ class PlaybackController(
     }
 
     private fun handlePlayerError(error: PlaybackException) {
+        val expected = playbackGeneration
         val failedUrl = currentUrl
         if (failedUrl == null) {
             errorMessage = "player error " + error.errorCode
@@ -831,7 +876,7 @@ class PlaybackController(
             lastSwitch = "live_reload_404"
             Log.w(TAG_SWITCH, "switch result=live_reload_404")
             mainHandler.postDelayed({
-                if (active && !released) startPlayback(failedUrl, currentFormat, "live_reload_404")
+                if (active && !released && expected == playbackGeneration) startPlayback(failedUrl, currentFormat, "live_reload_404")
             }, Mechanics.Buffering.quick_switch.toLong())
         } else if (retryCount < Mechanics.Buffering.retry_times) {
             retryCount++
@@ -839,7 +884,7 @@ class PlaybackController(
             lastSwitch = "retry " + retryCount
             Log.w(TAG_SWITCH, "switch result=retry count=" + retryCount + " code=" + error.errorCode)
             mainHandler.postDelayed({
-                if (active && !released) startPlayback(failedUrl, currentFormat, "retry_" + retryCount)
+                if (active && !released && expected == playbackGeneration) startPlayback(failedUrl, currentFormat, "retry_" + retryCount)
             }, delay)
         } else {
             errorMessage = "playback error code " + error.errorCode
@@ -865,6 +910,55 @@ class PlaybackController(
             cause = cause.cause
         }
         return null
+    }
+
+    private fun monitorProgress() {
+        val url = currentUrl ?: return
+        if (!active || !liveStream || errorMessage != null) return
+        if (!startupLogged && startupAt >= 0 && !renderedFirstFrame &&
+            SystemClock.elapsedRealtime() - startupAt > 8_000L) {
+            startupLogged = true
+            // Only code locations. Never collect URLs, exception payloads or user data.
+            val worker = exoPlayer.playbackLooper.thread
+            Log.i("UHDWAIT", "state=" + worker.state + " awaitingTracks=" + waitingForTracks +
+                " bufferMs=" + bufferMs() + " frames=" + worker.stackTrace.take(12).joinToString("/") {
+                    it.className.substringAfterLast('.') + "." + it.methodName
+                })
+        }
+        if (exoPlayer.playWhenReady && exoPlayer.playbackState == Player.STATE_BUFFERING &&
+            !renderedFirstFrame && startupAt >= 0 && SystemClock.elapsedRealtime() - startupAt > 25000L) {
+            // A channel can fail before there is a decoder. Do not display old format data forever.
+            if (retryCount < 1) {
+                retryCount++
+                startPlayback(url,currentFormat,"retry_start")
+            } else {
+                startupAt = -1
+                playbackGeneration++
+                errorMessage = "El canal no envió vídeo. Pulsa Aceptar para reintentar."
+                exoPlayer.stop()
+            }
+            return
+        }
+        val counters = exoPlayer.videoDecoderCounters
+        counters?.ensureUpdated()
+        val frames = counters?.renderedOutputBufferCount ?: -1
+        val pos = exoPlayer.currentPosition
+        val format = exoPlayer.videoFormat
+        val eligible = exoPlayer.isPlaying && surfaceWidth > 0 && surfaceHeight > 0 &&
+            format != null && frames >= 0 && !exoPlayer.isPlayingAd
+        val action = liveProgress.sample(SystemClock.elapsedRealtime(), eligible, pos, frames)
+        Log.i("UHDPROGRESS", "positionMs=$pos frames=$frames source=" +
+            "${format?.width}x${format?.height} surface=${surfaceWidth}x$surfaceHeight " +
+            "route=${shaderEffects.status().mode} action=$action")
+        when (action) {
+            LiveProgress.Action.OK -> Unit
+            LiveProgress.Action.REOPEN -> startPlayback(url, currentFormat, "live_stall")
+            LiveProgress.Action.STOP -> {
+                errorMessage = "La imagen no avanza. Pulsa Aceptar para reintentar."
+                exoPlayer.stop()
+                publish()
+            }
+        }
     }
 
     private fun emitStats() {
@@ -976,6 +1070,7 @@ class PlaybackController(
                 statsLine = lastStatsLine,
                 lastSwitch = lastSwitch,
                 digits = directEntry.text,
+                videoFormat = exoPlayer.videoFormat?.takeIf { renderedFirstFrame }?.let { "${it.width}×${it.height} · ${it.sampleMimeType}" },
                 error = errorMessage,
             ),
         )
