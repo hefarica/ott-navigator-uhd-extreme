@@ -1,0 +1,7 @@
+Independent t183 (MiTV-AFMU1, debug a7952b69…94f4c9):
+- speed branch (compile -m speed -f): 15/15 <2500; samples 1731,1667,1782,1607,1708,1704,1685,1691,1654,1699,1716,1700,1663,1685,1629; max 1782; dexopt after_compile=status=verify reason=cmdline => AOT_UNAVAILABLE.
+- verify branch (compile -m verify -f): 15/15 <2500; samples 1730,1712,1683,1657,1671,1700,1687,1634,1753,1697,1675,1714,1717,1658,1725; max 1753; state verify.
+- crash buffer empty, ANR-free both.
+- t182 evidence confirms same: debug speed/verify/release 15/15; release E0B3B18F… 645–790 ms; all dexopt verify.
+- t173 0/5 ~2.95s not reproduced; cause NO CONCLUYENTE; no JIT/AOT claim.
+- Tests :app:testBaseDebugUnitTest exit 0: 331 tests/0 failures.

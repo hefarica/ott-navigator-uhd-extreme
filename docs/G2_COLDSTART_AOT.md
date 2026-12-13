@@ -51,3 +51,39 @@ constar en:
 3. recibo (`aot_state: speed | speed-profile | verify`).
 
 `t174` aún no incluye `aot_state`; se añadirá solo si t175 acepta el protocolo.
+
+## Resultado t175 — **REJECT del protocolo AOT**
+
+Medición independiente en MiTV-AFMU1 (API34), mismo APK debug
+`a7952b69…94f4c9` (12.801.714 B), reset `-m verify -f` antes de cada rama y 15
+lanzamientos por rama:
+
+| rama | compile | estado final | 15 marcas | <2500 ms |
+|---|---|---|---|---:|
+| verify | reset | `status=verify reason=cmdline` | 1475–1523 | **15/15** |
+| speed-profile | Success, 1370 ms | `status=verify reason=cmdline` | 1482–1538 | **15/15** |
+| speed | Success, 2201 ms | `status=verify reason=cmdline` | 1477–1545 | **15/15** |
+
+- 45/45 <2500 ms; crash buffer vacío; `lastanr` no nombra el paquete.
+- Los comandos `compile` devuelven `Success` pero el estado dexopt **sigue verify**: el AOT no
+  se materializa en este paquete. Las tres ramas rinden igual, incluida verify.
+- El baseline de t173 (~2,95 s, **0/5**) **no se reproduce**: verify da **15/15** y ~1,5 s.
+- Por tanto se **rechaza** el AOT como evidencia de mejora de producto y no se acepta el PASS de
+  t173; el cold start ya pasa sin AOT efectivo. No aplica `PROTOCOL_REQUIRED` (no solo speed pasa);
+  lo rechazado es la atribución AOT y el baseline declarado.
+
+Evidencia: `docs/devices/xiaomi-real/t175-aot-coldstart/`.
+
+## t183 — PASS de cold start sin AOT
+
+La verificación independiente aceptó:
+
+- debug `a7952b69…`: verify **15/15** (1655–1753 ms); speed **15/15** (max 1782 ms), dexopt sigue `verify`.
+- release no debuggable `e0b3b18f…`: verify **15/15** (645–790 ms).
+- crash/ANR limpios; tests **331/0**.
+- **AOT_UNAVAILABLE**; `compile` Success no materializa speed/speed-profile.
+- **t173 0/5 / ~2,95 s no reproducido**; causa NO CONCLUYENTE.
+- Veredicto: **REJECT AOT; cold start PASS sin AOT** en este Xiaomi. El “FAIL 2,95 s” de t173 queda
+  como histórico, no como estado vigente. No se declara AOT, 4K, HDR ni calidad visual.
+
+Evidencia: `docs/devices/xiaomi-real/t183-coldstart-verify/`.

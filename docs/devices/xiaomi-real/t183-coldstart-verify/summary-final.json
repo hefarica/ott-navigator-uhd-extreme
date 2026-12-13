@@ -1,0 +1,31 @@
+{
+  "task": "t183",
+  "result": "PASS",
+  "verification_verdict": "AOT_REJECTED",
+  "date": "2026-12-12T22:33:00-05:00",
+  "device": {"model": "MiTV-AFMU1", "serial": "192.168.1.2:5555", "android": 14, "online": true},
+  "apk": {
+    "debug": {"bytes": 12801714, "sha256": "a7952b69bfa350bffbc2784c0a73d6e1b20b892f59707899368aaa148594f4c9"},
+    "release": {"sha256": "e0b3b18f130d74f5b6afdefe9590760e5fda8cde2878bd0cd9892f4770850290"},
+    "same_debug_as_t176_t182": true,
+    "code_changes_by_t183": false
+  },
+  "branches": {
+    "speed": {"samples": [1731,1667,1782,1607,1708,1704,1685,1691,1654,1699,1716,1700,1663,1685,1629], "under_2500": "15/15", "max": 1782, "dexopt_after_compile": "status=verify reason=cmdline", "aot": "AOT_UNAVAILABLE"},
+    "verify": {"samples": [1730,1712,1683,1657,1671,1700,1687,1634,1753,1697,1675,1714,1717,1658,1725], "under_2500": "15/15", "max": 1753, "dexopt_after_compile": "status=verify reason=cmdline"}
+  },
+  "t182_review": {
+    "debug_verify": "15/15 max 1753",
+    "debug_speed": "15/15 max 2042",
+    "release_verify": "15/15 max 790",
+    "all_dexopt": "verify reason=cmdline",
+    "t173_baseline_0_of_5_reproduced": false
+  },
+  "crash_buffer_empty": true,
+  "anr_free": true,
+  "tests": {"total": 331, "failures": 0, "exit": 0},
+  "decision": "AOT protocol rejected: compile -m speed -f returns Success but dexopt stays verify reason=cmdline; cold start passes without effective AOT in both branches; t173 0/5 baseline not reproduced. Product cold-start gate is met without AOT, but no AOT PASS.",
+  "no_commit": true,
+  "no_visual_4k": true,
+  "evidence": ["REPORT.md", "review.txt", "apk-identity.txt", "device-state.txt", "tests-summary.txt", "t183-debug-speed-20261212T223008.txt", "t183-debug-verify-20261212T223143.txt", "gradle.log", "EVIDENCE-SHA256.txt"]
+}

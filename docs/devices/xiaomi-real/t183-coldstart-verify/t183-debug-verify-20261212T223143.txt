@@ -1,0 +1,467 @@
+G2-fix cold-start measurement on 192.168.1.2:5555 at 2026-12-12T22:31:43.8155696-05:00
+device_model=MiTV-AFMU1 device_sdk=34
+package=com.hfrc.ottnavigator.uhdextreme activity=com.hfrc.ottnavigator.uhdextreme/.MainActivity apk=C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk sha256=a7952b69bfa350bffbc2784c0a73d6e1b20b892f59707899368aaa148594f4c9
+install_mode=clean-uninstall-install
+dexopt_before=status=run-from-apk reason=unknown dexopt_after_compile=status=verify reason=cmdline aot_decision=NO_AOT_REQUESTED
+method: dexopt mode=verify; reset/compile -f --full; warmup_runs=1 discarded; 3 passes x 5 launches; am start -W -S TotalTime; every TotalTime must be <2500 ms
+
+--- pass_1 cold_start_1 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1730
+WaitTime: 1743
+Complete
+
+--- pass_1 cold_start_2 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1712
+WaitTime: 1726
+Complete
+
+--- pass_1 cold_start_3 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1683
+WaitTime: 1695
+Complete
+
+--- pass_1 cold_start_4 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1657
+WaitTime: 1670
+Complete
+
+--- pass_1 cold_start_5 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1671
+WaitTime: 1683
+Complete
+
+--- pass_2 cold_start_1 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1700
+WaitTime: 1710
+Complete
+
+--- pass_2 cold_start_2 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1687
+WaitTime: 1699
+Complete
+
+--- pass_2 cold_start_3 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1634
+WaitTime: 1647
+Complete
+
+--- pass_2 cold_start_4 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1753
+WaitTime: 1766
+Complete
+
+--- pass_2 cold_start_5 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1697
+WaitTime: 1709
+Complete
+
+--- pass_3 cold_start_1 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1675
+WaitTime: 1690
+Complete
+
+--- pass_3 cold_start_2 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1714
+WaitTime: 1724
+Complete
+
+--- pass_3 cold_start_3 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1717
+WaitTime: 1742
+Complete
+
+--- pass_3 cold_start_4 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1658
+WaitTime: 1670
+Complete
+
+--- pass_3 cold_start_5 ---
+Stopping: com.hfrc.ottnavigator.uhdextreme
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 1725
+WaitTime: 1735
+Complete
+
+--- crash buffer ---
+
+
+--- lastanr ---
+ACTIVITY MANAGER LAST ANR (dumpsys activity lastanr)
+  <no ANR has occurred since boot>
+
+--- UHDSTARTUP phases ---
+--------- beginning of main
+12-12 22:31:10.635 10089 10251 I UHDSTARTUP: phase=profile_store_created t=2037ms delta=85ms
+12-12 22:31:10.657 10089 10251 I UHDSTARTUP: phase=profile_cache_loaded t=2059ms delta=22ms
+12-12 22:31:10.657 10089 10251 I UHDSTARTUP: phase=probe_begin t=2059ms delta=0ms
+12-12 22:31:11.073 10089 10251 I UHDSTARTUP: phase=probe_end t=2475ms delta=416ms
+12-12 22:31:11.164 10089 10251 I UHDSTARTUP: phase=probe_resolved t=2566ms delta=91ms
+12-12 22:31:11.188 10089 10089 I UHDSTARTUP: phase=profile_applied t=2590ms delta=24ms
+12-12 22:31:12.690 10145 10145 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:31:12.740 10145 10145 I UHDSTARTUP: phase=activity_oncreate_start t=51ms delta=51ms
+12-12 22:31:12.787 10145 10145 I UHDSTARTUP: phase=app_graph_initialize t=98ms delta=47ms
+12-12 22:31:12.795 10145 10145 I UHDSTARTUP: phase=set_content t=106ms delta=8ms
+12-12 22:31:14.157 10145 10145 I UHDSTARTUP: phase=first_frame_posted t=1468ms delta=1362ms
+12-12 22:31:14.157 10145 10145 I UHDSTARTUP: phase=probe_start t=1468ms delta=0ms
+12-12 22:31:14.162 10145 10307 I UHDSTARTUP: phase=ingest_warm_start t=1472ms delta=4ms
+12-12 22:31:14.279 10145 10308 I UHDSTARTUP: phase=self_check_done t=1590ms delta=118ms
+12-12 22:31:14.707 10145 10306 I UHDSTARTUP: phase=profile_store_created t=2018ms delta=428ms
+12-12 22:31:14.733 10145 10306 I UHDSTARTUP: phase=profile_cache_loaded t=2044ms delta=26ms
+12-12 22:31:14.733 10145 10306 I UHDSTARTUP: phase=probe_begin t=2044ms delta=0ms
+12-12 22:31:14.744 10145 10307 I UHDSTARTUP: phase=ingest_store_created t=2055ms delta=11ms
+12-12 22:31:14.764 10145 10307 I UHDSTARTUP: phase=ingest_warm_done t=2075ms delta=20ms
+12-12 22:31:15.161 10145 10306 I UHDSTARTUP: phase=probe_end t=2472ms delta=397ms
+12-12 22:31:15.256 10145 10306 I UHDSTARTUP: phase=probe_resolved t=2566ms delta=94ms
+12-12 22:31:15.281 10145 10145 I UHDSTARTUP: phase=profile_applied t=2592ms delta=26ms
+12-12 22:31:16.746 10204 10204 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:31:16.791 10204 10204 I UHDSTARTUP: phase=activity_oncreate_start t=45ms delta=45ms
+12-12 22:31:16.834 10204 10204 I UHDSTARTUP: phase=app_graph_initialize t=88ms delta=43ms
+12-12 22:31:16.843 10204 10204 I UHDSTARTUP: phase=set_content t=98ms delta=10ms
+12-12 22:31:18.204 10204 10204 I UHDSTARTUP: phase=first_frame_posted t=1458ms delta=1360ms
+12-12 22:31:18.204 10204 10204 I UHDSTARTUP: phase=probe_start t=1459ms delta=1ms
+12-12 22:31:18.209 10204 10362 I UHDSTARTUP: phase=ingest_warm_start t=1463ms delta=4ms
+12-12 22:31:18.329 10204 10363 I UHDSTARTUP: phase=self_check_done t=1583ms delta=120ms
+12-12 22:31:18.738 10204 10362 I UHDSTARTUP: phase=ingest_store_created t=1993ms delta=410ms
+12-12 22:31:18.757 10204 10362 I UHDSTARTUP: phase=ingest_warm_done t=2011ms delta=18ms
+12-12 22:31:18.774 10204 10361 I UHDSTARTUP: phase=profile_store_created t=2029ms delta=18ms
+12-12 22:31:18.795 10204 10361 I UHDSTARTUP: phase=profile_cache_loaded t=2050ms delta=21ms
+12-12 22:31:18.795 10204 10361 I UHDSTARTUP: phase=probe_begin t=2050ms delta=0ms
+12-12 22:31:19.232 10204 10361 I UHDSTARTUP: phase=probe_end t=2487ms delta=437ms
+12-12 22:31:19.329 10204 10361 I UHDSTARTUP: phase=probe_resolved t=2584ms delta=97ms
+12-12 22:31:19.354 10204 10204 I UHDSTARTUP: phase=profile_applied t=2609ms delta=25ms
+12-12 22:31:49.806 10258 10258 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:31:49.851 10258 10258 I UHDSTARTUP: phase=activity_oncreate_start t=44ms delta=44ms
+12-12 22:31:49.893 10258 10258 I UHDSTARTUP: phase=app_graph_initialize t=87ms delta=43ms
+12-12 22:31:49.901 10258 10258 I UHDSTARTUP: phase=set_content t=95ms delta=8ms
+12-12 22:31:51.266 10258 10258 I UHDSTARTUP: phase=first_frame_posted t=1460ms delta=1365ms
+12-12 22:31:51.266 10258 10258 I UHDSTARTUP: phase=probe_start t=1460ms delta=0ms
+12-12 22:31:51.271 10258 10558 I UHDSTARTUP: phase=ingest_warm_start t=1464ms delta=4ms
+12-12 22:31:51.404 10258 10559 I UHDSTARTUP: phase=self_check_done t=1598ms delta=134ms
+12-12 22:31:51.839 10258 10557 I UHDSTARTUP: phase=profile_store_created t=2033ms delta=435ms
+12-12 22:31:51.849 10258 10557 I UHDSTARTUP: phase=profile_cache_loaded t=2043ms delta=10ms
+12-12 22:31:51.849 10258 10557 I UHDSTARTUP: phase=probe_begin t=2043ms delta=0ms
+12-12 22:31:51.907 10258 10558 I UHDSTARTUP: phase=ingest_store_created t=2101ms delta=58ms
+12-12 22:31:51.924 10258 10558 I UHDSTARTUP: phase=ingest_warm_done t=2118ms delta=17ms
+12-12 22:31:52.289 10258 10557 I UHDSTARTUP: phase=probe_end t=2483ms delta=365ms
+12-12 22:31:52.394 10258 10557 I UHDSTARTUP: phase=probe_resolved t=2588ms delta=105ms
+12-12 22:31:52.412 10258 10258 I UHDSTARTUP: phase=profile_applied t=2606ms delta=18ms
+12-12 22:31:54.426 10313 10313 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:31:54.470 10313 10313 I UHDSTARTUP: phase=activity_oncreate_start t=43ms delta=43ms
+12-12 22:31:54.519 10313 10313 I UHDSTARTUP: phase=app_graph_initialize t=93ms delta=50ms
+12-12 22:31:54.527 10313 10313 I UHDSTARTUP: phase=set_content t=101ms delta=8ms
+12-12 22:31:55.905 10313 10313 I UHDSTARTUP: phase=first_frame_posted t=1479ms delta=1378ms
+12-12 22:31:55.906 10313 10313 I UHDSTARTUP: phase=probe_start t=1479ms delta=0ms
+12-12 22:31:55.914 10313 10618 I UHDSTARTUP: phase=ingest_warm_start t=1488ms delta=9ms
+12-12 22:31:56.032 10313 10619 I UHDSTARTUP: phase=self_check_done t=1606ms delta=118ms
+12-12 22:31:56.457 10313 10617 I UHDSTARTUP: phase=profile_store_created t=2031ms delta=425ms
+12-12 22:31:56.481 10313 10617 I UHDSTARTUP: phase=profile_cache_loaded t=2055ms delta=24ms
+12-12 22:31:56.482 10313 10617 I UHDSTARTUP: phase=probe_begin t=2055ms delta=0ms
+12-12 22:31:56.498 10313 10618 I UHDSTARTUP: phase=ingest_store_created t=2072ms delta=17ms
+12-12 22:31:56.518 10313 10618 I UHDSTARTUP: phase=ingest_warm_done t=2091ms delta=19ms
+12-12 22:31:56.887 10313 10617 I UHDSTARTUP: phase=probe_end t=2460ms delta=369ms
+12-12 22:31:56.986 10313 10617 I UHDSTARTUP: phase=probe_resolved t=2560ms delta=100ms
+12-12 22:31:57.011 10313 10313 I UHDSTARTUP: phase=profile_applied t=2585ms delta=25ms
+12-12 22:31:58.528 10368 10368 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:31:58.583 10368 10368 I UHDSTARTUP: phase=activity_oncreate_start t=55ms delta=55ms
+12-12 22:31:58.633 10368 10368 I UHDSTARTUP: phase=app_graph_initialize t=106ms delta=51ms
+12-12 22:31:58.641 10368 10368 I UHDSTARTUP: phase=set_content t=114ms delta=8ms
+12-12 22:32:00.036 10368 10368 I UHDSTARTUP: phase=first_frame_posted t=1509ms delta=1395ms
+12-12 22:32:00.036 10368 10368 I UHDSTARTUP: phase=probe_start t=1509ms delta=0ms
+12-12 22:32:00.042 10368 10674 I UHDSTARTUP: phase=ingest_warm_start t=1514ms delta=5ms
+12-12 22:32:00.176 10368 10675 I UHDSTARTUP: phase=self_check_done t=1649ms delta=135ms
+12-12 22:32:00.534 10368 10674 I UHDSTARTUP: phase=ingest_store_created t=2006ms delta=357ms
+12-12 22:32:00.556 10368 10674 I UHDSTARTUP: phase=ingest_warm_done t=2029ms delta=23ms
+12-12 22:32:00.575 10368 10673 I UHDSTARTUP: phase=profile_store_created t=2047ms delta=18ms
+12-12 22:32:00.599 10368 10673 I UHDSTARTUP: phase=profile_cache_loaded t=2071ms delta=24ms
+12-12 22:32:00.599 10368 10673 I UHDSTARTUP: phase=probe_begin t=2072ms delta=1ms
+12-12 22:32:01.039 10368 10673 I UHDSTARTUP: phase=probe_end t=2512ms delta=440ms
+12-12 22:32:01.139 10368 10673 I UHDSTARTUP: phase=probe_resolved t=2612ms delta=100ms
+12-12 22:32:01.165 10368 10368 I UHDSTARTUP: phase=profile_applied t=2638ms delta=26ms
+12-12 22:32:02.670 10564 10564 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:02.724 10564 10564 I UHDSTARTUP: phase=activity_oncreate_start t=55ms delta=55ms
+12-12 22:32:02.772 10564 10564 I UHDSTARTUP: phase=app_graph_initialize t=103ms delta=48ms
+12-12 22:32:02.780 10564 10564 I UHDSTARTUP: phase=set_content t=111ms delta=8ms
+12-12 22:32:04.145 10564 10564 I UHDSTARTUP: phase=first_frame_posted t=1476ms delta=1365ms
+12-12 22:32:04.146 10564 10564 I UHDSTARTUP: phase=probe_start t=1477ms delta=1ms
+12-12 22:32:04.148 10564 10731 I UHDSTARTUP: phase=ingest_warm_start t=1479ms delta=2ms
+12-12 22:32:04.304 10564 10732 I UHDSTARTUP: phase=self_check_done t=1635ms delta=156ms
+12-12 22:32:04.670 10564 10731 I UHDSTARTUP: phase=ingest_store_created t=2000ms delta=365ms
+12-12 22:32:04.693 10564 10731 I UHDSTARTUP: phase=ingest_warm_done t=2024ms delta=24ms
+12-12 22:32:04.704 10564 10730 I UHDSTARTUP: phase=profile_store_created t=2035ms delta=11ms
+12-12 22:32:04.726 10564 10730 I UHDSTARTUP: phase=profile_cache_loaded t=2056ms delta=21ms
+12-12 22:32:04.726 10564 10730 I UHDSTARTUP: phase=probe_begin t=2057ms delta=1ms
+12-12 22:32:05.166 10564 10730 I UHDSTARTUP: phase=probe_end t=2496ms delta=439ms
+12-12 22:32:05.272 10564 10730 I UHDSTARTUP: phase=probe_resolved t=2602ms delta=106ms
+12-12 22:32:05.303 10564 10564 I UHDSTARTUP: phase=profile_applied t=2633ms delta=31ms
+12-12 22:32:06.764 10624 10624 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:06.814 10624 10624 I UHDSTARTUP: phase=activity_oncreate_start t=51ms delta=51ms
+12-12 22:32:06.861 10624 10624 I UHDSTARTUP: phase=app_graph_initialize t=98ms delta=47ms
+12-12 22:32:06.869 10624 10624 I UHDSTARTUP: phase=set_content t=106ms delta=8ms
+12-12 22:32:08.229 10624 10624 I UHDSTARTUP: phase=first_frame_posted t=1466ms delta=1360ms
+12-12 22:32:08.229 10624 10624 I UHDSTARTUP: phase=probe_start t=1466ms delta=0ms
+12-12 22:32:08.236 10624 10789 I UHDSTARTUP: phase=ingest_warm_start t=1473ms delta=7ms
+12-12 22:32:08.363 10624 10790 I UHDSTARTUP: phase=self_check_done t=1600ms delta=127ms
+12-12 22:32:08.749 10624 10788 I UHDSTARTUP: phase=profile_store_created t=1986ms delta=386ms
+12-12 22:32:08.777 10624 10788 I UHDSTARTUP: phase=profile_cache_loaded t=2014ms delta=28ms
+12-12 22:32:08.777 10624 10788 I UHDSTARTUP: phase=probe_begin t=2014ms delta=0ms
+12-12 22:32:08.784 10624 10789 I UHDSTARTUP: phase=ingest_store_created t=2021ms delta=7ms
+12-12 22:32:08.809 10624 10789 I UHDSTARTUP: phase=ingest_warm_done t=2046ms delta=25ms
+12-12 22:32:09.206 10624 10788 I UHDSTARTUP: phase=probe_end t=2443ms delta=397ms
+12-12 22:32:09.311 10624 10788 I UHDSTARTUP: phase=probe_resolved t=2548ms delta=105ms
+12-12 22:32:09.339 10624 10624 I UHDSTARTUP: phase=profile_applied t=2576ms delta=28ms
+12-12 22:32:10.834 10681 10681 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:10.888 10681 10681 I UHDSTARTUP: phase=activity_oncreate_start t=54ms delta=54ms
+12-12 22:32:10.937 10681 10681 I UHDSTARTUP: phase=app_graph_initialize t=103ms delta=49ms
+12-12 22:32:10.944 10681 10681 I UHDSTARTUP: phase=set_content t=110ms delta=7ms
+12-12 22:32:12.304 10681 10681 I UHDSTARTUP: phase=first_frame_posted t=1469ms delta=1359ms
+12-12 22:32:12.304 10681 10681 I UHDSTARTUP: phase=probe_start t=1470ms delta=1ms
+12-12 22:32:12.308 10681 10845 I UHDSTARTUP: phase=ingest_warm_start t=1474ms delta=4ms
+12-12 22:32:12.441 10681 10846 I UHDSTARTUP: phase=self_check_done t=1607ms delta=133ms
+12-12 22:32:12.851 10681 10844 I UHDSTARTUP: phase=profile_store_created t=2017ms delta=410ms
+12-12 22:32:12.876 10681 10844 I UHDSTARTUP: phase=profile_cache_loaded t=2042ms delta=25ms
+12-12 22:32:12.876 10681 10844 I UHDSTARTUP: phase=probe_begin t=2042ms delta=0ms
+12-12 22:32:12.890 10681 10845 I UHDSTARTUP: phase=ingest_store_created t=2056ms delta=14ms
+12-12 22:32:12.913 10681 10845 I UHDSTARTUP: phase=ingest_warm_done t=2079ms delta=23ms
+12-12 22:32:13.326 10681 10844 I UHDSTARTUP: phase=probe_end t=2491ms delta=412ms
+12-12 22:32:13.422 10681 10844 I UHDSTARTUP: phase=probe_resolved t=2588ms delta=97ms
+12-12 22:32:13.447 10681 10681 I UHDSTARTUP: phase=profile_applied t=2613ms delta=25ms
+12-12 22:32:14.989 10737 10737 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:15.033 10737 10737 I UHDSTARTUP: phase=activity_oncreate_start t=45ms delta=45ms
+12-12 22:32:15.081 10737 10737 I UHDSTARTUP: phase=app_graph_initialize t=93ms delta=48ms
+12-12 22:32:15.089 10737 10737 I UHDSTARTUP: phase=set_content t=101ms delta=8ms
+12-12 22:32:16.451 10737 10737 I UHDSTARTUP: phase=first_frame_posted t=1463ms delta=1362ms
+12-12 22:32:16.451 10737 10737 I UHDSTARTUP: phase=probe_start t=1463ms delta=0ms
+12-12 22:32:16.453 10737 10902 I UHDSTARTUP: phase=ingest_warm_start t=1465ms delta=2ms
+12-12 22:32:16.628 10737 10903 I UHDSTARTUP: phase=self_check_done t=1640ms delta=175ms
+12-12 22:32:17.015 10737 10901 I UHDSTARTUP: phase=profile_store_created t=2027ms delta=387ms
+12-12 22:32:17.041 10737 10901 I UHDSTARTUP: phase=profile_cache_loaded t=2053ms delta=26ms
+12-12 22:32:17.041 10737 10901 I UHDSTARTUP: phase=probe_begin t=2053ms delta=0ms
+12-12 22:32:17.047 10737 10902 I UHDSTARTUP: phase=ingest_store_created t=2058ms delta=5ms
+12-12 22:32:17.074 10737 10902 I UHDSTARTUP: phase=ingest_warm_done t=2086ms delta=28ms
+12-12 22:32:17.485 10737 10901 I UHDSTARTUP: phase=probe_end t=2496ms delta=410ms
+12-12 22:32:17.582 10737 10901 I UHDSTARTUP: phase=probe_resolved t=2594ms delta=98ms
+12-12 22:32:17.606 10737 10737 I UHDSTARTUP: phase=profile_applied t=2618ms delta=24ms
+12-12 22:32:19.055 10795 10795 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:19.110 10795 10795 I UHDSTARTUP: phase=activity_oncreate_start t=55ms delta=55ms
+12-12 22:32:19.155 10795 10795 I UHDSTARTUP: phase=app_graph_initialize t=100ms delta=45ms
+12-12 22:32:19.163 10795 10795 I UHDSTARTUP: phase=set_content t=107ms delta=7ms
+12-12 22:32:20.549 10795 10795 I UHDSTARTUP: phase=first_frame_posted t=1494ms delta=1387ms
+12-12 22:32:20.550 10795 10795 I UHDSTARTUP: phase=probe_start t=1494ms delta=0ms
+12-12 22:32:20.554 10795 10961 I UHDSTARTUP: phase=ingest_warm_start t=1498ms delta=4ms
+12-12 22:32:20.713 10795 10962 I UHDSTARTUP: phase=self_check_done t=1658ms delta=160ms
+12-12 22:32:21.107 10795 10961 I UHDSTARTUP: phase=ingest_store_created t=2051ms delta=393ms
+12-12 22:32:21.127 10795 10961 I UHDSTARTUP: phase=ingest_warm_done t=2072ms delta=21ms
+12-12 22:32:21.143 10795 10960 I UHDSTARTUP: phase=profile_store_created t=2088ms delta=16ms
+12-12 22:32:21.166 10795 10960 I UHDSTARTUP: phase=profile_cache_loaded t=2111ms delta=23ms
+12-12 22:32:21.166 10795 10960 I UHDSTARTUP: phase=probe_begin t=2111ms delta=0ms
+12-12 22:32:21.611 10795 10960 I UHDSTARTUP: phase=probe_end t=2556ms delta=445ms
+12-12 22:32:21.710 10795 10960 I UHDSTARTUP: phase=probe_resolved t=2655ms delta=99ms
+12-12 22:32:21.738 10795 10795 I UHDSTARTUP: phase=profile_applied t=2683ms delta=28ms
+12-12 22:32:23.125 10852 10852 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:23.170 10852 10852 I UHDSTARTUP: phase=activity_oncreate_start t=44ms delta=44ms
+12-12 22:32:23.217 10852 10852 I UHDSTARTUP: phase=app_graph_initialize t=92ms delta=48ms
+12-12 22:32:23.225 10852 10852 I UHDSTARTUP: phase=set_content t=100ms delta=8ms
+12-12 22:32:24.591 10852 10852 I UHDSTARTUP: phase=first_frame_posted t=1466ms delta=1366ms
+12-12 22:32:24.592 10852 10852 I UHDSTARTUP: phase=probe_start t=1466ms delta=0ms
+12-12 22:32:24.593 10852 11017 I UHDSTARTUP: phase=ingest_warm_start t=1468ms delta=2ms
+12-12 22:32:24.763 10852 11018 I UHDSTARTUP: phase=self_check_done t=1638ms delta=170ms
+12-12 22:32:25.122 10852 11016 I UHDSTARTUP: phase=profile_store_created t=1997ms delta=359ms
+12-12 22:32:25.147 10852 11016 I UHDSTARTUP: phase=profile_cache_loaded t=2022ms delta=25ms
+12-12 22:32:25.148 10852 11016 I UHDSTARTUP: phase=probe_begin t=2022ms delta=0ms
+12-12 22:32:25.159 10852 11017 I UHDSTARTUP: phase=ingest_store_created t=2033ms delta=11ms
+12-12 22:32:25.180 10852 11017 I UHDSTARTUP: phase=ingest_warm_done t=2055ms delta=22ms
+12-12 22:32:25.603 10852 11016 I UHDSTARTUP: phase=probe_end t=2478ms delta=423ms
+12-12 22:32:25.711 10852 11016 I UHDSTARTUP: phase=probe_resolved t=2585ms delta=107ms
+12-12 22:32:25.735 10852 10852 I UHDSTARTUP: phase=profile_applied t=2610ms delta=25ms
+12-12 22:32:27.336 10911 10911 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:27.391 10911 10911 I UHDSTARTUP: phase=activity_oncreate_start t=55ms delta=55ms
+12-12 22:32:27.447 10911 10911 I UHDSTARTUP: phase=app_graph_initialize t=111ms delta=56ms
+12-12 22:32:27.456 10911 10911 I UHDSTARTUP: phase=set_content t=120ms delta=9ms
+12-12 22:32:28.859 10911 10911 I UHDSTARTUP: phase=first_frame_posted t=1523ms delta=1403ms
+12-12 22:32:28.860 10911 10911 I UHDSTARTUP: phase=probe_start t=1524ms delta=1ms
+12-12 22:32:28.862 10911 11079 I UHDSTARTUP: phase=ingest_warm_start t=1526ms delta=2ms
+12-12 22:32:28.988 10911 11080 I UHDSTARTUP: phase=self_check_done t=1652ms delta=126ms
+12-12 22:32:29.340 10911 11078 I UHDSTARTUP: phase=profile_store_created t=2004ms delta=352ms
+12-12 22:32:29.366 10911 11078 I UHDSTARTUP: phase=profile_cache_loaded t=2030ms delta=26ms
+12-12 22:32:29.366 10911 11078 I UHDSTARTUP: phase=probe_begin t=2030ms delta=0ms
+12-12 22:32:29.439 10911 11079 I UHDSTARTUP: phase=ingest_store_created t=2103ms delta=73ms
+12-12 22:32:29.458 10911 11079 I UHDSTARTUP: phase=ingest_warm_done t=2122ms delta=19ms
+12-12 22:32:29.787 10911 11078 I UHDSTARTUP: phase=probe_end t=2451ms delta=329ms
+12-12 22:32:29.881 10911 11078 I UHDSTARTUP: phase=probe_resolved t=2545ms delta=94ms
+12-12 22:32:29.905 10911 10911 I UHDSTARTUP: phase=profile_applied t=2569ms delta=24ms
+12-12 22:32:31.500 10967 10967 I UHDSTARTUP: phase=application_oncreate t=1ms delta=1ms
+12-12 22:32:31.555 10967 10967 I UHDSTARTUP: phase=activity_oncreate_start t=56ms delta=55ms
+12-12 22:32:31.599 10967 10967 I UHDSTARTUP: phase=app_graph_initialize t=100ms delta=44ms
+12-12 22:32:31.607 10967 10967 I UHDSTARTUP: phase=set_content t=107ms delta=7ms
+12-12 22:32:32.976 10967 10967 I UHDSTARTUP: phase=first_frame_posted t=1477ms delta=1370ms
+12-12 22:32:32.977 10967 10967 I UHDSTARTUP: phase=probe_start t=1477ms delta=0ms
+12-12 22:32:32.979 10967 11135 I UHDSTARTUP: phase=ingest_warm_start t=1480ms delta=3ms
+12-12 22:32:33.135 10967 11136 I UHDSTARTUP: phase=self_check_done t=1636ms delta=156ms
+12-12 22:32:33.531 10967 11134 I UHDSTARTUP: phase=profile_store_created t=2032ms delta=396ms
+12-12 22:32:33.559 10967 11134 I UHDSTARTUP: phase=profile_cache_loaded t=2060ms delta=28ms
+12-12 22:32:33.559 10967 11134 I UHDSTARTUP: phase=probe_begin t=2060ms delta=0ms
+12-12 22:32:33.570 10967 11135 I UHDSTARTUP: phase=ingest_store_created t=2071ms delta=11ms
+12-12 22:32:33.591 10967 11135 I UHDSTARTUP: phase=ingest_warm_done t=2092ms delta=21ms
+12-12 22:32:33.987 10967 11134 I UHDSTARTUP: phase=probe_end t=2488ms delta=396ms
+12-12 22:32:34.080 10967 11134 I UHDSTARTUP: phase=probe_resolved t=2581ms delta=93ms
+12-12 22:32:34.105 10967 10967 I UHDSTARTUP: phase=profile_applied t=2606ms delta=25ms
+12-12 22:32:35.583 11027 11027 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:35.630 11027 11027 I UHDSTARTUP: phase=activity_oncreate_start t=46ms delta=46ms
+12-12 22:32:35.686 11027 11027 I UHDSTARTUP: phase=app_graph_initialize t=102ms delta=56ms
+12-12 22:32:35.694 11027 11027 I UHDSTARTUP: phase=set_content t=111ms delta=9ms
+12-12 22:32:37.080 11027 11027 I UHDSTARTUP: phase=first_frame_posted t=1497ms delta=1386ms
+12-12 22:32:37.080 11027 11027 I UHDSTARTUP: phase=probe_start t=1497ms delta=0ms
+12-12 22:32:37.088 11027 11191 I UHDSTARTUP: phase=ingest_warm_start t=1505ms delta=8ms
+12-12 22:32:37.226 11027 11192 I UHDSTARTUP: phase=self_check_done t=1643ms delta=138ms
+12-12 22:32:37.567 11027 11190 I UHDSTARTUP: phase=profile_store_created t=1984ms delta=341ms
+12-12 22:32:37.597 11027 11190 I UHDSTARTUP: phase=profile_cache_loaded t=2014ms delta=30ms
+12-12 22:32:37.597 11027 11190 I UHDSTARTUP: phase=probe_begin t=2014ms delta=0ms
+12-12 22:32:37.601 11027 11191 I UHDSTARTUP: phase=ingest_store_created t=2018ms delta=4ms
+12-12 22:32:37.637 11027 11191 I UHDSTARTUP: phase=ingest_warm_done t=2053ms delta=35ms
+12-12 22:32:38.054 11027 11190 I UHDSTARTUP: phase=probe_end t=2471ms delta=418ms
+12-12 22:32:38.151 11027 11190 I UHDSTARTUP: phase=probe_resolved t=2568ms delta=97ms
+12-12 22:32:38.178 11027 11027 I UHDSTARTUP: phase=profile_applied t=2595ms delta=27ms
+12-12 22:32:39.707 11085 11085 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:39.760 11085 11085 I UHDSTARTUP: phase=activity_oncreate_start t=53ms delta=53ms
+12-12 22:32:39.804 11085 11085 I UHDSTARTUP: phase=app_graph_initialize t=97ms delta=44ms
+12-12 22:32:39.811 11085 11085 I UHDSTARTUP: phase=set_content t=104ms delta=7ms
+12-12 22:32:41.190 11085 11085 I UHDSTARTUP: phase=first_frame_posted t=1483ms delta=1379ms
+12-12 22:32:41.191 11085 11085 I UHDSTARTUP: phase=probe_start t=1484ms delta=1ms
+12-12 22:32:41.200 11085 11248 I UHDSTARTUP: phase=ingest_warm_start t=1493ms delta=9ms
+12-12 22:32:41.339 11085 11249 I UHDSTARTUP: phase=self_check_done t=1632ms delta=139ms
+12-12 22:32:41.773 11085 11248 I UHDSTARTUP: phase=ingest_store_created t=2065ms delta=433ms
+12-12 22:32:41.792 11085 11248 I UHDSTARTUP: phase=ingest_warm_done t=2084ms delta=19ms
+12-12 22:32:41.807 11085 11247 I UHDSTARTUP: phase=profile_store_created t=2100ms delta=16ms
+12-12 22:32:41.831 11085 11247 I UHDSTARTUP: phase=profile_cache_loaded t=2124ms delta=24ms
+12-12 22:32:41.831 11085 11247 I UHDSTARTUP: phase=probe_begin t=2124ms delta=0ms
+12-12 22:32:42.271 11085 11247 I UHDSTARTUP: phase=probe_end t=2564ms delta=440ms
+12-12 22:32:42.377 11085 11247 I UHDSTARTUP: phase=probe_resolved t=2670ms delta=106ms
+12-12 22:32:42.402 11085 11085 I UHDSTARTUP: phase=profile_applied t=2695ms delta=25ms
+12-12 22:32:43.833 11141 11141 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:43.883 11141 11141 I UHDSTARTUP: phase=activity_oncreate_start t=50ms delta=50ms
+12-12 22:32:43.934 11141 11141 I UHDSTARTUP: phase=app_graph_initialize t=101ms delta=51ms
+12-12 22:32:43.943 11141 11141 I UHDSTARTUP: phase=set_content t=110ms delta=9ms
+12-12 22:32:45.323 11141 11141 I UHDSTARTUP: phase=first_frame_posted t=1490ms delta=1380ms
+12-12 22:32:45.324 11141 11141 I UHDSTARTUP: phase=probe_start t=1490ms delta=0ms
+12-12 22:32:45.326 11141 11303 I UHDSTARTUP: phase=ingest_warm_start t=1492ms delta=2ms
+12-12 22:32:45.491 11141 11304 I UHDSTARTUP: phase=self_check_done t=1658ms delta=166ms
+12-12 22:32:45.838 11141 11303 I UHDSTARTUP: phase=ingest_store_created t=2004ms delta=346ms
+12-12 22:32:45.858 11141 11303 I UHDSTARTUP: phase=ingest_warm_done t=2024ms delta=20ms
+12-12 22:32:45.874 11141 11302 I UHDSTARTUP: phase=profile_store_created t=2041ms delta=17ms
+12-12 22:32:45.900 11141 11302 I UHDSTARTUP: phase=profile_cache_loaded t=2067ms delta=26ms
+12-12 22:32:45.900 11141 11302 I UHDSTARTUP: phase=probe_begin t=2067ms delta=0ms
+12-12 22:32:46.341 11141 11302 I UHDSTARTUP: phase=probe_end t=2508ms delta=441ms
+12-12 22:32:46.434 11141 11302 I UHDSTARTUP: phase=probe_resolved t=2601ms delta=93ms
+12-12 22:32:46.460 11141 11141 I UHDSTARTUP: phase=profile_applied t=2626ms delta=25ms
+12-12 22:32:47.934 11197 11197 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:47.990 11197 11197 I UHDSTARTUP: phase=activity_oncreate_start t=56ms delta=56ms
+12-12 22:32:48.035 11197 11197 I UHDSTARTUP: phase=app_graph_initialize t=101ms delta=45ms
+12-12 22:32:48.042 11197 11197 I UHDSTARTUP: phase=set_content t=109ms delta=8ms
+12-12 22:32:49.401 11197 11197 I UHDSTARTUP: phase=first_frame_posted t=1468ms delta=1359ms
+12-12 22:32:49.402 11197 11197 I UHDSTARTUP: phase=probe_start t=1468ms delta=0ms
+12-12 22:32:49.409 11197 11361 I UHDSTARTUP: phase=ingest_warm_start t=1476ms delta=8ms
+12-12 22:32:49.540 11197 11362 I UHDSTARTUP: phase=self_check_done t=1607ms delta=131ms
+12-12 22:32:49.961 11197 11361 I UHDSTARTUP: phase=ingest_store_created t=2027ms delta=420ms
+12-12 22:32:49.983 11197 11361 I UHDSTARTUP: phase=ingest_warm_done t=2050ms delta=23ms
+12-12 22:32:49.994 11197 11360 I UHDSTARTUP: phase=profile_store_created t=2061ms delta=11ms
+12-12 22:32:50.016 11197 11360 I UHDSTARTUP: phase=profile_cache_loaded t=2083ms delta=22ms
+12-12 22:32:50.016 11197 11360 I UHDSTARTUP: phase=probe_begin t=2083ms delta=0ms
+12-12 22:32:50.450 11197 11360 I UHDSTARTUP: phase=probe_end t=2516ms delta=433ms
+12-12 22:32:50.545 11197 11360 I UHDSTARTUP: phase=probe_resolved t=2612ms delta=96ms
+12-12 22:32:50.573 11197 11197 I UHDSTARTUP: phase=profile_applied t=2639ms delta=27ms
+12-12 22:32:52.062 11254 11254 I UHDSTARTUP: phase=application_oncreate t=0ms delta=0ms
+12-12 22:32:52.108 11254 11254 I UHDSTARTUP: phase=activity_oncreate_start t=47ms delta=47ms
+12-12 22:32:52.158 11254 11254 I UHDSTARTUP: phase=app_graph_initialize t=97ms delta=50ms
+12-12 22:32:52.166 11254 11254 I UHDSTARTUP: phase=set_content t=105ms delta=8ms
+12-12 22:32:53.536 11254 11254 I UHDSTARTUP: phase=first_frame_posted t=1475ms delta=1370ms
+12-12 22:32:53.536 11254 11254 I UHDSTARTUP: phase=probe_start t=1475ms delta=0ms
+12-12 22:32:53.542 11254 11417 I UHDSTARTUP: phase=ingest_warm_start t=1481ms delta=6ms
+12-12 22:32:53.687 11254 11418 I UHDSTARTUP: phase=self_check_done t=1626ms delta=145ms
+12-12 22:32:54.083 11254 11417 I UHDSTARTUP: phase=ingest_store_created t=2022ms delta=396ms
+12-12 22:32:54.103 11254 11417 I UHDSTARTUP: phase=ingest_warm_done t=2042ms delta=20ms
+12-12 22:32:54.116 11254 11416 I UHDSTARTUP: phase=profile_store_created t=2055ms delta=13ms
+12-12 22:32:54.138 11254 11416 I UHDSTARTUP: phase=profile_cache_loaded t=2077ms delta=22ms
+12-12 22:32:54.138 11254 11416 I UHDSTARTUP: phase=probe_begin t=2077ms delta=0ms
+12-12 22:32:54.583 11254 11416 I UHDSTARTUP: phase=probe_end t=2522ms delta=445ms
+12-12 22:32:54.698 11254 11416 I UHDSTARTUP: phase=probe_resolved t=2637ms delta=115ms
+12-12 22:32:54.725 11254 11254 I UHDSTARTUP: phase=profile_applied t=2664ms delta=27ms
+
+--- screenshot ---
+C:\Users\HFRC\Documents\Craft Anything\ott-navigator-1-6-9-4-1\app\port\docs\devices\xiaomi-real\t183-debug-verify-20261212T223143.png
+
+--- summary ---
+{"timestamp":"20261212T223143","serial":"192.168.1.2:5555","device_model":"MiTV-AFMU1","device_sdk":"34","package":"com.hfrc.ottnavigator.uhdextreme","apk":"C:\\Users\\HFRC\\Documents\\Craft Anything\\ott-navigator-1-6-9-4-1\\app\\port\\app\\build\\outputs\\apk\\base\\debug\\app-base-armeabi-v7a-debug.apk","apk_sha256":"a7952b69bfa350bffbc2784c0a73d6e1b20b892f59707899368aaa148594f4c9","clean_install":true,"passes":3,"runs_per_pass":5,"compile_mode":"verify","compile_ok":true,"aot_decision":"NO_AOT_REQUESTED","aot_materialized":false,"dexopt_before":"status=run-from-apk reason=unknown","dexopt_after_compile":"status=verify reason=cmdline","dexopt_after_runs":"status=verify reason=cmdline","first_sample_ms":1730,"min_ms":1634.0,"max_ms":1753.0,"pass_results":[{"pass":1,"samples_ms":[1730,1712,1683,1657,1671],"under_2500_ms":5,"runs":5,"all_under_2500":true},{"pass":2,"samples_ms":[1700,1687,1634,1753,1697],"under_2500_ms":5,"runs":5,"all_under_2500":true},{"pass":3,"samples_ms":[1675,1714,1717,1658,1725],"under_2500_ms":5,"runs":5,"all_under_2500":true}],"all_samples_ms":[1730,1712,1683,1657,1671,1700,1687,1634,1753,1697,1675,1714,1717,1658,1725],"crash_buffer_empty":true,"anr_free":true,"evidence":"C:\\Users\\HFRC\\Documents\\Craft Anything\\ott-navigator-1-6-9-4-1\\app\\port\\docs\\devices\\xiaomi-real\\t183-debug-verify-20261212T223143.txt","verdict":"PASS"}
+VERDICT: PASS (passes=3, runs=5, all_under_2500=True, crash_empty=True, anr_free=True)
