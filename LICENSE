@@ -1,0 +1,10 @@
+Copyright (c) 2026 Héctor Riascos Castro. All rights reserved.
+
+This repository and the UHD Extreme application are proprietary. No permission is
+granted to copy, modify, distribute, sublicense or use them outside the owner's
+authorized project, except for the third-party components listed in
+THIRD-PARTY-NOTICES.md, which remain under their own licenses.
+
+The UI is an independent behavior/geometry reconstruction of OTT Navigator 1.7.6.1.
+It is not affiliated with or endorsed by the original vendor. See
+docs/REPLICA-SCOPE.md for the assets that must be replaced before public distribution.

@@ -5,12 +5,10 @@ qué se reimplementó y qué no puede distribuirse sin permiso.
 
 ## Código del proyecto
 
-- **No existe un `LICENSE`/`COPYING` en la raíz del repo.** Los únicos archivos de
-  licencia encontrados son de herramientas (`.tools/kotlinc`), de fuentes nativas
-  (`native/sources/*`) y de assets de shaders (`module/shaders/.../LICENSES`).
-- Por tanto **no hay una concesión de licencia del código propio declarada**. Hasta
-  que el owner la publique, el código debe tratarse como **todos los derechos
-  reservados**; no se distribuye como open source ni se reutiliza fuera de este repo.
+- La raíz incluye **`LICENSE` propietario**: `Copyright (c) 2026 Héctor Riascos
+  Castro — All rights reserved`. No es open source; no se reutiliza fuera de este repo.
+- Los textos de terceros están en **`THIRD-PARTY-NOTICES.md`** y **`LICENSES/`**
+  (Fira OFL 1.1, Apache-2.0 para Material Icons/Media3 y las licencias de shaders).
 - `docs/REA_LICENSES.md` es una auditoría de terceros, no la licencia del producto.
 
 ## Qué se replica de OTT Navigator 1.7.6.1
