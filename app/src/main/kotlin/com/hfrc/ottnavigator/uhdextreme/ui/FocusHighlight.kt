@@ -46,19 +46,29 @@ internal object FocusHighlightSpec {
     const val FOCUS_FILL_ALPHA: Float = 0.63f
 
     /**
-     * Pre-mixed fill used by the painter: 0xA1 = round(0.63 * 255).
+     * Colour the reference capture RENDERS with the element focused: `0.63 * #163A5D + 0.37 *
+     * #110909 = #14283E`. This is the target pixel (window #11253D..#162A40).
+     */
+    const val FOCUS_RENDERED_RGB: Long = 0xFF14283EL
+
+    /**
+     * Pre-mix that produced the rendered pixel with the measured 0.63 alpha. Kept as evidence of the
+     * formula; the painter no longer uses it (see [FOCUS_FILL_ARGB]).
      *
-     * CALIBRATION (measured, not invented): the reference capture renders #14283E over a local
-     * background of ~#110909. The port draws the fill over `?attr/bg_dark` = #202020, which is a
-     * measured token and is LIGHTER, so the same pre-mix renders #193046 on this build (pixel probe
-     * `docs/coordination/deepseek/T190-FOCUS/t16-probe.tsv`). Solving 0.63*C + 0.37*#202020 = #14283E
-     * gives C = #0D2D50, which reproduces the measured pixel on the port's own surface while keeping
-     * the measured 0.63 translucency. [FOCUS_FILL_RGB] stays as the measured reference value.
+     * T27: the alpha pre-mix made the fill DEPEND on the surface underneath, so the same focus
+     * rendered #112840 on a primary tile and #0E233A on a secondary one (measured by t26 on the
+     * emulator; the secondary base is darker). The operator reads that as "not the same colour".
      */
     const val FOCUS_FILL_PREMIX_RGB: Long = 0xFF0D2D50L
 
-    /** Fill actually painted: the calibrated pre-mix at the measured alpha. */
-    const val FOCUS_FILL_ARGB: Long = 0xA10D2D50L
+    /**
+     * Fill actually painted: OPAQUE with the measured rendered colour.
+     *
+     * T27 formula: `fill = FOCUS_RENDERED_RGB` (alpha 0xFF), so `composite(fill, anyBase) = fill` and
+     * every surface renders exactly #14283E. Uniformity is guaranteed by construction instead of
+     * compensating a different pre-mix per group.
+     */
+    const val FOCUS_FILL_ARGB: Long = 0xFF14283EL
 
     /** `style/AppTheme` `bg_light` (documented; the capture renders the value above). */
     const val THEME_BG_LIGHT_RGB: Long = 0xFFA0A0A0L
@@ -101,21 +111,26 @@ internal object FocusHighlightSpec {
     )
 
     /**
-     * Ink of an icon or a label for the current focus state. The original does not "boost" the ink:
-     * it switches the text colour to `?attr/fg_highlight` while focused and keeps `?attr/fg_normal`
-     * otherwise, so this is a colour swap, not a brightness trick.
+     * Ink of a label for the current focus state.
+     *
+     * T27: the original does NOT change the title colour on focus. `res/layout/launcher_item.xml`
+     * declares the tile title's `android:textColor=?0x7f040229`, and `0x7f040229` is
+     * `attr/fg_normal` = `#fff0f0f0` in AppTheme; the reference capture shows the focused label in
+     * white, not celeste. `fg_highlight` is reserved for subtitles/realce text. The focus signal is
+     * the fill, so the title keeps [FG_NORMAL_RGB] in both states.
      */
-    fun inkArgb(active: Boolean): Long = if (active) FG_HIGHLIGHT_RGB else FG_NORMAL_RGB
+    fun inkArgb(active: Boolean): Long = FG_NORMAL_RGB
 
     /** Ink for secondary text: `fg_normal` at the measured icon alpha. */
     fun dimInkArgb(): Long = withAlpha(FG_NORMAL_RGB, ICON_ALPHA)
 
     /**
-     * Ink of an ICON: the original's icon drawables carry the measured alpha (0.7 / 0.8) and switch
-     * to the opaque `fg_highlight` while focused.
+     * Ink of an ICON. T27: the glyph keeps the same family as the title — opaque `fg_normal` while
+     * focused and the measured idle alpha (0.7 / 0.8) otherwise. No `fg_highlight` on focus, so no
+     * celeste icon either.
      */
     fun iconInkArgb(active: Boolean, idleAlpha: Float): Long =
-        if (active) FG_HIGHLIGHT_RGB else withAlpha(FG_NORMAL_RGB, idleAlpha)
+        if (active) FG_NORMAL_RGB else withAlpha(FG_NORMAL_RGB, idleAlpha)
 
     /** A copy of [argb] with the given alpha in the top byte (rounded, like the constant above). */
     fun withAlpha(argb: Long, alpha: Float): Long {

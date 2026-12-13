@@ -35,37 +35,52 @@ class FocusHighlightSpecTest {
         assertTrue(active.active)
         // corner radius of bg_rounded_light.xml
         assertEquals(2f, active.cornerRadiusDp, 0.001f)
-        // alpha 0.63 of the measured compositing (0xA1 = round(0.63 * 255))
-        assertEquals(0xA1L, (active.fillArgb shr 24) and 0xFF)
+        // T27: opaque, so the fill does not depend on the surface underneath
+        assertEquals(0xFFL, (active.fillArgb shr 24) and 0xFF)
         // Measured reference colour, kept as the declared token.
         assertEquals(0xFF163A5DL, FocusHighlightSpec.FOCUS_FILL_RGB)
-        // Calibrated pre-mix actually painted (lands on the measured pixel over bg_dark #202020).
+        // Painted colour = the measured rendered pixel #14283E.
+        assertEquals(0xFF14283EL, FocusHighlightSpec.FOCUS_RENDERED_RGB)
+        assertEquals(0x14L, (active.fillArgb shr 16) and 0xFF)
+        assertEquals(0x28L, (active.fillArgb shr 8) and 0xFF)
+        assertEquals(0x3EL, active.fillArgb and 0xFF)
+        // The translucent pre-mix of t16 stays documented as the formula that produced that pixel.
         assertEquals(0xFF0D2D50L, FocusHighlightSpec.FOCUS_FILL_PREMIX_RGB)
-        assertEquals(0x0DL, (active.fillArgb shr 16) and 0xFF)
-        assertEquals(0x2DL, (active.fillArgb shr 8) and 0xFF)
-        assertEquals(0x50L, active.fillArgb and 0xFF)
         // The theme token is documented, not used for the fill.
         assertEquals(0xFFA0A0A0L, FocusHighlightSpec.THEME_BG_LIGHT_RGB)
         assertEquals(0.63f, FocusHighlightSpec.FOCUS_FILL_ALPHA, 0.001f)
     }
 
     @Test
-    fun `the composite over the darkest surface stays close to the measured pixel`() {
-        // The port draws over ?attr/bg_dark = #202020 (measured); the calibrated pre-mix must render
-        // the measured pixel #14283E there (probe: docs/.../T190-FOCUS/t16-probe.tsv).
-        val composite = composite(FocusHighlightSpec.FOCUS_FILL_ARGB, FocusHighlightSpec.BG_DARK_RGB)
-        assertTrue("composite ${hex(composite)} drifts from the measured #14283E", delta(composite, 0xFF14283EL) <= 2)
-        // Acceptance window measured on the reference capture: #11253D .. #162A40.
-        assertTrue(
-            "composite ${hex(composite)} outside the measured window",
-            withinCompositeWindow(composite),
+    fun `the opaque fill renders the measured pixel on every surface`() {
+        // T27: the fill is opaque, so every surface renders the SAME colour (primary and secondary
+        // tiles compose over different bases; measured #112840 vs #0E233A with the t16 pre-mix).
+        val bases = listOf(
+            0xFF202020L, // ?attr/bg_dark
+            0xFF10161BL, // wallpaper dark
+            0xFF606060L, // ?attr/bg_normal
+            0xFF110909L, // reference capture base
         )
+        for (base in bases) {
+            val composite = composite(FocusHighlightSpec.FOCUS_FILL_ARGB, base)
+            assertEquals(
+                "fill over ${hex(base)} must be the measured pixel, got ${hex(composite)}",
+                0,
+                delta(composite, 0xFF14283EL),
+            )
+            assertTrue("composite ${hex(composite)} outside the measured window", withinCompositeWindow(composite))
+        }
     }
 
     @Test
-    fun `ink follows fg_highlight when focused and fg_normal otherwise`() {
-        assertEquals(0xFFB0D0FFL, FocusHighlightSpec.inkArgb(true))
+    fun `focused ink stays fg_normal like the original`() {
+        // launcher_item.xml: textColor=?0x7f040229 = attr/fg_normal = #fff0f0f0. fg_highlight is for
+        // subtitles, never for the focused title.
+        assertEquals(0xFFF0F0F0L, FocusHighlightSpec.inkArgb(true))
         assertEquals(0xFFF0F0F0L, FocusHighlightSpec.inkArgb(false))
+        assertEquals(0xFFF0F0F0L, FocusHighlightSpec.iconInkArgb(true, FocusHighlightSpec.ICON_ALPHA))
+        assertEquals(0xFFF0F0F0L, FocusHighlightSpec.iconInkArgb(true, FocusHighlightSpec.ICON_ALPHA_STRONG))
+        assertEquals(0xB3L, (FocusHighlightSpec.iconInkArgb(false, FocusHighlightSpec.ICON_ALPHA) shr 24) and 0xFF)
         // secondary ink: fg_normal at the measured icon alpha (0.7 -> 0xB3)
         assertEquals(0xB3L, (FocusHighlightSpec.dimInkArgb() shr 24) and 0xFF)
         assertEquals(0xF0L, (FocusHighlightSpec.dimInkArgb() shr 16) and 0xFF)

@@ -2361,7 +2361,7 @@ private fun PanelTabRow(labels: List<String>, selectedIndex: Int, modifier: Modi
                     fontSize = OriginalType.snap(15).sp,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     color = Color(
-                        if (focused) FocusHighlightSpec.FG_HIGHLIGHT_RGB else if (selected) OriginalLook.TEXT_RGB else OriginalLook.DIM_RGB,
+                        if (focused || selected) OriginalLook.TEXT_RGB else OriginalLook.DIM_RGB,
                     ),
                 ),
             )
@@ -2505,7 +2505,7 @@ private fun IconText(
             fontFamily = Mdi,
             fontSize = OriginalType.snap(size).sp,
             color = Color(
-                if (focused) FocusHighlightSpec.FG_HIGHLIGHT_RGB else (color.toArgb().toLong() and 0xFFFFFFFFL),
+                if (focused) FocusHighlightSpec.FG_NORMAL_RGB else (color.toArgb().toLong() and 0xFFFFFFFFL),
             ),
         ),
     )
