@@ -31,6 +31,7 @@ import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
 import com.hfrc.ottnavigator.uhdextreme.playback.UhdPlayerViewConfig
 import java.util.Date
 import kotlinx.coroutines.*
+import kotlinx.coroutines.sync.withPermit
 
 internal enum class CrystalPanel { HOME, LIVE, GUIDE, RADIO, LIBRARY, SEARCH, SETTINGS, PROVIDER, PLAYER }
 private data class Destination(val label: String, val icon: String, val panel: CrystalPanel, val source: Source = Source.ALL)
@@ -128,6 +129,7 @@ private fun TvHome(tv: CrystalState, now: Long, open: (Int) -> Unit) {
 private fun VideoSurface(state: AppUiState) {
     val service = state.serviceConnected
     val active = state.playback.active
+    MatchCadence(active)
     AndroidView(
         factory = { context -> PlayerView(context).apply {
             useController = false
@@ -157,8 +159,13 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     val player = panel == CrystalPanel.PLAYER
     val browser = !home && !player
     val catalog by produceState<CrystalCatalog?>(null, input.streams, input.categories) {
-        value = null
-        if (input.connected) value = withContext(Dispatchers.Default) { CrystalCatalog(input.categories,input.streams) }
+        if (!input.connected) value = null
+        if (input.connected) {
+            val start = android.os.SystemClock.elapsedRealtime()
+            value = withContext(Dispatchers.Default) { CrystalCatalog(input.categories,input.streams) }
+            android.util.Log.i("UHDCATALOG","indexMs=" + (android.os.SystemClock.elapsedRealtime()-start) +
+                " size=" + value?.all?.size)
+        }
     }
     val source = when(panel) {
         CrystalPanel.RADIO -> Source.RADIO
@@ -287,7 +294,12 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     BackHandler { goBack() }
     LaunchedEffect(digits) {
         if (digits.isNotBlank()) {
-            delay(1300)
+            delay(620)
+            if (input.status == "preview" && catalog?.all?.none { it.num == digits.toIntOrNull() } == true) {
+                withTimeoutOrNull(8000) {
+                    while (state.ingest.status == "preview" || catalog?.all?.size != state.ingest.streams.size) delay(80)
+                }
+            }
             val target = catalog?.all?.indexOfFirst { it.num == digits.toIntOrNull() } ?: -1
             digits = ""
             if (target < 0) hint = "Número de canal no disponible" else {
@@ -343,7 +355,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
             k.action == K.ACTION_DOWN && (if (k.repeatCount > 0 &&
                 k.keyCode in listOf(K.KEYCODE_DPAD_CENTER,K.KEYCODE_ENTER,K.KEYCODE_MENU)) true else key(k.keyCode))
         }.focusable().semantics { testTagsAsResourceId = true }) {
-        if (!player) WallpaperBackdrop(Modifier.fillMaxSize())
+        if (!player && !snapshot.active) WallpaperBackdrop(Modifier.fillMaxSize())
         if (player || snapshot.active) VideoSurface(state)
         if (snapshot.active && !player) Box(Modifier.fillMaxSize().background(Color(0x58000A14)))
         when {
@@ -356,6 +368,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     }
 }
 
+private val iconSlots = kotlinx.coroutines.sync.Semaphore(2)
 private val icons = object : android.util.LruCache<String, ImageBitmap>(3072) {
     override fun sizeOf(key: String, value: ImageBitmap) = maxOf(1, value.width*value.height/256)
 }
@@ -365,8 +378,11 @@ private fun Logo(url: String?, number: Int) {
         value = null
         if (url.isNullOrBlank() || !url.startsWith("http")) return@produceState
         value = icons.get(url) ?: run {
-            delay(270)
-            withContext(Dispatchers.IO) { loadLogo(url)?.also { icons.put(url,it) } }
+            delay(320)
+            while (AppGraph.controller?.prioritiseVideo == true) delay(750)
+            iconSlots.withPermit {
+                withContext(Dispatchers.IO) { loadLogo(url)?.also { icons.put(url,it) } }
+            }
         }
     }
     Box(Modifier.size(34.dp,25.dp).background(Color(0x182D708A), RoundedCornerShape(3.dp)),
@@ -435,7 +451,7 @@ private fun GuideColumns(tv: CrystalState, state: AppUiState, groups: List<Shelf
                     val s = channels[i]
                     val meta = input.metadata.channels[s.streamId]
                     val entry = tv.listings[s.streamId]?.firstOrNull { it.isCurrent(now) }
-                    val title = entry?.title ?: meta?.current?.title ?: if (i==index && input.loading) "Cargando guía…" else "Sin tele-guía EPG"
+                    val title = entry?.title ?: meta?.current?.title ?: if (i==index && input.loading && input.status != "preview") "Cargando guía…" else "Sin tele-guía EPG"
                     val start = epgSeconds(entry?.startTimestamp.orEmpty())
                     val stop = epgSeconds(entry?.stopTimestamp.orEmpty())
                     val prog = if(start!=null && stop!=null && stop>start) ((now-start).toFloat()/(stop-start)).coerceIn(0f,1f) else 0f
@@ -492,7 +508,7 @@ private fun GuideColumns(tv: CrystalState, state: AppUiState, groups: List<Shelf
                     }
                     Spacer(Modifier.weight(1f))
                     Ink(groups.getOrNull(group)?.name.orEmpty(),13,tint=ice)
-                    Ink(if (channels.isEmpty()) "" else (index+1).toString()+" / "+channels.size,12,tint=dim)
+                    Ink(if (channels.isEmpty()) "" else if (input.status == "preview") "Cargando lista…" else (index+1).toString()+" / "+channels.size,12,tint=dim)
                     Ink("← Categorías    •    Menú  ★",12,Modifier.padding(top=8.dp),dim)
                 }
             }

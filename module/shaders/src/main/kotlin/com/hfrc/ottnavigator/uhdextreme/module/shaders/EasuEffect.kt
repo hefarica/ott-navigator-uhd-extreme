@@ -95,6 +95,9 @@ private class EasuProgram(
     }
     override fun drawFrame(inputTexId: Int, presentationTimeUs: Long) {
         budget.frame(presentationTimeUs)
+        if (budget.level == LiveFrameBudget.Level.FIT) {
+            budget.observeCadence(presentationTimeUs, System.nanoTime())
+        }
         program.use()
         program.setSamplerTexIdUniform("uTex",inputTexId,0)
         program.setFloatUniform("uLevel",budget.level.ordinal.toFloat())

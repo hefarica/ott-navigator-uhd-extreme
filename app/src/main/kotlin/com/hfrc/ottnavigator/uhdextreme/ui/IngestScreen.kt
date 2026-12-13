@@ -454,7 +454,22 @@ internal fun loadLogo(url: String): ImageBitmap? {
             useCaches = false
         }
         connection.inputStream.use { input ->
-            BitmapFactory.decodeStream(input)?.asImageBitmap()
+            val bytes = java.io.ByteArrayOutputStream()
+            val chunk = ByteArray(8192)
+            while (true) {
+                val n = input.read(chunk)
+                if (n < 0) break
+                if (bytes.size() + n > 1024 * 1024) return null
+                bytes.write(chunk,0,n)
+            }
+            val raw = bytes.toByteArray()
+            val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(raw,0,raw.size,opts)
+            if (opts.outWidth <= 0 || opts.outHeight <= 0) return null
+            opts.inSampleSize = 1
+            while (maxOf(opts.outWidth,opts.outHeight) / opts.inSampleSize > 192) opts.inSampleSize *= 2
+            opts.inJustDecodeBounds = false
+            BitmapFactory.decodeByteArray(raw,0,raw.size,opts)?.asImageBitmap()
         }
     } catch (t: Throwable) {
         null

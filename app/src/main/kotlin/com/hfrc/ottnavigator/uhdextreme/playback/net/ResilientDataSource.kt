@@ -35,12 +35,16 @@ class ResilientDataSource(
         // trap live playback in a retry loop.
         val current = engineFactory()
         engine = current
+        val start = android.os.SystemClock.elapsedRealtime()
         val opened = current.open(
             url = dataSpec.uri.toString(),
             position = dataSpec.position,
             requestedLength = dataSpec.length,
         )
         connection = opened
+        if (dataSpec.uri.path?.contains("/live/") == true) {
+            android.util.Log.i("UHDQOS","openMs=" + (android.os.SystemClock.elapsedRealtime()-start))
+        }
         val spec = dataSpec
         for (listener in listeners) listener.onTransferInitializing(this, spec, true)
         for (listener in listeners) listener.onTransferStart(this, spec, true)

@@ -4,6 +4,35 @@ import org.junit.Test
 import org.junit.Assert.*
 
 class LiveFrameBudgetTest {
+    @Test fun noTimerRequires120MeasuredFramesAndNeverPromotesDetail() {
+        val b = LiveFrameBudget(50f)
+        b.dropped(2)
+        fun feed(n: Int) {
+            b.sample(null)
+            b.observeCadence(n*20_000L,n*20_000_000L)
+        }
+        repeat(119,::feed)
+        assertEquals(Level.FIT,b.level)
+        b.dropped(1)
+        for (i in 119..237) feed(i)
+        assertEquals(Level.FIT,b.level)
+        feed(238)
+        assertEquals(Level.MOBILE,b.level)
+        for (i in 239..600) feed(i)
+        assertEquals(Level.MOBILE,b.level)
+        assertNull(b.lastCostNs)
+    }
+
+    @Test fun thermalOrSlowCadenceNeverPromotes() {
+        val b = LiveFrameBudget(50f)
+        b.thermalStatus(4)
+        repeat(240) { b.observeCadence(it*20_000L,it*20_000_000L) }
+        assertEquals(Level.FIT,b.level)
+        b.thermalStatus(0)
+        repeat(240) { b.observeCadence(it*20_000L,it*33_000_000L) }
+        assertEquals(Level.FIT,b.level)
+    }
+
     @Test fun estimatesMissingRateFromSteadyPtsOnly() {
         val b = LiveFrameBudget()
         b.newStream(-1f)

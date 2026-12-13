@@ -114,6 +114,10 @@ class IngestController(
     fun connect(baseUrl: String, username: String, password: String) {
         generation++
         val connectGeneration = generation
+        client = null
+        selectedCategory = null
+        selectedStream = null
+        epgListings = emptyList()
         metadata = MetadataDocument.EMPTY
         setState(
             state.copy(
@@ -137,35 +141,49 @@ class IngestController(
             try {
                 val credentials = XtreamCredentials(baseUrl.trim(), username.trim(), password)
                 val newClient = XtreamClient(credentials)
+                val startMs = android.os.SystemClock.elapsedRealtime()
+                val saved = SavedIngest(credentials.baseUrl,credentials.username,credentials.password)
                 val account = newClient.login()
-                val loadedCategories = newClient.liveCategories()
-                val loadedStreams = newClient.liveStreams()
-                store.save(SavedIngest(credentials.baseUrl, credentials.username, credentials.password))
-                client = newClient
-                categories = loadedCategories
-                streams = loadedStreams
-                selectedCategory = null
-                selectedStream = null
-                epgListings = emptyList()
+                if (connectGeneration != generation) return@Thread
+                val loginMs = android.os.SystemClock.elapsedRealtime() - startMs
                 val label = account.serverInfo.url + ":" + account.serverInfo.port +
                     " · " + account.userInfo.status + " · auth " + account.userInfo.auth
                 val panelConnections = account.userInfo.maxConnections.toIntOrNull()?.coerceAtLeast(1) ?: 1
-                setState(
-                    state.copy(
-                        loading = false,
-                        connected = true,
-                        error = null,
-                        panelLabel = label,
-                        categories = categories,
-                        streams = streams,
-                        selectedCategoryId = null,
-                        selectedStream = null,
-                        epgListings = emptyList(),
-                        savedCredential = true,
-                        maxConnections = panelConnections,
-                        status = "connected: " + categories.size + " categories, " + streams.size + " channels",
-                    ),
-                )
+                fun present(data: CatalogSnapshot, source: String) {
+                    mainHandler.post {
+                        if (connectGeneration != generation) return@post
+                        client = newClient
+                        categories = data.categories
+                        if (selectedCategory == null) streams = data.streams
+                        setState(state.copy(
+                            loading = source == "preview", connected = true, error = null,
+                            panelLabel = label, categories = categories, streams = streams,
+                            savedCredential = true, maxConnections = panelConnections,
+                            status = if (source == "preview") "preview" else "connected: " + categories.size + " categories, " + streams.size + " channels",
+                        ))
+                        android.util.Log.i("UHDCATALOG", "source=" + source + " count=" + data.streams.size +
+                            " loginMs=" + loginMs + " readyMs=" + (android.os.SystemClock.elapsedRealtime() - startMs))
+                    }
+                }
+                val cache = store.cached(saved) { page ->
+                    if (connectGeneration == generation) present(page,"preview")
+                }
+                if (cache != null) present(cache,"cache")
+                if (cache == null || System.currentTimeMillis() - cache.savedAt >= CatalogSnapshot.FRESH_MS) {
+                    try {
+                        val fresh = CatalogSnapshot(newClient.liveCategories(),newClient.liveStreams(),System.currentTimeMillis())
+                        if (connectGeneration != generation) return@Thread
+                        if (fresh.streams.isNotEmpty() || cache == null) {
+                            store.save(saved)
+                            present(fresh,"network")
+                            store.cache(saved,fresh)
+                        }
+                    } catch (e: Exception) {
+                        if (cache == null) throw e
+                        android.util.Log.w("UHDCATALOG","refresh unavailable, keeping authenticated cache")
+                    }
+                }
+                if (connectGeneration != generation) return@Thread
                 // Optional t53 sidecar: a separate worker, short timeout, silent fallback. It can
                 // never fail the panel connection or the playback path.
                 val metadataClient = MetadataClient(credentials)
@@ -177,9 +195,9 @@ class IngestController(
                     isDaemon = true
                 }.start()
             } catch (e: IngestException) {
-                fail(e)
+                if (connectGeneration == generation) fail(e)
             } catch (t: Throwable) {
-                failUnexpected(t)
+                if (connectGeneration == generation) failUnexpected(t)
             }
         }.apply { name = "uhd-ingest-connect" }.start()
     }

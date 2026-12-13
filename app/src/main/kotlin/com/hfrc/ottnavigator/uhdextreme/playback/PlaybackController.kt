@@ -231,10 +231,17 @@ class PlaybackController(
      */
     private val switchQueue = SerialSwitchQueue { runnable -> mainHandler.post(runnable) }
 
+    private val loadPolicy = buildLoadControl()
+    val prioritiseVideo: Boolean
+        get() = active && liveStream && (!renderedFirstFrame || bufferMs() < 15_000L)
+    val cadenceFps: Float
+        get() = if (renderedFirstFrame && liveStream) shaderEffects.liveBudget.measuredFps else 0f
+    private var lastFill = ""
+    private var requestMs = 0L
     val exoPlayer: ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
         .setBandwidthMeter(abrPlan.meter)
         .setTrackSelector(trackSelector)
-        .setLoadControl(buildLoadControl())
+        .setLoadControl(loadPolicy)
         .setWakeMode(WAKE_MODE)
         .setHandleAudioBecomingNoisy(true)
         .build()
@@ -379,6 +386,10 @@ class PlaybackController(
                 output: Any,
                 renderTimeMs: Long,
             ) {
+                if (!renderedFirstFrame && liveStream && requestMs > 0) {
+                    Log.i("UHDQOS","firstFrameMs=" + (SystemClock.elapsedRealtime()-requestMs) +
+                        " reserveMs=" + bufferMs())
+                }
                 startupAt = -1L
                 renderedFirstFrame = true
                 publish()
@@ -606,6 +617,9 @@ class PlaybackController(
             val keepGraph = wasLive && liveStream && !tunnelHookEnabled &&
                 Build.MODEL == "MiTV-AFMU1" && exoPlayer.playbackState != Player.STATE_IDLE
             startupAt = SystemClock.elapsedRealtime()
+            requestMs = startupAt
+            lastFill = ""
+            loadPolicy.select(liveStream && format == StreamFormat.MPEG_TS)
             streamRate = Float.NaN
             sourceWidth = 0
             sourceHeight = 0
@@ -639,7 +653,9 @@ class PlaybackController(
             StreamFormat.HLS -> HlsMediaSource.Factory(dataSourceFactory)
                 .setAllowChunklessPreparation(true)
                 .createMediaSource(item)
-            StreamFormat.MPEG_TS,
+            StreamFormat.MPEG_TS -> ProgressiveMediaSource.Factory(dataSourceFactory)
+                .setContinueLoadingCheckIntervalBytes(if (liveStream) 64 * 1024 else 1024 * 1024)
+                .createMediaSource(item)
             StreamFormat.CMAF_FMP4,
             StreamFormat.PROGRESSIVE_MP4,
             StreamFormat.UNKNOWN,
@@ -654,22 +670,13 @@ class PlaybackController(
         mainHandler.postDelayed(thermalRunnable, THERMAL_INTERVAL_MS)
     }
 
-    private fun buildLoadControl(): DefaultLoadControl {
+    private fun buildLoadControl(): LiveLoadControl {
         val plan = PlaybackBufferPlan.forProfile(
             profile.budget,
             TARGET_BITRATE_BPS,
             persistedBufferSeconds(),
         )
-        return DefaultLoadControl.Builder()
-            .setBufferDurationsMs(
-                plan.minBufferMs,
-                plan.maxBufferMs,
-                plan.bufferForPlaybackMs,
-                plan.bufferForPlaybackAfterRebufferMs,
-            )
-            // Explicit positive byte count from BudgetPolicy: never -1 on a 2 GB box.
-            .setTargetBufferBytes(plan.targetBufferBytes)
-            .build()
+        return LiveLoadControl(plan)
     }
 
     private fun applyPreset(rung: Int) {
@@ -964,6 +971,15 @@ class PlaybackController(
     private fun emitStats() {
         if (!active) return
         qoe?.onBufferLevel(bufferMs())
+        if (liveStream) {
+            val fill = loadPolicy.reserve.phase.name
+            if (lastFill != fill) {
+                lastFill = fill
+                Log.i("UHDQOS","phase=" + fill + " reserveMs=" + bufferMs() +
+                    " estimateBps=" + abrPlan.meter.bitrateEstimate + " elapsedMs=" +
+                    (SystemClock.elapsedRealtime() - requestMs))
+            }
+        }
         val json = StatsJson.line(
             droppedFrames = droppedFrameCount,
             thermalStatus = thermal,

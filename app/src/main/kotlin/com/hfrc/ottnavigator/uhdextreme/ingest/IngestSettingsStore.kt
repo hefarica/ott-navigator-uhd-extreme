@@ -67,7 +67,15 @@ class IngestSettingsStore(context: Context) {
         return SavedIngest(baseUrl, username, password)
     }
 
-    fun save(saved: SavedIngest) {
+    private val catalogFile = android.util.AtomicFile(java.io.File(context.cacheDir, "live-catalog-v1.bin"))
+    private val pageFile = android.util.AtomicFile(java.io.File(context.cacheDir, "live-first-v1.bin"))
+    private val cacheKey = "catalog-key-v1"
+
+    @Synchronized fun save(saved: SavedIngest) {
+        if (load() == saved) return
+        prefs.edit().remove(cacheKey).commit()
+        catalogFile.delete()
+        pageFile.delete()
         prefs.edit()
             .putString(KEY_BASE_URL, saved.baseUrl)
             .putString(KEY_USERNAME, saved.username)
@@ -75,8 +83,62 @@ class IngestSettingsStore(context: Context) {
             .commit()
     }
 
-    fun clear() {
+    @Synchronized fun clear() {
+        catalogFile.delete()
+        pageFile.delete()
         prefs.edit().clear().commit()
+    }
+
+    // Run compression and encryption on the ingestion worker, never on the UI thread.
+    internal fun cached(account: SavedIngest, page: (CatalogSnapshot) -> Unit): CatalogSnapshot? {
+        if (!encryptionAvailable) return null
+        return try {
+            val key = synchronized(this) {
+                if (load() != account || catalogFile.baseFile.length() !in 1L..12_582_912L) return null
+                prefs.getString(cacheKey,null) ?: return null
+            }
+            val bytes = android.util.Base64.decode(key, android.util.Base64.NO_WRAP)
+            val now = System.currentTimeMillis()
+            val first = if (pageFile.baseFile.length() in 1L..1_048_576L) {
+                runCatching { CatalogSnapshot.decode(pageFile.readFully(),bytes,now) }.getOrNull()
+            } else null
+            if (first != null) page(first)
+            val full = CatalogSnapshot.decode(catalogFile.readFully(),bytes,now)
+            if (first == null && full != null) {
+                runCatching { writePage(account,full,bytes) }
+            }
+            full
+        } catch (_: Exception) { null }
+    }
+
+    private fun writePage(account: SavedIngest, data: CatalogSnapshot, key: ByteArray) {
+        val encoded = data.firstPage().encode(key)
+        synchronized(this) {
+            if (load() != account) return
+            val stream = pageFile.startWrite()
+            try {
+                stream.write(encoded)
+                pageFile.finishWrite(stream)
+            } catch (_: Exception) { pageFile.failWrite(stream) }
+        }
+    }
+
+    internal fun cache(account: SavedIngest, data: CatalogSnapshot) {
+        if (!encryptionAvailable || data.streams.isEmpty()) return
+        try {
+            val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+            val encoded = data.encode(key)
+            writePage(account,data,key)
+            synchronized(this) {
+                if (load() != account) return
+                val stream = catalogFile.startWrite()
+                try {
+                    stream.write(encoded)
+                    catalogFile.finishWrite(stream)
+                    prefs.edit().putString(cacheKey,android.util.Base64.encodeToString(key,2)).commit()
+                } catch (_: Exception) { catalogFile.failWrite(stream) }
+            }
+        } catch (_: Exception) { /* A cache miss must never interrupt live TV. */ }
     }
 
     /** Optional external JWT/HLS playlist. Headers stay in the encrypted store. */

@@ -95,9 +95,21 @@ class DualEwmaBandwidthMeter(
             bytesTransferred: Int,
         ) {
             if (!isNetwork || bytesTransferred <= 0) return
+            // A live MPEG-TS body can last for hours. Feed both estimators during
+            // the transfer, without counting the same bytes again on close.
+            val duration: Long
+            val bytes: Long
             synchronized(transferLock) {
-                if (transferActive) transferBytes += bytesTransferred
+                if (!transferActive) return
+                transferBytes += bytesTransferred
+                val now = clock()
+                duration = now - transferStartMs
+                if (duration < 1_000L) return
+                bytes = transferBytes
+                transferBytes = 0L
+                transferStartMs = now
             }
+            sample(duration, bytes)
         }
 
         override fun onTransferEnd(source: DataSource, dataSpec: DataSpec, isNetwork: Boolean) {

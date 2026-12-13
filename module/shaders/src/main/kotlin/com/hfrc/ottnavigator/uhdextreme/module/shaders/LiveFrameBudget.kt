@@ -2,7 +2,8 @@ package com.hfrc.ottnavigator.uhdextreme.module.shaders
 
 /** Per-live-session fast loop. Does not replace the profile's long-window P95 controller.
  * Levels are filter costs, not fake video resolutions. Never downscale the output buffer.
- * Feed completed GPU samples only. Missing values cannot promote a level.
+ * Only GPU queries can unlock DETAIL. Devices without reliable timers may recover
+ * MOBILE from measured cadence, never by substituting a fake GPU cost.
  */
 class LiveFrameBudget(
     fps: Float = 30f,
@@ -19,10 +20,49 @@ class LiveFrameBudget(
     private var late = 0
     private var stable = 0
     private var thermal = 0
+    @Volatile var measuredFps = 0f
+        private set
     private var detectRate = false
     private var previousUs = -1L
     private var interval = 0L
     private var intervals = 0
+
+    private var paceFrames = 0
+    private var paceNs = 0L
+    private var pacePts = 0L
+    private var lastPacePts = 0L
+    private var paceWait = 120
+
+    /**
+     * Some Android TV drivers expose EXT_disjoint_timer_query but never return valid
+     * timings during steady playback. Track the cadence of submitted frames separately.
+     * Require contiguous PTS, wall time within 5% and no drops or thermal pressure.
+     */
+    @Synchronized fun observeCadence(ptsUs: Long, nowNs: Long) {
+        if (level != Level.FIT || thermal >= 3 || lastCostNs != null) {
+            paceFrames = 0
+            return
+        }
+        val delta = ptsUs - lastPacePts
+        val periodUs = limitNs / 800L
+        lastPacePts = ptsUs
+        if (paceFrames == 0 || delta !in (periodUs * 3/4)..(periodUs * 5/4)) {
+            paceFrames = 1
+            pacePts = ptsUs
+            paceNs = nowNs
+            return
+        }
+        if (++paceFrames < paceWait) return
+        val expected = (ptsUs - pacePts) * 1000L
+        val elapsed = nowNs - paceNs
+        paceFrames = 0
+        if (elapsed in expected*95/100..expected*105/100) {
+            stable = 0
+            late = 0
+            paceWait = minOf(960, paceWait * 2)
+            move(Level.MOBILE, "cadence_recovered")
+        }
+    }
 
     // MPEG-TS often carries no Format.frameRate. Use eight consistent PTS deltas.
     @Synchronized fun frame(ptsUs: Long) {
@@ -35,9 +75,11 @@ class LiveFrameBudget(
             intervals = if (!first && dt in 8_000L..100_000L) 1 else 0
             return
         }
-        interval = (interval * intervals + dt) / ++intervals
+        interval = (interval * intervals + dt) / (intervals + 1)
+        intervals++
         if (intervals >= 8) {
             limitNs = interval * 800L
+            measuredFps = 1_000_000f / interval
             detectRate = false
             stable = 0
             late = 0
@@ -46,7 +88,10 @@ class LiveFrameBudget(
 
     @Synchronized fun newStream(fps: Float) {
         limitNs = threshold(fps)
+        paceFrames = 0
+        paceWait = 120
         detectRate = !fps.isFinite() || fps !in 1f..240f
+        measuredFps = if (detectRate) 0f else fps
         previousUs = -1L
         intervals = 0
         late = 0
@@ -62,6 +107,7 @@ class LiveFrameBudget(
             late = 0
             return
         }
+        paceFrames = 0
         lastCostNs = costNs
         if (costNs > limitNs) {
             stable = 0
@@ -79,6 +125,7 @@ class LiveFrameBudget(
     /** External input when the decoder reports an actual burst, distinct from GPU time. */
     @Synchronized fun dropped(count: Int) {
         if (count <= 0) return
+        paceFrames = 0
         stable = 0
         if (count >= 2) stepDown("renderer_drops")
     }
@@ -86,6 +133,7 @@ class LiveFrameBudget(
     @Synchronized fun thermalStatus(raw: Int) {
         if (raw == thermal || raw !in 0..6) return
         thermal = raw
+        paceFrames = 0
         late = 0
         stable = 0
         cap = when {
