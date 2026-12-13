@@ -1,0 +1,85 @@
+{
+  "task": "t178",
+  "source": "t170 task evidence (team state, t170 completed) and fresh preflight",
+  "device": "MiTV-AFMU1 / Android 14 API34 / armeabi-v7a",
+  "receipt": "receipt-v2-sideband-n_d.json",
+  "receipt_state": "N_D",
+  "receipt_requested_state": "PASS",
+  "no_pass_claim": true,
+  "observed": {
+    "tunnel_engaged": true,
+    "presentation_path": "TUNNEL",
+    "hwc_composition_type": "SIDEBAND",
+    "sideband_stream_non_null": true,
+    "video_layer_transform": {
+      "value": "IDENTITY",
+      "transform": 0,
+      "evidence": "t170 SurfaceFlinger: geomLayerTransform (ROT_0) (IDENTITY); HWC Transform 0"
+    },
+    "logical_bounds": [1920, 1080],
+    "hwc_display_frame": [3840, 2160],
+    "source_crop": -1,
+    "presented_size": [3840, 2160],
+    "canvas": [3840, 2160],
+    "canvas_limited": false,
+    "gl_chain": "HOLD_NATIVE reason=TUNNEL",
+    "display_mode": {
+      "resolution": [3840, 2160],
+      "refresh_hz": 59.94,
+      "hwc_mode": "2160p60hz",
+      "deep_color": "420,10bit",
+      "hdmi": "HDMI-A HW-Comp"
+    },
+    "audio": "sync_mode:tunnel; Mediahal_VideoTunnelRenderer [syncWithAudio] audio have started; Tunnelrender(12)",
+    "playback": {
+      "player_state": "PLAYING",
+      "dropped_frames": 0,
+      "rss_mb": "100-101"
+    }
+  },
+  "missing_measurements": {
+    "active_region": "not recorded in t170 evidence; receipt null -> N_D",
+    "pts_us": "not numerically captured; audio/video sync mode only -> N_D",
+    "cost_ms_p50_p95": "not measured -> N_D",
+    "viewing_distance_m": "not measured -> N_D",
+    "reconstruction_method": "SIDEBAND tunnel is not GL_READBACK; no readback artifact/hash",
+    "artifact_width_height_hash": "not applicable/unavailable for SIDEBAND",
+    "apk_identity": "t170 debug hash truncated in source; release ce414 identity does not prove the debug run; current preflight APK is 7D04 release"
+  },
+  "apk_observations": {
+    "t170_debug": {
+      "bytes": 12801582,
+      "sha256_prefix": "327b3c9d...32b71",
+      "complete": false
+    },
+    "t170_signed_release": {
+      "bytes": 2571546,
+      "sha256": "ce414185c97ed8baa8b2a574350a9aaceeac10077f46d31f23fdf323e995db30",
+      "signed": true,
+      "note": "t170 output reports this release identity; it is not asserted as the APK that produced the device run"
+    },
+    "preflight_installed_release": {
+      "bytes": 2573779,
+      "sha256": "7d04f26e04269731502446d5018aa2f74ac3d006aeb5f3c81473d0254674d24d",
+      "debuggable": false,
+      "note": "queried before the device went offline; not the t170 build"
+    }
+  },
+  "fresh_verification": {
+    "attempted": true,
+    "result": "device offline",
+    "connect": "adb connect 192.168.1.2:5555 timed out after 15 s",
+    "adb_devices": "192.168.1.2:5555 offline transport_id:583",
+    "surfaceflinger_media_dumps": "not refreshed because the device was offline"
+  },
+  "fixture_prepared": {
+    "file": "fixture-1080p-sdr-tone.ts",
+    "size_bytes": 31941576,
+    "sha256": "fb3097815f980d13d750868bb015fdcb914c3692019e0d7213bade8c44f3d873",
+    "video": "H.264 1920x1080 25 fps yuv420p",
+    "audio": "AAC 48 kHz mono continuous 440 Hz tone",
+    "duration_s": 30,
+    "used": false,
+    "reason": "device went offline before playback/verification"
+  }
+}

@@ -1,0 +1,21 @@
+t178 fresh verification — 2026-12-12 ~22:10 America/Bogota
+
+$ adb connect 192.168.1.2:5555
+(no output; bounded process exceeded 15 s and was terminated)
+
+$ adb devices -l
+List of devices attached
+192.168.1.2:5555       offline product:adastra model:MiTV_AFMU1 device:twilight transport_id:583
+
+Result: no fresh dumpsys SurfaceFlinger / dumpsys media was possible. Receipt is N_D for this
+missing fresh verification as well as the missing active_region/PTS/cost/APK fields.
+
+Prepared but NOT played (device offline):
+fixture-1080p-sdr-tone.ts
+  size=31941576
+  sha256=FB3097815F980D13D750868BB015FDCB914C3692019E0D7213BADE8C44F3D873
+  video=H.264 1920x1080 25 fps yuv420p
+  audio=AAC 48 kHz mono 440 Hz continuous tone
+  duration=30 s
+
+No provider, VPS, network stream, or new APK installed.
