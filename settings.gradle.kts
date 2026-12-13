@@ -21,11 +21,13 @@ rootProject.name = "ottnavigator-uhdextreme"
 // :core:compat     probe/profile/budget/quirk policy core
 // :core:player     player contract shared by the player engines
 // :core:modules    module registry / loader
+// :core:uhd        pure UHD geometry/presentation policy (no Android deps)
 // :qoe:api         QoE sink API shared by the QoE backends
 include(":core:mechanics")
 include(":core:compat")
 include(":core:player")
 include(":core:modules")
+include(":core:uhd")
 include(":qoe:api")
 
 // ---- Android library modules (com.android.library, compileSdk 36, minSdk 21) ----

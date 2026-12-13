@@ -124,6 +124,7 @@ kotlin {
 
 dependencies {
     implementation(project(":core:compat"))
+    implementation(project(":core:uhd"))
 
     // Common module graph: every module the base build may link. All of these are compile
     // clean placeholders today; the owning tasks fill them in without touching this file.
