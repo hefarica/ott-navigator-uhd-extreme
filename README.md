@@ -1,5 +1,11 @@
 # OTT Navigator UHD Extreme · Cristal
 
+**Punto de retorno de Xiaomi 31** · [Código etiquetado](https://github.com/hefarica/ott-navigator-uhd-extreme/tree/xiaomi-retorno-31-20261213) · [Huella de la copia instalada](docs/SSOT-APK.md) · [Cómo restaurarla](docs/SOP-APK.md) · [Mediciones del directo](docs/evidence/live-edge-31-2026-12-13.json)
+
+El 13 de diciembre se recuperó la reproducción en el Xiaomi con Cristal 31. La señal observada fue 720p sobre superficie UHD, con salida PCM y descartes de vídeo pendientes de optimizar. Las ramas `respaldo/continuidad-33-20261213` y `respaldo/guia-36-20261213` conservan las pruebas posteriores.
+
+[Inventario de la 31](docs/INVENTARIO-31.md) y [resguardo verificado de la APK](scripts/Guardar-ApkValidada.ps1). El retorno de Xiaomi conserva el binario original. Las pruebas de continuidad y portada se mantienen en ramas independientes.
+
 **Corte del 13 de diciembre de 2026** · Android TV · Kotlin, Compose y Media3 1.8.1 · Rama de integración `ui/cristal-rea`
 
 UHD Extreme busca que una señal IPTV se pueda ver de principio a fin en un reproductor compacto conectado a un televisor 4K. El reto práctico es decidir cuándo dedicar recursos a mejorar el detalle y cuándo reservarlos para que avancen el sonido y la imagen.
@@ -28,10 +34,6 @@ Esta rama contiene una compilación de prueba. La homologación sigue abierta en
 Se conserva a continuación la documentación previa para reproducir los ensayos históricos. Para interpretar resultados de esta rama, consulta primero el SSOT del corte.
 
 # OTT Navigator UHD Extreme — Android port
-
-**Punto de retorno de Xiaomi 31** · [Código etiquetado](https://github.com/hefarica/ott-navigator-uhd-extreme/tree/xiaomi-retorno-31-20261213) · [Huella de la copia instalada](docs/SSOT-APK.md) · [Cómo restaurarla](docs/SOP-APK.md) · [Mediciones del directo](docs/evidence/live-edge-31-2026-12-13.json)
-
-El 13 de diciembre se recuperó la reproducción en el Xiaomi con Cristal 31. La señal observada fue 720p sobre superficie UHD, con salida PCM y descartes de vídeo pendientes de optimizar. Las ramas `respaldo/continuidad-33-20261213` y `respaldo/guia-36-20261213` conservan las pruebas posteriores.
 
 Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Android app
 (`:app`) with a probe-driven compatibility layer, Media3 playback and the Xtream/M3U/XMLTV

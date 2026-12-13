@@ -1,5 +1,7 @@
 > **Actualización del 13 de diciembre de 2026 en `ui/cristal-rea`.** La [ficha de la APK](SSOT-APK.md), el [procedimiento](SOP-APK.md) y la [evidencia de directo](evidence/sky-4441-2026-12-13.json) documentan el trabajo posterior. REA-0 sigue abierto, con 0 de 3 equipos certificados. Las puertas que figuran debajo conservan su fecha y alcance originales.
 
+[Inventario de la 31](INVENTARIO-31.md) y [resguardo verificado de la APK](../scripts/Guardar-ApkValidada.ps1). El retorno de Xiaomi conserva el binario original. Las pruebas de continuidad y portada se mantienen en ramas independientes.
+
 # STATE — estado real de las puertas G0–G7
 
 Fecha: **2026-12-10 (America/Bogota); actualizado 2026-12-11 con G3-retry (t51)**. Ámbito: rama `fix/playback` del repositorio
