@@ -31,6 +31,14 @@ enum class UhdReconstructionMethod {
     GL_READBACK,
 }
 
+/** APK ART/AOT state observed for this receipt; legacy receipts leave it null. */
+enum class UhdAotState {
+    VERIFY,
+    SPEED_PROFILE,
+    SPEED,
+    AOT_UNAVAILABLE,
+}
+
 data class UhdReceiptProfile(
     val profile: String,
     val model: String,
@@ -85,6 +93,10 @@ data class UhdApkIdentity(
  */
 data class UhdReceipt(
     val state: UhdReceiptState = UhdReceiptState.UNTESTED,
+    /** True for a debuggable APK, false for a release/non-debuggable build; null = legacy. */
+    val debugBuild: Boolean? = null,
+    /** Observed ART/AOT mode; null = legacy receipt. */
+    val aotState: UhdAotState? = null,
     val profile: UhdReceiptProfile? = null,
     val presentationPath: UhdPresentationPath? = null,
     val presented: UhdPresented? = null,
@@ -170,6 +182,8 @@ data class UhdReceipt(
     /** Evidence required for PASS/HOMOLOGATED; TESTED may legitimately have null metrics. */
     val missingFields: List<String> = buildList {
         if (state != UhdReceiptState.PASS && state != UhdReceiptState.HOMOLOGATED) return@buildList
+        if (debugBuild == null) add("debug_build")
+        if (aotState == null) add("aot_state")
         if (profile == null) add("profile")
         if (presentationPath == null) add("presentation_path")
         if (presented == null) add("presented_size")
@@ -234,6 +248,8 @@ data class UhdReceipt(
         appendField("state", quoted(effectiveState.name))
         appendField("requested_state", quoted(state.name))
         appendField("rejection_cause", stringOrNull(rejectionCause))
+        appendField("debug_build", boolean(debugBuild))
+        appendField("aot_state", quoted(aotState?.name))
         appendField("profile", quoted(profile?.profile))
         appendField("model", quoted(profile?.model))
         appendField("version", quoted(profile?.version))
@@ -338,6 +354,7 @@ data class UhdReceipt(
             val fields = obj.fields
             val allowed = setOf(
                 "schema_version", "state", "requested_state", "rejection_cause",
+                "debug_build", "aot_state",
                 "profile", "model", "version", "params", "presentation_path",
                 "presented_size", "canvas", "canvas_limited", "canvas_limited_cause",
                 "active_region", "tunnel_engaged", "hwc_composition_type", "pts_us", "drops",
@@ -367,6 +384,8 @@ data class UhdReceipt(
             val apk = apk(fields)
             val receipt = UhdReceipt(
                 state = declared,
+                debugBuild = boolOrNull(fields, "debug_build"),
+                aotState = aotState(fields),
                 profile = profile,
                 presentationPath = presentationPath(fields),
                 presented = size(fields, "presented_size"),
@@ -513,6 +532,12 @@ data class UhdReceipt(
             val value = stringOrNull(fields, "reconstruction_method") ?: return null
             return UhdReconstructionMethod.entries.firstOrNull { it.name == value }
                 ?: throw IllegalArgumentException("unknown reconstruction_method " + value)
+        }
+
+        private fun aotState(fields: Map<String, JsonValue>): UhdAotState? {
+            val value = stringOrNull(fields, "aot_state") ?: return null
+            return UhdAotState.entries.firstOrNull { it.name == value }
+                ?: throw IllegalArgumentException("unknown aot_state " + value)
         }
 
         private fun profile(fields: Map<String, JsonValue>): UhdReceiptProfile? {

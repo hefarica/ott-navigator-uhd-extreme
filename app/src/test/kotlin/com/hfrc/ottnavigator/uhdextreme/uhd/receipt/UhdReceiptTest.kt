@@ -49,6 +49,8 @@ class UhdReceiptTest {
         apkIdentity: UhdApkIdentity? = apk,
     ) = UhdReceipt(
         state = state,
+        debugBuild = false,
+        aotState = UhdAotState.SPEED_PROFILE,
         profile = profile(),
         presentationPath = path,
         presented = presented,
@@ -77,6 +79,50 @@ class UhdReceiptTest {
             "face" to ActiveRegion(0, 300, 1200, 900),
         ),
     )
+
+    @Test
+    fun `legacy receipts without debug build and AOT fields parse as null and PASS becomes N_D`() {
+        val json = full().toJson()
+            .replace("\"debug_build\":false,", "")
+            .replace("\"aot_state\":\"SPEED_PROFILE\",", "")
+            .replace("\"missing_fields\":[]", "\"missing_fields\":[\"debug_build\",\"aot_state\"]")
+
+        val parsed = UhdReceipt.parse(json)
+
+        assertNull(parsed.debugBuild)
+        assertNull(parsed.aotState)
+        assertEquals(UhdReceiptState.N_D, parsed.effectiveState)
+        assertTrue(parsed.missingFields.contains("debug_build"))
+        assertTrue(parsed.missingFields.contains("aot_state"))
+        assertTrue(parsed.toJson().contains("\"debug_build\":null"))
+        assertTrue(parsed.toJson().contains("\"aot_state\":null"))
+    }
+
+    @Test
+    fun `debug build true and every AOT state are accepted without changing PASS`() {
+        val debug = full().copy(debugBuild = true, aotState = UhdAotState.VERIFY)
+        assertEquals(UhdReceiptState.PASS, debug.effectiveState)
+        assertTrue(debug.accreditsPresentation)
+
+        for (state in UhdAotState.entries) {
+            val receipt = full().copy(aotState = state)
+            assertEquals("AOT state $state", UhdReceiptState.PASS, receipt.effectiveState)
+        }
+        val unavailable = full().copy(aotState = UhdAotState.AOT_UNAVAILABLE)
+        assertEquals(UhdReceiptState.PASS, unavailable.effectiveState)
+        assertTrue(unavailable.toJson().contains("\"aot_state\":\"AOT_UNAVAILABLE\""))
+    }
+
+    @Test
+    fun `strict parser rejects an unknown AOT state or wrong debug_build type`() {
+        val json = full().toJson()
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"aot_state\":\"SPEED_PROFILE\"", "\"aot_state\":\"TURBO\""))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"debug_build\":false", "\"debug_build\":\"false\""))
+        }
+    }
 
     @Test
     fun `a tested receipt with N-D distance round-trips through the strict parser`() {
@@ -121,6 +167,8 @@ class UhdReceiptTest {
         val json = receipt.toJson()
         assertTrue(json.startsWith("{\"schema_version\":2,"))
         for (field in listOf(
+            "\"debug_build\":false",
+            "\"aot_state\":\"SPEED_PROFILE\"",
             "\"tunnel_engaged\":false",
             "\"hwc_composition_type\":\"DEVICE\"",
             "\"drops\":3",
