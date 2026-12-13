@@ -5,139 +5,306 @@ import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresentationPath
 import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresented
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.util.Locale
 
+/**
+ * T13/UhdReceipt v2: observed facts, strict parsing, tunnel/HWC coupling, nullable metrics,
+ * derived distance, GL_READBACK artifact checks, canonical chain hash and APK identity.
+ */
 class UhdReceiptTest {
+
+    private val apk = UhdApkIdentity(
+        sha256 = "a".repeat(64),
+        flavor = "base",
+        abi = "arm64-v8a",
+        signed = true,
+    )
+    private val chainHash = UhdChainHash.sha256(
+        mapOf("b" to 2.0, "a" to 1, "filter" to "lanczos3"),
+    )
 
     private fun profile() = UhdReceiptProfile(
         profile = "P5",
         model = "AFTKA",
-        version = "uhd-1",
-        params = mapOf("b" to "2", "a" to "1"),
+        version = "uhd-2",
+        params = linkedMapOf("b" to "2", "a" to "1"),
     )
 
     private fun full(
         state: UhdReceiptState = UhdReceiptState.PASS,
-        buffer: Boolean? = true,
-        observed: Boolean? = true,
+        path: UhdPresentationPath = UhdPresentationPath.GL_CHAIN,
+        hwc: UhdHwcCompositionType? = UhdHwcCompositionType.DEVICE,
+        tunnelEngaged: Boolean? = false,
+        presented: UhdPresented = UhdPresented(1920, 1080),
+        measuredDistance: Double? = 2.0,
+        reconstruction: UhdReconstructionMethod = UhdReconstructionMethod.GL_READBACK,
+        artifactWidth: Int = 3840,
+        artifactHeight: Int = 2160,
+        artifactHash: String? = "panel-sha",
+        apkIdentity: UhdApkIdentity? = apk,
     ) = UhdReceipt(
         state = state,
         profile = profile(),
-        presentationPath = UhdPresentationPath.GL_CHAIN,
-        presented = UhdPresented(1920, 1080),
+        presentationPath = path,
+        presented = presented,
         canvas = UhdPresented(3840, 2160),
         canvasLimited = false,
-        activeRegion = ActiveRegion(0, 0, 2880, 2160),
+        activeRegion = ActiveRegion(0, 0, 3840, 2160),
+        tunnelEngaged = tunnelEngaged,
+        hwcCompositionType = hwc,
         ptsUs = 123_456L,
         drops = 3L,
-        costMs = 4.5,
-        chainHash = "abc123",
-        bufferReconstructed = buffer,
-        presentationObserved = observed,
+        cost = UhdCostStats(4.5, 8.0, "device"),
+        chainHash = chainHash,
+        reconstructionMethod = reconstruction,
+        artifactWidth = artifactWidth,
+        artifactHeight = artifactHeight,
+        artifactHash = artifactHash,
         capture = "panel.png",
         captureKind = "player",
-        viewingDistanceM = 2.0,
-        regions = mapOf(
+        viewingDistanceMeasuredM = measuredDistance,
+        apk = apkIdentity,
+        sessionDurationS = 7300L,
+        zapCount = 21,
+        thresholdsPassed = true,
+        regions = linkedMapOf(
             "text" to ActiveRegion(0, 0, 1200, 300),
             "face" to ActiveRegion(0, 300, 1200, 900),
         ),
     )
 
     @Test
-    fun `a complete observed receipt is PASS and includes every mandatory field`() {
+    fun `a tested receipt with N-D distance round-trips through the strict parser`() {
+        val tested = UhdReceipt(
+            state = UhdReceiptState.TESTED,
+            presented = UhdPresented(1280, 720),
+        )
+        assertNull(tested.distanceRequiredM)
+
+        val parsed = UhdReceipt.parse(tested.toJson())
+
+        assertEquals(UhdReceiptState.TESTED, parsed.effectiveState)
+        assertNull(parsed.distanceRequiredM)
+        assertEquals(tested.toJson(), parsed.toJson())
+    }
+
+    @Test
+    fun `a downgraded TUNNEL PASS round-trips with requested state and cause`() {
+        val requested = full(
+            path = UhdPresentationPath.TUNNEL,
+            hwc = UhdHwcCompositionType.DEVICE,
+            tunnelEngaged = true,
+        )
+        assertEquals(UhdReceiptState.TESTED, requested.effectiveState)
+
+        val json = requested.toJson()
+        val parsed = UhdReceipt.parse(json)
+
+        assertEquals(UhdReceiptState.PASS, parsed.state)
+        assertEquals(UhdReceiptState.TESTED, parsed.effectiveState)
+        assertEquals("TUNNEL_NOT_ENGAGED", parsed.rejectionCause)
+        assertEquals(json, parsed.toJson())
+    }
+
+    @Test
+    fun `schema version 2 and complete PASS serialize with canonical required fields`() {
         val receipt = full()
         assertEquals(UhdReceiptState.PASS, receipt.effectiveState)
         assertTrue(receipt.accreditsPresentation)
         assertTrue(receipt.missingFields.isEmpty())
+
         val json = receipt.toJson()
+        assertTrue(json.startsWith("{\"schema_version\":2,"))
         for (field in listOf(
-            "\"profile\":\"P5\"",
-            "\"model\":\"AFTKA\"",
-            "\"version\":\"uhd-1\"",
-            "\"presentation_path\":\"GL_CHAIN\"",
-            "\"presented_size\":[1920,1080]",
-            "\"canvas\":[3840,2160]",
-            "\"active_region\":[0,0,2880,2160]",
-            "\"pts_us\":123456",
+            "\"tunnel_engaged\":false",
+            "\"hwc_composition_type\":\"DEVICE\"",
             "\"drops\":3",
-            "\"cost_ms\":4.5",
-            "\"chain_hash\":\"abc123\"",
-            "\"buffer_reconstructed\":true",
-            "\"presentation_observed\":true",
-            "\"capture\":\"panel.png\"",
-            "\"viewing_distance_m\":2",
+            "\"pts_us\":123456",
+            "\"cost_ms_p50\":4.500000",
+            "\"cost_ms_p95\":8.000000",
+            "\"cost_source\":\"device\"",
+            "\"chain_hash\":\"$chainHash\"",
+            "\"reconstruction_method\":\"GL_READBACK\"",
+            "\"artifact_width\":3840",
+            "\"artifact_height\":2160",
+            "\"artifact_hash\":\"panel-sha\"",
+            "\"distance_required_m\":2.000000",
+            "\"distance_measured_m\":2.000000",
+            "\"apk_sha256\":\"${"a".repeat(64)}\"",
+            "\"apk_flavor\":\"base\"",
+            "\"apk_abi\":\"arm64-v8a\"",
+            "\"apk_signed\":true",
         )) {
             assertTrue("missing $field in $json", json.contains(field))
         }
         assertFalse(json.contains("\n"))
+        val parsed = UhdReceipt.parse(json)
+        assertEquals(receipt.toJson(), parsed.toJson())
+        assertEquals(UhdReceiptState.PASS, parsed.effectiveState)
     }
 
     @Test
-    fun `a 4K canvas alone is N_D and does not accredit presentation`() {
-        val receipt = UhdReceipt(
-            state = UhdReceiptState.PASS,
-            profile = profile(),
-            presentationPath = UhdPresentationPath.GL_CHAIN,
-            presented = UhdPresented(3840, 2160),
-            canvas = UhdPresented(3840, 2160),
-            canvasLimited = false,
-            activeRegion = ActiveRegion(0, 0, 3840, 2160),
+    fun `strict parser rejects unknown fields duplicate keys and schema mismatch`() {
+        val json = full().toJson()
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.dropLast(1) + ",\"bogus\":1}")
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"schema_version\":2", "\"schema_version\":1"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"state\":\"PASS\"", "\"state\":\"PASS\",\"state\":\"TESTED\""))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse("{\"schema_version\":2")
+        }
+    }
+
+    @Test
+    fun `TUNNEL requires SIDEBAND and tunnel engaged not false for PASS`() {
+        val device = full(path = UhdPresentationPath.TUNNEL, hwc = UhdHwcCompositionType.DEVICE, tunnelEngaged = true)
+        assertEquals(UhdReceiptState.TESTED, device.effectiveState)
+        assertEquals("TUNNEL_NOT_ENGAGED", device.rejectionCause)
+        assertFalse(device.accreditsPresentation)
+
+        val notEngaged = full(path = UhdPresentationPath.TUNNEL, hwc = UhdHwcCompositionType.SIDEBAND, tunnelEngaged = false)
+        assertEquals(UhdReceiptState.TESTED, notEngaged.effectiveState)
+        assertEquals("TUNNEL_NOT_ENGAGED", notEngaged.rejectionCause)
+
+        val sideband = full(path = UhdPresentationPath.TUNNEL, hwc = UhdHwcCompositionType.SIDEBAND, tunnelEngaged = true)
+        assertEquals(UhdReceiptState.PASS, sideband.effectiveState)
+        assertTrue(sideband.accreditsPresentation)
+    }
+
+    @Test
+    fun `null is absence and negative sentinel is rejected`() {
+        val tested = UhdReceipt(state = UhdReceiptState.TESTED)
+        assertEquals(UhdReceiptState.TESTED, tested.effectiveState)
+        assertNull(tested.ptsUs)
+        assertNull(tested.drops)
+        assertNull(tested.cost)
+        assertNull(tested.viewingDistanceMeasuredM)
+        val json = tested.toJson()
+        assertTrue(json.contains("\"pts_us\":null"))
+        assertTrue(json.contains("\"drops\":null"))
+        assertTrue(json.contains("\"cost_ms_p50\":null"))
+        assertTrue(json.contains("\"distance_measured_m\":null"))
+
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt(state = UhdReceiptState.TESTED, ptsUs = -1L)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt(state = UhdReceiptState.TESTED, drops = -1L)
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt(state = UhdReceiptState.TESTED, cost = UhdCostStats(-1.0, 1.0, "device"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt(state = UhdReceiptState.TESTED, viewingDistanceMeasuredM = -1.0)
+        }
+    }
+
+    @Test
+    fun `distance is derived from presented size and a mismatch rejects PASS`() {
+        val at1080 = full(presented = UhdPresented(1920, 1080), measuredDistance = 2.0)
+        assertEquals(2.0, at1080.distanceRequiredM!!, 0.0)
+        assertEquals(UhdReceiptState.PASS, at1080.effectiveState)
+
+        val at1440 = full(presented = UhdPresented(2560, 1440), measuredDistance = 2.0)
+        assertEquals(2.0, at1440.distanceRequiredM!!, 0.0)
+
+        val at2160 = full(presented = UhdPresented(3840, 2160), measuredDistance = 2.5)
+        assertEquals(2.5, at2160.distanceRequiredM!!, 0.0)
+
+        val below = full(presented = UhdPresented(1280, 720), measuredDistance = null)
+        assertNull(below.distanceRequiredM)
+        assertEquals(UhdReceiptState.N_D, below.effectiveState)
+
+        val mismatch = full(presented = UhdPresented(1920, 1080), measuredDistance = 2.5)
+        assertTrue(mismatch.distanceMismatch)
+        assertEquals(UhdReceiptState.N_D, mismatch.effectiveState)
+        assertTrue(mismatch.rejectionCause!!.contains("distance_mismatch"))
+    }
+
+    @Test
+    fun `reconstruction must be GL_READBACK and artifact dimensions must equal canvas`() {
+        val notGl = full(reconstruction = UhdReconstructionMethod.GL_READBACK).copy(
+            reconstructionMethod = null,
         )
-        assertEquals(UhdReceiptState.N_D, receipt.effectiveState)
-        assertFalse(receipt.accreditsPresentation)
-        assertTrue(receipt.missingFields.contains("pts_us"))
-        assertTrue(receipt.missingFields.contains("drops"))
-        assertTrue(receipt.missingFields.contains("cost_ms"))
-        assertTrue(receipt.missingFields.contains("chain_hash"))
-        assertTrue(receipt.missingFields.contains("buffer_reconstructed"))
-        assertTrue(receipt.toJson().contains("\"state\":\"N_D\""))
+        assertEquals(UhdReceiptState.N_D, notGl.effectiveState)
+        assertTrue(notGl.missingFields.contains("reconstruction_method"))
+
+        val wrongWidth = full(artifactWidth = 1920)
+        assertEquals(UhdReceiptState.N_D, wrongWidth.effectiveState)
+        assertTrue(wrongWidth.missingFields.contains("artifact_width_mismatch"))
+
+        val wrongHeight = full(artifactHeight = 1080)
+        assertEquals(UhdReceiptState.N_D, wrongHeight.effectiveState)
+        assertTrue(wrongHeight.missingFields.contains("artifact_height_mismatch"))
+
+        val noHash = full(artifactHash = null)
+        assertEquals(UhdReceiptState.N_D, noHash.effectiveState)
+        assertTrue(noHash.missingFields.contains("artifact_hash"))
     }
 
     @Test
-    fun `PASS without reconstructed buffer or presentation falls to N_D`() {
-        assertEquals(UhdReceiptState.N_D, full(buffer = false).effectiveState)
-        assertEquals(UhdReceiptState.N_D, full(observed = false).effectiveState)
-        assertEquals(UhdReceiptState.N_D, full(buffer = null).effectiveState)
+    fun `HOMOLOGATED requires 7200 seconds 20 zaps and thresholds`() {
+        val ok = full(state = UhdReceiptState.HOMOLOGATED)
+        assertEquals(UhdReceiptState.HOMOLOGATED, ok.effectiveState)
+
+        val short = full(state = UhdReceiptState.HOMOLOGATED).copy(sessionDurationS = 7199L)
+        assertEquals(UhdReceiptState.N_D, short.effectiveState)
+        assertTrue(short.missingFields.contains("session_duration_s"))
+
+        val fewZaps = full(state = UhdReceiptState.HOMOLOGATED).copy(zapCount = 19)
+        assertEquals(UhdReceiptState.N_D, fewZaps.effectiveState)
+        assertTrue(fewZaps.missingFields.contains("zap_count"))
+
+        val noThresholds = full(state = UhdReceiptState.HOMOLOGATED).copy(thresholdsPassed = false)
+        assertEquals(UhdReceiptState.N_D, noThresholds.effectiveState)
+        assertTrue(noThresholds.missingFields.contains("thresholds_passed"))
     }
 
     @Test
-    fun `missing profile or active region is N_D`() {
-        val receipt = full().copy(profile = null, activeRegion = null)
-        assertEquals(UhdReceiptState.N_D, receipt.effectiveState)
-        assertTrue(receipt.missingFields.contains("profile"))
-        assertTrue(receipt.missingFields.contains("active_region"))
+    fun `PASS requires chain hash APK and complete evidence`() {
+        val missingProfile = full().copy(profile = null)
+        assertEquals(UhdReceiptState.N_D, missingProfile.effectiveState)
+        assertTrue(missingProfile.missingFields.contains("profile"))
+
+        val missingChain = full().copy(chainHash = null)
+        assertEquals(UhdReceiptState.N_D, missingChain.effectiveState)
+        assertTrue(missingChain.missingFields.contains("chain_hash"))
+
+        val missingApk = full().copy(apk = null)
+        assertEquals(UhdReceiptState.N_D, missingApk.effectiveState)
+        assertTrue(missingApk.missingFields.contains("apk"))
     }
 
     @Test
-    fun `BLOCKED cannot carry invented numbers`() {
+    fun `BLOCKED requires owner and review date`() {
         assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt(state = UhdReceiptState.BLOCKED, ptsUs = 1L)
+            UhdReceipt(state = UhdReceiptState.BLOCKED)
         }
         assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt(state = UhdReceiptState.BLOCKED, drops = 0L)
-        }
-        assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt(state = UhdReceiptState.BLOCKED, costMs = 0.0)
-        }
-        assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt(state = UhdReceiptState.BLOCKED, viewingDistanceM = 2.0)
+            UhdReceipt(state = UhdReceiptState.BLOCKED, blockedOwner = "owner")
         }
         val blocked = UhdReceipt(
             state = UhdReceiptState.BLOCKED,
-            profile = profile(),
-            canvas = UhdPresented(3840, 2160),
+            blockedOwner = "owner",
+            blockedReviewDate = "2026-12-13",
         )
         assertEquals(UhdReceiptState.BLOCKED, blocked.effectiveState)
-        val json = blocked.toJson()
-        assertTrue(json.contains("\"pts_us\":null"))
-        assertTrue(json.contains("\"drops\":null"))
-        assertTrue(json.contains("\"cost_ms\":null"))
+        assertTrue(blocked.toJson().contains("\"blocked_owner\":\"owner\""))
+        assertTrue(blocked.toJson().contains("\"blocked_review_date\":\"2026-12-13\""))
     }
 
     @Test
-    fun `JSON is stable regardless of parameter and region insertion order`() {
+    fun `canonical JSON is stable regardless of map insertion order`() {
         val first = full().copy(
             profile = profile().copy(params = linkedMapOf("b" to "2", "a" to "1")),
         )
@@ -154,15 +321,51 @@ class UhdReceiptTest {
     }
 
     @Test
-    fun `negative measurements and missing limited cause are rejected`() {
-        assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt(state = UhdReceiptState.TESTED, ptsUs = -1L)
+    fun `chain hash canonicalizes key order floats locale and excludes volatile fields`() {
+        val original = Locale.getDefault()
+        try {
+            Locale.setDefault(Locale.FRANCE)
+            val first = UhdChainHash.canonicalize(
+                linkedMapOf(
+                    "b" to 2.0,
+                    "a" to 1,
+                    "nested" to linkedMapOf("z" to 1.5f, "y" to "x"),
+                    "timestamp" to "2026-12-13T00:00:00Z",
+                    "path" to "/tmp/chain.json",
+                ),
+            )
+            val second = UhdChainHash.canonicalize(
+                linkedMapOf(
+                    "nested" to linkedMapOf("y" to "x", "z" to 1.5f),
+                    "a" to 1,
+                    "b" to 2.0,
+                ),
+            )
+            assertEquals(first, second)
+            assertTrue(first.contains("\"a\":1"))
+            assertTrue(first.contains("2.000000"))
+            assertTrue(first.contains("1.500000"))
+            assertFalse(first.contains("timestamp"))
+            assertFalse(first.contains("/tmp"))
+            assertEquals(64, UhdChainHash.sha256(mapOf("a" to 1)).length)
+        } finally {
+            Locale.setDefault(original)
         }
+    }
+
+    @Test
+    fun `APK identity must be complete and parser rejects partial APK fields`() {
         assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt(state = UhdReceiptState.TESTED, drops = -1L)
+            UhdApkIdentity("not-a-sha", "base", "arm64-v8a", true)
         }
+        val json = full().toJson()
+        val partial = json
+            .replace("\"apk_sha256\":\"${"a".repeat(64)}\"", "\"apk_sha256\":\"${"a".repeat(64)}\"")
+            .replace("\"apk_flavor\":\"base\"", "\"apk_flavor\":null")
         assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt(state = UhdReceiptState.TESTED, canvasLimited = true)
+            UhdReceipt.parse(partial)
         }
+        val parsed = UhdReceipt.parse(json)
+        assertEquals(apk, parsed.apk)
     }
 }
