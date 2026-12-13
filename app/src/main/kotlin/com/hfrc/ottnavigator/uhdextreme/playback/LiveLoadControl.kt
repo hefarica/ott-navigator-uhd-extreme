@@ -13,9 +13,9 @@ internal class LiveLoadControl(plan: LoadControlPlan) : DefaultLoadControl(
 ) {
     val reserve = LiveReserve(plan.maxBufferMs,plan.bufferForPlaybackMs,plan.targetBufferBytes)
     @Volatile private var live = false
-    fun select(enabled: Boolean) {
+    fun select(enabled: Boolean, returning: Boolean = false) {
         live = enabled
-        reserve.reset()
+        reserve.reset(returning)
     }
     override fun shouldStartPlayback(parameters: LoadControl.Parameters): Boolean =
         if (live) reserve.ready(parameters.bufferedDurationUs / 1000,

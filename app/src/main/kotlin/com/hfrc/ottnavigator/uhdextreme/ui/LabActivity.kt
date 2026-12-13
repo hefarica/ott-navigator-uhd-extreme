@@ -15,6 +15,21 @@ import com.hfrc.ottnavigator.uhdextreme.playback.*
 /** Private, TV-focusable editor. Only a document chosen by the user can be imported. */
 class LabActivity : Activity() {
     private lateinit var status: TextView
+    private lateinit var network: TextView
+    private val refresh = object : Runnable {
+        override fun run() {
+            if (network.text != LabStore.network) network.text = LabStore.network
+            network.postDelayed(this,1000L)
+        }
+    }
+    override fun onResume() {
+        super.onResume()
+        if (::network.isInitialized) network.post(refresh)
+    }
+    override fun onPause() {
+        if (::network.isInitialized) network.removeCallbacks(refresh)
+        super.onPause()
+    }
     private lateinit var column: LinearLayout
     private fun dp(n: Int) = (resources.displayMetrics.density*n).toInt()
     private fun note(value: String, size: Float = 15f) = TextView(this).apply {
@@ -95,6 +110,7 @@ class LabActivity : Activity() {
         window.setLayout((resources.displayMetrics.widthPixels*.86).toInt(),(resources.displayMetrics.heightPixels*.9).toInt())
         note("Laboratorio UHD    /    Imagen y continuidad",21f)
         status = note("")
+        network = note(LabStore.network,14f)
         show(LabStore.notice)
         val controls = row()
         button(controls,"Importar JSON") {

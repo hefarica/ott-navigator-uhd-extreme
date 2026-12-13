@@ -32,6 +32,8 @@ kotlin {
 }
 
 dependencies {
+    // Only the built-in, numerics-only stream policy uses this JVM interpreter.
+    implementation("org.luaj:luaj-jse:3.0.1")
     // The Module contract (id, availability, start/stop) and its contract-test template.
     implementation(project(":core:modules"))
     // The cooperative callback budget (Mechanics.Lua.callback_budget_ms) is policy.

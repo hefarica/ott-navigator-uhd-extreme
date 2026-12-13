@@ -5,6 +5,7 @@ import org.json.JSONObject
 internal data class LabRule(
     val id: String, val height: Int, val targetMs: Int, val startMs: Int,
     val resumeMs: Int, val denoise: Float, val requestedHeight: Int,
+    val network: RefillPlan = RefillPlan(capMs = targetMs),
 )
 
 internal data class LabPolicy(val version: String, val rules: Map<String,LabRule>, val values: Int) {
@@ -63,8 +64,24 @@ internal data class LabPolicy(val version: String, val rules: Map<String,LabRule
                     ?.optJSONArray("params")?.optString(0).orEmpty()
                 val strength = Regex("(?:luma_spatial|nlmeans=s)=([0-9.]+)").find(params)
                     ?.groupValues?.get(1)?.toFloatOrNull() ?: 0f
+                val cfg = p.optJSONObject("prefetch_config")
+                val effective = b.getJSONObject("effective")
+                val count = effective.optInt("prefetch_segments",
+                    cfg?.optInt("segments_ahead",cfg.optInt("prefetch_segments",4)) ?: 4)
+                val floor = cfg?.optInt("buffer_floor_pct",30) ?: 30
+                val restored = cfg?.optInt("recovery_target_pct",80) ?: 80
+                val segment = policy.optDouble("segment_duration_s",4.0)
+                val minimum = cfg?.optDouble("min_bandwidth_mbps",0.0) ?: 0.0
+                require(count in 0..128 && segment in 0.1..60.0 && minimum in 0.0..10000.0)
+                require(floor in 1..90 && restored in (floor+1)..100)
+                // A TS body has no independently fetchable segments. Translate the look-ahead
+                // into a time horizon and a bounded series of reads on the same transport.
+                val network = RefillPlan(cap * 1000, count.coerceAtMost(12),
+                    (segment * 1000 * count).toInt().coerceIn(3000,24000),
+                    (minimum * 1000).toInt(),floor,restored,
+                    count > 0 && (cfg?.optBoolean("continuous_prefetch",true) ?: true))
                 LabRule(id, sourceHeight, minOf(target,cap)*1000, start, resume,
-                    (strength * 0.05f).coerceIn(0f,0.18f), canvas)
+                    (strength * 0.05f).coerceIn(0f,0.18f), canvas, network)
             }
             // Walk unknown metadata too. Never interpret strings as commands, HTTP headers or URLs.
             fun leaves(v: Any?,depth: Int): Int {

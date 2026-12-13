@@ -278,6 +278,10 @@ class ResilientHttpConnection internal constructor(
         return connection.inputStream.read(buffer, offset, length)
     }
 
+    internal fun availableBytes(): Int = try {
+        if (closed || skipRemaining > 0L) 0 else connection.inputStream.available().coerceAtLeast(0)
+    } catch (_: IOException) { 0 }
+
     private fun skipToPosition() {
         if (skipRemaining <= 0L) return
         val scratch = ByteArray(SKIP_BUFFER_BYTES)

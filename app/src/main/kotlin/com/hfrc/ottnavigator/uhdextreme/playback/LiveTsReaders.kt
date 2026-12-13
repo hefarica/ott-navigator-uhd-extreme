@@ -474,30 +474,57 @@ internal class SyncAudioReader(
     }
 }
 
+private class EdgeReader(
+    private val original: TsPayloadReader,
+    private val clock: LiveEdgeClock
+) : TsPayloadReader by original {
+    override fun init(adjuster: TimestampAdjuster, output: ExtractorOutput, ids: TsPayloadReader.TrackIdGenerator) {
+        original.init(adjuster, object : ForwardingExtractorOutput(output) {
+            override fun track(id: Int, type: Int): TrackOutput {
+                val track = super.track(id,type)
+                if (type != C.TRACK_TYPE_VIDEO && type != C.TRACK_TYPE_AUDIO) return track
+                return object : ForwardingTrackOutput(track) {
+                    override fun sampleMetadata(timeUs: Long, flags: Int, size: Int, offset: Int,
+                        cryptoData: TrackOutput.CryptoData?) {
+                        val base = adjuster.timestampOffsetUs
+                        val pts = if (timeUs == C.TIME_UNSET || base == C.TIME_UNSET) timeUs else
+                            clock.map(timeUs,base,type == C.TRACK_TYPE_VIDEO,
+                                flags and C.BUFFER_FLAG_KEY_FRAME != 0,size) ?: return
+                        super.sampleMetadata(pts,flags,size,offset,cryptoData)
+                    }
+                }
+            }
+        },ids)
+    }
+}
+
 internal class LiveTsReaders(
     private val probe: LiveAudioProbe,
-    private val stock: TsPayloadReader.Factory = DefaultTsPayloadReaderFactory(0, emptyList())
+    private val stock: TsPayloadReader.Factory = DefaultTsPayloadReaderFactory(0, emptyList()),
+    private val clock: LiveEdgeClock = LiveEdgeClock()
 ) : TsPayloadReader.Factory by stock {
     override fun createPayloadReader(streamType: Int, esInfo: TsPayloadReader.EsInfo): TsPayloadReader? {
         val reader = stock.createPayloadReader(streamType, esInfo)
         Log.i("UHDAUDIO","declared=$streamType parsed=" + (reader != null))
         if (reader == null) return null
-        return when (streamType) {
+        val actual = when (streamType) {
             TsExtractor.TS_STREAM_TYPE_H265, TsExtractor.TS_STREAM_TYPE_H264 -> TimedVideo(reader,probe)
             TsExtractor.TS_STREAM_TYPE_AC3, TsExtractor.TS_STREAM_TYPE_E_AC3 -> SyncAudioReader(reader,{ kind -> stock.createPayloadReader(kind,esInfo) },probe)
             else -> reader
         }
+        return EdgeReader(actual,clock)
     }
 }
 
 internal class LiveTsExtractors(
     private val probe: LiveAudioProbe,
-    private val factory: DefaultExtractorsFactory = DefaultExtractorsFactory()
+    private val factory: DefaultExtractorsFactory = DefaultExtractorsFactory(),
+    private val clock: LiveEdgeClock = LiveEdgeClock()
 ) : ExtractorsFactory by factory {
     private fun protect(list: Array<Extractor>): Array<Extractor> {
         for (i in list.indices) if (list[i] is TsExtractor) {
             list[i] = TsExtractor(TsExtractor.MODE_SINGLE_PMT, 0, DefaultSubtitleParserFactory(),
-                TimestampAdjuster(0L), LiveTsReaders(probe), TsExtractor.DEFAULT_TIMESTAMP_SEARCH_BYTES)
+                TimestampAdjuster(0L), LiveTsReaders(probe,clock=clock), TsExtractor.DEFAULT_TIMESTAMP_SEARCH_BYTES)
         }
         return list
     }
