@@ -39,6 +39,14 @@ class IngestController(
     private var selectedCategory: String? = null
     private var selectedStream: XtreamLiveStream? = null
     private var epgListings: List<EpgListing> = emptyList()
+    private val guideWorker = GuideRefresh.worker
+    private var feed: GuideFeed? = null
+    private var byGuideId = emptyMap<Int,String>()
+    private var guideJob: java.util.concurrent.Future<*>? = null
+    private var guideBackoff = 0L
+    private var guideRest = 0L
+    private val guideCache = LinkedHashMap<Int,GuidePage>()
+    @Volatile private var guideRequest = 0L
     private var metadata: MetadataDocument = MetadataDocument.EMPTY
     private var external: ExternalPlaylistConfig? = null
 
@@ -113,6 +121,7 @@ class IngestController(
     /** Validate, log in, load categories and streams, then save the credentials securely. */
     fun connect(baseUrl: String, username: String, password: String) {
         generation++
+        resetGuide()
         val connectGeneration = generation
         client = null
         selectedCategory = null
@@ -145,14 +154,19 @@ class IngestController(
                 val saved = SavedIngest(credentials.baseUrl,credentials.username,credentials.password)
                 val account = newClient.login()
                 if (connectGeneration != generation) return@Thread
+                val schedule = GuideFeed(credentials,account.serverInfo.timezone) { android.util.Log.i("UHDEPG",it) }
                 val loginMs = android.os.SystemClock.elapsedRealtime() - startMs
                 val label = account.serverInfo.url + ":" + account.serverInfo.port +
                     " · " + account.userInfo.status + " · auth " + account.userInfo.auth
                 val panelConnections = account.userInfo.maxConnections.toIntOrNull()?.coerceAtLeast(1) ?: 1
                 fun present(data: CatalogSnapshot, source: String) {
+                    val mapping = data.streams.filter { it.epgChannelId.isNotBlank() }.associate { it.streamId to it.epgChannelId.trim() }
                     mainHandler.post {
                         if (connectGeneration != generation) return@post
                         client = newClient
+                        feed = schedule
+                        byGuideId = mapping
+                        if (source != "preview") GuideRefresh.attach(this@IngestController,saved,account.serverInfo.timezone)
                         categories = data.categories
                         if (selectedCategory == null) streams = data.streams
                         setState(state.copy(
@@ -209,6 +223,8 @@ class IngestController(
             setState(state.copy(error = "not connected: choose a panel and press Connect", loading = false))
             return
         }
+        cancelGuide()
+        state = state.copy(guidePending = null)
         selectedCategory = categoryId
         selectedStream = null
         epgListings = emptyList()
@@ -242,44 +258,146 @@ class IngestController(
         }.apply { name = "uhd-ingest-category" }.start()
     }
 
-    /** Select a channel and load its short EPG. */
-    fun loadEpg(stream: XtreamLiveStream) {
-        val active = client
-        if (active == null) {
-            setState(state.copy(error = "not connected: choose a panel and press Connect", loading = false))
-            return
-        }
-        selectedStream = stream
-        epgListings = emptyList()
-        setState(
-            state.copy(
-                loading = true,
-                error = null,
-                selectedStream = stream,
-                epgListings = emptyList(),
-                status = "loading EPG for " + stream.name + "…",
-            ),
-        )
-        val session = generation
-        val request = ++epgRequest
-        Thread {
-            val result = runCatching { active.shortEpg(stream.streamId).listings }
+    fun loadEpg(stream: XtreamLiveStream) = guideWindow(stream,emptyList())
+
+    private fun cancelGuide() {
+        guideRequest++
+        guideJob?.cancel(false)
+        guideJob = null
+    }
+    internal fun guideIds(): Map<Int,String> = byGuideId
+    internal fun changedChannel(channel: String) {
+        val token = generation
+        val ids = (GuideRefresh.focus + guideCache.keys).distinct().filter { byGuideId[it] == channel }
+        if (ids.isEmpty()) return
+        guideWorker.execute {
+            val page = GuideRefresh.cached(channel,System.currentTimeMillis()/1000L)
             mainHandler.post {
-                if (session != generation || request != epgRequest ||
-                    selectedStream?.streamId != stream.streamId || client !== active) return@post
-                epgListings = result.getOrDefault(emptyList())
-                // An optional EPG failure must not disconnect an authenticated live session.
-                setState(state.copy(loading = false, epgListings = epgListings,
-                    error = if (result.isFailure) "EPG no disponible" else null,
-                    status = if (result.isFailure) "EPG unavailable" else "EPG " + epgListings.size))
+                if (token != generation) return@post
+                for (id in ids) {
+                    if (page == null) guideCache.remove(id) else putPage(id,page)
+                }
+                epgListings = guideCache[selectedStream?.streamId]?.rows.orEmpty()
+                setState(state.copy(guidePages=guideCache.toMap(),epgListings=epgListings))
+                GuideRefresh.saveSoon(guideCache.toMap())
             }
-        }.apply { name = "uhd-ingest-epg" }.start()
+        }
     }
 
-    private var epgRequest = 0L
+    internal fun acceptPages(pages: Map<Int,GuidePage>) {
+        if (feed == null || pages.isEmpty()) return
+        val now = System.currentTimeMillis()/1000L
+        for ((id,page) in pages) {
+            val prior = guideCache[id]
+            if (page.rows.isEmpty() || page.rows == prior?.rows ||
+                (prior != null && prior.current(now) != null && prior.checkedAt >= page.checkedAt)) continue
+            putPage(id,page)
+        }
+        epgListings = guideCache[selectedStream?.streamId]?.rows.orEmpty()
+        setState(state.copy(guidePages=guideCache.toMap(),epgListings=epgListings))
+    }
+
+    private fun resetGuide(cancel: Boolean = false) {
+        GuideRefresh.detach(cancel)
+        cancelGuide()
+        feed = null
+        byGuideId = emptyMap()
+        guideBackoff = 0L
+        guideRest = 0L
+        guideCache.clear()
+        state = state.copy(guidePages = emptyMap(),guidePending = null)
+    }
+
+    /** Main-thread ownership. Only the focused channel may change the detail and
+     * catch-up selection. A late result can populate its own row in the same account. */
+    fun guideWindow(focus: XtreamLiveStream?, visible: List<XtreamLiveStream>) {
+        cancelGuide()
+        if (focus == null) {
+            if (state.guidePending != null) setState(state.copy(guidePending = null))
+            return
+        }
+        val provider = feed ?: return
+        val session = generation
+        val request = guideRequest
+        val id = focus.streamId
+        val now = System.currentTimeMillis()/1000
+        val ids = (listOf(id) + visible.sortedBy { it.epgChannelId.isBlank() }.map { it.streamId })
+            .distinct().take(10)
+        GuideRefresh.focus = ids
+        val missing = ids.filter { guideCache[it]?.fresh(now,it == id) != true }
+        selectedStream = focus
+        epgListings = guideCache[id]?.rows.orEmpty()
+        guideBackoff = maxOf(guideBackoff,GuideRefresh.cooldownUntil)
+        val denied = guideBackoff > now || guideRest > now
+        if (missing.isNotEmpty()) GuideRefresh.priorityUntil = android.os.SystemClock.elapsedRealtime()+1600
+        if (id !in missing) android.util.Log.i("UHDEPG","focusHit=true rows=" + epgListings.size)
+        if (denied && id !in guideCache) putPage(id,GuidePage(emptyList(),
+            if (guideBackoff > now) GuideStatus.DENIED else GuideStatus.OFFLINE,
+            if (guideBackoff > now) guideBackoff - 300 else guideRest - 30,true))
+        setState(state.copy(selectedStream = focus, epgListings = epgListings,
+            guidePending = id.takeIf { !denied && it in missing }, guidePages = guideCache.toMap()))
+        if (denied) return
+        val pace = GuidePacing()
+        fun valid() = session == generation && request == guideRequest
+        fun schedule(index: Int, delay: Long = 0L, retry: Boolean = false) {
+            if (index >= missing.size || !valid()) return
+            val key = missing[index]
+            val detail = key == id
+            val guideId = byGuideId[key]
+            guideJob = guideWorker.schedule(work@{
+                if (!valid()) return@work
+                val time = System.currentTimeMillis()/1000
+                val local = guideId?.let { GuideRefresh.cached(it,time) }
+                val t = android.os.SystemClock.elapsedRealtime()
+                val page = local ?: provider.fetch(key,time,detail,::valid)
+                val elapsed = android.os.SystemClock.elapsedRealtime()-t
+                if (local == null && page.status == GuideStatus.READY)
+                    android.util.Log.i("UHDEPG","requestMs=$elapsed programs=" + page.rows.size)
+                mainHandler.post {
+                    if (session != generation || provider !== feed) return@post
+                    if (page.status == GuideStatus.DENIED) {
+                        guideBackoff = time + 300
+                        GuideRefresh.cooldownUntil = guideBackoff
+                        if (!valid()) {
+                            cancelGuide()
+                            setState(state.copy(guidePending=null))
+                            return@post
+                        }
+                    }
+                    if (!valid()) return@post
+                    val waitMs = pace.next(page.status,detail,retry)
+                    if (waitMs != null && detail && !retry && page.status == GuideStatus.OFFLINE) {
+                        schedule(index,waitMs,true)
+                        return@post
+                    }
+                    if (waitMs == null && page.status == GuideStatus.OFFLINE) guideRest = time + 30
+                    putPage(key,page.retainDuringFailure(guideCache[key],time))
+                    if (detail) epgListings = guideCache[key]?.rows.orEmpty()
+                    val pending = if (state.guidePending == key) null else state.guidePending
+                    setState(state.copy(guidePages=guideCache.toMap(),guidePending=pending,epgListings=epgListings))
+                    if (page.rows.isNotEmpty()) GuideRefresh.saveSoon(guideCache.toMap())
+                    android.util.Log.i("UHDEPG","focus=$detail mapped=" +
+                        (if (detail) focus.epgChannelId.isNotBlank() else visible.any { it.streamId == key && it.epgChannelId.isNotBlank() }) +
+                        " visible=" + ids.count { guideCache[it]?.current(time) != null } + "/" + ids.size)
+                    if (waitMs != null) schedule(index+1,waitMs)
+                }
+            },delay,java.util.concurrent.TimeUnit.MILLISECONDS)
+        }
+        schedule(0)
+    }
+
+    private fun putPage(id: Int, page: GuidePage) {
+        guideCache.remove(id)
+        guideCache[id] = page
+        if (guideCache.size > 96) {
+            val oldest = guideCache.keys.firstOrNull { it != selectedStream?.streamId }
+            if (oldest != null) guideCache.remove(oldest)
+        }
+    }
 
     fun disconnect() {
         generation++
+        resetGuide(true)
         metadata = MetadataDocument.EMPTY
         client = null
         categories = emptyList()
@@ -307,6 +425,7 @@ class IngestController(
     /** Forget the saved credentials (the encrypted store is cleared). */
     fun forget() {
         generation++
+        resetGuide(true)
         metadata = MetadataDocument.EMPTY
         external = null
         try {
@@ -355,6 +474,7 @@ class IngestController(
             ?: selectedStream?.takeIf { it.streamId == streamId }
             ?: return null
         if (!stream.hasCatchUp) return null
+        if (selectedStream?.streamId != streamId) return null
         val listing = epgListings.firstOrNull { it.id == listingId } ?: return null
         return IngestPlaybackRequest(
             url = active.catchUpUrl(stream, listing),

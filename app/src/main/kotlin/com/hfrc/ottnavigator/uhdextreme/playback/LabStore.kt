@@ -19,6 +19,8 @@ internal object LabStore {
     @Volatile var forcedProfile = "AUTO"
         private set
     @Volatile var current = "P4"
+    @Volatile var guide = "EPG · actualización en segundo plano cada 2 h"
+    @Volatile var network = "Red · en espera de señal en directo"
     @Volatile var notice = "Preparando LAB"
     @Volatile var prefs: SharedPreferences? = null
         private set

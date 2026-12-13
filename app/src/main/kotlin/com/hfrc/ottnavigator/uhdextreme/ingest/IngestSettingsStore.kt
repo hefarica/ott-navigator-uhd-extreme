@@ -73,7 +73,7 @@ class IngestSettingsStore(context: Context) {
 
     @Synchronized fun save(saved: SavedIngest) {
         if (load() == saved) return
-        prefs.edit().remove(cacheKey).commit()
+        prefs.edit().remove(cacheKey).remove("guide-v2").remove("guide-key-v1").remove("guide-tag-v1").commit()
         catalogFile.delete()
         pageFile.delete()
         prefs.edit()
@@ -87,6 +87,35 @@ class IngestSettingsStore(context: Context) {
         catalogFile.delete()
         pageFile.delete()
         prefs.edit().clear().commit()
+    }
+
+    @Synchronized internal fun guideKey(account: SavedIngest): ByteArray? {
+        if (!encryptionAvailable || load() != account) return null
+        val old = prefs.getString("guide-key-v1",null)
+        if (old != null) return android.util.Base64.decode(old,2)
+        val key = ByteArray(32).also { java.security.SecureRandom().nextBytes(it) }
+        if (!prefs.edit().putString("guide-key-v1",android.util.Base64.encodeToString(key,2)).commit()) return null
+        return key
+    }
+    @Synchronized internal fun validator(account: SavedIngest): String? =
+        if (load() == account && encryptionAvailable) prefs.getString("guide-tag-v1",null) else null
+    @Synchronized internal fun validateGuide(account: SavedIngest, tag: String?) {
+        if (load() == account && encryptionAvailable) prefs.edit().putString("guide-tag-v1",tag).commit()
+    }
+
+    @Synchronized internal fun guide(account: SavedIngest): GuideBatch? {
+        if (!encryptionAvailable || load() != account) return null
+        val b64 = prefs.getString("guide-v2",null) ?: return null
+        return runCatching { GuideBatch.decode(android.util.Base64.decode(b64,2),System.currentTimeMillis()/1000L) }.getOrNull()
+    }
+    internal fun writeGuide(account: SavedIngest, batch: GuideBatch) {
+        if (!encryptionAvailable) return
+        runCatching {
+            val data = batch.encode()
+            if (data.size <= 524288) synchronized(this) {
+                if (account == load()) prefs.edit().putString("guide-v2",android.util.Base64.encodeToString(data,2)).commit()
+            }
+        }
     }
 
     // Run compression and encryption on the ingestion worker, never on the UI thread.

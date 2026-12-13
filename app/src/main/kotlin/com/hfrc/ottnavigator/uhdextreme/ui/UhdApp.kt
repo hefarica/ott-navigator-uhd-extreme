@@ -61,6 +61,9 @@ interface UiActions {
     fun ingestConnect(baseUrl: String, username: String, password: String)
     fun ingestSelectCategory(categoryId: String?)
     fun ingestLoadEpg(stream: XtreamLiveStream)
+    fun ingestGuideWindow(stream: XtreamLiveStream?, visible: List<XtreamLiveStream>) {
+        if (stream != null) ingestLoadEpg(stream)
+    }
     fun ingestPlayLive(streamId: Int)
     fun ingestPlayCatchUp(streamId: Int, listingId: String)
     fun ingestDisconnect()

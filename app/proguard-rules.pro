@@ -11,3 +11,8 @@
 #
 # Keep this file free of GMS/Play/Firebase/Cast/Billing suppressions: those artifacts are banned
 # by the compatibility LAW and the build must never need rules for them.
+
+# LuaJ ships a desktop-only JSR-223 provider. The app uses LuaC directly and
+# excludes the service descriptor. Fail shrinking if the factory is retained.
+-dontwarn javax.script.ScriptEngineFactory
+-checkdiscard class org.luaj.vm2.script.LuaScriptEngineFactory

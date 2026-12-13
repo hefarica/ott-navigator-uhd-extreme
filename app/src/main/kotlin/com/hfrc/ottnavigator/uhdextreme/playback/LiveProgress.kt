@@ -1,7 +1,7 @@
 package com.hfrc.ottnavigator.uhdextreme.playback
 
 /** Uses decoded frame and playback counters, never a constant buffer or a READY flag alone. */
-internal class LiveProgress {
+internal class LiveProgress(private val stallMs: Long = 8_000L) {
     enum class Action { OK, REOPEN, STOP }
     private var anchor = -1L
     private var position = -1L
@@ -31,7 +31,7 @@ internal class LiveProgress {
             frames = rendered
             if (now - healthySince >= 60_000L) restarts = 0
         }
-        if (now - lastProgress < 8_000L) return Action.OK
+        if (now - lastProgress < stallMs) return Action.OK
         anchor = -1L
         return if (++restarts <= 2) Action.REOPEN else Action.STOP
     }

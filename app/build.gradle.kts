@@ -18,6 +18,8 @@ if (keystorePropertiesFile.isFile) {
 }
 
 android {
+    // LuaJ is invoked directly. Android does not provide the desktop JSR-223 service.
+    packaging.resources.excludes += "META-INF/services/javax.script.ScriptEngineFactory"
     namespace = "com.hfrc.ottnavigator.uhdextreme"
     compileSdk = 36
     // Pin the installed 36.0.0. AGP 8.9.2 defaults to build-tools 35.0.0 and would install it;

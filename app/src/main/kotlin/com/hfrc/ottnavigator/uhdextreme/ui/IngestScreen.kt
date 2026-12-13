@@ -444,34 +444,57 @@ private fun ChannelLogo(url: String?) {
     }
 }
 
-internal fun loadLogo(url: String): ImageBitmap? {
+internal fun loadLogo(url: String, cache: java.io.File? = null): ImageBitmap? {
+    fun decode(raw: ByteArray): ImageBitmap? {
+        val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(raw,0,raw.size,opts)
+        if (opts.outWidth !in 1..16384 || opts.outHeight !in 1..16384) return null
+        opts.inSampleSize = 1
+        while (maxOf(opts.outWidth,opts.outHeight) / opts.inSampleSize > 192) opts.inSampleSize *= 2
+        opts.inJustDecodeBounds = false
+        return BitmapFactory.decodeByteArray(raw,0,raw.size,opts)?.asImageBitmap()
+    }
     var connection: HttpURLConnection? = null
+    var code = 0
     return try {
-        connection = (URL(url).openConnection() as HttpURLConnection).apply {
-            connectTimeout = 1_500
-            readTimeout = 2_500
+        cache?.let { ChannelArt.read(it,url,System.currentTimeMillis()) }?.let { bytes ->
+            decode(bytes)?.let {
+                android.util.Log.i("UHDICON","source=disk decoded=true")
+                return it
+            }
+        }
+        val http = (URL(url).openConnection() as HttpURLConnection).apply {
+            connectTimeout = 1800
+            readTimeout = 2400
             instanceFollowRedirects = true
             useCaches = false
+            setRequestProperty("Accept","image/webp,image/png,image/jpeg,image/*")
         }
-        connection.inputStream.use { input ->
+        connection = http
+        code = http.responseCode
+        if (code !in 200..299 || http.contentLength > ChannelArt.MAX_BYTES) {
+            android.util.Log.i("UHDICON","http=$code decoded=false")
+            return null
+        }
+        val raw = http.inputStream.use { input ->
             val bytes = java.io.ByteArrayOutputStream()
             val chunk = ByteArray(8192)
             while (true) {
                 val n = input.read(chunk)
                 if (n < 0) break
-                if (bytes.size() + n > 1024 * 1024) return null
+                if (bytes.size() + n > ChannelArt.MAX_BYTES) return null
                 bytes.write(chunk,0,n)
             }
-            val raw = bytes.toByteArray()
-            val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
-            BitmapFactory.decodeByteArray(raw,0,raw.size,opts)
-            if (opts.outWidth <= 0 || opts.outHeight <= 0) return null
-            opts.inSampleSize = 1
-            while (maxOf(opts.outWidth,opts.outHeight) / opts.inSampleSize > 192) opts.inSampleSize *= 2
-            opts.inJustDecodeBounds = false
-            BitmapFactory.decodeByteArray(raw,0,raw.size,opts)?.asImageBitmap()
+            bytes.toByteArray()
         }
-    } catch (t: Throwable) {
+        val image = decode(raw)
+        android.util.Log.i("UHDICON","source=network http=$code decoded=" + (image != null))
+        val control = http.getHeaderField("Cache-Control").orEmpty().lowercase()
+        if (image != null && cache != null && "no-store" !in control && "no-cache" !in control &&
+            "max-age=0" !in control) ChannelArt.store(cache,url,raw)
+        image
+    } catch (e: Exception) {
+        android.util.Log.i("UHDICON","http=$code failure=" + e.javaClass.simpleName)
         null
     } finally {
         connection?.disconnect()

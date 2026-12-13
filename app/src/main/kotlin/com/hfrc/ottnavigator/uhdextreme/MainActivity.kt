@@ -136,6 +136,10 @@ class MainActivity : ComponentActivity() {
             AppGraph.ingestController.selectCategory(categoryId)
         }
 
+        override fun ingestGuideWindow(stream: XtreamLiveStream?, visible: List<XtreamLiveStream>) {
+            AppGraph.ingestController.guideWindow(stream,visible)
+        }
+
         override fun ingestLoadEpg(stream: XtreamLiveStream) {
             AppGraph.ingestController.loadEpg(stream)
         }

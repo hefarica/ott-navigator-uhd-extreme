@@ -22,6 +22,10 @@ class ResilientDataSource(
     private var engine: ResilientHttpEngine? = null
     private var connection: ResilientHttpConnection? = null
     private var dataSpec: DataSpec? = null
+    internal var liveSlot: LiveSlot? = null
+    private var warmed: LiveHandoff? = null
+    internal var traffic: com.hfrc.ottnavigator.uhdextreme.playback.LiveTraffic? = null
+    internal fun availableBytes(): Int = connection?.availableBytes() ?: 0
 
     override fun addTransferListener(transferListener: TransferListener) {
         listeners += transferListener
@@ -33,10 +37,13 @@ class ResilientDataSource(
         // Media3 reuses the same DataSource instance across load retries. A cancelled engine is
         // terminal, so every open gets a fresh one; reusing it would fail with "cancelled" and
         // trap live playback in a retry loop.
-        val current = engineFactory()
+        val prime = if (dataSpec.position == 0L) liveSlot?.take() else null
+        liveSlot = null
+        warmed = prime
+        val current = prime?.engine ?: engineFactory()
         engine = current
         val start = android.os.SystemClock.elapsedRealtime()
-        val opened = current.open(
+        val opened = prime?.connection ?: current.open(
             url = dataSpec.uri.toString(),
             position = dataSpec.position,
             requestedLength = dataSpec.length,
@@ -53,7 +60,9 @@ class ResilientDataSource(
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
         val opened = connection ?: return -1
-        val read = opened.read(buffer, offset, length)
+        val prefix = warmed?.hasPrefix == true
+        val read = warmed?.read(buffer,offset,length) ?: opened.read(buffer,offset,length)
+        if (!prefix && read > 0) traffic?.received(read,android.os.SystemClock.elapsedRealtime())
         if (read > 0) {
             val spec = dataSpec
             if (spec != null) {
@@ -71,6 +80,7 @@ class ResilientDataSource(
     override fun close() {
         val opened = connection
         connection = null
+        warmed = null
         val current = engine
         engine = null
         current?.cancel()

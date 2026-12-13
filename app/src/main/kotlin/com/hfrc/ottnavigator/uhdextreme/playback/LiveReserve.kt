@@ -9,18 +9,27 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
     private var inRebuffer = false
     private var high = 0L
     private var pumping = true
+    private var returning = false
+    private var baseTarget = maxMs
     private var target = maxMs
+    @Synchronized fun demand(level: Int, ceilingMs: Int) {
+        target = if (level >= 2) ceilingMs.coerceIn(baseTarget,maxMs) else baseTarget
+        if (level > 0) pumping = true
+    }
     private var startMs = 550L
     private var resumeMs = 1800L
     private val floor get() = minOf(panicMs, target / 2)
     private val resume get() = target - minOf(2500, target / 8)
     @Synchronized fun configure(start: Int, resume: Int, goal: Int) {
-        target = goal.coerceIn(3000,maxMs)
+        baseTarget = goal.coerceIn(3000,maxMs)
+        target = baseTarget
         startMs = start.toLong().coerceIn(300L,target.toLong()/2)
         resumeMs = resume.toLong().coerceIn(startMs,target.toLong()-500)
     }
 
-    @Synchronized fun reset() {
+    @Synchronized fun reset(reconnecting: Boolean = false) {
+        target = baseTarget
+        returning = reconnecting
         phase = Phase.START
         high = 0L
         inRebuffer = false
@@ -34,8 +43,12 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
             phase = Phase.RECOVER
             pumping = true
         }
-        val threshold = if (!rebuffer) startMs else if (rebuffers == 1) resumeMs else minOf(target.toLong()-500,maxOf(3200L,resumeMs+800))
-        return ms >= threshold || (allocated >= cap && ms > 0L)
+        // Refill normally immediately after the first playable body. Do not make a
+        // reconnect pay the full profile startup or post-rebuffer threshold.
+        val threshold = if (returning) minOf(startMs,350L) else if (!rebuffer) startMs else if (rebuffers == 1) resumeMs else minOf(target.toLong()-500,maxOf(3200L,resumeMs+800))
+        val ready = ms >= threshold || (allocated >= cap && ms > 0L)
+        if (ready) returning = false
+        return ready
     }
     @Synchronized fun load(ms: Long, allocated: Int): Boolean {
         if (ms >= target || allocated >= cap) {

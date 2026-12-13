@@ -27,6 +27,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.media3.ui.PlayerView
 import com.hfrc.ottnavigator.uhdextreme.AppGraph
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
+import com.hfrc.ottnavigator.uhdextreme.ingest.GuideStatus
+import com.hfrc.ottnavigator.uhdextreme.ingest.IngestUiState
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
 import com.hfrc.ottnavigator.uhdextreme.playback.UhdPlayerViewConfig
 import java.util.Date
@@ -59,7 +61,6 @@ internal class CrystalState(context: Context) {
     var tuned by mutableStateOf(0)
     var favourites by mutableStateOf(prefs.getStringSet("fav", emptySet()).orEmpty().mapNotNull { it.toIntOrNull() }.toSet())
     var history by mutableStateOf(prefs.getString("recent", "").orEmpty().split(",").mapNotNull { it.toIntOrNull() })
-    val listings = mutableStateMapOf<Int,List<EpgListing>>()
     fun played(s: XtreamLiveStream) {
         playing = s
         tuned++
@@ -94,7 +95,23 @@ private fun Modifier.marked(on: Boolean, click: () -> Unit): Modifier = this
     .clickable(onClick = click)
 
 private fun range(n: Int, delta: Int, total: Int) = (n + delta).coerceIn(0,(total-1).coerceAtLeast(0))
-private fun EpgListing.time() = start.substringAfterLast(' ').take(5) + " – " + end.substringAfterLast(' ').take(5)
+private fun EpgListing.time(): String {
+    fun show(value: String) = epgSeconds(value)?.let { ClockTextFormatter.formatTime(Date(it*1000L)) } ?: "–"
+    return show(startTimestamp) + " – " + show(stopTimestamp)
+}
+
+private fun IngestUiState.guideMessage(id: Int?, detail: Boolean): String {
+    if (id == null) return "Elige un canal"
+    if (guidePending == id) return "Consultando programación…"
+    return when (guidePages[id]?.status) {
+        GuideStatus.EMPTY -> "Sin programación publicada"
+        GuideStatus.INVALID -> "Guía con formato no reconocido"
+        GuideStatus.DENIED -> "Acceso a la guía restringido"
+        GuideStatus.OFFLINE -> "Guía temporalmente inaccesible"
+        GuideStatus.READY -> "Sin emisión para esta hora"
+        null -> if (detail) "Consultando programación…" else " "
+    }
+}
 
 @Composable
 private fun TvHome(tv: CrystalState, now: Long, open: (Int) -> Unit) {
@@ -177,9 +194,9 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         CrystalPanel.GUIDE -> Source.ALL
         else -> tv.source
     }
-    val recent = remember(now, tv.listings.size, source, input.metadata) {
+    val recent = remember(now, input.guidePages, source, input.metadata) {
         if (source != Source.RECENT) emptySet() else {
-            val ids = tv.listings.filterValues { entries -> entries.any { it.recentlyStarted(now) } }.keys.toMutableSet()
+            val ids = input.guidePages.filterValues { entries -> entries.rows.any { it.recentlyStarted(now) } }.keys.toMutableSet()
             input.metadata.channels.forEach { (id, meta) ->
                 val start = meta.current?.start?.let { epgSeconds(it) }
                 if (start != null && now - start in 0..1800L) ids.add(id)
@@ -194,8 +211,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     val channels = groups.getOrNull(group)?.streams.orEmpty()
     val index = range(tv.index,0,channels.size)
     val channel = channels.getOrNull(index)
-    val guide = if (input.selectedStream?.streamId == channel?.streamId) input.epgListings
-        else tv.listings[channel?.streamId].orEmpty()
+    val guide = input.guidePages[channel?.streamId]?.rows.orEmpty()
     val slot = range(tv.slot,0,guide.size)
     val event = guide.getOrNull(slot)
     var osd by remember { mutableStateOf(true) }
@@ -218,21 +234,27 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     }
     LaunchedEffect(hint) { if (hint.isNotBlank()) { delay(2500); hint = "" } }
     LaunchedEffect(panel) { withFrameNanos { }; focus.requestFocus() }
-    LaunchedEffect(input.selectedStream, input.epgListings, input.loading) {
-        val id = input.selectedStream?.streamId
-        if (id != null && !input.loading && input.epgListings.isNotEmpty()) {
-            if (tv.listings.size >= 75) tv.listings.remove(tv.listings.keys.first())
-            tv.listings[id] = input.epgListings
-            if (channel?.streamId == id) tv.slot = input.epgListings.indexOfFirst { it.isCurrent(now) }.coerceAtLeast(0)
-        }
+    LaunchedEffect(channel?.streamId,guide) {
+        tv.slot = guide.indexOfFirst { it.isCurrent(now) }.coerceAtLeast(0)
     }
-    LaunchedEffect(panel, channel?.streamId, tv.pane, input.loading) {
-        if (browser && channel != null && !input.loading && input.connected &&
-            tv.pane in listOf(Pane.CHANNELS,Pane.GUIDE) && channel.streamId != input.selectedStream?.streamId) {
-            delay(420)
-            actions.ingestLoadEpg(channel)
-        }
+    val focusStream = when {
+        player && snapshot.renderedFirstFrame -> tv.playing
+        browser && tv.pane in listOf(Pane.CHANNELS,Pane.GUIDE) -> channel
+        else -> null
     }
+    val window = remember(channels,index,browser,focusStream?.streamId) {
+        if (browser && focusStream != null) indexWindow(index,channels.size,10)
+            .sortedBy { kotlin.math.abs(it-index) }.map { channels[it] } else emptyList()
+    }
+    LaunchedEffect(panel,focusStream?.streamId,window,input.connected,input.status == "preview",now/60L) {
+        if (!input.connected || input.status == "preview" || focusStream == null) {
+            actions.ingestGuideWindow(null,emptyList())
+            return@LaunchedEffect
+        }
+        delay(if (player) 1200L else 200L)
+        actions.ingestGuideWindow(focusStream,window)
+    }
+    DisposableEffect(Unit) { onDispose { actions.ingestGuideWindow(null,emptyList()) } }
     fun open(n: Int) {
         if (n == -1) { navigate(CrystalPanel.HOME);return }
         val dest = menu[n]
@@ -414,20 +436,31 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     }
 }
 
-private val iconSlots = kotlinx.coroutines.sync.Semaphore(2)
+private val iconSlots = kotlinx.coroutines.sync.Semaphore(1)
 private val icons = object : android.util.LruCache<String, ImageBitmap>(3072) {
     override fun sizeOf(key: String, value: ImageBitmap) = maxOf(1, value.width*value.height/256)
 }
 @Composable
-private fun Logo(url: String?, number: Int) {
-    val logo by produceState<ImageBitmap?>(null,url) {
-        value = null
-        if (url.isNullOrBlank() || !url.startsWith("http")) return@produceState
-        value = icons.get(url) ?: run {
-            delay(320)
-            while (AppGraph.controller?.prioritiseVideo == true) delay(750)
-            iconSlots.withPermit {
-                withContext(Dispatchers.IO) { loadLogo(url)?.also { icons.put(url,it) } }
+private fun Logo(base: String, sidecar: String?, catalog: String?, number: Int) {
+    val ctx = androidx.compose.ui.platform.LocalContext.current.applicationContext
+    val urls = remember(base,sidecar,catalog) { ChannelArt.urls(base,sidecar,catalog) }
+    val logo by produceState<ImageBitmap?>(null,urls) {
+        value = urls.firstNotNullOfOrNull { icons.get(it) }
+        if (value != null) return@produceState
+        if (urls.isEmpty()) {
+            android.util.Log.i("UHDICON","source=missing")
+            return@produceState
+        }
+        delay(180)
+        iconSlots.withPermit {
+            for (url in urls) {
+                icons.get(url)?.let { value = it; return@withPermit }
+                // A low but stable live reserve must not keep logos blocked indefinitely.
+                while (AppGraph.controller?.prioritiseVideo == true) delay(400)
+                val image = withContext(Dispatchers.IO) {
+                    loadLogo(url,java.io.File(ctx.cacheDir,"channel-art"))?.also { icons.put(url,it) }
+                }
+                if (image != null) { value = image; return@withPermit }
             }
         }
     }
@@ -496,8 +529,8 @@ private fun GuideColumns(tv: CrystalState, state: AppUiState, groups: List<Shelf
                 for(i in indexWindow(index,channels.size,10)) {
                     val s = channels[i]
                     val meta = input.metadata.channels[s.streamId]
-                    val entry = tv.listings[s.streamId]?.firstOrNull { it.isCurrent(now) }
-                    val title = entry?.title ?: meta?.current?.title ?: if (i==index && input.loading && input.status != "preview") "Cargando guía…" else "Sin tele-guía EPG"
+                    val entry = input.guidePages[s.streamId]?.current(now)
+                    val title = entry?.title ?: meta?.current?.title ?: input.guideMessage(s.streamId,i==index)
                     val start = epgSeconds(entry?.startTimestamp.orEmpty())
                     val stop = epgSeconds(entry?.stopTimestamp.orEmpty())
                     val prog = if(start!=null && stop!=null && stop>start) ((now-start).toFloat()/(stop-start)).coerceIn(0f,1f) else 0f
@@ -507,7 +540,7 @@ private fun GuideColumns(tv: CrystalState, state: AppUiState, groups: List<Shelf
                                 tv.index = i; tv.pane = Pane.CHANNELS
                                 if(i == index) confirm()
                             }.padding(horizontal=7.dp),verticalAlignment = Alignment.CenterVertically) {
-                            Logo(meta?.logo ?: s.streamIcon, if(showNumbers) s.num else 0)
+                            Logo(input.baseUrl,meta?.logo,s.streamIcon,if(showNumbers) s.num else 0)
                             Spacer(Modifier.width(6.dp))
                             Column(Modifier.weight(1f)) {
                                 Ink((if(s.streamId in tv.favourites) "★ " else "") +
@@ -526,9 +559,13 @@ private fun GuideColumns(tv: CrystalState, state: AppUiState, groups: List<Shelf
             if (!categories) {
                 Column(Modifier.width(w * (if (program) .38f else .287f)).fillMaxHeight()
                     .background(Color(0x27041A2B)).padding(horizontal = 7.dp)) {
-                    Ink("Hoy",16,Modifier.align(Alignment.CenterHorizontally).padding(vertical=6.dp),ice,true)
+                    val eventTime = current?.let { epgSeconds(it.startTimestamp) }
+                    val dates = remember { java.text.SimpleDateFormat("dd MMM yyyy",java.util.Locale("es","CO")) }
+                    val label = eventTime?.let { dates.format(Date(it*1000L)) }
+                    Ink(if (label == null || label == dates.format(Date(now*1000L))) "Hoy" else label,
+                        16,Modifier.align(Alignment.CenterHorizontally).padding(vertical=6.dp),ice,true)
                     if (guide.isEmpty()) {
-                        Ink(if (input.loading) "Consultando…" else "Sin tele-guía EPG",15,
+                        Ink(input.guideMessage(selectedChannel?.streamId,true),15,
                             Modifier.fillMaxWidth().marked(program) { tv.pane = Pane.GUIDE; confirm() }.padding(12.dp), dim)
                     }
                     for (i in indexWindow(slot,guide.size,11)) {
@@ -587,6 +624,9 @@ private fun PlayerHud(tv: CrystalState, state: AppUiState, show: Boolean, focus:
                     Ink(snapshot.videoFormat ?: "",13,tint=dim)
                     Ink(ClockTextFormatter.formatTime(Date()),17,Modifier.padding(start=18.dp),strong=true)
                 }
+                val stamp = System.currentTimeMillis()/1000L
+                val event = state.ingest.guidePages[channel?.streamId]?.current(stamp)
+                if (event != null) Ink(event.time() + "    " + event.title,14,tint=ice)
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                     listOf("Canales",if (snapshot.playerState.name == "PAUSED") "Reanudar" else "Pausa",

@@ -30,6 +30,8 @@ data class IngestUiState(
     val selectedCategoryId: String? = null,
     val selectedStream: XtreamLiveStream? = null,
     val epgListings: List<EpgListing> = emptyList(),
+    val guidePages: Map<Int,GuidePage> = emptyMap(),
+    val guidePending: Int? = null,
     val error: String? = null,
     val status: String = "not connected",
     val encryptionAvailable: Boolean = false,
