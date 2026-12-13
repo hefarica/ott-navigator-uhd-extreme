@@ -8,7 +8,7 @@ Por instrucción expresa de Héctor Riascos del 2026-12-11, ChatGPT/root coordin
 
 ## SPEC-INAPP-4K — NORMATIVO
 
-**[SPEC-INAPP-4K.md](SPEC-INAPP-4K.md) es obligatorio y prevalece sobre cualquier interpretación anterior de upscale/remux/filtros.** Toda fuente servida por la app debe pasar por la escalera multi-etapa a 3840×2160 o por un fallback declarado con causa y recibo. Upscale, filtro y remux son ejes distintos; ninguno requiere encoder. El túnel 4K es otro eje y no sustituye la escalera. No se admite `BLOCKED` por “no hay API” sin investigación previa. Leer la spec completa antes de implementar P0–P5.5, geometría/SAR, HDR, cadena GL, recibo, remux o export.
+**[SPEC-INAPP-4K.md](SPEC-INAPP-4K.md) es obligatorio y prevalece sobre cualquier interpretación anterior de upscale/remux/filtros.** Toda fuente servida por la app debe pasar por la escalera multi-etapa a 3840×2160 o por un fallback declarado con causa y recibo. Upscale, filtro y remux son ejes distintos; ninguno requiere encoder. El túnel 4K es otro eje y no sustituye la escalera. No se admite `BLOCKED` por “no hay API” sin investigación previa. Leer la spec completa antes de implementar P0–P5.5, geometría/SAR, HDR, cadena GL, recibo, remux o export. **I-13:** la ruta la decide solo `UhdPresentationPolicy`; **I-14:** ningún recibo sin `presented_size`/`presentation_path`; **I-15:** el umbral de aceptación se selecciona por `presented_size`.
 
 Antes de trabajar, leer [el reparto y protocolo](docs/coordination/COORDINATION.md), [la solicitud a DeepSeek](docs/coordination/DEEPSEEK-REQUEST.md) y el estado de recursos indicado allí. No interpretar este archivo como un acuse recibido: el traspaso requiere una respuesta real de DeepSeek.
 

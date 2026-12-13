@@ -32,6 +32,9 @@ Si el agente vuelve a decir "BLOCKED por túnel" o "BLOCKED por encoder", está 
 - **I-10** Sin medición = `N/D`, nunca cero ni PASS.
 - **I-11** Todo perfil declara modelo, versión, parámetros efectivos y recibo.
 - **I-12** El fallback baja el **coste**, no el objetivo. El objetivo es 4K hasta que el fallback se active por causa registrada.
+- **I-13** La ruta de presentación la decide solo `UhdPresentationPolicy`.
+- **I-14** Ningún recibo sin `presented_size` ni `presentation_path`.
+- **I-15** El umbral de aceptación se selecciona por `presented_size`.
 
 ## 2. El hueco actual, en números
 
@@ -45,6 +48,33 @@ El diseño vigente (Fluid 2.4.0) topa en **2× por dimensión**. Aplicado a la b
 | 720×576 | 1440×1152 | 3840×2160 | **Falla**, ×5,33 real |
 
 Es decir: **el 4K de la app hoy solo funciona para 1080p.** Justo el caso que ya está resuelto en origen. Para 480p —lo que el operador exige— el diseño actual no llega. Eso hay que corregirlo en el código, no en la documentación.
+
+## 2bis. Ruta de presentación y regla de canvas
+
+El túnel y la cadena GL son **excluyentes sobre el vídeo**: el túnel entrega por
+sideband stream y los frames no pasan por textura externa; el `GlEffect` necesita
+esa textura. Aplicar ambos no es posible.
+
+| Banda | Color | Ruta |
+|---|---|---|
+| Cualquiera | HDR10 / HDR10+ / DV | TUNNEL |
+| ≥1080 | SDR | TUNNEL |
+| ≤720 | SDR | GL_CHAIN |
+| ≤720 | HDR | TUNNEL (revisar si aparece HDR 480p real) |
+| Cualquiera | Cualquiera | GL_CHAIN si `tunnelSupported=false`, causa registrada |
+
+La decisión la emite `UhdPresentationPolicy` (t171). Ni t163 ni t170 la reimplementan.
+
+**Canvas:** solo aplica a GL_CHAIN.
+
+- `factor` por defecto **2,0**; reducible a **1,5** bajo presión de descartes o
+  térmica (t168); suelo **1,0**.
+- `canvas = min(presented × factor, 3840×2160)`, redondeado a par, nunca menor
+  que `presented`.
+- En TUNNEL, `canvas = presented` (el plano va a resolución de códec) y
+  `canvasLimited = false`.
+- Si `canvas < 3840`, `canvasLimited = true` con causa. Reducir el factor es
+  fallback válido (I-12); reducir `presented` no.
 
 ## 3. Escalera obligatoria por banda
 
@@ -61,6 +91,17 @@ Factor por eje y etapas, con canvas de destino 3840×2160:
 | <480p | ≥×4,5 | 3 | ×2 → ×2 → ×resto, con deband entre etapas |
 
 Ninguna etapa supera 2×. La última etapa es siempre hasta el borde del canvas.
+
+## 3bis. UhdReceipt — campos obligatorios
+
+Campos obligatorios añadidos:
+
+- `presentation_path`: TUNNEL | GL_CHAIN | FALLBACK_GL
+- `presented_size`: resolución real entregada al compositor
+- `canvas`: resolución de render efectiva
+- `canvas_limited`: booleano + causa
+
+Un recibo sin `presented_size` no es comparable y se rechaza.
 
 ## 4. Geometría y SAR
 
@@ -106,6 +147,18 @@ Límite duro: **8 GB de almacenamiento**. Una película 4K de 2 h no cabe entera
 - **El límite de tiempo es nominal; el límite de bytes (2 GB) es vinculante.** Si los bytes se alcanzan antes, el export se corta ahí; los 600 s no amplían el presupuesto.
 - Remux a caché local y reproducir desde ahí solo si el origen no es reproducible en directo.
 
+## 6bis. Doble umbral de aceptación
+
+El criterio depende del tamaño **presentado**, no del canvas.
+
+| Presentado | Distancia | Criterio |
+|---|---|---|
+| 1080 | 2,0 m | Texto y rostros legibles sin piel plástica |
+| 2160 | 2,5 m | Idem, más ausencia de halos en contornos de alto contraste |
+
+Medir a 2,5 m con presentado 1080 produce FAIL masivo por causa equivocada.
+`presented_size` decide qué umbral se aplica, y se registra en el recibo.
+
 ## 7. Límite duro que hay que asumir: no hay encoder 4K
 
 El S905X5M es **decode-only** en la práctica. Verificar antes de prometer nada:
@@ -148,7 +201,9 @@ Cada banda exige, en el panel final:
 - Mejora visible frente al objetivo inferior viable; si no, `N/D`, no PASS.
 - 7200 s de estabilidad y ≥20 zaps solo para homologación, no para piloto.
 
-**Criterio específico 480p:** a 2,5 m de un panel 4K, el texto y los rostros deben ser legibles sin piel plástica. Si hay que acercarse, el pipeline falló.
+**Criterio específico 480p:** aplicar el umbral de §6bis según `presented_size`:
+presentado 1080 → 2,0 m; presentado 2160 → 2,5 m. A 2,5 m con panel real 4K,
+texto y rostros legibles sin piel plástica; si hay que acercarse, el pipeline falló.
 
 ## 10. Estados
 
