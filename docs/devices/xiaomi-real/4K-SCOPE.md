@@ -9,9 +9,12 @@
 ## Lo que SÍ es 4K
 
 - `mBaseDisplayInfo`: **3840×2160**.
-- Modos 4K disponibles: 23/24/25/26/27/28/29/30.
-- **Dos modos activos observados:** `mActiveModeId=25` (4K@50) en la sesión de
-  diagnóstico y `mActiveModeId=23` (**4K@59.94**) en t155 con fixture 4K.
+- **IDs de modo no estables:** la sesión inicial enumeró 21–39; la sesión actual enumera
+  101–119. Registrar por **resolución+refresco**, nunca por `modeId`.
+- Modos 4K actuales: **103 = 3840×2160@59.94**, **105 = 3840×2160@50**, 104 = 4K60,
+  más 106–110 (29.97/30/25/23.98/24).
+- **Dos modos activos observados:** 4K@50 (id 25 en la enumeración vieja; id 105 hoy)
+  y 4K@59.94 (id 23 viejo; **id 103 hoy**). No es contradicción: es reenumeración.
 - Panel/HDMI: **4K real**; decodificadores AV1/HEVC/Dolby Vision presentes.
 - **No se pone en duda la salida 4K del stick.**
 - **No se certifica 4K60 de contenido:** el modo HDMI 4K59.94 existe, pero el
@@ -44,14 +47,36 @@
 ### Eje vídeo/calidad 4K
 
 - t155 midió con fixture H.264 **3840×2160 25 fps**, modo activo **4K@59.94**
-  (`mActiveModeId=23`), `UHDSTATS PLAYING`, droppedFrames=0, RSS 108–111 MB.
-- **Decoder/gralloc:** 3840×2176; SurfaceView/SurfaceTexture buffers 3840×2160;
-  `codecMime=video/avc`.
+  (id 23 de la enumeración de esa sesión; equivalente actual **id 103**),
+  `UHDSTATS PLAYING`, droppedFrames=0, RSS 108–111 MB.
+- **Decoder/gralloc:** 3840×2176 (altura coded alineada; **no es resolución de display**);
+  buffers SurfaceView 3840×2160; `codecMime=video/avc`.
 - **Composición:** SurfaceFlinger video layer `geomBufferSize=3840x2160`, pero
   **transform 0.5**, visible region 1920×1080; output displayFrame 3840×2160,
   composición DEVICE. UI layer 1920×1080.
 - Por tanto: **4K decode + 4K scanout, pero composición de app 1080 con downscale
   0.5**. No es overlay 4K nativo ni 4K UI. No se declara 4K nativo.
+- **Túnel (t158):** `/vendor/etc/media_codecs_amlogic_video.xml`
+  (sha `5439D379…55C2`) declara `<Feature name="tunneled-playback"/>` en
+  `c2.amlogic.avc/hevc/vp9/av1` y `mpeg2`; `secure-playback` solo en variantes
+  `.secure`. HWC display 0 compone con **DEVICE**; **el número de planos separados
+  y el bypass de 1080 son UNKNOWN** (el dump no expone plane count).
+- **Túnel 4K: UNTESTED, no BLOCKED por API.** `javap` sobre
+  `media3-exoplayer-1.8.1.aar` (1.581.024 B; `classes.jar` 1.653.005 B) confirma:
+  - `DefaultTrackSelector$Parameters$Builder.setTunnelingEnabled(boolean)` es **API
+    pública**;
+  - `DefaultTrackSelector$Parameters.tunnelingEnabled` es público;
+  - `MediaCodecVideoRenderer` conserva `private boolean tunneling` y
+    `tunnelingAudioSessionId` porque **los consume**, no porque falten setters.
+  - **No requiere fork ni reflexión**; requiere SurfaceView + audio con PTS y fallback
+    silencioso si fallan las condiciones.
+- t158/t159/t160 miraron el renderer y concluyeron “sin API”; **era el selector de
+  pistas**. Esa conclusión queda invalidada. t160 verificó un BLOCKED equivocado.
+- t170 (T0) es la prueba de `setTunnelingEnabled` + SurfaceView/audio PTS; si no
+  engancha, el BLOCKED será por condición de audio/códec, **nunca por API**.
+- HWC display 0 compone con **DEVICE**; **el número de planos separados y el bypass de
+  1080 siguen UNKNOWN** hasta t170.
+- **No hay claim 4K end-to-end todavía.**
 - t147/t148 siguen siendo **tier-1080p CAS/RCAS**, sin claim de 4K.
 - **No hay PASS 4K de vídeo**: hay decode/scanout 4K y downscale explícito; la
   calidad 4K nativa no está demostrada.
