@@ -965,6 +965,8 @@ class PlaybackController(
         if (liveStream && generateSequence<Throwable>(error) { it.cause }.take(10).any { it is NoSuchElementException }) {
             resetGraph = true
         }
+        if (liveStream && audioProbe.aacRebuilt && error.errorCode == 1004 &&
+            exoPlayer.currentPosition < 1000L) audioProbe.fallback()
         if (liveStream && currentFormat == StreamFormat.MPEG_TS &&
             audioProbe.isolate(error.errorCode in setOf(1004,4005) && exoPlayer.currentPosition < 1000L, true)) {
             Log.w("UHDTS","isolate during startup " + audioProbe.stats())

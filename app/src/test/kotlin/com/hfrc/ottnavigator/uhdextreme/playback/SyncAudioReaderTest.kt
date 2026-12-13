@@ -8,6 +8,49 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class SyncAudioReaderTest {
+    @Test fun alignMalformedTimestampWithoutShiftingAHealthyClock() {
+        assertEquals(500_000L,AacTime.anchor(500_000L,-300_000_000L))
+        assertEquals(500_000L,AacTime.anchor(500_000L,3_000_000_000L))
+        assertEquals(506_400L,AacTime.anchor(500_000L,506_400L))
+        assertEquals(0L,AacTime.anchor(null,null))
+    }
+
+    private fun frames(): ByteArray {
+        val bytes = ByteArray(2048)
+        for (i in listOf(19,360,701,1042)) {
+            byteArrayOf(-1,-15,76,-128,42,-65,-4).copyInto(bytes,i)
+        }
+        return bytes
+    }
+    @Test fun singleDolbyPrefixDoesNotHideContinuousAdts() {
+        val bytes = frames()
+        bytes[0]=11
+        bytes[1]=119
+        assertEquals(19,AdtsProbe.find(bytes,bytes.size))
+    }
+    @Test fun validatesAudioAcrossTransportBoundaries() {
+        val bytes = frames()
+        assertEquals(-1,AdtsProbe.find(bytes,1043))
+        assertEquals(19,AdtsProbe.find(bytes,1050))
+        bytes[703]=80
+        assertEquals(-1,AdtsProbe.find(bytes,bytes.size))
+    }
+    @Test fun randomWordsAndInvalidFramesCannotReplaceTheCodec() {
+        val bytes = frames()
+        bytes[23]=0
+        assertEquals(-1,AdtsProbe.find(bytes,bytes.size))
+        assertEquals(-1,AdtsProbe.find(ByteArray(64) { -1 },64))
+        assertEquals(-1,AdtsProbe.find(bytes,bytes.size+1))
+    }
+
+    @Test fun payloadFingerprintRespectsPacketEndsAndSplitSync() {
+        val p = AudioSignatures()
+        p.read(byteArrayOf(11),0,1,false,257)
+        p.read(byteArrayOf(119,0,11,119),0,2,false,257)
+        assertTrue(p.report().contains("ac3=1 "))
+        assertFalse(p.read(byteArrayOf(0),0,9,false,257))
+    }
+
     @Test fun neverReclassifyOnOneSyncWordOrHealthyPlayback() {
         val p = LiveAudioProbe()
         val header = byteArrayOf(0,0,1,-67,0,0,-128,0,1,0,-1,-15,0)
@@ -21,7 +64,7 @@ class SyncAudioReaderTest {
     }
     @Test fun blockedAudioAfterMalformedSamplesAndHealthySecondPid() {
         val p = LiveAudioProbe()
-        repeat(95) { p.packet(257); p.packet(258); p.sample(257); p.sample(258) }
+        repeat(95) { p.packet(257); p.packet(258); if (it < 18) p.sample(257); p.sample(258) }
         p.bad(257)
         assertFalse(p.isolate(true))
         assertTrue(p.isolate(true,true))
