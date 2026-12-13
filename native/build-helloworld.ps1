@@ -37,7 +37,7 @@
 #>
 [CmdletBinding()]
 param(
-    [string[]] $Abi = @('arm64-v8a', 'x86_64'),
+    [string[]] $Abi = @('arm64-v8a', 'armeabi-v7a', 'x86_64'),
     [int] $ApiLevel = 21,
     [switch] $UseCMake,
     [string] $SdkRoot,
