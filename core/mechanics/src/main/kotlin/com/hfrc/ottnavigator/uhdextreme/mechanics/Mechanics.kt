@@ -11,10 +11,10 @@ package com.hfrc.ottnavigator.uhdextreme.mechanics
  */
 object Mechanics {
     /** How many values the contract holds. */
-    const val VALUE_COUNT: Int = 184
+    const val VALUE_COUNT: Int = 183
 
     /** How many of them are backed by a recorded source. */
-    const val SOURCED_COUNT: Int = 158
+    const val SOURCED_COUNT: Int = 157
 
     object Ladder {
         /** designed (core.Variant.key) (field order) */
@@ -341,8 +341,6 @@ object Mechanics {
         const val target_buffer_bytes_never_negative: Boolean = true
         /** team LAW: an explicit targetBufferBytes on 2GB, never -1 (rule) */
         const val target_buffer_bytes_rule: String = "always set an explicit positive byte count; -1 (unbounded) is forbidden on <=2GB"
-        /** t3 brief (RSS ceiling for the device soak) (MB) */
-        const val rss_ceiling_mb: Int = 350
         /** team LAW: 2GB never 6K, so the 6K rung needs at least this much RAM (MB) */
         const val sixk_min_ram_mb: Int = 4096
         /** unit constant: the cache*8 term of the buffer formula (bits) */

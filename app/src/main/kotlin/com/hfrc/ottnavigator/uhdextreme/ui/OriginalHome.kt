@@ -85,6 +85,7 @@ import com.hfrc.ottnavigator.uhdextreme.AppGraph
 import com.hfrc.ottnavigator.uhdextreme.R
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
+import com.hfrc.ottnavigator.uhdextreme.playback.UhdPlayerViewConfig
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingKind
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingsCatalog
 import java.util.Date
@@ -1923,6 +1924,7 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
                 PlayerView(context).apply {
                     useController = false
                     setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+                    UhdPlayerViewConfig.apply(this)
                     layoutParams = ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
                         ViewGroup.LayoutParams.MATCH_PARENT,

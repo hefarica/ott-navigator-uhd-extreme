@@ -21,7 +21,8 @@
   Failures (exit 2, with the reason printed):
     - the app process disappears between two samples,
     - `dumpsys activity lastanr` names the package at the end,
-    - PSS > -MaxPssMb (default 350 MB; TOTAL PSS is the adb-side figure the brief names),
+    - PSS > -MaxPssMb when explicit, otherwise PSS > the device-derived memory budget
+      min(dalvik.vm.heapgrowthlimit, /proc/meminfo MemAvailable); there is no 350 MB fallback,
     - the app never emits a `UHDSTATS {json}` line (the stats hook is part of the contract),
     - a gated adb command times out.
 
@@ -57,7 +58,7 @@ param(
   [string]$TsUrl = '',
   [string]$HlsUrl = '',
   [string]$Channel = 'test-1',
-  [int]$MaxPssMb = 350,
+  [int]$MaxPssMb = 0,
   [int]$MaxMissedStats = 5,
   [string]$EvidenceRoot = ''
 )
@@ -76,6 +77,7 @@ function ConvertTo-CsvLine {
 
 try {
   . "$PSScriptRoot\common.ps1"
+  . "$PSScriptRoot\memory-budget.ps1"
 
   Write-Output '== soak =='
   Write-Output ("timestamp : {0}" -f (Get-Date).ToString('o'))
@@ -83,7 +85,7 @@ try {
   if (-not $TsUrl -and -not $HlsUrl) { throw 'Nothing to play: pass -TsUrl and/or -HlsUrl (see README for the fixture URLs).' }
   if ($Minutes -lt 0.05) { throw "-Minutes must be >= 0.05 (got $Minutes)." }
   if ($Interval -lt 1) { throw "-Interval must be >= 1 second (got $Interval)." }
-  if ($MaxPssMb -lt 1) { throw "-MaxPssMb must be >= 1 (got $MaxPssMb)." }
+  if ($MaxPssMb -lt 0) { throw "-MaxPssMb must be >= 0 (0 = derive from device; got $MaxPssMb)." }
 
   $adbPath = Resolve-AdbPath -Adb $Adb
   $device = Resolve-TargetDevice -AdbPath $adbPath -Target $Target -Serial $Serial `
@@ -91,6 +93,26 @@ try {
     -ProbeTimeoutSeconds $ProbeTimeoutSeconds
   [void](Assert-PackageInstalled -AdbPath $adbPath -Serial $device.Serial)
   Write-Output ("target    : {0} serial={1} model={2} sdk={3}" -f $Target, $device.Serial, $device.Model, $device.Sdk)
+
+  $budgetFacts = $null
+  $budget = $null
+  if ($MaxPssMb -gt 0) {
+    $effectiveMaxPssMb = $MaxPssMb
+    $budgetSource = 'explicit -MaxPssMb'
+  } else {
+    $budgetFacts = Get-DeviceMemoryFacts -AdbPath $adbPath -DeviceSerial $device.Serial
+    $budget = Get-MemoryBudget $budgetFacts
+    if ($null -eq $budget.BudgetMb) {
+      throw "no device memory budget: $($budget.Source)"
+    }
+    $effectiveMaxPssMb = [int]$budget.BudgetMb
+    $budgetSource = [string]$budget.Source
+  }
+  Write-Output ("memory    : budget={0} MB source={1}" -f $effectiveMaxPssMb, $budgetSource)
+  if ($budgetFacts) {
+    Write-Output ("            heapGrowth={0}MB heapSize={1}MB total={2}MB available={3}MB lmk={4}" -f `
+        $budgetFacts.HeapGrowthLimitMb, $budgetFacts.HeapSizeMb, $budgetFacts.TotalMb, $budgetFacts.AvailableMb, $budgetFacts.LmkMinfree)
+  }
 
   $deviceDate = Invoke-AdbShell -AdbPath $adbPath -Serial $device.Serial -ShellCommand 'date' -TimeoutMs 15000
   Write-Output ("device time: {0}" -f ($deviceDate.Output.Trim()))
@@ -207,8 +229,8 @@ try {
           $aborted = $true
           break
         }
-        if ($mem.PssMb -ne $null -and $mem.PssMb -gt $MaxPssMb) {
-          $gates.Add("PSS $pssMb MB > $MaxPssMb MB at t+${elapsed}s")
+        if ($mem.PssMb -ne $null -and $mem.PssMb -gt $effectiveMaxPssMb) {
+          $gates.Add("PSS $pssMb MB > $effectiveMaxPssMb MB ($budgetSource) at t+${elapsed}s")
           $aborted = $true
           break
         }
@@ -270,7 +292,14 @@ try {
     maxPssMb         = [math]::Round($maxPss, 1)
     minPssMb         = $minPssMb
     maxRssMb         = [math]::Round($maxRss, 1)
-    maxPssLimitMb    = $MaxPssMb
+    maxPssLimitMb    = $effectiveMaxPssMb
+    memoryBudgetMb   = $effectiveMaxPssMb
+    memoryBudgetSource = $budgetSource
+    memoryHeapGrowthLimitMb = if ($budgetFacts) { $budgetFacts.HeapGrowthLimitMb } else { $null }
+    memoryHeapSizeMb = if ($budgetFacts) { $budgetFacts.HeapSizeMb } else { $null }
+    memoryTotalMb    = if ($budgetFacts) { $budgetFacts.TotalMb } else { $null }
+    memoryAvailableMb = if ($budgetFacts) { $budgetFacts.AvailableMb } else { $null }
+    lmkMinfree       = if ($budgetFacts) { $budgetFacts.LmkMinfree } else { $null }
     anrNamesApp      = $anrNamesApp
     processAliveEnd  = $aliveEnd.Alive
     gates            = @($gates)
@@ -289,7 +318,7 @@ try {
     Write-Output ("logcat    : {0}" -f $logcatPath)
     exit 2
   }
-  Write-Output ("RESULT: SOAK PASS  samples={0} maxPSS={1} MB (limit {2}) statsSeen={3}" -f $rows.Count, $maxPss, $MaxPssMb, $statsSeen)
+  Write-Output ("RESULT: SOAK PASS  samples={0} maxPSS={1} MB (budget {2} MB, {3}) statsSeen={4}" -f $rows.Count, $maxPss, $effectiveMaxPssMb, $budgetSource, $statsSeen)
   Write-Output ("csv       : {0}" -f $csvPath)
   Write-Output ("logcat    : {0}" -f $logcatPath)
   exit 0

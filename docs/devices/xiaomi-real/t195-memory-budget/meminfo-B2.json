@@ -1,0 +1,58 @@
+[
+  {
+    "sample": 1,
+    "pss_kb": 108580,
+    "pss_mb": 106.04,
+    "rss_kb": 180900,
+    "rss_mb": 176.66
+  },
+  {
+    "sample": 2,
+    "pss_kb": 109385,
+    "pss_mb": 106.82,
+    "rss_kb": 181808,
+    "rss_mb": 177.55
+  },
+  {
+    "sample": 3,
+    "pss_kb": 113072,
+    "pss_mb": 110.42,
+    "rss_kb": 181848,
+    "rss_mb": 177.59
+  },
+  {
+    "sample": 4,
+    "pss_kb": 109168,
+    "pss_mb": 106.61,
+    "rss_kb": 181768,
+    "rss_mb": 177.51
+  },
+  {
+    "sample": 5,
+    "pss_kb": 110573,
+    "pss_mb": 107.98,
+    "rss_kb": 181784,
+    "rss_mb": 177.52
+  },
+  {
+    "sample": 6,
+    "pss_kb": 113064,
+    "pss_mb": 110.41,
+    "rss_kb": 181812,
+    "rss_mb": 177.55
+  },
+  {
+    "sample": 7,
+    "pss_kb": 109264,
+    "pss_mb": 106.7,
+    "rss_kb": 181768,
+    "rss_mb": 177.51
+  },
+  {
+    "sample": 8,
+    "pss_kb": 111935,
+    "pss_mb": 109.31,
+    "rss_kb": 181788,
+    "rss_mb": 177.53
+  }
+]

@@ -1,0 +1,4 @@
+No double geometry:
+- UhdSurfacePlan builds from UhdGeometryResolver.resolve(source, 3840, 2160); activeRegion/pillarbox come from that single geometry.
+- PlaybackShaderController builds the GL chain from UhdGeometryResolver.resolve(UhdSource(videoWidth, videoHeight, sar)).
+- t198: 720x480 SAR8:9 -> ACTIVE canvas=3840x2160 active=2880x2160 pillarbox=480; 854x480 -> canvas=3840x2160 active=3840x2160 pillarbox=0; policy presented=1920x1080.

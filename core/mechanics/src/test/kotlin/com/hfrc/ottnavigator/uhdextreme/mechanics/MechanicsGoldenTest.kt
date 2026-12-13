@@ -667,10 +667,6 @@ class MechanicsGoldenTest {
         assertEquals("always set an explicit positive byte count; -1 (unbounded) is forbidden on <=2GB", Mechanics.Budget.target_buffer_bytes_rule)
     }
     @Test
-    fun `rss_ceiling_mb is the recorded value`() {
-        assertEquals(350, Mechanics.Budget.rss_ceiling_mb)
-    }
-    @Test
     fun `sixk_min_ram_mb is the recorded value`() {
         assertEquals(4096, Mechanics.Budget.sixk_min_ram_mb)
     }
@@ -837,8 +833,8 @@ class MechanicsGoldenTest {
 
     @Test
     fun `the contract holds every value and marks the sourced ones`() {
-        assertEquals("value count", 184, Mechanics.VALUE_COUNT)
-        assertEquals("sourced count", 158, Mechanics.SOURCED_COUNT)
+        assertEquals("value count", 183, Mechanics.VALUE_COUNT)
+        assertEquals("sourced count", 157, Mechanics.SOURCED_COUNT)
     }
 
     @Test

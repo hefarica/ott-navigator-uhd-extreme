@@ -153,7 +153,6 @@ need checking against the original.
 | `target_buffer_seconds_panic` | `Mechanics.Budget.target_buffer_seconds_panic` | `target_buffer_seconds_panic is the recorded value` | t3 brief (panic refill below the floor) |
 | `target_buffer_bytes_never_negative` | `Mechanics.Budget.target_buffer_bytes_never_negative` | `target_buffer_bytes_never_negative is the recorded value` | team LAW: an explicit targetBufferBytes on 2GB, never -1 |
 | `target_buffer_bytes_rule` | `Mechanics.Budget.target_buffer_bytes_rule` | `target_buffer_bytes_rule is the recorded value` | team LAW: an explicit targetBufferBytes on 2GB, never -1 |
-| `rss_ceiling_mb` | `Mechanics.Budget.rss_ceiling_mb` | `rss_ceiling_mb is the recorded value` | t3 brief (RSS ceiling for the device soak) |
 | `sixk_min_ram_mb` | `Mechanics.Budget.sixk_min_ram_mb` | `sixk_min_ram_mb is the recorded value` | team LAW: 2GB never 6K, so the 6K rung needs at least this much RAM |
 | `bits_per_byte` | `Mechanics.Budget.bits_per_byte` | `bits_per_byte is the recorded value` | unit constant: the cache*8 term of the buffer formula |
 | `bytes_per_megabyte` | `Mechanics.Budget.bytes_per_megabyte` | `bytes_per_megabyte is the recorded value` | unit constant: 1024*1024, MiB to bytes for the cache budget |
@@ -193,4 +192,4 @@ need checking against the original.
 | `target_latency_ms` | `Mechanics.Ll.target_latency_ms` | `target_latency_ms is the recorded value` | t26 brief (LL target < 6 s) |
 | `callback_budget_ms` | `Mechanics.Lua.callback_budget_ms` | `callback_budget_ms is the recorded value` | t28 brief (cooperative 250 ms per-callback watchdog) |
 
-Totals: 184 values, 158 sourced, 26 unconfirmed.
+Totals: 183 values, 157 sourced, 26 unconfirmed.

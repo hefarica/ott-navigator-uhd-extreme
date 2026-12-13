@@ -1,0 +1,4 @@
+--- a/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
++++ b/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
++import com.hfrc.ottnavigator.uhdextreme.playback.UhdPlayerViewConfig
++                    UhdPlayerViewConfig.apply(this)

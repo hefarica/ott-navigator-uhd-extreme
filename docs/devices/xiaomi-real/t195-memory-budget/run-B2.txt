@@ -1,0 +1,6 @@
+run B2 2026-12-13T00:13:18.2914784-05:00
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2107
+WaitTime: 2121
+Complete
+tap=272,1001

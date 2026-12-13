@@ -1,0 +1,57 @@
+run A 2026-12-13T00:11:34.2141638-05:00
+18083
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2195
+WaitTime: 2206
+Complete
+tap=272,1001
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     1 112064 109,44 183240 178,95
+
+
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     2 113971 111,30 184296 179,98
+
+
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     3 110413 107,83 184252 179,93
+
+
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     4 110532 107,94 184304 179,98
+
+
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     5 113626 110,96 184336 180,02
+
+
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     6 110383 107,80 184312 179,99
+
+
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     7 112274 109,64 184292 179,97
+
+
+
+sample pss_kb pss_mb rss_kb rss_mb
+------ ------ ------ ------ ------
+     8 114288 111,61 184436 180,11
+
+
+texts=Canal | Conectando… | ‹  Inicio | Play/Pausa | Calidad | Siguiente

@@ -1,0 +1,664 @@
+--------- beginning of main
+12-13 00:33:20.323 I/KidsJobScheduler( 1289): (REDACTED) schedule job %s
+12-13 00:33:20.341 I/KidsJobScheduler( 1289): (REDACTED) schedule job %s
+12-13 00:33:20.366 I/CoexistenceUtils( 1289): (REDACTED) %s not installed, not blocking Coexistence
+12-13 00:33:20.368 I/CoexistenceUtils( 1289): (REDACTED) %s version: %s. Coexistence min required: %s
+12-13 00:33:20.369 I/CoexistenceUtils( 1289): (REDACTED) %s not installed, not blocking Coexistence
+12-13 00:33:20.379 I/SupervisionStateMachine( 1289): Platform supervision is not available on this device. [CONTEXT service_id=42 ]
+12-13 00:33:20.383 I/Finsky  ( 4224): [355] WM::SCH: Logging work initialize for 12-1
+12-13 00:33:20.392 I/Finsky  ( 4224): [355] WM::SCH: Logging work initialize for 12-1
+12-13 00:33:20.394 I/Finsky  ( 4224): [365] SCH: Scheduling phonesky job Id: 12-1, CT: 1797139999984, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-13 00:33:20.396 I/SupervisionStateUtils( 1289): State no supervision required [CONTEXT service_id=42 ]
+12-13 00:33:20.396 I/SupervisionStateUtils( 1289): (REDACTED) State recover:%s
+12-13 00:33:20.401 I/Finsky  ( 4224): [360] SCH: Scheduling 1 system job(s)
+12-13 00:33:20.401 I/Finsky  ( 4224): [360] SCH: Scheduling system job Id: 9580, L: 14583, D: 58198926, C: false, I: false, N: 1
+--------- beginning of system
+12-13 00:33:20.405 I/AlarmManager(  699): RTC Bypass wakeup happen , Setting Wakeup Alarm type[3] for android @7213201 and next wakeup alarm is @Sat Dec 12 22:37:16 GMT-05:00 2026
+12-13 00:33:20.409 I/AlarmManager(  699): RTC Bypass wakeup happen , Setting Wakeup Alarm type[3] for android @6978503 and next wakeup alarm is @Sat Dec 12 22:37:16 GMT-05:00 2026
+12-13 00:33:20.410 I/KidsJobScheduler( 1289): (REDACTED) schedule job %s
+12-13 00:33:20.413 I/Finsky  ( 4224): [353] [ContentSync] finished, scheduled=true
+12-13 00:33:20.413 I/Finsky  ( 4224): [365] SCH: Scheduling phonesky job Id: 12-1, CT: 1797140000068, Constraints: [{ L: 15000, D: 86400000, C: CHARGING_NONE, I: IDLE_NONE, N: NET_ANY, B: BATTERY_ANY }]
+12-13 00:33:20.419 I/Finsky  ( 4224): [360] SCH: Scheduling 0 system job(s)
+12-13 00:33:20.420 I/Finsky  ( 4224): [360] [ContentSync] finished, scheduled=true
+12-13 00:33:20.424 I/KidsJobScheduler( 1289): (REDACTED) schedule job %s
+12-13 00:33:20.441 I/CoexistenceUtils( 1289): (REDACTED) %s not installed, not blocking Coexistence
+12-13 00:33:20.442 I/CoexistenceUtils( 1289): (REDACTED) %s version: %s. Coexistence min required: %s
+12-13 00:33:20.442 I/CoexistenceUtils( 1289): (REDACTED) %s not installed, not blocking Coexistence
+12-13 00:33:20.449 I/SupervisionStateMachine( 1289): Platform supervision is not available on this device. [CONTEXT service_id=42 ]
+12-13 00:33:20.461 I/SupervisionStateUtils( 1289): State no supervision required [CONTEXT service_id=42 ]
+12-13 00:33:20.461 I/SupervisionStateUtils( 1289): (REDACTED) State recover:%s
+12-13 00:33:20.668 W/libc    (26285): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:20.668 W/libc    (26285): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:20.666 W/uiautomator(26285): type=1400 audit(0.0:10859): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:20.666 W/uiautomator(26285): type=1400 audit(0.0:10860): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:20.789 I/AccessibilityNodeInfoDumper(26285): Skipping invisible child: android.view.accessibility.AccessibilityNodeInfo@7c1f4; boundsInParent: Rect(0, 0 - 1920, 0); boundsInScreen: Rect(0, 825 - 1920, 825); boundsInWindow: Rect(0, 825 - 1920, 825); packageName: com.google.android.apps.tv.launcherx; className: android.widget.LinearLayout; text: null; error: null; maxTextLength: -1; stateDescription: null; contentDescription: null; tooltipText: null; containerTitle: null; viewIdResName: com.google.android.apps.tv.launcherx:id/0_resource_name_obfuscated; uniqueId: null; checkable: false; checked: false; focusable: false; focused: false; selected: false; clickable: false; longClickable: false; contextClickable: false; enabled: true; password: false; scrollable: false; importantForAccessibility: false; visible: false; actions: [AccessibilityAction: ACTION_SELECT - null, AccessibilityAction: ACTION_CLEAR_SELECTION - null, AccessibilityAction: ACTION_ACCESSIBILITY_FOCUS - null, AccessibilityAction: ACTION_SHOW_ON_SCREEN - null]; isTextSelectable: false
+12-13 00:33:20.878 W/AccessibilityNodeInfoDumper(26285): Fetch time: 206ms
+12-13 00:33:20.881 D/AccessibilityManagerService(  699): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 00:33:20.882 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.882 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.882 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.882 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.884 D/AndroidRuntime(26285): Shutting down VM
+12-13 00:33:20.886 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.886 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.886 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.886 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:20.886 D/BatterySaverPolicy(  699): accessibility changed to false, updating policy.
+12-13 00:33:20.987 V/ActivityTaskManager(  699): packageName  = com.hfrc.ottnavigator.uhdextreme
+12-13 00:33:20.987 W/ActivityTaskManager(  699): callingPackage for (uid=2000, pid=26373) has no WPC
+12-13 00:33:20.988 D/CompatibilityChangeReporter(  699): Compat change id reported: 265464455; UID 10133; state: DISABLED
+12-13 00:33:20.988 D/CompatibilityChangeReporter(  699): Compat change id reported: 265452344; UID 10133; state: DISABLED
+12-13 00:33:20.989 D/CompatibilityChangeReporter(  699): Compat change id reported: 266124927; UID 10133; state: DISABLED
+12-13 00:33:20.989 D/CompatibilityChangeReporter(  699): Compat change id reported: 265451093; UID 10133; state: DISABLED
+12-13 00:33:20.989 D/CompatibilityChangeReporter(  699): Compat change id reported: 265456536; UID 10133; state: DISABLED
+12-13 00:33:20.989 D/CompatibilityChangeReporter(  699): Compat change id reported: 255940284; UID 10133; state: DISABLED
+12-13 00:33:20.989 D/CompatibilityChangeReporter(  699): Compat change id reported: 236283604; UID 10133; state: DISABLED
+12-13 00:33:20.989 D/CompatibilityChangeReporter(  699): Compat change id reported: 263959004; UID 10133; state: DISABLED
+12-13 00:33:20.989 D/CompatibilityChangeReporter(  699): Compat change id reported: 264304459; UID 10133; state: DISABLED
+12-13 00:33:20.990 D/CompatibilityChangeReporter(  699): Compat change id reported: 264301586; UID 10133; state: DISABLED
+12-13 00:33:20.990 D/CompatibilityChangeReporter(  699): Compat change id reported: 254631730; UID 10133; state: DISABLED
+12-13 00:33:20.990 D/CompatibilityChangeReporter(  699): Compat change id reported: 273509367; UID 10133; state: DISABLED
+12-13 00:33:20.990 D/CompatibilityChangeReporter(  699): Compat change id reported: 263259275; UID 10133; state: DISABLED
+12-13 00:33:20.990 D/CompatibilityChangeReporter(  699): Compat change id reported: 174042980; UID 10133; state: DISABLED
+12-13 00:33:20.990 D/CompatibilityChangeReporter(  699): Compat change id reported: 174042936; UID 10133; state: DISABLED
+12-13 00:33:20.990 D/CompatibilityChangeReporter(  699): Compat change id reported: 181136395; UID 10133; state: DISABLED
+12-13 00:33:20.993 D/CompatibilityChangeReporter(  699): Compat change id reported: 194480991; UID 10133; state: ENABLED
+12-13 00:33:20.994 E/CellBroadcastUtils(  699): getDefaultCellBroadcastReceiverPackageName: no package found
+12-13 00:33:20.997 D/CompatibilityChangeReporter(  699): Compat change id reported: 184838306; UID 10133; state: DISABLED
+12-13 00:33:20.997 D/CompatibilityChangeReporter(  699): Compat change id reported: 185004937; UID 10133; state: DISABLED
+12-13 00:33:21.000 D/CompatibilityChangeReporter(  699): Compat change id reported: 205907456; UID 10133; state: ENABLED
+12-13 00:33:21.003 I/ActivityTaskManager(  699): START u0 {flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-13 00:33:21.004 V/WindowManagerShell(  933): Transition requested: android.os.BinderProxy@98e4715 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=613 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity } baseActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} topActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} origActivity=null realActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} numActivities=1 lastActiveTime=6964520 supportsMultiWindow=false resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@a7ada2a} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{b43e01b com.hfrc.ottnavigator.uhdextreme.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-13 00:33:21.004 D/LaunchOtherAppsUtils(  699): enablestart process : com.hfrc.ottnavigator.uhdextreme , hostingRecord = next-top-activity
+12-13 00:33:21.006 D/CompatibilityChangeReporter(  699): Compat change id reported: 135634846; UID 10133; state: DISABLED
+12-13 00:33:21.008 D/CompatibilityChangeReporter(  699): Compat change id reported: 143937733; UID 10133; state: ENABLED
+12-13 00:33:21.010 I/MitvPolicyDatabaseManager( 1415): updatePackageUsage com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity (0,1,1)
+12-13 00:33:21.013 I/ActivityManager(  699): Start proc 19102:com.hfrc.ottnavigator.uhdextreme/u0a133 for next-top-activity {com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+12-13 00:33:21.015 D/LaunchOtherAppsUtils(  699): processName = com.hfrc.ottnavigator.uhdextreme, hostingRecord = com.android.server.am.HostingRecord@a9e6ee2, shall not intercept!
+12-13 00:33:21.016 D/LaunchOtherAppsUtils(  699): processName = com.hfrc.ottnavigator.uhdextreme, hostingRecord = com.android.server.am.HostingRecord@a4273, shall not intercept!
+12-13 00:33:21.026 I/ator.uhdextreme(19102): Late-enabling -Xcheck:jni
+12-13 00:33:21.028 D/CompatibilityChangeReporter(  699): Compat change id reported: 265195908; UID 10133; state: ENABLED
+12-13 00:33:21.031 I/BpBinder(  260): onLastStrongRef automatically unlinking death recipients: 
+12-13 00:33:21.050 I/ThermalService(  953): CPU temperatures: [47.500004]
+12-13 00:33:21.059 I/ator.uhdextreme(19102): Using CollectorTypeCC GC.
+12-13 00:33:21.065 I/adbd    (  621): jdwp connection from 19102
+12-13 00:33:21.087 D/ActivityManager(  699): boost :com.hfrc.ottnavigator.uhdextreme pid:19102
+12-13 00:33:21.090 W/System  (19102): No Compatibility callbacks set! Querying change 263076149
+12-13 00:33:21.090 W/System  (19102): No Compatibility callbacks set! Querying change 263076149
+12-13 00:33:21.090 D/ActivityTaskManager(  699): speedboot-pid is: 19102 procName is: com.hfrc.ottnavigator.uhdextreme durationMs is: 1500
+12-13 00:33:21.090 W/System  (19102): No Compatibility callbacks set! Querying change 263076149
+12-13 00:33:21.094 D/TVQSService-speedui(  699): handleSchedThreads begin: threads: 19102, procName: com.hfrc.ottnavigator.uhdextreme, mode: 0
+12-13 00:33:21.101 D/DroidLogicBenchService(  953): onForegroundActivitiesChanged pid:19102,uid:10133,fg:true
+12-13 00:33:21.101 D/NetflixService(  953): onForegroundActivitiesChanged pid:19102,uid:10133,fg:true
+12-13 00:33:21.106 W/ContextImpl( 1415): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1235 android.content.ContextWrapper.sendBroadcast:509 mitv.internal.PackageUsagePolicy.handleUsageEvent:50 mitv.internal.TvServiceDefaultImpl$EventHandler.handleMessage:1901 android.os.Handler.dispatchMessage:106 
+12-13 00:33:21.107 I/MitvPolicyDatabaseManager( 1415): updatePackageUsage com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity (1,0,0)
+12-13 00:33:21.108 D/MiTv-TvService-Parent( 1415): current foreground packagename is com.hfrc.ottnavigator.uhdextreme mFgClassName: com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-13 00:33:21.109 I/Logger  ( 3339): [2] [a.onReceive] receive action : mitv.action.resume.activity
+12-13 00:33:21.110 D/CompatibilityChangeReporter(19102): Compat change id reported: 171979766; UID 10133; state: ENABLED
+12-13 00:33:21.110 I/Logger  ( 3339): [2] [a.onReceive] top changed,package:com.hfrc.ottnavigator.uhdextreme,component:com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-13 00:33:21.110 I/Logger  ( 3339): [340] [a.handleMessage] check tv
+12-13 00:33:21.111 D/CompatibilityChangeReporter(19102): Compat change id reported: 242716250; UID 10133; state: ENABLED
+12-13 00:33:21.111 I/NetflixService(  953): onTaskStackChanged
+12-13 00:33:21.114 D/WindowManagerShell(  933): TvPipController: onTaskStackChanged()
+12-13 00:33:21.115 E/MiTv-Utils( 1415): isTvProductFromCharacters character = mbx,nosdcard, isBox = true hastv = false
+12-13 00:33:21.116 D/queryTVStatusInfo( 3339): queryTVStatusInfo
+12-13 00:33:21.120 I/Logger  ( 3339): [340] [c.a] tv status : {"label":"Google TV","package":"com.google.android.apps.tv.launcherx","status":1}
+12-13 00:33:21.123 D/CompatibilityChangeReporter(  699): Compat change id reported: 170503758; UID 10133; state: ENABLED
+12-13 00:33:21.136 W/ziparchive(19102): Unable to open '/data/app/~~buvHc4TYcM5bX-47lVUDlQ==/com.hfrc.ottnavigator.uhdextreme-B9bh2SObRPNv4Fvw3-hDeQ==/base.dm': No such file or directory
+12-13 00:33:21.136 W/ziparchive(19102): Unable to open '/data/app/~~buvHc4TYcM5bX-47lVUDlQ==/com.hfrc.ottnavigator.uhdextreme-B9bh2SObRPNv4Fvw3-hDeQ==/base.dm': No such file or directory
+12-13 00:33:21.381 D/nativeloader(19102): Configuring clns-4 for other apk /data/app/~~buvHc4TYcM5bX-47lVUDlQ==/com.hfrc.ottnavigator.uhdextreme-B9bh2SObRPNv4Fvw3-hDeQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~buvHc4TYcM5bX-47lVUDlQ==/com.hfrc.ottnavigator.uhdextreme-B9bh2SObRPNv4Fvw3-hDeQ==/lib/arm:/data/app/~~buvHc4TYcM5bX-47lVUDlQ==/com.hfrc.ottnavigator.uhdextreme-B9bh2SObRPNv4Fvw3-hDeQ==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.hfrc.ottnavigator.uhdextreme
+12-13 00:33:21.406 V/GraphicsEnvironment(19102): Currently set values for:
+12-13 00:33:21.406 V/GraphicsEnvironment(19102):   angle_gl_driver_selection_pkgs=[]
+12-13 00:33:21.406 V/GraphicsEnvironment(19102):   angle_gl_driver_selection_values=[]
+12-13 00:33:21.407 V/GraphicsEnvironment(19102): ANGLE GameManagerService for com.hfrc.ottnavigator.uhdextreme: false
+12-13 00:33:21.407 V/GraphicsEnvironment(19102): com.hfrc.ottnavigator.uhdextreme is not listed in per-application setting
+12-13 00:33:21.407 V/GraphicsEnvironment(19102): Neither updatable production driver nor prerelease driver is supported.
+12-13 00:33:21.446 I/UHDSTARTUP(19102): phase=application_oncreate t=0ms delta=0ms
+12-13 00:33:21.447 I/ActivityManager(  699): Flag disabled. Ignoring finishAttachApplication from uid: 10133. pid: 19102
+12-13 00:33:21.488 I/UHDSTARTUP(19102): phase=activity_oncreate_start t=42ms delta=42ms
+12-13 00:33:21.538 I/UHDSTARTUP(19102): phase=app_graph_initialize t=92ms delta=50ms
+12-13 00:33:21.550 I/UHDSTARTUP(19102): phase=set_content t=104ms delta=12ms
+12-13 00:33:21.591 D/CompatibilityChangeReporter(19102): Compat change id reported: 237531167; UID 10133; state: DISABLED
+12-13 00:33:21.594 W/OpenGLRenderer(19102): Unknown dataspace 0
+12-13 00:33:21.602 W/WindowManager(  699): Failed looking up window session=Session{9510a1d 19102:u0a10133} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6073 com.android.server.wm.Session.updateRequestedVisibleTypes:696 android.view.IWindowSession$Stub.onTransact:1034 
+12-13 00:33:21.604 D/DroidLogicBenchService(  953): not bench app, ignore it
+12-13 00:33:21.804 I/NetflixService(  953): fg: false  mIsNetflixFg: false
+12-13 00:33:21.823 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:1
+12-13 00:33:21.824 D/HdmiControlService(  699): Process pid: 699 is calling oneTouchPlay.
+12-13 00:33:21.824 E/HdmiCecLocalDeviceSource(  699): isActiveSource is true, do not call oneTouchPlay
+12-13 00:33:21.824 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction21
+12-13 00:33:21.824 D/MitvPowerManagerService(  699): checkNoKeyInputTimeoutLocked come 30000 reason=userActivity
+12-13 00:33:21.825 W/InputDispatcher(  699): Waiting because no window has focus but ActivityRecord{bd91971 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity t613} may eventually add a window when it finishes starting up. Will wait for 10000ms
+12-13 00:33:21.830 W/WindowOnBackDispatcher(19102): OnBackInvokedCallback is not enabled for the application.
+12-13 00:33:21.830 W/WindowOnBackDispatcher(19102): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-13 00:33:21.834 D/CoreBackPreview(  699): Window{e69a60 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@d1b86db, mPriority=0, mIsAnimationCallback=false}
+12-13 00:33:21.836 D/Compose Focus(19102): Owner FocusChanged(true)
+12-13 00:33:21.836 I/NetflixService(  953): fg: false  mIsNetflixFg: false
+12-13 00:33:22.591 D/TVQSService-speedui(  699): begin to reset 6964611
+12-13 00:33:22.623 I/mali    (19102): Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-13 00:33:22.624 I/mali    (19102): Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-13 00:33:22.636 I/hwservicemanager(  230): getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device VINTF manifest.
+12-13 00:33:22.661 I/MesonDisplay(  291): [/mode_policy.c, meson_mode_set_policy, 1177] connector:0 to policy:0
+12-13 00:33:22.661 I/MesonDisplay(  291): [/mode_policy.c, hdr_scene_process, 724] policy:0 is_bestcolorspace:1 state:0
+12-13 00:33:22.661 I/MesonDisplay(  291): [/mode_policy_parser.c, is_support_hdmimode, 110] is_support_hdmimode mode: 2160p60hz
+12-13 00:33:22.661 I/MesonDisplay(  291): [/mode_policy_parser.c, is_support_hdmimode, 110] is_support_hdmimode mode: 2160p60hz
+12-13 00:33:22.661 D/MesonDisplay(  291): meson_write /sys/class/amhdmitx/amhdmitx0/valid_mode, outputmode:2160p60hz420,10bit
+12-13 00:33:22.662 D/MesonDisplay(  291): valid mode is true!
+12-13 00:33:22.662 I/MesonDisplay(  291): [/mode_policy.c, is_support_4kHDR, 499] is_support_4kHDR mode:[420,10bit], deep color:[2160p60hz]
+12-13 00:33:22.662 I/MesonDisplay(  291): [/mode_policy.c, meson_mode_get_policy_output, 1289] final_displaymode:2160p60hz, final_deepcolor:420,10bit, amdv_type:1
+12-13 00:33:22.662 I/MesonDisplay(  291): [/mode_policy.c, meson_mode_set_policy, 1177] connector:0 to policy:0
+12-13 00:33:22.664 E/OpenGLRenderer(19102): Unable to match the desired swap behavior.
+--------- beginning of kernel
+12-13 00:33:22.682 I/[2 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:22.683 I/[2 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:22.842 V/WindowManagerShell(  933): onTransitionReady android.os.BinderProxy@98e4715: {id=91 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@cb662f7} m=OPEN f=NONE leash=Surface(name=Task=613)/@0xa10d5b8 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@dd99564} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xe993f91 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-13 00:33:22.843 V/WindowManagerShell(  933): Playing animation for (#91)android.os.BinderProxy@98e4715@0
+12-13 00:33:22.843 V/WindowManagerShell(  933):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@f8c11b0
+12-13 00:33:22.843 V/WindowManagerShell(  933):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@a275829
+12-13 00:33:22.843 V/WindowManagerShell(  933):  try handler com.android.wm.shell.pip.tv.TvPipTransition@85337ae
+12-13 00:33:22.843 V/WindowManagerShell(  933):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@4f9e94f
+12-13 00:33:22.843 W/ziparchive(  699): Unable to open '/data/app/~~buvHc4TYcM5bX-47lVUDlQ==/com.hfrc.ottnavigator.uhdextreme-B9bh2SObRPNv4Fvw3-hDeQ==/base.dm': No such file or directory
+12-13 00:33:22.843 V/WindowManagerShell(  933): Transition doesn't have explicit remote, search filters for match for {id=91 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@cb662f7} m=OPEN f=NONE leash=Surface(name=Task=613)/@0xa10d5b8 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@dd99564} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xe993f91 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-13 00:33:22.843 V/WindowManagerShell(  933):  Delegate animation for #91 to null
+12-13 00:33:22.843 V/WindowManagerShell(  933):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@59898dc
+12-13 00:33:22.843 V/WindowManagerShell(  933): start default transition animation, info = {id=91 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@cb662f7} m=OPEN f=NONE leash=Surface(name=Task=613)/@0xa10d5b8 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@dd99564} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xe993f91 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-13 00:33:22.844 V/WindowManagerShell(  933): loadAnimation: anim=android.view.animation.AlphaAnimation@d643793 animAttr=0x9 type=OPEN isEntrance=false
+12-13 00:33:22.845 V/WindowManagerShell(  933): loadAnimation: anim=android.view.animation.AlphaAnimation@c6b4fc9 animAttr=0x8 type=OPEN isEntrance=true
+12-13 00:33:22.845 I/ActivityTaskManager(  699): Displayed com.hfrc.ottnavigator.uhdextreme/.MainActivity for user 0: +1s851ms
+12-13 00:33:22.846 V/WindowManager(  699): Sent Transition #91 createdAt=12-13 00:33:20.993 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=613 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity } baseActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} topActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} origActivity=null realActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} numActivities=1 lastActiveTime=6964520 supportsMultiWindow=false resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{3e25124 Task{f967356 #613 type=standard A=10133:com.hfrc.ottnavigator.uhdextreme}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1edb48d com.hfrc.ottnavigator.uhdextreme.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-13 00:33:22.846 V/WindowManager(  699):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-13 00:33:22.846 V/WindowManager(  699):     info={id=91 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{3e25124 Task{f967356 #613 type=standard A=10133:com.hfrc.ottnavigator.uhdextreme}}} m=OPEN f=NONE leash=Surface(name=Task=613)/@0xfdc2451 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{3f8f9d3 Task{ae67866 #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xb523759 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-13 00:33:22.847 V/WindowManagerShell(  933):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@59898dc
+12-13 00:33:22.855 W/BpBinder(26373): PerfMonitor binderTransact: time=1868ms interface=android.app.IActivityManager code=1598246212
+12-13 00:33:22.869 I/OpenGLRenderer(19102): Davey! duration=1404ms; Flags=1, FrameTimelineVsyncId=510606, IntendedVsync=6964963364131, Vsync=6965113513444, InputEventId=0, HandleInputStart=6965128985820, AnimationStart=6965129005570, PerformTraversalsStart=6965129589862, DrawStart=6966253417196, FrameDeadline=6964982047464, FrameInterval=6965128506862, FrameStartTime=16683257, SyncQueued=6966322934238, SyncStart=6966323040696, IssueDrawCommandsStart=6966324038196, SwapBuffers=6966351099613, FrameCompleted=6966368342029, DequeueBufferDuration=18584, QueueBufferDuration=473625, GpuCompleted=6966368342029, SwapBuffersCompleted=6966352445654, DisplayPresentTime=0, CommandSubmissionCompleted=6966351099613, 
+12-13 00:33:22.869 W/InputDispatcher(  699): Waiting because no window has focus but ActivityRecord{bd91971 u0 com.hfrc.ottnavigator.uhdextreme/.MainActivity t613} may eventually add a window when it finishes starting up. Will wait for 10000ms
+12-13 00:33:22.932 I/Choreographer(19102): Skipped 76 frames!  The application may be doing too much work on its main thread.
+12-13 00:33:22.932 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6965340000000, downTime=6965340000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:22.999 D/CompatibilityChangeReporter(  699): Compat change id reported: 214016041; UID 10133; state: ENABLED
+12-13 00:33:22.999 I/ImeTracker(  699): com.hfrc.ottnavigator.uhdextreme:c4373dd6: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-13 00:33:22.999 I/ImeTracker(  699): com.hfrc.ottnavigator.uhdextreme:c4373dd6: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-13 00:33:23.007 I/GoogleInputMethodService( 1885): GoogleInputMethodService.onFinishInput():2259 
+12-13 00:33:23.008 I/Module  ( 1885): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-13 00:33:23.009 I/GoogleInputMethodService( 1885): GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.hfrc.ottnavigator.uhdextreme, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-13 00:33:23.009 I/Module  ( 1885): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-13 00:33:23.011 W/PackageConfigPersister(  699): App-specific configuration not found for packageName: com.hfrc.ottnavigator.uhdextreme and userId: 0
+12-13 00:33:23.016 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:255
+12-13 00:33:23.017 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction21
+12-13 00:33:23.018 D/WindowManager(  699): info.mi_flags: 0 keycode: 21
+12-13 00:33:23.018 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_LEFT, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6965340000000, downTime=6965340000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:23.020 I/OpenGLRenderer(19102): Davey! duration=1351ms; Flags=0, FrameTimelineVsyncId=510635, IntendedVsync=6965180248666, Vsync=6966448181974, InputEventId=0, HandleInputStart=6966455367446, AnimationStart=6966455381571, PerformTraversalsStart=6966501541738, DrawStart=6966502736404, FrameDeadline=6966400124309, FrameInterval=6966450000029, FrameStartTime=16683333, SyncQueued=6966511225446, SyncStart=6966511313404, IssueDrawCommandsStart=6966511419571, SwapBuffers=6966516326946, FrameCompleted=6966532162988, DequeueBufferDuration=22250, QueueBufferDuration=1517834, GpuCompleted=6966532162988, SwapBuffersCompleted=6966518232988, DisplayPresentTime=0, CommandSubmissionCompleted=6966516326946, 
+12-13 00:33:23.023 W/BpBinder(26400): PerfMonitor binderTransact: time=1201ms interface=android.hardware.input.IInputManager code=1598246212
+12-13 00:33:23.024 I/UHDSTARTUP(19102): phase=first_frame_posted t=1579ms delta=1475ms
+12-13 00:33:23.025 I/UHDSTARTUP(19102): phase=probe_start t=1579ms delta=0ms
+12-13 00:33:23.027 I/UHDSTARTUP(19102): phase=ingest_warm_start t=1581ms delta=2ms
+12-13 00:33:23.053 I/ThermalService(  953): CPU temperatures: [48.600002]
+12-13 00:33:23.056 I/FontLog ( 1289): (REDACTED) Received query %s, URI %s
+12-13 00:33:23.056 I/FontLog ( 1289): (REDACTED) Query [%s] resolved to %s
+12-13 00:33:23.058 I/FontLog ( 1289): (REDACTED) Fetch %s end status %s
+12-13 00:33:23.066 I/FontLog ( 1289): (REDACTED) Pulling font file for id = %d, cache size = %d
+12-13 00:33:23.076 I/FontLog ( 1289): (REDACTED) Pulling font file for id = %d, cache size = %d
+12-13 00:33:23.209 I/UHDSTARTUP(19102): phase=self_check_done t=1763ms delta=182ms
+12-13 00:33:23.239 E/TaskPersister(  699): File error accessing recents directory (directory doesn't exist?).
+12-13 00:33:23.266 V/WindowManagerShell(  933): Transition animation finished (aborted=false), notifying core (#91)android.os.BinderProxy@98e4715@0
+12-13 00:33:23.269 V/WindowManager(  699): Finish Transition #91: created at 12-13 00:33:20.993 collect-started=0.079ms request-sent=9.133ms started=11.419ms ready=99.5ms sent=1846.774ms finished=2275.36ms
+12-13 00:33:23.271 V/WindowManagerShell(  933): Track 0 became idle
+12-13 00:33:23.271 V/WindowManagerShell(  933): All active transition animations finished
+12-13 00:33:23.296 W/BootModeAppToBackground(  924): LauncherX to background
+12-13 00:33:23.299 W/TifLauncherHelper(  924): Allow remove LastInput? com.hfrc.ottnavigator.uhdextreme in foreground
+12-13 00:33:23.306 W/KatnissIntegrationServi(  924): disconnect Katniss service
+12-13 00:33:23.322 D/DroidLogicBenchService(  953): onForegroundActivitiesChanged pid:924,uid:10069,fg:false
+12-13 00:33:23.323 D/NetflixService(  953): onForegroundActivitiesChanged pid:924,uid:10069,fg:false
+12-13 00:33:23.332 W/BackgroundManagerImpl(  924): Memory trim level 20, clearing 0 preloads
+12-13 00:33:23.469 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:23.543 D/AmlogicKeymaster(  285): Received 48 byte response
+12-13 00:33:23.547 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:23.547 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:23.548 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:23.549 D/AmlogicKeymaster(  285): Received 36 byte response
+12-13 00:33:23.556 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:23.623 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:23.626 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:23.627 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:23.628 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:23.628 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:23.635 I/AidlLazyServiceRegistrar(26319): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-13 00:33:23.635 I/AidlLazyServiceRegistrar(26319): Trying to shut down the service. No clients in use for any service in process.
+12-13 00:33:23.636 I/AidlLazyServiceRegistrar(26319): Unregistered all clients and exiting
+12-13 00:33:23.652 I/[2 T229   ..] servicemanager(    0): Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-13 00:33:23.653 I/[0 T229   ..] servicemanager(    0): Unregistering artd
+12-13 00:33:23.653 I/[0 T229   ..] BpBinder(    0): onLastStrongRef automatically unlinking death recipients:
+12-13 00:33:23.650 W/BpBinder(26422): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 00:33:23.651 W/ProcessState(26422): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 00:33:23.654 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:23.673 I/[1 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:23.677 I/[2 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:23.672 I/DMABUFHEAPS(26422): Using : Non-legacy ION heaps
+12-13 00:33:23.673 E/DMABUFHEAPS(26422): No ion heap of name ion-dev exists
+12-13 00:33:23.673 E/DMABUFHEAPS(26422): No ion heap of name ion-fb exists
+12-13 00:33:23.673 E/DMABUFHEAPS(26422): No ion heap of name ion_secure exists
+12-13 00:33:23.670 W/screencap(26422): type=1400 audit(0.0:10861): avc:  denied  { read } for  name="heap-gfx" dev="tmpfs" ino=601 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:23.670 W/screencap(26422): type=1400 audit(0.0:10862): avc:  denied  { read } for  name="heap-fb" dev="tmpfs" ino=620 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:23.670 W/screencap(26422): type=1400 audit(0.0:10863): avc:  denied  { read } for  name="heap-cached-codecmm" dev="tmpfs" ino=623 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:23.670 W/screencap(26422): type=1400 audit(0.0:10864): avc:  denied  { read } for  name="heap-secure" dev="tmpfs" ino=557 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:23.670 W/screencap(26422): type=1400 audit(0.0:10865): avc:  denied  { read } for  name="heap-codecmm" dev="tmpfs" ino=560 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:23.691 D/BufferPoolAccessor2.0(  603): evictor expired: 1, evicted: 0
+12-13 00:33:23.727 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:23.729 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:23.729 D/AmlogicKeymaster(  285): Received 165 byte response
+12-13 00:33:23.730 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:23.731 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:23.779 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:23.828 D/DroidLogicBenchService(  953): not bench app, ignore it
+12-13 00:33:23.870 D/AmlogicKeymaster(  285): Received 48 byte response
+12-13 00:33:23.871 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:23.872 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:23.873 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:23.873 D/AmlogicKeymaster(  285): Received 36 byte response
+12-13 00:33:23.881 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:23.954 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:23.955 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:23.956 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:23.957 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:23.957 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:23.965 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:24.015 I/zygote  (  449): Delayed USAP Pool refill. New USAPs: 1
+12-13 00:33:24.027 I/NetflixService(  953): fg: false  mIsNetflixFg: false
+12-13 00:33:24.037 D/Zygote  (  449): Forked child process 26425
+12-13 00:33:24.093 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:24.097 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:24.098 D/AmlogicKeymaster(  285): Received 165 byte response
+12-13 00:33:24.099 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:24.099 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:24.113 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:24.187 I/ActivityManager(  699): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-13 00:33:24.188 I/ActivityManager(  699): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+12-13 00:33:24.196 I/ActivityManager(  699): Broadcast completed: result=0
+12-13 00:33:24.202 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10866): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:24.203 I/MediaProvider( 1363): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-13 00:33:24.202 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10867): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:24.202 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10868): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:24.202 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10869): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:24.221 W/[1 T1867  ..] audit(    0): audit_lost=5175 audit_rate_limit=5 audit_backlog_limit=64
+12-13 00:33:24.221 E/[1 T1867  ..] audit(    0): rate limit exceeded
+12-13 00:33:24.205 W/ModernMediaScanner( 1363): Failed to visit /data/local/tmp/t190/shot_132.png: java.nio.file.AccessDeniedException: /data/local/tmp/t190/shot_132.png
+12-13 00:33:24.209 I/MediaProvider( 1363): Scanned internal due to REASON_DEMAND, found 0 items in 6ms, 0 inserts 0 updates 0 deletes
+12-13 00:33:24.210 I/MediaProvider( 1363): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-13 00:33:24.234 D/AmlogicKeymaster(  285): Received 48 byte response
+12-13 00:33:24.236 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:24.237 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:24.238 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:24.238 D/AmlogicKeymaster(  285): Received 36 byte response
+12-13 00:33:24.247 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:24.335 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:24.337 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:24.338 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:24.338 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:24.339 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:24.347 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:24.433 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:24.435 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:24.435 D/AmlogicKeymaster(  285): Received 132 byte response
+12-13 00:33:24.436 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:24.436 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:24.453 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:24.454 D/AndroidRuntime(26435): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 00:33:24.465 I/AndroidRuntime(26435): Using default boot image
+12-13 00:33:24.465 I/AndroidRuntime(26435): Leaving lock profiling enabled
+12-13 00:33:24.466 I/UHDSTARTUP(19102): phase=ingest_store_created t=3021ms delta=1258ms
+12-13 00:33:24.474 I/app_process(26435): Using CollectorTypeCC GC.
+12-13 00:33:24.495 I/UHDSTARTUP(19102): phase=ingest_warm_done t=3049ms delta=28ms
+12-13 00:33:24.522 D/AmlogicKeymaster(  285): Received 48 byte response
+12-13 00:33:24.537 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:24.537 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:24.538 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:24.539 D/AmlogicKeymaster(  285): Received 36 byte response
+12-13 00:33:24.546 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:24.611 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:24.612 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:24.613 D/AmlogicKeymaster(  285): Received 34 byte response
+12-13 00:33:24.614 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:24.615 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:24.623 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-13 00:33:24.644 D/AmlogicKeymaster(  285): Received 24 byte response
+12-13 00:33:24.646 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-13 00:33:24.647 D/AmlogicKeymaster(  285): Received 130 byte response
+12-13 00:33:24.648 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-13 00:33:24.648 D/AmlogicKeymaster(  285): Received 20 byte response
+12-13 00:33:24.651 D/nativeloader(26435): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 00:33:24.660 I/UHDSTARTUP(19102): phase=profile_store_created t=3215ms delta=166ms
+12-13 00:33:24.681 D/app_process(26435): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 00:33:24.681 D/app_process(26435): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 00:33:24.688 I/UHDSTARTUP(19102): phase=profile_cache_loaded t=3242ms delta=27ms
+12-13 00:33:24.688 I/UHDSTARTUP(19102): phase=probe_begin t=3242ms delta=0ms
+12-13 00:33:24.701 W/app_process(26435): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]} | PCL[])
+12-13 00:33:24.704 W/app_process(26435): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*1942141770]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]}#PCL[/system/framework/android.test.base.jar*1580027620]} | PCL[/system/framework/android.test.runner.jar*1942141770])
+12-13 00:33:24.756 W/libc    (26435): Access denied finding property "ro.product.name_for_attestation"
+12-13 00:33:24.756 W/libc    (26435): Access denied finding property "ro.product.device_for_attestation"
+12-13 00:33:24.754 W/main    (26435): type=1400 audit(0.0:10877): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-13 00:33:24.754 W/main    (26435): type=1400 audit(0.0:10878): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-13 00:33:24.754 W/main    (26435): type=1400 audit(0.0:10879): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-13 00:33:24.754 W/main    (26435): type=1400 audit(0.0:10880): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-13 00:33:24.757 W/libc    (26435): Access denied finding property "ro.product.manufacturer_for_attestation"
+12-13 00:33:24.757 W/libc    (26435): Access denied finding property "ro.product.brand_for_attestation"
+12-13 00:33:24.757 W/libc    (26435): Access denied finding property "ro.product.model_for_attestation"
+12-13 00:33:24.761 D/AndroidRuntime(26435): Calling main entry com.android.commands.uiautomator.Launcher
+12-13 00:33:24.754 W/main    (26435): type=1400 audit(0.0:10881): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-13 00:33:24.770 D/UiAutomationConnection(26435): Created on user UserHandle{0}
+12-13 00:33:24.770 I/UiAutomation(26435): Initialized for user 0 on display 0
+12-13 00:33:24.771 W/UiAutomation(26435): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 00:33:24.773 D/AccessibilityManagerService(  699): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 00:33:24.773 I/UiAutomationManager(  699): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 00:33:24.777 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.777 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.777 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.777 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.778 D/BatterySaverPolicy(  699): accessibility changed to true, updating policy.
+12-13 00:33:24.790 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.790 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.790 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.790 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.791 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.791 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.791 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.791 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:24.791 D/AudioService(  699): Accessibility volume enabled = false
+12-13 00:33:24.791 D/AudioService(  699): Accessibility volume is not set on single volume device
+12-13 00:33:24.793 I/SafetyCenterAccessibilityListener( 1064): accessibility event occurred, safety center feature not enabled.
+12-13 00:33:24.812 W/AudioCapabilities(19102): Unsupported mime audio/vnd.dts.hd;profile=lbr
+12-13 00:33:24.818 W/AudioCapabilities(19102): Unsupported mime audio/vnd.dts.uhd;profile=p2
+12-13 00:33:24.822 W/AudioCapabilities(19102): Unsupported mime audio/ffmpeg
+12-13 00:33:24.824 W/AudioCapabilities(19102): Unsupported mime audio/mpeg-L1
+12-13 00:33:24.826 W/AudioCapabilities(19102): Unsupported mime audio/mpeg-L2
+12-13 00:33:24.859 W/VideoCapabilities(19102): Unsupported mime video/avs
+12-13 00:33:24.864 W/VideoCapabilities(19102): Unsupported mime video/avs2
+12-13 00:33:24.869 W/VideoCapabilities(19102): Unsupported mime video/dolby-vision
+12-13 00:33:24.873 W/VideoCapabilities(19102): Unsupported mime video/dolby-vision
+12-13 00:33:24.878 W/VideoCapabilities(19102): Unsupported mime video/dolby-vision
+12-13 00:33:24.883 W/VideoCapabilities(19102): Unsupported mime video/dolby-vision
+12-13 00:33:24.887 W/VideoCapabilities(19102): Unsupported mime video/dolby-vision
+12-13 00:33:24.892 W/VideoCapabilities(19102): Unsupported mime video/dolby-vision
+12-13 00:33:24.919 W/VideoCapabilities(19102): Unsupported mime video/x-motion-jpeg
+12-13 00:33:24.924 W/VideoCapabilities(19102): Unrecognized profile/level 0/4 for video/mpeg2
+12-13 00:33:24.924 I/VideoCapabilities(19102): Unsupported profile 3 for video/mpeg2
+12-13 00:33:24.924 I/VideoCapabilities(19102): Unsupported profile 4 for video/mpeg2
+12-13 00:33:24.924 I/VideoCapabilities(19102): Unsupported profile 5 for video/mpeg2
+12-13 00:33:24.929 I/VideoCapabilities(19102): Unsupported profile 2 for video/mp4v-es
+12-13 00:33:24.929 I/VideoCapabilities(19102): Unsupported profile 8 for video/mp4v-es
+12-13 00:33:24.929 I/VideoCapabilities(19102): Unsupported profile 16 for video/mp4v-es
+12-13 00:33:24.930 I/VideoCapabilities(19102): Unsupported profile 1024 for video/mp4v-es
+12-13 00:33:24.936 W/VideoCapabilities(19102): Unsupported mime video/rm10
+12-13 00:33:24.940 W/VideoCapabilities(19102): Unsupported mime video/rm20
+12-13 00:33:24.945 W/VideoCapabilities(19102): Unsupported mime video/rm30
+12-13 00:33:24.950 W/VideoCapabilities(19102): Unsupported mime video/rm40
+12-13 00:33:24.954 W/VideoCapabilities(19102): Unsupported mime video/vc1
+12-13 00:33:24.958 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-13 00:33:24.958 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-13 00:33:24.959 W/VideoCapabilities(19102): Unsupported mime video/vc1
+12-13 00:33:24.963 W/VideoCapabilities(19102): Unsupported mime video/x-vnd.on2.vp6a
+12-13 00:33:24.967 W/VideoCapabilities(19102): Unsupported mime video/x-vnd.on2.vp6f
+12-13 00:33:24.991 W/VideoCapabilities(19102): Unsupported mime video/wmv1
+12-13 00:33:24.995 W/VideoCapabilities(19102): Unsupported mime video/wmv2
+12-13 00:33:25.000 W/VideoCapabilities(19102): Unsupported mime video/wmv3
+12-13 00:33:25.054 I/ThermalService(  953): CPU temperatures: [48.9]
+12-13 00:33:25.189 I/UHDSTARTUP(19102): phase=probe_end t=3744ms delta=502ms
+12-13 00:33:25.307 I/UHDSTARTUP(19102): phase=probe_resolved t=3861ms delta=117ms
+12-13 00:33:25.336 I/UHDSTARTUP(19102): phase=profile_applied t=3891ms delta=30ms
+12-13 00:33:25.794 W/uiautomator(26435): type=1400 audit(0.0:10882): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:25.797 W/libc    (26435): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:25.797 W/libc    (26435): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:25.794 W/uiautomator(26435): type=1400 audit(0.0:10883): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:25.806 I/audio_hw_hal_alsamgr( 6084): alsa format =0x9000000 delay frames =1152 total frames=274944000
+12-13 00:33:26.125 W/AccessibilityNodeInfoDumper(26435): Fetch time: 326ms
+12-13 00:33:26.127 D/AccessibilityManagerService(  699): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.128 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.129 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.129 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.129 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.129 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:26.129 D/BatterySaverPolicy(  699): accessibility changed to false, updating policy.
+12-13 00:33:26.156 D/AndroidRuntime(26435): Shutting down VM
+12-13 00:33:27.056 I/ThermalService(  953): CPU temperatures: [46.9]
+12-13 00:33:27.092 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:1
+12-13 00:33:27.093 D/HdmiControlService(  699): Process pid: 699 is calling oneTouchPlay.
+12-13 00:33:27.093 E/HdmiCecLocalDeviceSource(  699): isActiveSource is true, do not call oneTouchPlay
+12-13 00:33:27.093 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction19
+12-13 00:33:27.094 D/MitvPowerManagerService(  699): checkNoKeyInputTimeoutLocked come 30000 reason=userActivity
+12-13 00:33:27.094 D/WindowManager(  699): info.mi_flags: 0 keycode: 19
+12-13 00:33:27.095 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6970609000000, downTime=6970609000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:27.106 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:255
+12-13 00:33:27.106 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction19
+12-13 00:33:27.107 D/WindowManager(  699): info.mi_flags: 0 keycode: 19
+12-13 00:33:27.107 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6970609000000, downTime=6970609000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:27.440 D/ProfileInstaller(19102): Installing profile for com.hfrc.ottnavigator.uhdextreme
+12-13 00:33:27.677 W/BpBinder(26463): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 00:33:27.678 W/ProcessState(26463): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 00:33:27.700 I/[0 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:27.701 I/[0 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:27.696 I/DMABUFHEAPS(26463): Using : Non-legacy ION heaps
+12-13 00:33:27.696 E/DMABUFHEAPS(26463): No ion heap of name ion-dev exists
+12-13 00:33:27.696 E/DMABUFHEAPS(26463): No ion heap of name ion-fb exists
+12-13 00:33:27.697 E/DMABUFHEAPS(26463): No ion heap of name ion_secure exists
+12-13 00:33:27.694 W/screencap(26463): type=1400 audit(0.0:10884): avc:  denied  { read } for  name="heap-gfx" dev="tmpfs" ino=601 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:27.694 W/screencap(26463): type=1400 audit(0.0:10885): avc:  denied  { read } for  name="heap-fb" dev="tmpfs" ino=620 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:27.694 W/screencap(26463): type=1400 audit(0.0:10886): avc:  denied  { read } for  name="heap-cached-codecmm" dev="tmpfs" ino=623 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:27.694 W/screencap(26463): type=1400 audit(0.0:10887): avc:  denied  { read } for  name="heap-secure" dev="tmpfs" ino=557 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:27.694 W/screencap(26463): type=1400 audit(0.0:10888): avc:  denied  { read } for  name="heap-codecmm" dev="tmpfs" ino=560 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:28.127 I/ActivityManager(  699): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-13 00:33:28.128 I/ActivityManager(  699): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+12-13 00:33:28.134 I/ActivityManager(  699): Broadcast completed: result=0
+12-13 00:33:28.135 I/MediaProvider( 1363): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-13 00:33:28.134 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10889): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:28.134 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10890): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:28.134 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10891): avc:  denied  { getattr } for  comm=4173796E635461736B202331 path="/data/local/tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:28.137 W/ModernMediaScanner( 1363): Failed to visit /data/local/tmp/t190/shot_133.png: java.nio.file.AccessDeniedException: /data/local/tmp/t190/shot_133.png
+12-13 00:33:28.138 I/MediaProvider( 1363): Scanned internal due to REASON_DEMAND, found 0 items in 1ms, 0 inserts 0 updates 0 deletes
+12-13 00:33:28.153 W/[3 T1867  ..] audit(    0): audit_lost=5182 audit_rate_limit=5 audit_backlog_limit=64
+12-13 00:33:28.153 E/[3 T1867  ..] audit(    0): rate limit exceeded
+12-13 00:33:28.139 I/MediaProvider( 1363): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-13 00:33:28.336 D/AndroidRuntime(26469): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 00:33:28.346 I/AndroidRuntime(26469): Using default boot image
+12-13 00:33:28.346 I/AndroidRuntime(26469): Leaving lock profiling enabled
+12-13 00:33:28.353 W/app_process(26469): Could not reserve sentinel fault page
+12-13 00:33:28.354 I/app_process(26469): Using CollectorTypeCC GC.
+12-13 00:33:28.505 D/nativeloader(26469): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 00:33:28.528 D/app_process(26469): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 00:33:28.528 D/app_process(26469): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 00:33:28.542 W/app_process(26469): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]} | PCL[])
+12-13 00:33:28.544 W/app_process(26469): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*1942141770]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]}#PCL[/system/framework/android.test.base.jar*1580027620]} | PCL[/system/framework/android.test.runner.jar*1942141770])
+12-13 00:33:28.584 W/libc    (26469): Access denied finding property "ro.product.name_for_attestation"
+12-13 00:33:28.584 W/libc    (26469): Access denied finding property "ro.product.device_for_attestation"
+12-13 00:33:28.584 W/libc    (26469): Access denied finding property "ro.product.manufacturer_for_attestation"
+12-13 00:33:28.584 W/libc    (26469): Access denied finding property "ro.product.brand_for_attestation"
+12-13 00:33:28.585 W/libc    (26469): Access denied finding property "ro.product.model_for_attestation"
+12-13 00:33:28.588 D/AndroidRuntime(26469): Calling main entry com.android.commands.uiautomator.Launcher
+12-13 00:33:28.595 D/UiAutomationConnection(26469): Created on user UserHandle{0}
+12-13 00:33:28.595 I/UiAutomation(26469): Initialized for user 0 on display 0
+12-13 00:33:28.595 W/UiAutomation(26469): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 00:33:28.597 D/AccessibilityManagerService(  699): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 00:33:28.597 I/UiAutomationManager(  699): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 00:33:28.601 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.601 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.601 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.602 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.603 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.603 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.603 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.603 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.606 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.607 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.607 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.607 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.608 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.608 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.608 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.608 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.609 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.609 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.609 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.609 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:28.609 D/AudioService(  699): Accessibility volume enabled = false
+12-13 00:33:28.609 D/AudioService(  699): Accessibility volume is not set on single volume device
+12-13 00:33:28.609 D/BatterySaverPolicy(  699): accessibility changed to true, updating policy.
+12-13 00:33:28.610 I/SafetyCenterAccessibilityListener( 1064): accessibility event occurred, safety center feature not enabled.
+12-13 00:33:29.058 I/ThermalService(  953): CPU temperatures: [46.500004]
+12-13 00:33:29.616 W/libc    (26469): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:29.617 W/libc    (26469): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:29.614 W/uiautomator(26469): type=1400 audit(0.0:10905): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:29.614 W/uiautomator(26469): type=1400 audit(0.0:10906): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:29.815 W/ssioncontroller( 1064): Reducing the number of considered missed Gc histogram windows from 105 to 100
+12-13 00:33:29.880 W/AccessibilityNodeInfoDumper(26469): Fetch time: 261ms
+12-13 00:33:29.882 D/AccessibilityManagerService(  699): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 00:33:29.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.883 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.884 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.884 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.884 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.884 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.884 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.884 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.886 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.886 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:29.886 D/BatterySaverPolicy(  699): accessibility changed to false, updating policy.
+12-13 00:33:29.907 D/AndroidRuntime(26469): Shutting down VM
+12-13 00:33:29.962 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-13 00:33:29.962 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-13 00:33:30.154 D/hdmicecd(  476): [CEC]:printCecMsgBuf, msg: 0f 87 00 e0 91
+12-13 00:33:30.155 D/HDMI    (  699): [R]:<Device Vendor Id> 0F:87:00:E0:91
+12-13 00:33:30.155 D/hdmicecd(  476): [HdmiCecControl]:getPhysicalAddress, physical addr: 2000, last pa: 2000, ret = 0
+12-13 00:33:30.843 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:1
+12-13 00:33:30.844 D/HdmiControlService(  699): Process pid: 699 is calling oneTouchPlay.
+12-13 00:33:30.844 E/HdmiCecLocalDeviceSource(  699): isActiveSource is true, do not call oneTouchPlay
+12-13 00:33:30.844 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction19
+12-13 00:33:30.844 D/MitvPowerManagerService(  699): checkNoKeyInputTimeoutLocked come 30000 reason=userActivity
+12-13 00:33:30.845 D/WindowManager(  699): info.mi_flags: 0 keycode: 19
+12-13 00:33:30.845 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6974360000000, downTime=6974360000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:30.854 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:255
+12-13 00:33:30.855 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction19
+12-13 00:33:30.855 D/WindowManager(  699): info.mi_flags: 0 keycode: 19
+12-13 00:33:30.855 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6974360000000, downTime=6974360000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:31.061 I/ThermalService(  953): CPU temperatures: [47.500004]
+12-13 00:33:31.166 W/FinalizerDaemon(19102): type=1400 audit(0.0:10907): avc:  denied  { getopt } for  path="/dev/socket/usap_pool_primary" scontext=u:r:untrusted_app:s0:c133,c256,c512,c768 tcontext=u:r:zygote:s0 tclass=unix_stream_socket permissive=0 app=com.hfrc.ottnavigator.uhdextreme
+12-13 00:33:31.452 W/BpBinder(26494): Linking to death on android.gui.ISurfaceComposer but there are no threads (yet?) listening to incoming transactions. See ProcessState::startThreadPool and ProcessState::setThreadPoolMaxThreadCount. Generally you should setup the binder threadpool before other initialization steps.
+12-13 00:33:31.453 W/ProcessState(26494): Extra binder thread started, but 0 threads requested. Do not use *startThreadPool when zero threads are requested.
+12-13 00:33:31.475 I/[3 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:31.476 I/[0 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-13 00:33:31.471 I/DMABUFHEAPS(26494): Using : Non-legacy ION heaps
+12-13 00:33:31.471 E/DMABUFHEAPS(26494): No ion heap of name ion-dev exists
+12-13 00:33:31.471 E/DMABUFHEAPS(26494): No ion heap of name ion-fb exists
+12-13 00:33:31.471 E/DMABUFHEAPS(26494): No ion heap of name ion_secure exists
+12-13 00:33:31.470 W/screencap(26494): type=1400 audit(0.0:10908): avc:  denied  { read } for  name="heap-gfx" dev="tmpfs" ino=601 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:31.470 W/screencap(26494): type=1400 audit(0.0:10909): avc:  denied  { read } for  name="heap-fb" dev="tmpfs" ino=620 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:31.470 W/screencap(26494): type=1400 audit(0.0:10910): avc:  denied  { read } for  name="heap-cached-codecmm" dev="tmpfs" ino=623 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:31.470 W/screencap(26494): type=1400 audit(0.0:10911): avc:  denied  { read } for  name="heap-secure" dev="tmpfs" ino=557 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:31.470 W/screencap(26494): type=1400 audit(0.0:10912): avc:  denied  { read } for  name="heap-codecmm" dev="tmpfs" ino=560 scontext=u:r:shell:s0 tcontext=u:object_r:dmabuf_heap_device:s0 tclass=chr_file permissive=0
+12-13 00:33:31.900 I/ActivityManager(  699): Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }
+12-13 00:33:31.901 I/ActivityManager(  699): Enqueued broadcast Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x400000 }: 0
+12-13 00:33:31.908 I/ActivityManager(  699): Broadcast completed: result=0
+12-13 00:33:31.909 I/MediaProvider( 1363): Begin Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-13 00:33:31.906 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10913): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:31.906 W/com.android.providers.media.module( 1363): type=1400 audit(0.0:10914): avc:  denied  { search } for  comm=4173796E635461736B202331 name="tmp" dev="dm-58" ino=99 scontext=u:r:mediaprovider_app:s0:c94,c256,c512,c768 tcontext=u:object_r:shell_data_file:s0 tclass=dir permissive=0 app=com.android.providers.media.module
+12-13 00:33:31.927 W/[1 T1867  ..] audit(    0): audit_lost=5195 audit_rate_limit=5 audit_backlog_limit=64
+12-13 00:33:31.927 E/[1 T1867  ..] audit(    0): rate limit exceeded
+12-13 00:33:31.911 W/ModernMediaScanner( 1363): Failed to visit /data/local/tmp/t190/shot_134.png: java.nio.file.AccessDeniedException: /data/local/tmp/t190/shot_134.png
+12-13 00:33:31.913 I/MediaProvider( 1363): Scanned internal due to REASON_DEMAND, found 0 items in 2ms, 0 inserts 0 updates 0 deletes
+12-13 00:33:31.913 I/MediaProvider( 1363): End Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///... flg=0x1400010 cmp=com.android.providers.media.module/com.android.providers.media.MediaService }
+12-13 00:33:32.107 D/AndroidRuntime(26500): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-13 00:33:32.116 I/AndroidRuntime(26500): Using default boot image
+12-13 00:33:32.116 I/AndroidRuntime(26500): Leaving lock profiling enabled
+12-13 00:33:32.123 I/app_process(26500): Using CollectorTypeCC GC.
+12-13 00:33:32.282 D/nativeloader(26500): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-13 00:33:32.306 D/app_process(26500): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-13 00:33:32.307 D/app_process(26500): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-13 00:33:32.321 W/app_process(26500): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]} | PCL[])
+12-13 00:33:32.324 W/app_process(26500): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*1942141770]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]}#PCL[/system/framework/android.test.base.jar*1580027620]} | PCL[/system/framework/android.test.runner.jar*1942141770])
+12-13 00:33:32.364 W/libc    (26500): Access denied finding property "ro.product.name_for_attestation"
+12-13 00:33:32.364 W/libc    (26500): Access denied finding property "ro.product.device_for_attestation"
+12-13 00:33:32.364 W/libc    (26500): Access denied finding property "ro.product.manufacturer_for_attestation"
+12-13 00:33:32.364 W/libc    (26500): Access denied finding property "ro.product.brand_for_attestation"
+12-13 00:33:32.365 W/libc    (26500): Access denied finding property "ro.product.model_for_attestation"
+12-13 00:33:32.368 D/AndroidRuntime(26500): Calling main entry com.android.commands.uiautomator.Launcher
+12-13 00:33:32.375 D/UiAutomationConnection(26500): Created on user UserHandle{0}
+12-13 00:33:32.375 I/UiAutomation(26500): Initialized for user 0 on display 0
+12-13 00:33:32.375 W/UiAutomation(26500): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-13 00:33:32.377 D/AccessibilityManagerService(  699): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-13 00:33:32.377 I/UiAutomationManager(  699): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-13 00:33:32.381 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.381 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.381 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.381 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.381 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.381 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.382 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.382 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.383 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.383 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.384 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.384 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.384 D/BatterySaverPolicy(  699): accessibility changed to true, updating policy.
+12-13 00:33:32.387 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.387 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.388 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.388 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.388 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.388 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.388 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.388 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:32.389 D/AudioService(  699): Accessibility volume enabled = false
+12-13 00:33:32.389 D/AudioService(  699): Accessibility volume is not set on single volume device
+12-13 00:33:32.389 I/SafetyCenterAccessibilityListener( 1064): accessibility event occurred, safety center feature not enabled.
+12-13 00:33:33.062 I/ThermalService(  953): CPU temperatures: [46.4]
+12-13 00:33:33.393 W/libc    (26500): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:33.393 W/libc    (26500): Access denied finding property "qemu.sf.lcd_density"
+12-13 00:33:33.390 W/uiautomator(26500): type=1400 audit(0.0:10929): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:33.390 W/uiautomator(26500): type=1400 audit(0.0:10930): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-13 00:33:33.660 W/AccessibilityNodeInfoDumper(26500): Fetch time: 265ms
+12-13 00:33:33.662 D/AccessibilityManagerService(  699): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-13 00:33:33.663 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.663 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.663 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.664 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.664 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.664 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.664 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.664 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.665 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.665 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.665 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.665 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-13 00:33:33.665 D/BatterySaverPolicy(  699): accessibility changed to false, updating policy.
+12-13 00:33:33.691 D/AndroidRuntime(26500): Shutting down VM
+12-13 00:33:34.634 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:1
+12-13 00:33:34.634 D/HdmiControlService(  699): Process pid: 699 is calling oneTouchPlay.
+12-13 00:33:34.634 E/HdmiCecLocalDeviceSource(  699): isActiveSource is true, do not call oneTouchPlay
+12-13 00:33:34.635 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction19
+12-13 00:33:34.635 D/MitvPowerManagerService(  699): checkNoKeyInputTimeoutLocked come 30000 reason=userActivity
+12-13 00:33:34.636 D/WindowManager(  699): info.mi_flags: 0 keycode: 19
+12-13 00:33:34.636 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_DPAD_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6978151000000, downTime=6978151000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:34.645 E/lights  (  493): writeLed test:/sys/class/leds/sys_led/brightness,color:255
+12-13 00:33:34.645 D/MiTVWindowPolicyInjector(  699): mKeyHandlerManager.handleAction19
+12-13 00:33:34.645 D/WindowManager(  699): info.mi_flags: 0 keycode: 19
+12-13 00:33:34.646 D/SchedBoostKeys-speedui(  699): event receive KeyEvent { action=ACTION_UP, keyCode=KEYCODE_DPAD_UP, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=6978151000000, downTime=6978151000000, deviceId=-1, source=0x0, displayId=-1 }
+12-13 00:33:34.963 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-13 00:33:34.963 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-13 00:33:35.015 I/[3 T237   ..] logd(    0): logdr: UID=2000 GID=2000 PID=26524 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

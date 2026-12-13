@@ -1,8 +1,10 @@
 package com.hfrc.ottnavigator.uhdextreme.uhd.receipt
 
 import com.hfrc.ottnavigator.uhdextreme.uhd.geometry.ActiveRegion
+import com.hfrc.ottnavigator.uhdextreme.uhd.geometry.AspectRatio
 import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresentationPath
 import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresented
+import com.hfrc.ottnavigator.uhdextreme.playback.UhdSurfacePolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
@@ -312,6 +314,9 @@ class UhdReceiptTest {
             "\"artifact_width\":3840",
             "\"artifact_height\":2160",
             "\"artifact_hash\":\"panel-sha\"",
+            "\"canvas_pixels\":8294400",
+            "\"surface_pixels\":2073600",
+            "\"supersample_factor\":2.000000",
             "\"distance_required_m\":2.000000",
             "\"distance_measured_m\":2.000000",
             "\"apk_sha256\":\"${"a".repeat(64)}\"",
@@ -325,6 +330,57 @@ class UhdReceiptTest {
         val parsed = UhdReceipt.parse(json)
         assertEquals(receipt.toJson(), parsed.toJson())
         assertEquals(UhdReceiptState.PASS, parsed.effectiveState)
+    }
+
+    @Test
+    fun `option B 480p receipt records the 1920 surface and 4K canvas for 4 by 3 and 16 by 9`() {
+        val plan4x3 = UhdSurfacePolicy.planFor(720, 480, sar = AspectRatio(8, 9))!!
+        val receipt4x3 = full().copy(activeRegion = plan4x3.activeRegion)
+        assertEquals(UhdReceiptState.PASS, receipt4x3.effectiveState)
+        assertEquals(2_073_600L, receipt4x3.surfacePixels)
+        assertEquals(8_294_400L, receipt4x3.canvasPixels)
+        assertEquals(2.0, receipt4x3.supersampleFactor!!, 1e-9)
+        assertEquals(2880, receipt4x3.activeRegion!!.width)
+        assertEquals(480, plan4x3.pillarboxPx)
+
+        val plan16x9 = UhdSurfacePolicy.planFor(854, 480)!!
+        val receipt16x9 = full().copy(activeRegion = plan16x9.activeRegion)
+        assertEquals(UhdReceiptState.PASS, receipt16x9.effectiveState)
+        assertEquals(2.0, receipt16x9.supersampleFactor!!, 1e-9)
+        assertEquals(3840, receipt16x9.activeRegion!!.width)
+        assertEquals(0, plan16x9.pillarboxPx)
+    }
+
+    @Test
+    fun `canvas_limited must agree with the route semantics`() {
+        val wrongFor4K = full().copy(canvasLimited = true, canvasLimitedCause = "test")
+        assertEquals(UhdReceiptState.N_D, wrongFor4K.effectiveState)
+        assertTrue(wrongFor4K.missingFields.contains("canvas_limited_mismatch"))
+
+        val below4K = full().copy(
+            canvas = UhdPresented(2880, 2160),
+            canvasLimited = false,
+        )
+        assertEquals(UhdReceiptState.N_D, below4K.effectiveState)
+        assertTrue(below4K.missingFields.contains("canvas_limited_mismatch"))
+
+        val correctlyLimited = below4K.copy(canvasLimited = true, canvasLimitedCause = "test")
+        assertEquals(UhdReceiptState.N_D, correctlyLimited.effectiveState) // artifact still 3840
+        assertFalse(correctlyLimited.missingFields.contains("canvas_limited_mismatch"))
+    }
+
+    @Test
+    fun `derived pixel metrics cannot be forged in JSON`() {
+        val json = full().toJson()
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"canvas_pixels\":8294400", "\"canvas_pixels\":1"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"surface_pixels\":2073600", "\"surface_pixels\":1"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"supersample_factor\":2.000000", "\"supersample_factor\":1.000000"))
+        }
     }
 
     @Test

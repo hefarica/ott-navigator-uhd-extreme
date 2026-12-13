@@ -252,6 +252,37 @@ data class UhdReceipt(
             return kotlin.math.abs(required - measured) > DISTANCE_EPSILON
         }
 
+    /** Canvas pixels, derived from the rendered canvas. */
+    val canvasPixels: Long? = canvas?.let { it.width.toLong() * it.height.toLong() }
+
+    /** Surface pixels, derived from the presented surface. */
+    val surfacePixels: Long? = presented?.let { it.width.toLong() * it.height.toLong() }
+
+    /** Linear supersampling factor from surface to canvas. */
+    val supersampleFactor: Double? = run {
+        val surface = surfacePixels ?: return@run null
+        val canvas = canvasPixels ?: return@run null
+        if (surface <= 0L) null else kotlin.math.sqrt(canvas.toDouble() / surface.toDouble())
+    }
+
+    /**
+     * `canvas_limited` semantics: a GL canvas below 3840x2160 is limited; a tunnel canvas is the
+     * presented surface and is not a limited reconstruction. A caller label that disagrees is N_D.
+     */
+    val semanticCanvasLimited: Boolean? = when {
+        canvas == null -> null
+        isTunnelPath -> false
+        isGlPath -> canvas.width < 3840 || canvas.height < 2160
+        else -> canvasLimited
+    }
+
+    private val canvasLimitedMismatch: Boolean
+        get() {
+            val expected = semanticCanvasLimited ?: return false
+            val declared = canvasLimited ?: return false
+            return expected != declared
+        }
+
     private val isTunnelPath: Boolean
         get() = presentationPath == UhdPresentationPath.TUNNEL
 
@@ -325,6 +356,7 @@ data class UhdReceipt(
         if (presented == null) add("presented_size")
         if (canvas == null) add("canvas")
         if (canvasLimited == null) add("canvas_limited")
+        if (canvasLimitedMismatch) add("canvas_limited_mismatch")
         if (activeRegion == null) add("active_region")
         if (chainHash.isNullOrBlank() && isGlPath) add("chain_hash")
         when {
@@ -420,6 +452,9 @@ data class UhdReceipt(
         appendField("canvas", size(canvas))
         appendField("canvas_limited", boolean(canvasLimited))
         appendField("canvas_limited_cause", stringOrNull(canvasLimitedCause))
+        appendField("canvas_pixels", number(canvasPixels))
+        appendField("surface_pixels", number(surfacePixels))
+        appendField("supersample_factor", decimal(supersampleFactor))
         appendField("active_region", region(activeRegion))
         appendField("tunnel_engaged", boolean(tunnelEngaged))
         appendField("hwc_composition_type", quoted(hwcCompositionType?.name))
@@ -532,6 +567,7 @@ data class UhdReceipt(
                 "aot_unavailable_cause",
                 "profile", "model", "version", "params", "presentation_path",
                 "presented_size", "canvas", "canvas_limited", "canvas_limited_cause",
+                "canvas_pixels", "surface_pixels", "supersample_factor",
                 "active_region", "tunnel_engaged", "hwc_composition_type", "pts_us", "drops",
                 "cost_ms_p50", "cost_ms_p95", "cost_source", "chain_hash",
                 "reconstruction_method", "artifact_width", "artifact_height", "artifact_hash",
@@ -610,6 +646,25 @@ data class UhdReceipt(
                 blockedReviewDate = stringOrNull(fields, "blocked_review_date"),
                 regions = regions(fields),
             )
+            // Derived pixel metrics must agree with the canvas/surface facts. Legacy receipts may
+            // omit them; when present they cannot be forged.
+            fields["canvas_pixels"]?.takeUnless { it is JsonValue.Null }?.let { raw ->
+                val value = long(raw, "canvas_pixels")
+                require(value == receipt.canvasPixels) { "canvas_pixels does not match canvas" }
+            }
+            fields["surface_pixels"]?.takeUnless { it is JsonValue.Null }?.let { raw ->
+                val value = long(raw, "surface_pixels")
+                require(value == receipt.surfacePixels) {
+                    "surface_pixels does not match presented_size"
+                }
+            }
+            fields["supersample_factor"]?.takeUnless { it is JsonValue.Null }?.let { raw ->
+                val value = double(raw, "supersample_factor")
+                val expected = receipt.supersampleFactor
+                require(expected != null && kotlin.math.abs(expected - value) <= 1.0e-6) {
+                    "supersample_factor does not match canvas/surface pixels"
+                }
+            }
             // If the document carries a claimed required distance or missing list, it must match
             // the derived facts. This prevents a parser caller from accepting a forged receipt.
             fields["distance_required_m"]?.takeUnless { it is JsonValue.Null }?.let { raw ->
@@ -674,6 +729,11 @@ data class UhdReceipt(
         private fun double(value: JsonValue, name: String): Double {
             val num = value as? JsonValue.Num ?: throw IllegalArgumentException(name + " must be a number")
             return num.raw.toDoubleOrNull() ?: throw IllegalArgumentException(name + " is not a number")
+        }
+
+        private fun long(value: JsonValue, name: String): Long {
+            val num = value as? JsonValue.Num ?: throw IllegalArgumentException(name + " must be a number")
+            return num.raw.toLongOrNull() ?: throw IllegalArgumentException(name + " must be an integer")
         }
 
         private fun intValue(value: JsonValue, name: String): Int {
