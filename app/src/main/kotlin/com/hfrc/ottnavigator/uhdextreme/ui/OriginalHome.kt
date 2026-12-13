@@ -42,13 +42,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusTarget
-import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.SolidColor
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
@@ -91,6 +91,9 @@ import java.util.Date
 import java.util.Locale
 import kotlinx.coroutines.delay
 
+/** Logcat tag for the Home focus hand-off; the only place focus failures are reported. */
+private const val FOCUS_LOG_TAG = "UhdExtremeFocus"
+
 /**
  * Independent Navigator home and side panels.
  *
@@ -102,12 +105,20 @@ import kotlinx.coroutines.delay
  */
 private object OriginalLook {
     val rail = Color(0xE635363D)
-    val railSelected = Color(0x33FFFFFF)
     val panel = Color(0xF0171919)
     val panelHeader = Color(0xFF121316)
     val accent = Color(0xFF807663)
-    val accentBright = Color(0xFFD7C49A)
-    val text = Color(0xFFF2F0EA)
+
+    /**
+     * T190: the panel-identity FILL (`railSelected`, 0x33FFFFFF) is deliberately gone. It was
+     * computed from the open panel, not from focus, so slot 7 (Power → HomePanel.HOME) stayed
+     * lavender on every recomposition while the real focus moved. Panel identity survives only as
+     * ink ([accentBright]); a filled box cannot be told apart from the focus treatment.
+     */
+    const val ACCENT_BRIGHT_RGB: Long = 0xFFD7C49AL
+    const val TEXT_RGB: Long = 0xFFF2F0EAL
+    val accentBright = Color(ACCENT_BRIGHT_RGB)
+    val text = Color(TEXT_RGB)
     val dim = Color(0xFFAAA79E)
     val line = Color(0x22FFFFFF)
     val danger = Color(0xFFFFB74D)
@@ -159,7 +170,6 @@ private data class SettingsRow(
 @Composable
 fun OriginalHome(state: AppUiState, actions: UiActions) {
     var panel by remember { mutableStateOf(HomePanel.HOME) }
-    var selectedRail by remember { mutableStateOf(HomePanel.HOME) }
     var focusedHomeId by remember { mutableStateOf<String?>(null) }
     var restoreHomeId by remember { mutableStateOf(HomeFocusPolicy.INITIAL) }
     var focusEpoch by remember { mutableStateOf(0) }
@@ -171,13 +181,23 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
     val connected = state.ingest.connected
     val playbackActive = state.playback.active
 
+    /**
+     * Requests focus for one logical Home id.
+     *
+     * T190/B: this only REQUESTS. [focusedHomeId] is written exclusively by the real focus event
+     * (`onFocused`, fed by `Modifier.trackFocus`), so the logical mirror can never claim a focus
+     * the screen does not have. A failed request is reported, never swallowed: the mirror is
+     * cleared so the next real event re-seeds it.
+     */
     fun requestHomeFocus(id: String?) {
         val target = HomeFocusPolicy.restoreTarget(id, homeFocusRequesters.keys)
-        focusedHomeId = target
         try {
             homeFocusRequesters[target]?.requestFocus()
-        } catch (t: Throwable) {
-            // Focus request can race with composition/teardown; the key handler retries.
+        } catch (t: IllegalStateException) {
+            // Not attached yet: composition/teardown race. The next DPAD event is handled by the
+            // focused node itself (homeActionNode forwards its own id), and the failure is logged.
+            focusedHomeId = null
+            android.util.Log.w(FOCUS_LOG_TAG, "requestFocus($target) failed: ${t.message}")
         }
     }
 
@@ -257,13 +277,14 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             .fillMaxSize()
             // A focus target (not a focusable) puts this node on the focused node's key path,
             // so the explicit DPAD graph receives events without stealing initial focus.
+            //
+            // T190/B: the old `.onFocusChanged { if (!hasFocus) requestHomeFocus(...) }` guard sat
+            // AFTER this focus target, so it observed Inactive forever and never ran; had it run,
+            // it would have fought the panel navigation on every transition. Restoring the focus
+            // is owned by exactly one path — HomeFocusPolicy.restoreTarget driven by
+            // LaunchedEffect(panel, focusEpoch) on a real return from a panel — so the defensive
+            // copy is removed instead of guarded.
             .focusTarget()
-            .onFocusChanged { state ->
-                // Defensive restore when Android drops the child focus after BACK.
-                if (panel == HomePanel.HOME && !state.hasFocus) {
-                    requestHomeFocus(focusedHomeId ?: restoreHomeId)
-                }
-            }
             .onPreviewKeyEvent { event ->
                 if (event.key == Key.Back) {
                     if (event.type == KeyEventType.KeyDown) {
@@ -294,7 +315,6 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                     else -> panel
                 },
                 onSelect = { next, slotTag ->
-                    selectedRail = next
                     openPanel(
                         when (next) {
                             HomePanel.HOME -> HomePanel.HOME
@@ -532,13 +552,20 @@ private fun railDescription(panel: HomePanel): String = when (panel) {
  * One semantics node for an action/slot: testTag, accessible label, role, clickable and
  * focusable live together. `clickable()` split these into nested nodes in the t70 XML, so the
  * same behavior is provided by pointerInput + focusable + semantics onClick instead.
+ *
+ * T190: `onFocusChange` is observed with `trackFocus` BEFORE `.focusable()`. A focus event node
+ * only resolves a focus target below it in the chain, so the previous ordering
+ * (`.focusable()` … `.onFocusChanged`) reported Inactive forever and no slot ever drew its ring.
+ * Every action node now takes its focus observation from this one place, in the correct order.
  */
 private fun Modifier.homeActionNode(
     tag: String,
     label: String,
     activate: () -> Unit,
     onDirection: (HomeFocusDirection) -> Boolean,
+    onFocusChange: (Boolean) -> Unit = {},
 ): Modifier = this
+    .trackFocus(onFocusChange)
     .focusable()
     .pointerInput(tag, activate) { detectTapGestures { activate() } }
     .onKeyEvent { event ->
@@ -587,23 +614,18 @@ private fun RailItem(
         modifier = Modifier
             .width(layout.railSlotWidth.dp)
             .height(layout.railItemHeight.dp)
-            .background(
-                when {
-                    selected -> OriginalLook.railSelected
-                    focused -> Color.White.copy(alpha = 0.10f)
-                    else -> Color.Transparent
-                },
-            ),
+            // T190/A: the slot paints ONLY the focus treatment. `selected` (panel identity) no
+            // longer fills this box: that fill was the lavender frozen on Power ON/OFF.
+            .focusHighlight(focused),
         contentAlignment = Alignment.Center,
     ) {
         Box(
             modifier = Modifier
                 .matchParentSize()
                 .focusRequester(focusRequester)
-                .homeActionNode(slotTag, description, onClick, onDirection)
-                .onFocusChanged {
-                    focused = it.isFocused
-                    if (it.isFocused) onFocused(slotTag)
+                .homeActionNode(slotTag, description, onClick, onDirection) { isFocused ->
+                    focused = isFocused
+                    if (isFocused) onFocused(slotTag)
                 },
         ) {
             // Keep the empty, fixed-size semantic icon node separate from the drawn glyph so
@@ -623,7 +645,10 @@ private fun RailItem(
                     glyph = icon,
                     sizeDp = layout.railIconSize,
                     fontSizeDp = glyphSizeDp,
-                    color = if (selected || focused) {
+                    // Ink only: accentBright marks the open panel, the boost marks the real focus.
+                    color = if (focused) {
+                        Color(FocusHighlightSpec.boostInkArgb(OriginalLook.ACCENT_BRIGHT_RGB, true))
+                    } else if (selected) {
                         OriginalLook.accentBright
                     } else {
                         HomeVisualSpec.railInk
@@ -789,12 +814,13 @@ private fun PrimaryActionTile(
             .width(layout.primaryTileWidth.dp)
             .height(layout.primaryTileHeight.dp)
             .focusRequester(focusRequester)
-            .homeActionNode(tag, label, onClick, onDirection)
-            .onFocusChanged {
-                focused = it.isFocused
-                if (it.isFocused) onFocused(tag)
+            .homeActionNode(tag, label, onClick, onDirection) { isFocused ->
+                focused = isFocused
+                if (isFocused) onFocused(tag)
             }
-            .border(2.dp, if (focused) OriginalLook.accentBright else Color.Transparent),
+            // T190: one primitive, one carrier. The previous 2 dp accent ring never drew because
+            // its `focused` flag was observed after the focus target (see t1 B2).
+            .focusHighlight(focused),
     ) {
         IconNode(
             tag = "${tag}_icon",
@@ -804,7 +830,7 @@ private fun PrimaryActionTile(
         IconGlyph(
             glyph = icon,
             sizeDp = layout.primaryIconSize,
-            color = HomeVisualSpec.primaryInk,
+            color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.PRIMARY_INK_RGB, focused)),
             modifier = iconOffset,
         )
         BasicText(
@@ -821,7 +847,7 @@ private fun PrimaryActionTile(
                 fontFamily = Fira,
                 fontSize = layout.primaryLabelSize.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = HomeVisualSpec.primaryInk,
+                color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.PRIMARY_INK_RGB, focused)),
                 textAlign = TextAlign.Center,
                 lineHeight = (layout.primaryLabelSize * 1.05f).sp,
             ),
@@ -944,12 +970,11 @@ private fun SecondaryActionTile(
             .width(layout.secondaryTileWidth.dp)
             .height(layout.secondaryTileHeight.dp)
             .focusRequester(focusRequester)
-            .homeActionNode(tag, label, onClick, onDirection)
-            .onFocusChanged {
-                focused = it.isFocused
-                if (it.isFocused) onFocused(tag)
+            .homeActionNode(tag, label, onClick, onDirection) { isFocused ->
+                focused = isFocused
+                if (isFocused) onFocused(tag)
             }
-            .border(2.dp, if (focused) OriginalLook.accentBright else Color.Transparent),
+            .focusHighlight(focused),
     ) {
         IconNode(
             tag = "${tag}_icon",
@@ -959,7 +984,7 @@ private fun SecondaryActionTile(
         IconGlyph(
             glyph = icon,
             sizeDp = layout.secondaryIconSize,
-            color = HomeVisualSpec.secondaryInk,
+            color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.SECONDARY_INK_RGB, focused)),
             modifier = iconOffset,
         )
         BasicText(
@@ -976,7 +1001,7 @@ private fun SecondaryActionTile(
                 fontFamily = Fira,
                 fontSize = layout.secondaryLabelSize.sp,
                 fontWeight = FontWeight.SemiBold,
-                color = HomeVisualSpec.secondaryInk,
+                color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.SECONDARY_INK_RGB, focused)),
                 textAlign = TextAlign.Center,
                 lineHeight = (layout.secondaryLabelSize * 1.07f).sp,
             ),
@@ -987,17 +1012,28 @@ private fun SecondaryActionTile(
 
 @Composable
 private fun MiniPlaying(state: AppUiState, modifier: Modifier = Modifier, onOpen: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
     Box(
         modifier = modifier
             .padding(start = 72.dp, bottom = 22.dp)
             .background(OriginalLook.panel.copy(alpha = 0.94f))
-            .border(1.dp, OriginalLook.accent)
+            // T190/C: measured as navigable — `Modifier.clickable` makes this node focusable
+            // (probe_after_inicio.xml reports clickable="true" focusable="true" on it), so it is a
+            // surface and takes the same ring as every other one.
+            // The constant 1 dp accent border is gone: a border that never reads focus is not a
+            // focus indicator, it is the permanent second mark of the "Reproduciendo" report.
+            .trackFocus { focused = it }
             .clickable(onClick = onOpen)
+            .focusHighlight(focused)
             .padding(horizontal = 14.dp, vertical = 8.dp),
     ) {
         BasicText(
             text = "▣  " + (state.ingest.selectedStream?.name ?: "Reproduciendo"),
-            style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text),
+            style = TextStyle(
+                fontFamily = Fira,
+                fontSize = 14.sp,
+                color = Color(FocusHighlightSpec.boostInkArgb(OriginalLook.TEXT_RGB, focused)),
+            ),
         )
     }
 }
@@ -1178,7 +1214,6 @@ private fun ReproductorPanel(
                         value = value,
                         subtitle = subtitle,
                         editable = editable,
-                        selected = false,
                         onClick = {
                             when {
                                 navigation != null -> page = navigation
@@ -1208,30 +1243,16 @@ private fun ReproductorRowView(
     value: String,
     subtitle: String?,
     editable: Boolean,
-    selected: Boolean,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
     val base = Modifier
         .fillMaxWidth()
         .height(if (subtitle == null) 36.dp else 46.dp)
-        .background(
-            when {
-                selected -> OriginalLook.accent
-                focused -> Color.White.copy(alpha = 0.07f)
-                else -> Color.Transparent
-            },
-        )
-        .then(
-            if (editable) {
-                Modifier
-                    .clickable(onClick = onClick)
-                    .focusable()
-                    .onFocusChanged { focused = it.isFocused }
-            } else {
-                Modifier
-            },
-        )
+        // T190: observation before the focus target, treatment from that observation only.
+        .then(if (editable) Modifier.trackFocus { focused = it } else Modifier)
+        .then(if (editable) Modifier.clickable(onClick = onClick).focusable() else Modifier)
+        .focusHighlight(focused)
         .padding(start = 240.dp, end = 18.dp)
     Row(
         modifier = base,
@@ -1353,15 +1374,12 @@ private fun SettingsRowView(row: SettingsRow, selected: Boolean, onClick: () -> 
         modifier = Modifier
             .fillMaxWidth()
             .height(if (row.premium) 44.dp else 36.dp)
-            .background(
-                when {
-                    selected -> OriginalLook.accent
-                    focused -> Color.White.copy(alpha = 0.07f)
-                    else -> Color.Transparent
-                },
-            )
+            // T190: the box is the focus treatment and nothing else. The open-folder row keeps
+            // its identity as weight/ink (below), never as a filled box that could pass for focus.
+            .trackFocus { focused = it }
             .clickable(onClick = onClick)
             .focusable()
+            .focusHighlight(focused)
             .padding(start = 240.dp, end = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -1377,7 +1395,12 @@ private fun SettingsRowView(row: SettingsRow, selected: Boolean, onClick: () -> 
                     fontFamily = Fira,
                     fontSize = 17.sp,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                    color = OriginalLook.text,
+                    color = Color(
+                        FocusHighlightSpec.boostInkArgb(
+                            if (selected) OriginalLook.ACCENT_BRIGHT_RGB else OriginalLook.TEXT_RGB,
+                            focused,
+                        ),
+                    ),
                 ),
             )
             if (row.premium) {
@@ -1498,6 +1521,7 @@ private fun SearchPanel(
     actions: UiActions,
 ) {
     var query by remember { mutableStateOf("") }
+    var fieldFocused by remember { mutableStateOf(false) }
     val showNumbers = remember(state.settingsRevision) {
         state.settingsModel?.isOn("show_numbers") != false
     }
@@ -1525,9 +1549,12 @@ private fun SearchPanel(
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(OriginalLook.panelHeader)
-                    .border(1.dp, OriginalLook.line)
-                    .padding(horizontal = 14.dp, vertical = 10.dp)
-                    .focusable(),
+                    // T190: the field used to draw a constant hairline and no focus state at all;
+                    // the primitive replaces that hairline so there is one border, fed by focus.
+                    .trackFocus { fieldFocused = it }
+                    .focusable()
+                    .focusHighlight(fieldFocused)
+                    .padding(horizontal = 14.dp, vertical = 10.dp),
             )
             if (query.isBlank()) {
                 BasicText(
@@ -1675,10 +1702,10 @@ private fun ControlsPanel(onClose: () -> Unit) {
                             modifier = Modifier
                                 .fillMaxWidth()
                                 .height(52.dp)
-                                .background(if (focused) Color.White.copy(alpha = 0.07f) else Color.Transparent)
+                                .trackFocus { focused = it }
                                 .clickable { page = target }
                                 .focusable()
-                                .onFocusChanged { focused = it.isFocused }
+                                .focusHighlight(focused)
                                 .padding(start = 240.dp, end = 18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -1914,6 +1941,29 @@ private fun InfoPanel(
 
 // ----------------------------------------------------------------------------- player
 
+/**
+ * One navigable action of the player overlay. It is focusable through `clickable`, so it gets the
+ * same focus treatment as every other surface instead of a fixed translucent chip.
+ */
+@Composable
+private fun PlayerActionLabel(text: String, fontSize: Int, onClick: () -> Unit) {
+    var focused by remember { mutableStateOf(false) }
+    BasicText(
+        text = text,
+        modifier = Modifier
+            .background(Color.Black.copy(alpha = 0.55f))
+            .trackFocus { focused = it }
+            .clickable(onClick = onClick)
+            .focusHighlight(focused)
+            .padding(horizontal = 12.dp, vertical = 7.dp),
+        style = TextStyle(
+            fontFamily = Fira,
+            fontSize = fontSize.sp,
+            color = Color(FocusHighlightSpec.boostInkArgb(OriginalLook.TEXT_RGB, focused)),
+        ),
+    )
+}
+
 @Composable
 private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayout, onHome: () -> Unit) {
     val snapshot = state.playback
@@ -1956,38 +2006,10 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            BasicText(
-                text = "‹  Inicio",
-                modifier = Modifier
-                    .background(Color.Black.copy(alpha = 0.55f))
-                    .clickable(onClick = onHome)
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.text),
-            )
-            BasicText(
-                text = "Play/Pausa",
-                modifier = Modifier
-                    .background(Color.Black.copy(alpha = 0.55f))
-                    .clickable { actions.togglePlayPause() }
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text),
-            )
-            BasicText(
-                text = "Calidad",
-                modifier = Modifier
-                    .background(Color.Black.copy(alpha = 0.55f))
-                    .clickable { actions.cycleQuality() }
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text),
-            )
-            BasicText(
-                text = "Siguiente",
-                modifier = Modifier
-                    .background(Color.Black.copy(alpha = 0.55f))
-                    .clickable { actions.nextChannel() }
-                    .padding(horizontal = 12.dp, vertical = 7.dp),
-                style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text),
-            )
+            PlayerActionLabel("‹  Inicio", fontSize = 15, onClick = onHome)
+            PlayerActionLabel("Play/Pausa", fontSize = 14) { actions.togglePlayPause() }
+            PlayerActionLabel("Calidad", fontSize = 14) { actions.cycleQuality() }
+            PlayerActionLabel("Siguiente", fontSize = 14) { actions.nextChannel() }
             BasicText(
                 text = (state.ingest.selectedStream?.name ?: "Canal"),
                 style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text.copy(alpha = 0.85f)),
@@ -2043,15 +2065,11 @@ private fun PanelRow(
         modifier = Modifier
             .fillMaxWidth()
             .height(36.dp)
-            .background(
-                when {
-                    selected -> OriginalLook.accent.copy(alpha = 0.85f)
-                    focused -> Color.White.copy(alpha = 0.08f)
-                    else -> Color.Transparent
-                },
-            )
+            // T190: same rule as the rail — the box is the focus treatment, selection is ink.
+            .trackFocus { focused = it }
             .clickable(onClick = onClick)
             .focusable()
+            .focusHighlight(focused)
             .padding(horizontal = 10.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(12.dp),
@@ -2063,7 +2081,17 @@ private fun PanelRow(
         BasicText(
             text = label,
             modifier = Modifier.weight(1f),
-            style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.text),
+            style = TextStyle(
+                fontFamily = Fira,
+                fontSize = 15.sp,
+                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                color = Color(
+                    FocusHighlightSpec.boostInkArgb(
+                        if (selected) OriginalLook.ACCENT_BRIGHT_RGB else OriginalLook.TEXT_RGB,
+                        focused,
+                    ),
+                ),
+            ),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
         )
@@ -2076,12 +2104,21 @@ private fun PanelRow(
 
 @Composable
 private fun IconText(icon: String, size: Int, color: Color, onClick: (() -> Unit)? = null) {
+    var focused by remember { mutableStateOf(false) }
     BasicText(
         text = icon,
         modifier = Modifier
+            .trackFocus { focused = it }
             .clickable(enabled = onClick != null) { onClick?.invoke() }
             .focusable(enabled = onClick != null)
+            .focusHighlight(focused)
             .padding(2.dp),
-        style = TextStyle(fontFamily = Mdi, fontSize = size.sp, color = color),
+        style = TextStyle(
+            fontFamily = Mdi,
+            fontSize = size.sp,
+            color = Color(
+                FocusHighlightSpec.boostInkArgb(color.toArgb().toLong() and 0xFFFFFFFFL, focused),
+            ),
+        ),
     )
 }
