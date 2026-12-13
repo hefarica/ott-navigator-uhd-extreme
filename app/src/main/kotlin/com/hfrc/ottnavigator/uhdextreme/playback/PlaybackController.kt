@@ -271,6 +271,7 @@ class PlaybackController(
     }
     private var lastFill = ""
     private var requestMs = 0L
+    private var decoderLoss = -1
     private var lastCoachTick = -1000L
     private fun newPlayer(): ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
         .setBandwidthMeter(abrPlan.meter)
@@ -684,6 +685,7 @@ class PlaybackController(
                 Build.MODEL == "MiTV-AFMU1" && exoPlayer.playbackState != Player.STATE_IDLE
             startupAt = SystemClock.elapsedRealtime()
             requestMs = startupAt
+            decoderLoss = -1
             lastFill = ""
             loadPolicy.select(liveStream && format == StreamFormat.MPEG_TS)
             lastRule = null
@@ -722,7 +724,9 @@ class PlaybackController(
             StreamFormat.HLS -> HlsMediaSource.Factory(dataSourceFactory)
                 .setAllowChunklessPreparation(true)
                 .createMediaSource(item)
-            StreamFormat.MPEG_TS -> ProgressiveMediaSource.Factory(dataSourceFactory)
+            StreamFormat.MPEG_TS -> (if (liveStream) {
+                ProgressiveMediaSource.Factory(dataSourceFactory, LiveTsExtractors())
+            } else ProgressiveMediaSource.Factory(dataSourceFactory))
                 .setContinueLoadingCheckIntervalBytes(if (liveStream) 64 * 1024 else 1024 * 1024)
                 .createMediaSource(item)
             StreamFormat.CMAF_FMP4,
@@ -1046,8 +1050,13 @@ class PlaybackController(
         val format = exoPlayer.videoFormat
         val eligible = exoPlayer.isPlaying && surfaceWidth > 0 && surfaceHeight > 0 &&
             format != null && frames >= 0 && !exoPlayer.isPlayingAd
+        val dropped = counters?.droppedBufferCount ?: -1
+        if (eligible && !nativeOnly && decoderLoss >= 0 && pos >= 3000L && dropped > decoderLoss) {
+            shaderEffects.liveBudget.dropped(dropped - decoderLoss)
+        }
+        decoderLoss = dropped
         val action = liveProgress.sample(SystemClock.elapsedRealtime(), eligible, pos, frames)
-        Log.i("UHDPROGRESS", "positionMs=$pos frames=$frames source=" +
+        Log.i("UHDPROGRESS", "positionMs=$pos frames=$frames decoderDrops=$dropped source=" +
             "${format?.width}x${format?.height} surface=${surfaceWidth}x$surfaceHeight " +
             "route=" + (if (nativeOnly) "NATIVE_DIRECT" else shaderEffects.status().mode.name) + " action=$action")
         when (action) {

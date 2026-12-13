@@ -4,6 +4,16 @@ import org.junit.Test
 import org.junit.Assert.*
 
 class LiveFrameBudgetTest {
+    @Test fun highRateSwitchSkipsHistoryOnlyWhenTimersAreUnavailable() {
+        val budget = LiveFrameBudget(50f)
+        assertTrue(budget.spatialOnly(1920,1080))
+        assertFalse(budget.spatialOnly(960,540))
+        budget.sample(3000L)
+        assertFalse(budget.spatialOnly(1920,1080))
+        budget.newStream(25f)
+        assertFalse(budget.spatialOnly(1920,1080))
+    }
+
     @Test fun noTimerRequires120MeasuredFramesAndNeverPromotesDetail() {
         val b = LiveFrameBudget(50f)
         b.dropped(2)

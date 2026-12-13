@@ -161,8 +161,11 @@ private class EasuProgram(
         val mode = budget.level
         program.setFloatUniform("uLevel",mode.ordinal.toFloat())
         program.setFloatUniform("uSharp",(strength + budget.sharpness - 0.23f).coerceIn(0f,0.35f))
+        val spatial = budget.spatialOnly(target.width,target.height) && mode == LiveFrameBudget.Level.MOBILE
+        val lightDnr = if (spatial) budget.spatialDnr * 0.65f else 0f
+        program.setFloatUniform("uSpatial",lightDnr)
         motion.bind(program,inputTexId,presentationTimeUs,
-            if (mode == LiveFrameBudget.Level.FIT) 0f else budget.spatialDnr)
+            if (spatial || mode == LiveFrameBudget.Level.FIT) 0f else budget.spatialDnr)
         program.bindAttributesAndUniforms()
         timer.begin(budget)
         try {
@@ -175,7 +178,7 @@ private class EasuProgram(
         GlUtil.checkGlError()
         if (lastPts == Long.MIN_VALUE || presentationTimeUs < lastPts || presentationTimeUs - lastPts >= 2_000_000L) {
             Log.i("UHDEASU","ptsUs=" + presentationTimeUs + " level=" + budget.level +
-                " dnr=" + motion.active() + " gpuNs=" + (budget.lastCostNs ?: "N_D") + " limitNs=" + budget.limitNs + " target=" + target)
+                " dnr=" + motion.active() + " spatial=" + lightDnr + " gpuNs=" + (budget.lastCostNs ?: "N_D") + " limitNs=" + budget.limitNs + " target=" + target)
             lastPts = presentationTimeUs
         }
     }
@@ -197,6 +200,7 @@ private class EasuProgram(
             uniform sampler2D uTex;
             uniform sampler2D uPrev;
             uniform float uDnr;
+            uniform float uSpatial;
             uniform vec2 uStep;
             uniform float uLevel;
             uniform float uSharp;
@@ -220,6 +224,16 @@ private class EasuProgram(
                 float lo=min(c,min(min(n,s),min(e,w)));
                 float hi=max(c,max(max(n,s),max(e,w)));
                 vec2 grad=vec2(e-w,s-n);
+                if (uSpatial > 0.0) {
+                    // An isolated flat neighbourhood can be softened. Protect texture and moving
+                    // edges using the local range. No history, ghosting or additional render pass.
+                    float meanL = 0.25*(n+s+e+w);
+                    float contrast = smoothstep(0.02,0.085,hi-lo);
+                    float k = uSharp * contrast - uSpatial * (1.0-contrast);
+                    float corrected = clamp(c+k*(c-meanL),lo,hi);
+                    gl_FragColor=vec4(clamp(center+vec3(corrected-c),0.0,1.0),1.0);
+                    return;
+                }
                 float power=dot(grad,grad);
                 vec2 along=vec2(-grad.y,grad.x)*inversesqrt(max(power,0.000001));
                 float edge=smoothstep(0.001,0.045,power);

@@ -17,6 +17,11 @@ class LiveFrameBudget(
         spatialDnr = noise.coerceIn(0f, 0.18f)
         sharpness = detail.coerceIn(0f, 0.35f)
     }
+    // At 1080p50 the extra frame-buffer blit stalled a tile-based GPU, even for a local file.
+    // Keep a light spatial pass in the same draw, without reading any previous frame.
+    fun spatialOnly(width: Int, height: Int): Boolean =
+        width.toLong() * height >= 1_920L * 1_080 && limitNs <= 17_000_000L && lastCostNs == null
+
     enum class Level { FIT, MOBILE, DETAIL }
     @Volatile var level = Level.MOBILE
         private set
