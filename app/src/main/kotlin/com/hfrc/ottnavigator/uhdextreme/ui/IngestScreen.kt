@@ -444,7 +444,7 @@ private fun ChannelLogo(url: String?) {
     }
 }
 
-private fun loadLogo(url: String): ImageBitmap? {
+internal fun loadLogo(url: String): ImageBitmap? {
     var connection: HttpURLConnection? = null
     return try {
         connection = (URL(url).openConnection() as HttpURLConnection).apply {

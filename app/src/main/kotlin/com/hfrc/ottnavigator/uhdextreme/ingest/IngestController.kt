@@ -242,28 +242,23 @@ class IngestController(
                 status = "loading EPG for " + stream.name + "…",
             ),
         )
+        val session = generation
+        val request = ++epgRequest
         Thread {
-            try {
-                val epg = active.shortEpg(stream.streamId)
-                epgListings = epg.listings
-                setState(
-                    state.copy(
-                        loading = false,
-                        epgListings = epg.listings,
-                        status = if (epg.listings.isEmpty()) {
-                            "no EPG listings for this channel"
-                        } else {
-                            epg.listings.size.toString() + " EPG listing(s)"
-                        },
-                    ),
-                )
-            } catch (e: IngestException) {
-                fail(e)
-            } catch (t: Throwable) {
-                failUnexpected(t)
+            val result = runCatching { active.shortEpg(stream.streamId).listings }
+            mainHandler.post {
+                if (session != generation || request != epgRequest ||
+                    selectedStream?.streamId != stream.streamId || client !== active) return@post
+                epgListings = result.getOrDefault(emptyList())
+                // An optional EPG failure must not disconnect an authenticated live session.
+                setState(state.copy(loading = false, epgListings = epgListings,
+                    error = if (result.isFailure) "EPG no disponible" else null,
+                    status = if (result.isFailure) "EPG unavailable" else "EPG " + epgListings.size))
             }
         }.apply { name = "uhd-ingest-epg" }.start()
     }
+
+    private var epgRequest = 0L
 
     fun disconnect() {
         generation++

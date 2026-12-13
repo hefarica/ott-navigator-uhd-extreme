@@ -167,9 +167,9 @@ private fun Modifier.panelDpadCapture(focusManager: FocusManager, enabled: Boole
 private object OriginalLook {
     // T16: every value below is a measured token of the original (REA t14 §B.1); the port's own
     // colours (#E635363D rail, #FFF2F0EA text, #AAA79E dim, #807663 accent) are gone.
-    val rail = Color(FocusHighlightSpec.BG_DARK_RGB)          // ?attr/bg_dark  #FF202020
+    val rail = Color(0x52273C50)          // ?attr/bg_dark  #FF202020
     val panel = Color(FocusHighlightSpec.BG_DARK_RGB)         // ?attr/bg_dark  #FF202020
-    val panelHeader = Color(FocusHighlightSpec.BG_DARK_RGB)   // ?attr/bg_dark  #FF202020
+    val panelHeader = Color(0x40193149)   // ?attr/bg_dark  #FF202020
     val accent = Color(FocusHighlightSpec.BG_NORMAL_RGB)      // ?attr/bg_normal #FF606060
 
     /**
@@ -188,14 +188,14 @@ private object OriginalLook {
     val danger = Color(FocusHighlightSpec.FG_HIGHLIGHT_RGB)
 }
 
-private val Fira = FontFamily(
+internal val Fira = FontFamily(
     Font(R.font.roboto_condensed_regular, FontWeight.Normal),
     Font(R.font.roboto_condensed_semibold, FontWeight.SemiBold),
 )
 
-private val Mdi = FontFamily(Font(R.font.material_icons))
+internal val Mdi = FontFamily(Font(R.font.material_icons))
 
-private object MdiIcons {
+internal object MdiIcons {
     const val search = "\uE8B6"
     const val live = "\uE639"
     const val guide = "\uE333"
@@ -376,6 +376,21 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         return true
     }
 
+    val config = androidx.compose.ui.platform.LocalConfiguration.current
+    val context = LocalContext.current
+    val tv = remember { CrystalState(context.applicationContext) }
+    if (config.screenWidthDp >= 600 && config.screenWidthDp > config.screenHeightDp &&
+        panel in setOf(HomePanel.HOME, HomePanel.LIVE, HomePanel.GUIDE, HomePanel.PLAYER,
+            HomePanel.RADIO, HomePanel.LIBRARY)) {
+        CrystalTv(
+            tv, CrystalPanel.valueOf(panel.name), state, actions,
+            navigate = { target -> openPanel(HomePanel.valueOf(target.name), HomeFocusPolicy.INITIAL) },
+            push = { target -> pushPanel(HomePanel.valueOf(target.name), null) },
+            back = { handleBack() },
+        )
+        return
+    }
+
     // BACK at Home is explicitly consumed (no activity finish/exit to another app). BACK from a
     // section closes it to Home and restores the logical focus id that opened it.
     BackHandler(enabled = true) {
@@ -554,6 +569,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                     rowFocusRequester = { key -> rowFocusRequester(key) },
                 )
                 HomePanel.SEARCH -> SearchPanel(
+                    onSearchPlay = { tv.played(it) },
                     state = state,
                     onClose = { closeHome() },
                     onPlay = { opener -> pushPanel(HomePanel.PLAYER, opener) },
@@ -610,12 +626,12 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             }
         }
 
-        state.message?.let { message ->
+        state.message?.takeUnless { it.startsWith("playing ") }?.let { message ->
             Box(
                 Modifier
                     .align(Alignment.BottomStart)
                     .padding(start = 72.dp, bottom = 18.dp)
-                    .background(OriginalLook.panel.copy(alpha = 0.92f))
+                    .background(Color(0x55061B30))
                     .padding(horizontal = 14.dp, vertical = 7.dp),
             ) {
                 BasicText(
@@ -629,60 +645,14 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
 
 // ----------------------------------------------------------------------------- home
 
-/**
- * Original, independent landscape: layered hills, a muted sun and a dark lake. No image,
- * font, icon or brush is taken from the reference APK.
- */
 @Composable
-private fun WallpaperBackdrop(modifier: Modifier = Modifier) {
-    Canvas(modifier) {
-        val w = size.width
-        val h = size.height
-        drawRect(
-            Brush.verticalGradient(
-                listOf(Color(0xFF10161B), Color(0xFF263238), Color(0xFF3A403F)),
-            ),
-        )
-        drawCircle(
-            color = Color(0x22FFD59A),
-            radius = h * 0.18f,
-            center = Offset(w * 0.72f, h * 0.23f),
-        )
-        val far = Path().apply {
-            moveTo(0f, h * 0.58f)
-            lineTo(w * 0.16f, h * 0.40f)
-            lineTo(w * 0.30f, h * 0.51f)
-            lineTo(w * 0.46f, h * 0.35f)
-            lineTo(w * 0.62f, h * 0.52f)
-            lineTo(w * 0.80f, h * 0.38f)
-            lineTo(w, h * 0.55f)
-            lineTo(w, h)
-            lineTo(0f, h)
-            close()
-        }
-        drawPath(far, Color(0xFF1B2426))
-        val near = Path().apply {
-            moveTo(0f, h * 0.70f)
-            lineTo(w * 0.22f, h * 0.55f)
-            lineTo(w * 0.42f, h * 0.68f)
-            lineTo(w * 0.64f, h * 0.54f)
-            lineTo(w * 0.84f, h * 0.66f)
-            lineTo(w, h * 0.60f)
-            lineTo(w, h)
-            lineTo(0f, h)
-            close()
-        }
-        drawPath(near, Color(0xFF111817))
-        drawRect(
-            brush = Brush.verticalGradient(
-                listOf(Color(0xFF18201F), Color(0xFF070B0A)),
-                startY = h * 0.70f,
-                endY = h,
-            ),
-            topLeft = Offset(0f, h * 0.70f),
-            size = Size(w, h * 0.30f),
-        )
-    }
+internal fun WallpaperBackdrop(modifier: Modifier = Modifier) {
+    androidx.compose.foundation.Image(
+        painter = androidx.compose.ui.res.painterResource(R.drawable.crystal_lake),
+        contentDescription = null,
+        contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+        modifier = modifier,
+    )
 }
 
 @Composable
@@ -1219,7 +1189,7 @@ private fun MiniPlaying(state: AppUiState, modifier: Modifier = Modifier, onOpen
     Box(
         modifier = modifier
             .padding(start = 72.dp, bottom = 22.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.94f))
+            .background(Color(0x55061B30))
             // T190/C: measured as navigable — `Modifier.clickable` makes this node focusable
             // (probe_after_inicio.xml reports clickable="true" focusable="true" on it), so it is a
             // surface and takes the same ring as every other one.
@@ -1259,7 +1229,11 @@ private fun LivePanel(
     LaunchedEffect(showStreams) { requestPanelEntry(entryFocus, "LIVE") }
     val ingest = state.ingest
     val categories = ingest.categories
-    val streams = ingest.streams
+    var group by remember { mutableStateOf<String?>(null) }
+    val streams = remember(group, ingest.streams) {
+        ingest.streams.filter { group == null || group == it.categoryId || group?.let { id -> id in it.categoryIds } == true }
+            .distinctBy { it.streamId }
+    }
     val showNumbers = remember(state.settingsRevision) {
         state.settingsModel?.isOn("show_numbers") != false
     }
@@ -1270,7 +1244,7 @@ private fun LivePanel(
                 .padding(start = 56.dp)
                 .width(330.dp)
                 .fillMaxHeight()
-                .background(OriginalLook.panel.copy(alpha = 0.86f))
+                .background(Color(0x55061B30))
                 .padding(vertical = 10.dp),
         ) {
             if (!ingest.connected) {
@@ -1304,6 +1278,7 @@ private fun LivePanel(
                     "Todos los canales  " + streams.size,
                     onClick = {
                         // The current ingestion screen filters the stream list by category.
+                        group = null
                         val first = categories.firstOrNull()
                         if (first != null) {
                             // No category selection is needed to show all: the panel keeps the
@@ -1312,12 +1287,13 @@ private fun LivePanel(
                         showStreams = true
                     },
                 )
-                categories.take(40).forEach { category ->
+                categories.forEach { category ->
                     PanelRow(
                         MdiIcons.database,
                         category.categoryName,
-                        selected = ingest.selectedCategoryId == category.categoryId,
+                        selected = group == category.categoryId,
                         onClick = {
+                            group = category.categoryId
                             showStreams = true
                         },
                     )
@@ -1332,7 +1308,7 @@ private fun LivePanel(
                     )
                 }
                 LazyColumn(Modifier.fillMaxSize()) {
-                    items(streams.take(200), key = { it.streamId }) { stream ->
+                    items(streams, key = { it.streamId }) { stream ->
                         val playRequester = rowFocusRequester("live-stream-" + stream.streamId)
                         PanelRow(
                             MdiIcons.live,
@@ -1371,7 +1347,7 @@ private fun ReproductorPanel(
         modifier = Modifier
             .fillMaxSize()
             .padding(start = 500.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.96f)),
+            .background(Color(0x55061B30)),
     ) {
         Column(Modifier.fillMaxSize()) {
             Row(
@@ -1379,7 +1355,7 @@ private fun ReproductorPanel(
                     .fillMaxWidth()
                     .height(44.dp)
                     .background(OriginalLook.panelHeader)
-                    .padding(start = 200.dp, end = 14.dp),
+                    .padding(start = 16.dp, end = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -1473,7 +1449,7 @@ private fun ReproductorRowView(
         .then(if (editable) Modifier.trackFocus { focused = it } else Modifier)
         .then(if (editable) Modifier.clickable(onClick = onClick).focusable() else Modifier)
         .focusHighlight(focused)
-        .padding(start = 240.dp, end = 18.dp)
+        .padding(start = 22.dp, end = 18.dp)
     Row(
         modifier = base,
         verticalAlignment = Alignment.CenterVertically,
@@ -1537,7 +1513,7 @@ private fun SettingsPanel(
         modifier = Modifier
             .fillMaxSize()
             .padding(start = 500.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.96f)),
+            .background(Color(0x55061B30)),
     ) {
         Column(Modifier.fillMaxSize()) {
             Row(
@@ -1545,7 +1521,7 @@ private fun SettingsPanel(
                     .fillMaxWidth()
                     .height(44.dp)
                     .background(OriginalLook.panelHeader)
-                    .padding(start = 200.dp, end = 14.dp),
+                    .padding(start = 16.dp, end = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -1613,7 +1589,7 @@ private fun SettingsRowView(
             .clickable(onClick = onClick)
             .focusable()
             .focusHighlight(focused)
-            .padding(start = 240.dp, end = 18.dp),
+            .padding(start = 22.dp, end = 18.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
@@ -1664,7 +1640,7 @@ private fun ProviderPanel(
     onClose: () -> Unit,
     entryFocus: FocusRequester,
 ) {
-    Box(Modifier.fillMaxSize().background(OriginalLook.panel.copy(alpha = 0.97f))) {
+    Box(Modifier.fillMaxSize().background(Color(0x55061B30))) {
         Column(Modifier.fillMaxSize()) {
             Row(
                 modifier = Modifier
@@ -1708,7 +1684,7 @@ private fun GuidePanel(
         Modifier
             .fillMaxSize()
             .padding(start = 56.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.94f)),
+            .background(Color(0x55061B30)),
     ) {
         Column(Modifier.fillMaxSize()) {
             PanelHeader("Guía de TV", onClose = onClose, focusRequester = entryFocus)
@@ -1755,6 +1731,7 @@ private fun GuidePanel(
 
 @Composable
 private fun SearchPanel(
+    onSearchPlay: (XtreamLiveStream) -> Unit,
     state: AppUiState,
     onClose: () -> Unit,
     onPlay: (FocusRequester) -> Unit,
@@ -1767,18 +1744,18 @@ private fun SearchPanel(
     val showNumbers = remember(state.settingsRevision) {
         state.settingsModel?.isOn("show_numbers") != false
     }
-    val results = SearchMatcher.search(
+    val results = remember(query, state.ingest.streams, state.ingest.epgListings, state.ingest.selectedStream, showNumbers) { SearchMatcher.search(
         query = query,
         streams = state.ingest.streams,
         epgListings = state.ingest.epgListings,
         selectedStream = state.ingest.selectedStream,
         showNumbers = showNumbers,
-    )
+    ) }
     Box(
         Modifier
             .fillMaxSize()
             .padding(start = 56.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.92f)),
+            .background(Color(0x55061B30)),
     ) {
         Column(Modifier.fillMaxSize().padding(horizontal = 38.dp, vertical = 28.dp)) {
             PanelHeader("Buscar", onClose = onClose, focusRequester = entryFocus)
@@ -1812,6 +1789,7 @@ private fun SearchPanel(
                         result.label,
                         focusRequester = playRequester,
                         onClick = {
+                            onSearchPlay(result.stream)
                             actions.ingestPlayLive(result.stream.streamId)
                             onPlay(playRequester)
                         },
@@ -1828,7 +1806,7 @@ private fun LibraryPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
         Modifier
             .fillMaxSize()
             .padding(start = 56.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.94f)),
+            .background(Color(0x55061B30)),
     ) {
         Column(Modifier.fillMaxSize()) {
             PanelHeader("Biblioteca multimedia", onClose = onClose, focusRequester = entryFocus)
@@ -1864,7 +1842,7 @@ private fun RadioPanel(
                 .padding(start = 56.dp)
                 .width(420.dp)
                 .fillMaxHeight()
-                .background(OriginalLook.panel.copy(alpha = 0.90f)),
+                .background(Color(0x55061B30)),
         ) {
             PanelHeader("Emisoras de radio", onClose = onClose, focusRequester = entryFocus)
             PanelTabRow(
@@ -1906,7 +1884,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
         modifier = Modifier
             .fillMaxSize()
             .padding(start = 500.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.96f)),
+            .background(Color(0x55061B30)),
     ) {
         Column(Modifier.fillMaxSize()) {
             Row(
@@ -1914,7 +1892,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                     .fillMaxWidth()
                     .height(44.dp)
                     .background(OriginalLook.panelHeader)
-                    .padding(start = 200.dp, end = 14.dp),
+                    .padding(start = 16.dp, end = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -1954,7 +1932,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                                 .clickable { page = target }
                                 .focusable()
                                 .focusHighlight(focused)
-                                .padding(start = 240.dp, end = 18.dp),
+                                .padding(start = 22.dp, end = 18.dp),
                             verticalAlignment = Alignment.CenterVertically,
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                         ) {
@@ -1984,7 +1962,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(34.dp)
-                                    .padding(start = 240.dp, end = 18.dp),
+                                    .padding(start = 22.dp, end = 18.dp),
                                 style = TextStyle(
                                     fontFamily = Fira,
                                     fontSize = OriginalType.snap(13).sp,
@@ -1997,7 +1975,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(if (row.premium) 46.dp else 36.dp)
-                                    .padding(start = 240.dp, end = 18.dp),
+                                    .padding(start = 22.dp, end = 18.dp),
                                 verticalAlignment = Alignment.CenterVertically,
                                 horizontalArrangement = Arrangement.spacedBy(14.dp),
                             ) {
@@ -2122,7 +2100,7 @@ private fun InfoPanel(
         modifier = Modifier
             .fillMaxSize()
             .padding(start = 500.dp)
-            .background(OriginalLook.panel.copy(alpha = 0.96f)),
+            .background(Color(0x55061B30)),
     ) {
         Column(Modifier.fillMaxSize()) {
             Row(
@@ -2130,7 +2108,7 @@ private fun InfoPanel(
                     .fillMaxWidth()
                     .height(44.dp)
                     .background(OriginalLook.panelHeader)
-                    .padding(start = 200.dp, end = 14.dp),
+                    .padding(start = 16.dp, end = 14.dp),
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
@@ -2166,7 +2144,7 @@ private fun InfoPanel(
                             .trackFocus { focused = it }
                             .focusable()
                             .focusHighlight(focused)
-                            .padding(start = 240.dp, end = 18.dp),
+                            .padding(start = 22.dp, end = 18.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
                     ) {
