@@ -578,6 +578,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                     rowFocusRequester = { key -> rowFocusRequester(key) },
                 )
                 HomePanel.SETTINGS -> SettingsPanel(
+                    tv = tv,
                     state = state,
                     onClose = { closeHome() },
                     onOpen = { next, opener -> pushPanel(next, opener) },
@@ -1484,6 +1485,7 @@ private fun ReproductorRowView(
 
 @Composable
 private fun SettingsPanel(
+    tv: CrystalState,
     state: AppUiState,
     onClose: () -> Unit,
     onOpen: (HomePanel, FocusRequester) -> Unit,
@@ -1491,12 +1493,17 @@ private fun SettingsPanel(
     rowFocusRequester: (String) -> FocusRequester,
 ) {
     var selected by remember { mutableStateOf("Proveedor") }
+    var showHomePreferences by remember { mutableStateOf(false) }
+    if (showHomePreferences) {
+        HomePreferencesDialog(tv) { showHomePreferences = false }
+    }
     val context = LocalContext.current
     val appVersion = remember(context) { packageVersion(context) }
     val rows = listOf(
         SettingsRow("Proveedor", MdiIcons.playlist),
         SettingsRow("Datos del proveedor", MdiIcons.database),
-        SettingsRow("Pantalla principal", MdiIcons.monitor),
+        SettingsRow("Pantalla principal", MdiIcons.monitor,
+            value = if (tv.preferences.enabled) "Temática" else "Clásica"),
         SettingsRow("Estilo visual", MdiIcons.image),
         SettingsRow("Ajustes de listas", MdiIcons.list),
         SettingsRow("Reproductor", MdiIcons.play),
@@ -1554,6 +1561,7 @@ private fun SettingsPanel(
                             when (row.label) {
                                 "Proveedor" -> onOpen(HomePanel.PROVIDER, rowRequester)
                                 "Datos del proveedor" -> onOpen(HomePanel.PROVIDER_DATA, rowRequester)
+                                "Pantalla principal" -> showHomePreferences = true
                                 "Reproductor" -> onOpen(HomePanel.REPRODUCTOR, rowRequester)
                                 "Laboratorio UHD" -> LabActivity.open(context)
                                 "General" -> onOpen(HomePanel.GENERAL, rowRequester)

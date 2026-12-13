@@ -45,9 +45,20 @@ private val menu = listOf(
     Destination("Emisoras de radio", MdiIcons.radio, CrystalPanel.RADIO, Source.RADIO),
     Destination("Ajustes", MdiIcons.settings, CrystalPanel.SETTINGS),
 )
+private val homeRail = menu.map { it.label to it.icon }
 private val side = listOf(0,1,2,4,5,6,7,-1)
 internal class CrystalState(context: Context) {
     val prefs = context.getSharedPreferences("crystal-tv", Context.MODE_PRIVATE)
+    var preferences by mutableStateOf(HomePreferences.load(prefs))
+    private var homeCatalog = java.lang.ref.WeakReference<List<XtreamLiveStream>>(null)
+    private var window = HomeWindow()
+    fun homeWindowFor(channels: List<XtreamLiveStream>): HomeWindow {
+        if (homeCatalog.get() !== channels) {
+            window = HomeWindow()
+            homeCatalog = java.lang.ref.WeakReference(channels)
+        }
+        return window
+    }
     var home by mutableStateOf(1)
     var rail by mutableStateOf(1)
     var pane by mutableStateOf(Pane.CHANNELS)
@@ -160,6 +171,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     LaunchedEffect(Unit) { while (true) { delay(10000); now = System.currentTimeMillis() / 1000 } }
     val focus = remember { FocusRequester() }
     val home = panel == CrystalPanel.HOME
+    val themed = home && tv.preferences.enabled
     val player = panel == CrystalPanel.PLAYER
     val browser = !home && !player
     val catalog by produceState<CrystalCatalog?>(null, input.streams, input.categories) {
@@ -217,7 +229,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         if (player && snapshot.renderedFirstFrame) { delay(4000); osd = false }
     }
     LaunchedEffect(hint) { if (hint.isNotBlank()) { delay(2500); hint = "" } }
-    LaunchedEffect(panel) { withFrameNanos { }; focus.requestFocus() }
+    LaunchedEffect(panel, themed) { if (!themed) { withFrameNanos { }; focus.requestFocus() } }
     LaunchedEffect(input.selectedStream, input.epgListings, input.loading) {
         val id = input.selectedStream?.streamId
         if (id != null && !input.loading && input.epgListings.isNotEmpty()) {
@@ -390,13 +402,39 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     Box(Modifier.fillMaxSize().background(Color.Black).focusRequester(focus)
         .onPreviewKeyEvent {
             val k = it.nativeKeyEvent
+            if (themed && k.keyCode !in listOf(K.KEYCODE_MEDIA_PLAY_PAUSE,
+                    K.KEYCODE_CHANNEL_UP, K.KEYCODE_CHANNEL_DOWN)) return@onPreviewKeyEvent false
             k.action == K.ACTION_DOWN && (if (k.repeatCount > 0 &&
                 k.keyCode in listOf(K.KEYCODE_DPAD_CENTER,K.KEYCODE_ENTER,K.KEYCODE_MENU)) true else key(k.keyCode))
-        }.focusable().semantics { testTagsAsResourceId = true }) {
-        if (!player && !snapshot.active) WallpaperBackdrop(Modifier.fillMaxSize())
+        }.focusable(enabled = !themed).semantics { testTagsAsResourceId = true }) {
+        if (!themed && !player && !snapshot.active) WallpaperBackdrop(Modifier.fillMaxSize())
         if (player || snapshot.active) VideoSurface(state)
         if (snapshot.active && !player) Box(Modifier.fillMaxSize().background(Color(0x58000A14)))
         when {
+            themed -> {
+                val current = homeEvents(tv, state)
+                ThemedHome(tv, state, current, now, homeRail, ::open, ::goBack) { item, stream ->
+                    // Account, programme and channel must still match when OK is pressed.
+                    val live = state.ingest
+                    val stamp = System.currentTimeMillis() / 1000
+                    val all = catalog?.all.orEmpty()
+                    val selected = all.indexOfFirst { it.streamId == stream.streamId }
+                    if (!live.connected || live.streams !== input.streams ||
+                        stamp < item.start || stamp >= item.end ||
+                        item.sources.none { it === stream } || selected < 0 ||
+                        all[selected].name != stream.name || all[selected].isAdult != 0 ||
+                        live.streams.none { it.streamId == stream.streamId && it.name == stream.name && it.isAdult == 0 }) {
+                        hint = "La guía cambió. Selecciona de nuevo el programa."
+                    } else {
+                        tv.source = Source.ALL
+                        tv.pane = Pane.CHANNELS
+                        tv.group = 0
+                        tv.slot = 0
+                        tv.index = selected
+                        play(all[selected])
+                    }
+                }
+            }
             home -> TvHome(tv,now,::open)
             player && trim != null -> Column(Modifier.align(Alignment.BottomCenter).padding(bottom=20.dp)
                 .background(Color(0xA916273C),RoundedCornerShape(8.dp)).padding(16.dp),

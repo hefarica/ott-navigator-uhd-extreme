@@ -41,6 +41,12 @@ data class MetadataProgram(
     val start: String?,
     val end: String?,
     val description: String?,
+    // Optional editorial fields. Their absence must not invalidate an existing programme.
+    val artwork: String? = null,
+    val homeTeam: String? = null,
+    val awayTeam: String? = null,
+    val homeBadge: String? = null,
+    val awayBadge: String? = null,
 )
 
 data class MetadataStats(
@@ -104,6 +110,11 @@ object MetadataParser {
             start = stringOrNull(obj.fields["start"]),
             end = stringOrNull(obj.fields["end"]),
             description = stringOrNull(obj.fields["description"]),
+            artwork = stringOrNull(obj.fields["artwork"]) ?: stringOrNull(obj.fields["poster"]),
+            homeTeam = stringOrNull(obj.fields["home_team"]),
+            awayTeam = stringOrNull(obj.fields["away_team"]),
+            homeBadge = stringOrNull(obj.fields["home_badge"]),
+            awayBadge = stringOrNull(obj.fields["away_badge"]),
         )
     }
 
