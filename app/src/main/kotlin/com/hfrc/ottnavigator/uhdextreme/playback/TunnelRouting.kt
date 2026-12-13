@@ -53,6 +53,7 @@ object TunnelRouting {
         presentedWidth: Int = width,
         presentedHeight: Int = height,
         maxTextureSize: Int? = null,
+        fbo4kSupported: Boolean? = null,
     ): UhdPolicyInput = UhdPolicyInput(
         presented = UhdPresented(presentedWidth, presentedHeight),
         band = bandForHeight(height),
@@ -60,6 +61,7 @@ object TunnelRouting {
         tunnelSupported = hookEnabled,
         pressure = pressure,
         maxTextureSize = maxTextureSize,
+        fbo4kSupported = fbo4kSupported,
     )
 
     /** Translate the policy decision; no route is invented here. */

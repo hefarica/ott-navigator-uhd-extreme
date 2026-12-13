@@ -248,9 +248,16 @@ Gates — the run exits 2 and prints the reason if any fires:
 
 - the app process disappears between samples (`pidof` empty),
 - `dumpsys activity lastanr` names the package at the end,
-- PSS exceeds `-MaxPssMb` (default 350),
+- PSS exceeds the device-derived memory budget (or an explicit `-MaxPssMb`),
 - the app never emits `UHDSTATS` (the contract above),
 - a gated adb command times out.
+
+The budget is **not 350 MB**. `soak.ps1` calls `memory-budget.ps1`, which reads
+`dalvik.vm.heapgrowthlimit`, `/proc/meminfo` (`MemTotal`/`MemAvailable`/`MemFree`) and the
+lowmemorykiller parameters when exposed; budget = `min(heapgrowthlimit, MemAvailable)` (or the
+one readable source). If neither source is readable the run exits 2 as N/D instead of inventing a
+threshold. Pass a positive `-MaxPssMb` only to override the derived budget explicitly; the source
+is recorded in `summary.json` (`memoryBudgetMb`, `memoryBudgetSource`, heap/total/available/LMK).
 
 Saves `soak-<stamp>.csv`, `soak-<stamp>.logcat.txt`, `lastanr.txt`,
 `thermalservice-end.txt`, `summary.json` under `docs/devices/<target>/soak-<stamp>/`.
@@ -431,7 +438,7 @@ All values in those files come from adb/ffmpeg output. Nothing is seeded by the 
 | `package ... not installed` | run `install.ps1` first; check the resolved APK path |
 | `No base debug APK found` / `No ... split matches the device ABI list` | the resolver lists candidates; build `:app:assembleBaseDebug` or pass `-ApkPath`; run `resolve-apk.ps1 -ListCandidates` to inspect |
 | soak gate `no UHDSTATS line` | the app did not emit the stats hook — implement it (contract §2), do not silence the gate |
-| soak gate `PSS ... > 350 MB` | real memory result; report it, do not raise the limit to pass |
+| soak gate `PSS ... > budget MB` | real memory result; the budget comes from the device (`memory-budget.ps1`), report it, do not raise it to pass |
 | zap `before screenshot is black` | the app is not rendering (or the screen is asleep); wake the device and rerun |
 | zap `forbidden session/error line` | the logcat slice matched `evict`/`PlaybackException`/`ERROR_CODE_`; inspect `logcat-slice.txt` |
 | settings `run-as: package not debuggable` | settings-integrity needs the debug APK |

@@ -11,7 +11,8 @@ import android.os.Process
  *
  * On API 23+ it is the process `totalPss` from `Debug.getMemoryInfo`; on API 21-22 it falls back
  * to the ActivityManager equivalent. Both are measurements of this process, not a target and not
- * a threshold: the 350 MB gate lives in the device harness and in `Mechanics.Budget.rss_ceiling_mb`.
+ * a threshold: the soak gate derives its memory budget from the device
+ * (`scripts/device/memory-budget.ps1`); there is no fixed 350 MB threshold.
  */
 object AndroidStats {
 

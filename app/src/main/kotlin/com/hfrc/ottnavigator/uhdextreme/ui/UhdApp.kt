@@ -41,6 +41,7 @@ import com.hfrc.ottnavigator.uhdextreme.mechanics.Mechanics
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
 import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackSnapshot
+import com.hfrc.ottnavigator.uhdextreme.playback.UhdPlayerViewConfig
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingKind
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingSpec
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingsCatalog
@@ -199,6 +200,7 @@ private fun PlayerScreen(state: AppUiState, actions: UiActions) {
                             useController = false
                             setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
                             setKeepContentOnPlayerReset(true)
+                            UhdPlayerViewConfig.apply(this)
                         }
                     },
                     update = { view ->

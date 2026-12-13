@@ -6,6 +6,11 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import com.hfrc.ottnavigator.uhdextreme.uhd.policy.ColorClass
+import com.hfrc.ottnavigator.uhdextreme.uhd.policy.SourceBand
+import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPolicyInput
+import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresentationPolicy
+import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresented
 
 private fun codec(
     name: String = "c2.test.video.encoder",
@@ -223,5 +228,66 @@ class UhdCapabilityProbeTest {
         is Fact.Unknown -> f.reason
         is Fact.NotAvailable -> f.reason
         is Fact.Measured -> null
+    }
+
+    @Test
+    fun `the probe reports viewport and real FBO formats`() {
+        val checks = listOf(
+            FboCheck("RGBA8", 0x8058, 0x1908, 0x1401, 0x8CD5, true),
+            FboCheck("RGBA1010102", 0x8059, 0x1908, 0x8368, 0x8CD6, false),
+            FboCheck("R11F_G11F_B10F", 0x8C3A, 0x1907, 0x8C3B, 0x8CD6, false),
+        )
+        val r = probe(
+            gl = GlFacts(
+                maxTextureSize = 16383,
+                extensions = setOf(RelevantGlExtensions.FLOAT_COLOR_BUFFER),
+                maxViewportDims = listOf(16384, 16384),
+                fbo4kChecks = checks,
+                glVersion = "OpenGL ES 3.2 v1.r38p1",
+            ),
+        ).probe()
+
+        assertEquals(listOf(16384, 16384), r.maxViewportDims.valueOrNull())
+        assertEquals(3, r.fbo4k.valueOrNull()?.size)
+        assertTrue(r.fbo4kSupported == true)
+        assertEquals("RGBA8", r.fbo4kPreferred)
+        assertEquals("OpenGL ES 3.2 v1.r38p1", r.glVersion)
+    }
+
+    @Test
+    fun `all incomplete FBO formats report no 4K support`() {
+        val r = probe(
+            gl = GlFacts(
+                maxTextureSize = 16383,
+                extensions = emptySet(),
+                maxViewportDims = listOf(16384, 16384),
+                fbo4kChecks = listOf(
+                    FboCheck("RGBA8", 0x8058, 0x1908, 0x1401, 0x8CD6, false),
+                    FboCheck("RGBA1010102", 0x8059, 0x1908, 0x8368, 0x8CD6, false),
+                    FboCheck("R11F_G11F_B10F", 0x8C3A, 0x1907, 0x8C3B, 0x8CD6, false),
+                ),
+            ),
+        ).probe()
+
+        assertFalse(r.fbo4kSupported == true)
+        assertNull(r.fbo4kPreferred)
+    }
+
+    @Test
+    fun `policy limits the canvas when the real 4K FBO is incomplete`() {
+        val decision = UhdPresentationPolicy.decide(
+            UhdPolicyInput(
+                presented = UhdPresented(1920, 1080),
+                band = SourceBand.B720,
+                color = ColorClass.SDR,
+                tunnelSupported = false,
+                maxTextureSize = 16383,
+                fbo4kSupported = false,
+            ),
+        )
+        assertTrue(decision.canvasLimited)
+        assertEquals(1920, decision.canvasWidth)
+        assertEquals(1080, decision.canvasHeight)
+        assertEquals(UhdPresentationPolicy.CAUSE_FBO_4K_INCOMPLETE, decision.canvasLimitedCause)
     }
 }

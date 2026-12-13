@@ -1,0 +1,5 @@
+Out-of-scope change review (t194 declared):
+- core/uhd UhdPresentationPolicy: adds UhdPolicyInput.fbo4kSupported (default null), cap of 1920x1080 only when false, and CAUSE_FBO_4K_INCOMPLETE. True/null keep previous 3840x2160 behavior.
+- playback/PlaybackController: stores report.fbo4kSupported, logs fbo4k checks, passes it into UhdPolicyInput; no route rewrite.
+- playback/TunnelRouting: adds optional fbo4kSupported parameter (default null) and forwards it; no route invention.
+- Changes are additive and consistent; 377 tests pass, including policy false cap 1920x1080 and probe FBO completeness. No UI/settings.

@@ -1,0 +1,8 @@
+t194 FBO 4K probe on MiTV-AFMU1 API34
+UhdCapabilityProbe offscreen EGL ES3; real 3840x2160 texture + FBO; glCheckFramebufferStatus
+
+--------- beginning of main
+12-13 00:27:13.368 18858 23129 I UHDCAP  : maxTextureSize=16383 fact=Measured(value=16383) fbo4kSupported=true fbo4kPreferred=RGBA8 viewport=16383x16383 glVersion=OpenGL ES 3.2 v1.r44p1-01eac0.9b95285bf71814048571d5e10c324e77 colorBufferFloat=true glExtensions=109
+12-13 00:27:13.369 18858 23129 I UHDCAP  : fbo4k RGBA8 internal=0x8058 format=0x1908 type=0x1401 status=0x8cd5 complete=true
+12-13 00:27:13.369 18858 23129 I UHDCAP  : fbo4k RGBA1010102 internal=0x8059 format=0x1908 type=0x8368 status=0x8cd5 complete=true
+12-13 00:27:13.369 18858 23129 I UHDCAP  : fbo4k R11F_G11F_B10F internal=0x8c3a format=0x1907 type=0x8c3b status=0x8cd5 complete=true

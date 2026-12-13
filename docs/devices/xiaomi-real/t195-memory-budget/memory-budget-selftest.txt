@@ -1,0 +1,6 @@
+PASS selftest heap tighter: 256 MB [min(dalvik.vm.heapgrowthlimit=256MB, MemAvailable=550MB)]
+PASS selftest available tighter: 120 MB [min(dalvik.vm.heapgrowthlimit=256MB, MemAvailable=120MB)]
+PASS selftest available only: 400 MB [MemAvailable=400MB]
+PASS selftest heap only: 192 MB [dalvik.vm.heapgrowthlimit=192MB]
+PASS selftest no source -> N/D:  MB [N/D: heapgrowthlimit and MemAvailable unreadable]
+MEMORY-BUDGET SELF-TEST PASS (5/5)

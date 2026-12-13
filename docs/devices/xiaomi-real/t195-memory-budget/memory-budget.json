@@ -1,0 +1,1 @@
+{"serial":"192.168.1.2:5555","heapGrowthLimitMb":256,"heapSizeMb":384,"totalMb":1917,"availableMb":544,"freeMb":114,"lmkMinfree":null,"lmkAdj":null,"budgetMb":256,"budgetSource":"min(dalvik.vm.heapgrowthlimit=256MB, MemAvailable=544MB)"}

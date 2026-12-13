@@ -54,6 +54,7 @@ import com.hfrc.ottnavigator.uhdextreme.player.StreamFormat
 import com.hfrc.ottnavigator.uhdextreme.qoe.Media3PlayerQoeListener
 import com.hfrc.ottnavigator.uhdextreme.qoe.QoeErrorTaxonomy
 import com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserver
+import com.hfrc.ottnavigator.uhdextreme.uhd.capability.RelevantGlExtensions
 import com.hfrc.ottnavigator.uhdextreme.uhd.capability.UhdCapabilityProbe
 import com.hfrc.ottnavigator.uhdextreme.uhd.capability.valueOrNull
 import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPolicyInput
@@ -140,6 +141,7 @@ class PlaybackController(
     private var surfaceWidth = 0
     private var surfaceHeight = 0
     private var maxTextureSize: Int? = null
+    private var fbo4kSupported: Boolean? = null
 
     private val connectionLimiter = SingleConnectionLimiter(maxConnections)
     private val resilienceHooks = UrlResilienceHooks(
@@ -264,10 +266,31 @@ class PlaybackController(
                     "UHDCAP",
                     "maxTextureSize=" + (measured?.toString() ?: "N_D") +
                         " fact=" + report.maxTextureSize +
+                        " fbo4kSupported=" + report.fbo4kSupported +
+                        " fbo4kPreferred=" + (report.fbo4kPreferred ?: "N_D") +
+                        " viewport=" + (report.maxViewportDims.valueOrNull()?.joinToString("x") ?: "N_D") +
+                        " glVersion=" + (report.glVersion ?: "N_D") +
+                        " colorBufferFloat=" + (
+                            report.relevantExtensions.valueOrNull()
+                                ?.get(RelevantGlExtensions.FLOAT_COLOR_BUFFER)
+                                ?: "N_D"
+                            ) +
                         " glExtensions=" + (report.glExtensions.valueOrNull()?.size ?: "N_D"),
                 )
+                report.fbo4k.valueOrNull()?.forEach { check ->
+                    Log.i(
+                        "UHDCAP",
+                        "fbo4k " + check.label +
+                            " internal=0x" + Integer.toHexString(check.internalFormat) +
+                            " format=0x" + Integer.toHexString(check.format) +
+                            " type=0x" + Integer.toHexString(check.type) +
+                            " status=0x" + Integer.toHexString(check.status) +
+                            " complete=" + check.complete,
+                    )
+                }
                 mainHandler.post {
                     maxTextureSize = measured
+                    fbo4kSupported = report.fbo4kSupported
                     applyTunnelRoute()
                     publish()
                 }
@@ -676,6 +699,7 @@ class PlaybackController(
             presentedWidth = surfaceWidth,
             presentedHeight = surfaceHeight,
             maxTextureSize = maxTextureSize,
+            fbo4kSupported = fbo4kSupported,
         )
         val decision = UhdPresentationPolicy.decide(input)
         val route = TunnelRouting.fromDecision(decision)

@@ -396,7 +396,7 @@ devices in power save can answer later than that. The authoritative check is
 
 When it exits 0, the device tasks are unblocked in this order: `t8` (Mi TV), `t9` (Fire TV),
 `t10` (generic). Required evidence per the team goal: install, cold start, 2 h playback,
-RSS < 350 MB, 0 crash / 0 ANR, 30× zap, empty crash buffer, force-stop/resume settings
+RSS/PSS within the device-derived memory budget, 0 crash / 0 ANR, 30× zap, empty crash buffer, force-stop/resume settings
 integrity; for Fire TV also no GMS and the 320×180 banner.
 
 ## 6. Generic Android runtime: finish the emulator when disk allows

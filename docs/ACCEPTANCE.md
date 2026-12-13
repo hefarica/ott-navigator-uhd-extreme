@@ -299,7 +299,7 @@ Target reports (all blocked):
 | 4 | Generic install + cold start | **BLOCKED** | t10 summary; no phone/tablet/AVD. Failing command: acceptance `-Target generic …`. Physical: USB phone with debugging, or free ~12 GB + create the AVD (§5.3). |
 | 5 | 2 h continuous playback on Mi TV (TS then HLS), **0 crash / 0 ANR** | **BLOCKED** | No soak ran; no CSV/logcat. t8 summary. Command: acceptance above. Physical: §5.1. |
 | 6 | 2 h continuous playback on Fire TV (TS then HLS), **0 crash / 0 ANR** | **BLOCKED** | No soak ran; t9 summary. Command: acceptance with `-FireTvAddress`. Physical: §5.2. |
-| 7 | Every 60 s sample **RSS < 350 MB** on both sticks | **BLOCKED** | No sample exists; no `dumpsys meminfo` was read. Same summaries/commands. |
+| 7 | Every 60 s sample stays within the **device-derived memory budget** (`memory-budget.ps1`: min(heapgrowthlimit, MemAvailable); no 350 MB fallback) on both sticks | **BLOCKED** | No sample exists; no `dumpsys meminfo` was read. Same summaries/commands. |
 | 8 | 30x zap with no crash/ANR, **no black screen**, no session/provider eviction | **BLOCKED** | No device; no screenshot/luminance/logcat. Command: `zap30.ps1` inside acceptance. Physical: §5.1/§5.2. |
 | 9 | `adb logcat -b crash -d` empty at the end | **BLOCKED** | No device; no crash buffer was read. Same target commands. |
 | 10 | Force-stop + cold relaunch leaves settings/profile **byte-identical** | **BLOCKED** | No device; `settings-integrity.ps1` never ran. Same target commands. |

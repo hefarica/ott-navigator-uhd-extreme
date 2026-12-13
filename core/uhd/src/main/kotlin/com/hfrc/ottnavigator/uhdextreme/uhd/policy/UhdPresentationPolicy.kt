@@ -94,6 +94,8 @@ data class UhdPolicyInput(
     val pressure: UhdPressure = UhdPressure.NONE,
     /** Measured `GL_MAX_TEXTURE_SIZE`; null means not measured, never "unlimited". */
     val maxTextureSize: Int? = null,
+    /** False only when a real 3840x2160 FBO failed to complete on every candidate format. */
+    val fbo4kSupported: Boolean? = null,
 )
 
 /**
@@ -126,6 +128,13 @@ object UhdPresentationPolicy {
 
     /** Cause recorded when the measured texture limit cannot hold the 4K canvas. */
     const val CAUSE_MAX_TEXTURE_BELOW_4K: String = "MAX_TEXTURE_SIZE_BELOW_4K"
+
+    /** Cause recorded when the real 4K FBO is incomplete on every candidate format. */
+    const val CAUSE_FBO_4K_INCOMPLETE: String = "FBO_4K_INCOMPLETE"
+
+    /** Safe canvas when a real 4K FBO cannot be completed. */
+    const val FBO_LIMIT_WIDTH: Int = 1920
+    const val FBO_LIMIT_HEIGHT: Int = 1080
 
     /** Default GL factor (SPEC-INAPP-4K §2bis). */
     const val DEFAULT_FACTOR: Double = 2.0
@@ -182,13 +191,23 @@ object UhdPresentationPolicy {
 
         val factor = factorFor(input.pressure)
         val maxTexture = input.maxTextureSize?.takeIf { it > 0 } ?: UHD_CANVAS_WIDTH
-        val capWidth = minOf(UHD_CANVAS_WIDTH, maxTexture)
-        val capHeight = minOf(UHD_CANVAS_HEIGHT, maxTexture)
+        val fboAllows4k = input.fbo4kSupported != false
+        val capWidth = minOf(
+            UHD_CANVAS_WIDTH,
+            maxTexture,
+            if (fboAllows4k) UHD_CANVAS_WIDTH else FBO_LIMIT_WIDTH,
+        )
+        val capHeight = minOf(
+            UHD_CANVAS_HEIGHT,
+            maxTexture,
+            if (fboAllows4k) UHD_CANVAS_HEIGHT else FBO_LIMIT_HEIGHT,
+        )
         val width = canvasAxis(input.presented.width, factor, capWidth)
         val height = canvasAxis(input.presented.height, factor, capHeight)
         val limited = width < UHD_CANVAS_WIDTH || height < UHD_CANVAS_HEIGHT
         val limitedCause = when {
             !limited -> null
+            !fboAllows4k -> CAUSE_FBO_4K_INCOMPLETE
             maxTexture < UHD_CANVAS_WIDTH -> CAUSE_MAX_TEXTURE_BELOW_4K
             else -> CAUSE_CANVAS_BELOW_4K
         }

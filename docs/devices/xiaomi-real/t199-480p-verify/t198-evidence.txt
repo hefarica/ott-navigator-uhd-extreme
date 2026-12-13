@@ -1,0 +1,23 @@
+t198 PlayerView option-B measurement on MiTV-AFMU1 API34
+method: debug APK; UhdPlayerViewConfig applied at PlayerView factory (16:9 FIT); fixtures via debug URL; tap mini-player; UHDGLES/UHDTUNNEL
+
+=== 480p 4:3 SAR8:9 ===
+
+12-13 00:38:40.606 23117 23117 I UHDGLES : status=ACTIVE chain=uhd-P5-3s effects=6 passthrough= canvas=3840x2160 active=3840x2160 pillarbox=0 reason=GL_CHAIN: resolver P5 (3 scale stages), CAS after scale
+12-13 00:38:40.606 23117 23117 I UHDTUNNEL: policy path=GL_CHAIN hook=false presented=1920x1080 source=854x480 hdr=false requestTunneling=false glDisabled=false routeCause=- canvas=3840x2160 canvasLimited=false
+
+
+=== 480p 4:3 rerun ===
+--------- beginning of main
+12-13 00:38:59.631 26425 26425 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=no device profile yet
+12-13 00:38:59.638 26425 26425 I UHDTUNNEL: hook=false selectorTunneling=false announcedPassthrough=AC3,E_AC3,PCM_MULTICHANNEL
+12-13 00:38:59.640 26425 26425 I UHDTUNNEL: codec mime=video/avc name=c2.amlogic.avc.decoder tunneled=true
+12-13 00:38:59.641 26425 26425 I UHDTUNNEL: codec mime=video/hevc name=c2.amlogic.hevc.decoder tunneled=true
+12-13 00:38:59.645 26425 26425 I UHDGLES : support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-13 00:38:59.650 26425 26425 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-13 00:38:59.711 26425 26425 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=decoded source size not known; N_D
+12-13 00:39:00.679 26425 26425 I UHDGLES : status=ACTIVE chain=tier-1080p effects=2 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=profile is not coherent (probe failed or facts contradicted): conservative 1080p ceiling, sharpen-only chain (CAS/RCAS, no SR); hold_native only if the GPU probe fails
+12-13 00:39:00.683 26425 26425 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=surface size not known (waits for surfaceChanged); N_D
+12-13 00:39:00.683 26425 26425 I UHDTUNNEL: policy deferred: surface size not known; presented=N_D
+12-13 00:39:03.027 26425 26425 I UHDGLES : status=ACTIVE chain=uhd-P5-3s effects=6 passthrough= canvas=3840x2160 active=2880x2160 pillarbox=480 reason=GL_CHAIN: resolver P5 (3 scale stages), CAS after scale
+12-13 00:39:03.027 26425 26425 I UHDTUNNEL: policy path=GL_CHAIN hook=false presented=1920x1080 source=720x480 hdr=false requestTunneling=false glDisabled=false routeCause=- canvas=3840x2160 canvasLimited=false

@@ -1,0 +1,60 @@
+[
+  {
+    "run": "A",
+    "samples": 8,
+    "interval_s": 2,
+    "pss_mb": {
+      "n": 8,
+      "mean": 109.56,
+      "min": 107.8,
+      "max": 111.61,
+      "range": 3.81,
+      "sample_sd": 1.6
+    },
+    "rss_mb": {
+      "n": 8,
+      "mean": 179.87,
+      "min": 178.95,
+      "max": 180.11,
+      "range": 1.16,
+      "sample_sd": 0.37
+    },
+    "rss_minus_pss_mb": {
+      "n": 8,
+      "mean": 70.3,
+      "min": 68.5,
+      "max": 72.19,
+      "range": 3.69,
+      "sample_sd": 1.6
+    }
+  },
+  {
+    "run": "B2",
+    "samples": 8,
+    "interval_s": 2,
+    "pss_mb": {
+      "n": 8,
+      "mean": 108.04,
+      "min": 106.04,
+      "max": 110.42,
+      "range": 4.38,
+      "sample_sd": 1.78
+    },
+    "rss_mb": {
+      "n": 8,
+      "mean": 177.43,
+      "min": 176.66,
+      "max": 177.59,
+      "range": 0.93,
+      "sample_sd": 0.31
+    },
+    "rss_minus_pss_mb": {
+      "n": 8,
+      "mean": 69.39,
+      "min": 67.14,
+      "max": 70.9,
+      "range": 3.76,
+      "sample_sd": 1.65
+    }
+  }
+]

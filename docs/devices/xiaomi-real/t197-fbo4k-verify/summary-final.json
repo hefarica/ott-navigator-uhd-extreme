@@ -1,0 +1,35 @@
+{
+  "task": "t197",
+  "result": "PASS",
+  "date": "2026-12-13T00:36:00-05:00",
+  "device": "MiTV-AFMU1 / API34",
+  "fbo4k": {
+    "viewport": "16383x16383",
+    "maxTextureSize": 16383,
+    "glVersion": "OpenGL ES 3.2",
+    "colorBufferFloat": true,
+    "extensions": 109,
+    "formats": {
+      "RGBA8": {"internal": "0x8058", "status": "0x8cd5", "complete": true},
+      "RGBA1010102": {"internal": "0x8059", "status": "0x8cd5", "complete": true},
+      "R11F_G11F_B10F": {"internal": "0x8c3a", "status": "0x8cd5", "complete": true}
+    }
+  },
+  "policy": {
+    "fbo4kSupportedFalse": {"canvas": "1920x1080", "limited": true, "cause": "FBO_4K_INCOMPLETE"},
+    "fbo4kSupportedTrueOrNull": "3840x2160 behavior preserved",
+    "xiaomiActual": "fbo4kSupported=true; cap not triggered",
+    "maxTexture": "16383 > 3840/2160; no texture cap"
+  },
+  "out_of_scope_review": {
+    "policy": "additive fbo4kSupported + conditional cap/cause",
+    "PlaybackController": "stores/logs fbo4k report and passes it to policy",
+    "TunnelRouting": "optional fbo4kSupported forwarded",
+    "side_effects": "none observed; 377/0 tests"
+  },
+  "tests": {"app": "377/0", "build": "SUCCESS"},
+  "no_commit": true,
+  "no_4k_claim": true,
+  "limitations": ["Independent launch without playback did not emit UHDCAP; t194 device measurement is the source for FBO data."],
+  "evidence": ["REPORT.md", "t194-fbo4k.txt", "policy-fbo-test.txt", "out-of-scope-review.txt", "tests-build.txt", "gradle.log", "independent-uhdcap.txt", "EVIDENCE-SHA256.txt"]
+}

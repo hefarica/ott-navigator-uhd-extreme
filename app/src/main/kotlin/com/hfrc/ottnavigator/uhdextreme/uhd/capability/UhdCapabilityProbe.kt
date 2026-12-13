@@ -56,11 +56,24 @@ interface CodecSource {
     fun videoDecoders(): List<VideoCodecFact>
 }
 
+/** One 3840x2160 framebuffer check with the exact texture format that was allocated. */
+data class FboCheck(
+    val label: String,
+    val internalFormat: Int,
+    val format: Int,
+    val type: Int,
+    val status: Int,
+    val complete: Boolean,
+)
+
 /** What a GL context reported. Null fields mean "this source could not read it". */
 data class GlFacts(
     val maxTextureSize: Int?,
     val extensions: Set<String>?,
     val error: String? = null,
+    val maxViewportDims: List<Int>? = null,
+    val fbo4kChecks: List<FboCheck>? = null,
+    val glVersion: String? = null,
 )
 
 /** Where the GL facts come from. */
@@ -135,6 +148,16 @@ data class UhdCapabilityReport(
     val relevantExtensions: Fact<Map<String, Boolean>>,
     /** Free/total memory at probe time. */
     val memory: Fact<MemoryReading>,
+    /** `GL_MAX_VIEWPORT_DIMS` [width, height], or N/D/UNKNOWN. */
+    val maxViewportDims: Fact<List<Int>> = Fact.Unknown("GL_MAX_VIEWPORT_DIMS was not measured"),
+    /** One check per real 4K texture format; null/UNKNOWN means no GL context answered. */
+    val fbo4k: Fact<List<FboCheck>> = Fact.Unknown("4K FBO completeness was not measured"),
+    /** True only when at least one real format returned GL_FRAMEBUFFER_COMPLETE. */
+    val fbo4kSupported: Boolean? = null,
+    /** The format label that completed, when any did. */
+    val fbo4kPreferred: String? = null,
+    /** GL_VERSION string; reports ES2/ES3 and driver identity. */
+    val glVersion: String? = null,
     /** True when at least one fact was actually measured. */
     val anyMeasured: Boolean,
 )
@@ -171,18 +194,60 @@ class UhdCapabilityProbe(
         val maxTexture = textureSize(glFacts)
         val extensions = extensionSet(glFacts)
         val relevant = relevantExtensions(extensions)
+        val viewport = viewportDims(glFacts)
+        val fbo = fboChecks(glFacts)
+        val fboSupported = fbo.valueOrNull()?.any { it.complete }
+        val fboPreferred = fbo.valueOrNull()?.firstOrNull { it.complete }?.label
         val mem = memoryReading(memFacts)
 
-        val facts: List<Fact<*>> = listOf(encode4k, decode4k, maxTexture, extensions, relevant, mem)
+        val facts: List<Fact<*>> = listOf(
+            encode4k,
+            decode4k,
+            maxTexture,
+            extensions,
+            relevant,
+            viewport,
+            fbo,
+            mem,
+        )
         return UhdCapabilityReport(
             encode4k = encode4k,
             decode4k = decode4k,
             maxTextureSize = maxTexture,
             glExtensions = extensions,
             relevantExtensions = relevant,
+            maxViewportDims = viewport,
+            fbo4k = fbo,
+            fbo4kSupported = fboSupported,
+            fbo4kPreferred = fboPreferred,
+            glVersion = glFacts.glVersion,
             memory = mem,
             anyMeasured = facts.any { it.isMeasured() },
         )
+    }
+
+    private fun viewportDims(facts: GlFacts): Fact<List<Int>> {
+        val dims = facts.maxViewportDims
+        return when {
+            dims == null -> Fact.Unknown(
+                "GL_MAX_VIEWPORT_DIMS was not readable" + (facts.error?.let { ": $it" } ?: ""),
+            )
+            dims.size < 2 || dims[0] <= 0 || dims[1] <= 0 ->
+                Fact.Unknown("GL_MAX_VIEWPORT_DIMS returned $dims")
+            else -> Fact.Measured(listOf(dims[0], dims[1]))
+        }
+    }
+
+    private fun fboChecks(facts: GlFacts): Fact<List<FboCheck>> {
+        val checks = facts.fbo4kChecks
+        return if (checks == null) {
+            Fact.Unknown(
+                "3840x2160 FBO completeness was not readable" +
+                    (facts.error?.let { ": $it" } ?: ""),
+            )
+        } else {
+            Fact.Measured(checks)
+        }
     }
 
     private fun <T> safely(what: String, block: () -> List<T>): Fact<List<T>> = try {
@@ -334,7 +399,8 @@ class GlEsGlSource : GlSource {
         } catch (t: Throwable) {
             error = t.javaClass.simpleName
         }
-        val extensions = if (size[0] > 0) {
+        val hasContext = size[0] > 0
+        val extensions = if (hasContext) {
             try {
                 android.opengl.GLES20.glGetString(android.opengl.GLES20.GL_EXTENSIONS)
                     ?.split(' ')
@@ -347,11 +413,114 @@ class GlEsGlSource : GlSource {
         } else {
             null
         }
+        val viewport = if (hasContext) readViewport() else null
+        val glVersion = if (hasContext) {
+            try {
+                android.opengl.GLES20.glGetString(android.opengl.GLES20.GL_VERSION)
+            } catch (_: Throwable) {
+                null
+            }
+        } else {
+            null
+        }
         return GlFacts(
-            maxTextureSize = if (size[0] > 0) size[0] else null,
+            maxTextureSize = if (hasContext) size[0] else null,
             extensions = extensions,
             error = error,
+            maxViewportDims = viewport,
+            glVersion = glVersion,
         )
+    }
+
+    private fun readViewport(): List<Int>? {
+        return try {
+            val viewport = IntArray(2)
+            android.opengl.GLES20.glGetIntegerv(0x0D3A, viewport, 0) // GL_MAX_VIEWPORT_DIMS
+            if (viewport[0] > 0 && viewport[1] > 0) {
+                listOf(viewport[0], viewport[1])
+            } else {
+                null
+            }
+        } catch (_: Throwable) {
+            null
+        }
+    }
+
+    /**
+     * Allocate a real 3840x2160 color texture and attach it to an FBO for each candidate format.
+     * The status is the driver's answer; an unsupported internal format is incomplete, not a crash.
+     */
+    private fun readFboChecks(): List<FboCheck> {
+        val formats = listOf(
+            Triple("RGBA8", 0x8058, 0x1401),
+            Triple("RGBA1010102", 0x8059, 0x8368),
+            Triple("R11F_G11F_B10F", 0x8C3A, 0x8C3B),
+        )
+        return formats.map { (label, internalFormat, type) ->
+            checkFbo(label, internalFormat, type)
+        }
+    }
+
+    private fun checkFbo(label: String, internalFormat: Int, type: Int): FboCheck {
+        val format = if (internalFormat == 0x8C3A) 0x1907 else 0x1908 // GL_RGB / GL_RGBA
+        val texture = IntArray(1)
+        val framebuffer = IntArray(1)
+        return try {
+            android.opengl.GLES20.glGenTextures(1, texture, 0)
+            android.opengl.GLES20.glBindTexture(android.opengl.GLES20.GL_TEXTURE_2D, texture[0])
+            android.opengl.GLES20.glTexImage2D(
+                android.opengl.GLES20.GL_TEXTURE_2D,
+                0,
+                internalFormat,
+                UHD_WIDTH,
+                UHD_HEIGHT,
+                0,
+                format,
+                type,
+                null,
+            )
+            android.opengl.GLES20.glGenFramebuffers(1, framebuffer, 0)
+            android.opengl.GLES20.glBindFramebuffer(android.opengl.GLES20.GL_FRAMEBUFFER, framebuffer[0])
+            android.opengl.GLES20.glFramebufferTexture2D(
+                android.opengl.GLES20.GL_FRAMEBUFFER,
+                android.opengl.GLES20.GL_COLOR_ATTACHMENT0,
+                android.opengl.GLES20.GL_TEXTURE_2D,
+                texture[0],
+                0,
+            )
+            val status = android.opengl.GLES20.glCheckFramebufferStatus(
+                android.opengl.GLES20.GL_FRAMEBUFFER,
+            )
+            FboCheck(
+                label = label,
+                internalFormat = internalFormat,
+                format = format,
+                type = type,
+                status = status,
+                complete = status == android.opengl.GLES20.GL_FRAMEBUFFER_COMPLETE,
+            )
+        } catch (t: Throwable) {
+            FboCheck(
+                label = label,
+                internalFormat = internalFormat,
+                format = format,
+                type = type,
+                status = -1,
+                complete = false,
+            )
+        } finally {
+            try {
+                android.opengl.GLES20.glBindFramebuffer(android.opengl.GLES20.GL_FRAMEBUFFER, 0)
+                if (framebuffer[0] != 0) {
+                    android.opengl.GLES20.glDeleteFramebuffers(1, framebuffer, 0)
+                }
+                if (texture[0] != 0) {
+                    android.opengl.GLES20.glDeleteTextures(1, texture, 0)
+                }
+            } catch (_: Throwable) {
+                // Best-effort cleanup; the status was already captured.
+            }
+        }
     }
 
     private fun readOffscreen(): GlFacts? {
@@ -384,9 +553,18 @@ class GlEsGlSource : GlSource {
                 display,
                 config,
                 android.opengl.EGL14.EGL_NO_CONTEXT,
-                intArrayOf(android.opengl.EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, android.opengl.EGL14.EGL_NONE),
+                intArrayOf(android.opengl.EGL14.EGL_CONTEXT_CLIENT_VERSION, 3, android.opengl.EGL14.EGL_NONE),
                 0,
             )
+            if (context == android.opengl.EGL14.EGL_NO_CONTEXT) {
+                context = android.opengl.EGL14.eglCreateContext(
+                    display,
+                    config,
+                    android.opengl.EGL14.EGL_NO_CONTEXT,
+                    intArrayOf(android.opengl.EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, android.opengl.EGL14.EGL_NONE),
+                    0,
+                )
+            }
             if (context == android.opengl.EGL14.EGL_NO_CONTEXT) return null
             surface = android.opengl.EGL14.eglCreatePbufferSurface(
                 display,
@@ -406,10 +584,14 @@ class GlEsGlSource : GlSource {
                 ?.split(' ')
                 ?.filter { it.isNotBlank() }
                 ?.toSet()
+            val glVersion = android.opengl.GLES20.glGetString(android.opengl.GLES20.GL_VERSION)
             GlFacts(
                 maxTextureSize = if (size[0] > 0) size[0] else null,
                 extensions = extensions,
                 error = null,
+                maxViewportDims = readViewport(),
+                fbo4kChecks = readFboChecks(),
+                glVersion = glVersion,
             )
         } catch (t: Throwable) {
             GlFacts(maxTextureSize = null, extensions = null, error = t.javaClass.simpleName)

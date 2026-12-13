@@ -1,0 +1,7 @@
+run B 2026-12-13T00:12:26.2475178-05:00
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2336
+WaitTime: 2346
+Complete
+no-button

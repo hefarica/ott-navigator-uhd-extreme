@@ -1,0 +1,59 @@
+MemTotal:        1963544 kB
+MemFree:          207208 kB
+MemAvailable:     665296 kB
+Buffers:            1176 kB
+Cached:           508824 kB
+SwapCached:        11964 kB
+Active:           652696 kB
+Inactive:         305176 kB
+Active(anon):     352644 kB
+Inactive(anon):   116952 kB
+Active(file):     300052 kB
+Inactive(file):   188224 kB
+---
+cat: /sys/module/lowmemorykiller/parameters/minfree: No such file or directory
+---
+cat: /sys/module/lowmemorykiller/parameters/adj: No such file or directory
+---
+Applications Memory Usage (in Kilobytes):
+Uptime: 5633449 Realtime: 5633449
+
+
+Total RSS by process:
+    167,308K: com.google.android.apps.tv.launcherx (pid 924 / activities)
+    163,588K: system (pid 699)
+    155,024K: com.hfrc.ottnavigator.uhdextreme (pid 11334 / activities)
+    143,228K: com.google.android.gms (pid 1289)
+    112,876K: com.amazon.amazonvideo.livingroom (pid 10203 / activities)
+     88,504K: com.android.vending (pid 4224)
+     87,508K: com.netflix.ninja (pid 2429)
+     83,120K: com.google.android.apps.tv.dreamx (pid 5447)
+     81,936K: com.google.android.katniss:search (pid 2931)
+     81,648K: com.google.android.youtube.tv.recommendations (pid 10388)
+     81,592K: com.google.android.katniss:interactor (pid 3186)
+     79,604K: com.google.android.youtube.tv (pid 10548)
+     71,012K: com.android.systemui (pid 933)
+     65,308K: com.google.android.apps.tv.launcherx:coreservices (pid 1448)
+     63,412K: com.android.vending:background (pid 4371)
+     61,696K: com.mitv.tvhome.atv (pid 4137)
+     60,512K: com.google.android.apps.mediashell (pid 2170)
+     59,480K: com.miui.tv.analytics (pid 2812)
+     57,416K: com.mitv.tvhome.oemtab (pid 4820)
+     55,516K: com.android.providers.media.module (pid 1363)
+     54,516K: xiaomi.tvservice (pid 1415)
+     53,060K: com.xiaomi.mi_connect_service (pid 3339)
+     52,884K: com.google.android.inputmethod.latin (pid 1885)
+     52,204K: com.android.networkstack.process (pid 1044)
+     51,576K: com.android.providers.tv (pid 1746)
+     51,432K: com.xiaomi.tvqs.overseas.y24 (pid 2239)
+     51,024K: com.droidlogic (pid 953)
+     50,648K: zygote (pid 449)
+     49,312K: com.android.bluetooth (pid 1132)
+     47,676K: com.google.android.permissioncontroller (pid 1064)
+     46,752K: com.google.android.tungsten.setupwraith (pid 5508)
+     45,752K: com.xiaomi.android.tvsetup.partnercustomizer (pid 1755)
+     45,432K: com.android.rkpdapp (pid 2560)
+     43,812K: com.android.keychain (pid 4786)
+     43,672K: com.google.android.tv.remote.service (pid 1231)
+---
+Failed to write while dumping service meminfo: Broken pipe

@@ -1,0 +1,19 @@
+
+    @Test
+    fun `policy limits the canvas when the real 4K FBO is incomplete`() {
+        val decision = UhdPresentationPolicy.decide(
+            UhdPolicyInput(
+                presented = UhdPresented(1920, 1080),
+                band = SourceBand.B720,
+                color = ColorClass.SDR,
+                tunnelSupported = false,
+                maxTextureSize = 16383,
+                fbo4kSupported = false,
+            ),
+        )
+        assertTrue(decision.canvasLimited)
+        assertEquals(1920, decision.canvasWidth)
+        assertEquals(1080, decision.canvasHeight)
+        assertEquals(UhdPresentationPolicy.CAUSE_FBO_4K_INCOMPLETE, decision.canvasLimitedCause)
+    }
+}

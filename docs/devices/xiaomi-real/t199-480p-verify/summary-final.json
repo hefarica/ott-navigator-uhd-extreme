@@ -1,0 +1,22 @@
+{
+  "task": "t199",
+  "result": "PASS",
+  "date": "2026-12-13T00:52:00-05:00",
+  "device": "MiTV-AFMU1 / API34",
+  "measurements": {
+    "720x480_sar8_9": {"surface": "1920x1080", "presented": "1920x1080", "canvas": "3840x2160", "active": "2880x2160", "pillarbox": 480, "canvasLimited": false},
+    "854x480": {"surface": "1920x1080", "presented": "1920x1080", "canvas": "3840x2160", "active": "3840x2160", "pillarbox": 0}
+  },
+  "double_geometry": false,
+  "geometry_source": "UhdGeometryResolver in both UhdSurfacePlan and PlaybackShaderController",
+  "home_diff": {
+    "insertions": 2,
+    "lines": ["import UhdPlayerViewConfig", "UhdPlayerViewConfig.apply(this) in PlayerLayer PlayerView"],
+    "layout_rail_tiles_content_changes": false
+  },
+  "tests": {"app": "377/0", "build": "SUCCESS"},
+  "no_commit": true,
+  "no_4k_claim": true,
+  "limitations": ["Surface/upscale geometry only; no presentation 4K or visual-quality claim."],
+  "evidence": ["REPORT.md", "t198-evidence.txt", "home-diff.txt", "geometry-review.txt", "tests-build.txt", "gradle.log", "EVIDENCE-SHA256.txt"]
+}
