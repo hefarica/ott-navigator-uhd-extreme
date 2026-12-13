@@ -43,7 +43,13 @@ class UhdReceiptTest {
         tunnelEngaged: Boolean? = false,
         presented: UhdPresented = UhdPresented(1920, 1080),
         measuredDistance: Double? = 2.0,
-        reconstruction: UhdReconstructionMethod = UhdReconstructionMethod.GL_READBACK,
+        reconstruction: UhdReconstructionMethod = if (path == UhdPresentationPath.TUNNEL) {
+            UhdReconstructionMethod.PANEL_CAPTURE
+        } else {
+            UhdReconstructionMethod.GL_READBACK
+        },
+        captureDistance: Double? = measuredDistance,
+        captureResolution: UhdPresented = presented,
         artifactWidth: Int = 3840,
         artifactHeight: Int = 2160,
         artifactHash: String? = "panel-sha",
@@ -64,6 +70,7 @@ class UhdReceiptTest {
         hwcCompositionType = hwc,
         ptsUs = 123_456L,
         drops = 3L,
+        dropsSource = UhdDropsSource.RENDERER,
         cost = UhdCostStats(4.5, 8.0, "device"),
         chainHash = chainHash,
         reconstructionMethod = reconstruction,
@@ -72,6 +79,12 @@ class UhdReceiptTest {
         artifactHash = artifactHash,
         capture = "panel.png",
         captureKind = "player",
+        captureDevice = "capture-rig",
+        captureDistanceM = captureDistance,
+        captureResolution = captureResolution,
+        captureFileSha256 = "f".repeat(64),
+        planeBounds = ActiveRegion(0, 0, 3840, 2160),
+        displayMode = UhdDisplayMode("1", 60.0),
         viewingDistanceMeasuredM = measuredDistance,
         apk = apkIdentity,
         sessionDurationS = 7300L,
@@ -86,7 +99,7 @@ class UhdReceiptTest {
     @Test
     fun `legacy receipts without debug build and AOT fields parse as null and PASS becomes N_D`() {
         val json = full().toJson()
-            .replace("\"schema_version\":3", "\"schema_version\":2")
+            .replace("\"schema_version\":4", "\"schema_version\":2")
             .replace("\"debug_build\":false,", "")
             .replace("\"aot_state\":\"SPEED_PROFILE\",", "")
             .replace("\"aot_status_observed\":\"speed-profile\",", "")
@@ -112,7 +125,7 @@ class UhdReceiptTest {
     }
 
     @Test
-    fun `schema 3 requires a non-null debug_build`() {
+    fun `schema 3 or newer requires a non-null debug_build`() {
         val json = full().toJson().replace("\"debug_build\":false,", "")
         assertThrows(IllegalArgumentException::class.java) {
             UhdReceipt.parse(json)
@@ -274,14 +287,14 @@ class UhdReceiptTest {
     }
 
     @Test
-    fun `schema version 3 and complete PASS serialize with canonical required fields`() {
+    fun `schema version 4 and complete PASS serialize with canonical required fields`() {
         val receipt = full()
         assertEquals(UhdReceiptState.PASS, receipt.effectiveState)
         assertTrue(receipt.accreditsPresentation)
         assertTrue(receipt.missingFields.isEmpty())
 
         val json = receipt.toJson()
-        assertTrue(json.startsWith("{\"schema_version\":3,"))
+        assertTrue(json.startsWith("{\"schema_version\":4,"))
         for (field in listOf(
             "\"debug_build\":false",
             "\"aot_state\":\"SPEED_PROFILE\"",
@@ -321,13 +334,154 @@ class UhdReceiptTest {
             UhdReceipt.parse(json.dropLast(1) + ",\"bogus\":1}")
         }
         assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt.parse(json.replace("\"schema_version\":3", "\"schema_version\":1"))
+            UhdReceipt.parse(json.replace("\"schema_version\":4", "\"schema_version\":1"))
         }
         assertThrows(IllegalArgumentException::class.java) {
             UhdReceipt.parse(json.replace("\"state\":\"PASS\"", "\"state\":\"PASS\",\"state\":\"TESTED\""))
         }
         assertThrows(IllegalArgumentException::class.java) {
             UhdReceipt.parse("{\"schema_version\":2")
+        }
+    }
+
+    @Test
+    fun `TUNNEL requires panel or HDMI capture and rejects GL readback`() {
+        val panel = full(
+            path = UhdPresentationPath.TUNNEL,
+            hwc = UhdHwcCompositionType.SIDEBAND,
+            tunnelEngaged = true,
+            reconstruction = UhdReconstructionMethod.PANEL_CAPTURE,
+        )
+        assertEquals(UhdReceiptState.PASS, panel.effectiveState)
+        assertTrue(panel.accreditsPresentation)
+
+        val hdmi = panel.copy(reconstructionMethod = UhdReconstructionMethod.HDMI_CAPTURE)
+        assertEquals(UhdReceiptState.PASS, hdmi.effectiveState)
+
+        val glReadback = panel.copy(reconstructionMethod = UhdReconstructionMethod.GL_READBACK)
+        assertEquals(UhdReceiptState.N_D, glReadback.effectiveState)
+        assertTrue(glReadback.missingFields.contains("reconstruction_method"))
+    }
+
+    @Test
+    fun `GL paths require GL readback and a chain hash`() {
+        val gl = full(path = UhdPresentationPath.GL_CHAIN)
+        assertEquals(UhdReceiptState.PASS, gl.effectiveState)
+
+        val panel = gl.copy(reconstructionMethod = UhdReconstructionMethod.PANEL_CAPTURE)
+        assertEquals(UhdReceiptState.N_D, panel.effectiveState)
+        assertTrue(panel.missingFields.contains("reconstruction_method"))
+
+        val noChain = gl.copy(chainHash = null)
+        assertEquals(UhdReceiptState.N_D, noChain.effectiveState)
+        assertTrue(noChain.missingFields.contains("chain_hash"))
+
+        val fallback = full(path = UhdPresentationPath.FALLBACK_GL)
+        assertEquals(UhdReceiptState.PASS, fallback.effectiveState)
+    }
+
+    @Test
+    fun `TUNNEL chain hash is nullable and capture provenance is mandatory`() {
+        val tunnel = full(
+            path = UhdPresentationPath.TUNNEL,
+            hwc = UhdHwcCompositionType.SIDEBAND,
+            tunnelEngaged = true,
+            reconstruction = UhdReconstructionMethod.PANEL_CAPTURE,
+        )
+        assertEquals(UhdReceiptState.PASS, tunnel.copy(chainHash = null).effectiveState)
+
+        val missingDevice = tunnel.copy(captureDevice = null)
+        assertEquals(UhdReceiptState.N_D, missingDevice.effectiveState)
+        assertTrue(missingDevice.missingFields.contains("capture_device"))
+
+        val missingDistance = tunnel.copy(captureDistanceM = null)
+        assertEquals(UhdReceiptState.N_D, missingDistance.effectiveState)
+        assertTrue(missingDistance.missingFields.contains("capture_distance_m"))
+
+        val missingResolution = tunnel.copy(captureResolution = null)
+        assertEquals(UhdReceiptState.N_D, missingResolution.effectiveState)
+        assertTrue(missingResolution.missingFields.contains("capture_resolution"))
+
+        val missingHash = tunnel.copy(captureFileSha256 = null)
+        assertEquals(UhdReceiptState.N_D, missingHash.effectiveState)
+        assertTrue(missingHash.missingFields.contains("capture_file_sha256"))
+
+        val missingPlane = tunnel.copy(planeBounds = null)
+        assertEquals(UhdReceiptState.N_D, missingPlane.effectiveState)
+        assertTrue(missingPlane.missingFields.contains("plane_bounds"))
+
+        val missingMode = tunnel.copy(displayMode = null)
+        assertEquals(UhdReceiptState.N_D, missingMode.effectiveState)
+        assertTrue(missingMode.missingFields.contains("display_mode"))
+    }
+
+    @Test
+    fun `capture distance and resolution must match presented facts`() {
+        val tunnel = full(
+            path = UhdPresentationPath.TUNNEL,
+            hwc = UhdHwcCompositionType.SIDEBAND,
+            tunnelEngaged = true,
+            reconstruction = UhdReconstructionMethod.PANEL_CAPTURE,
+        )
+        val distanceMismatch = tunnel.copy(captureDistanceM = 2.5)
+        assertEquals(UhdReceiptState.N_D, distanceMismatch.effectiveState)
+        assertTrue(distanceMismatch.missingFields.contains("capture_distance_mismatch"))
+
+        val resolutionMismatch = tunnel.copy(captureResolution = UhdPresented(1280, 720))
+        assertEquals(UhdReceiptState.N_D, resolutionMismatch.effectiveState)
+        assertTrue(resolutionMismatch.missingFields.contains("capture_resolution_mismatch"))
+    }
+
+    @Test
+    fun `drops require a source and hwc missed frames are optional`() {
+        val noSource = full().copy(drops = 3L, dropsSource = null)
+        assertEquals(UhdReceiptState.N_D, noSource.effectiveState)
+        assertTrue(noSource.missingFields.contains("drops_source"))
+
+        val noDrops = full().copy(drops = null, dropsSource = null)
+        assertEquals(UhdReceiptState.PASS, noDrops.effectiveState)
+
+        val hwcDrops = full().copy(drops = 0L, dropsSource = UhdDropsSource.HWC, hwcMissedFrames = 0L)
+        assertEquals(UhdReceiptState.PASS, hwcDrops.effectiveState)
+
+        val optionalMissed = hwcDrops.copy(hwcMissedFrames = null)
+        assertEquals(UhdReceiptState.PASS, optionalMissed.effectiveState)
+
+        assertThrows(IllegalArgumentException::class.java) {
+            hwcDrops.copy(hwcMissedFrames = -1L)
+        }
+    }
+
+    @Test
+    fun `tunnel capture fields serialize and parse strictly`() {
+        val tunnel = full(
+            path = UhdPresentationPath.TUNNEL,
+            hwc = UhdHwcCompositionType.SIDEBAND,
+            tunnelEngaged = true,
+            reconstruction = UhdReconstructionMethod.HDMI_CAPTURE,
+        )
+        val json = tunnel.toJson()
+        for (field in listOf(
+            "\"capture_device\":\"capture-rig\"",
+            "\"capture_distance_m\":2.000000",
+            "\"capture_resolution\":[1920,1080]",
+            "\"capture_file_sha256\":\"${"f".repeat(64)}\"",
+            "\"plane_bounds\":[0,0,3840,2160]",
+            "\"display_mode\":{\"mActiveModeId\":\"1\",\"refresh\":60.000000}",
+            "\"drops_source\":\"RENDERER\"",
+            "\"hwc_missed_frames\":null",
+        )) {
+            assertTrue("missing $field in $json", json.contains(field))
+        }
+        val parsed = UhdReceipt.parse(json)
+        assertEquals(tunnel.toJson(), parsed.toJson())
+        assertEquals(UhdReceiptState.PASS, parsed.effectiveState)
+
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"refresh\":60.000000", "\"refresh\":60.000000,\"bogus\":1"))
+        }
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json.replace("\"drops_source\":\"RENDERER\"", "\"drops_source\":\"OTHER\""))
         }
     }
 

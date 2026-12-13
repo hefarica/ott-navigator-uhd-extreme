@@ -44,7 +44,7 @@ solo commit y sin justificación previa.
 ### D5 · Autorización anticipada
 
 Quedan pre-autorizadas, al pasar sus criterios: `t161`, `t162`, `t166` y, desde
-2026-12-13, `t163`–`t185`.
+2026-12-13, `t163`–`t189`.
 Son aditivas y no tocan `fix/playback` salvo en sus rutas de playback/UHD declaradas.
 
 La preautorización exige, por bloque:

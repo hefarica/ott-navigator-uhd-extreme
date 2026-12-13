@@ -26,9 +26,28 @@ enum class UhdHwcCompositionType {
     CLIENT,
 }
 
-/** The only accepted reconstruction method for pixel evidence. */
+/** How the presented pixels were reconstructed for evidence. */
 enum class UhdReconstructionMethod {
     GL_READBACK,
+    PANEL_CAPTURE,
+    HDMI_CAPTURE,
+}
+
+/** Source of a drops counter; a drops value is only accredited with its source. */
+enum class UhdDropsSource {
+    RENDERER,
+    HWC,
+}
+
+/** Observed display mode from the compositor: mActiveModeId plus its refresh rate. */
+data class UhdDisplayMode(
+    val activeModeId: String,
+    val refreshHz: Double,
+) {
+    init {
+        require(activeModeId.isNotBlank()) { "mActiveModeId must not be blank" }
+        require(refreshHz > 0.0) { "refresh_hz must be positive" }
+    }
 }
 
 /** APK ART/AOT state observed for this receipt; legacy receipts leave it null. */
@@ -103,21 +122,19 @@ data class UhdApkIdentity(
 }
 
 /**
- * UhdReceipt v3: observed facts, not intent.
+ * UhdReceipt v4: observed facts, not intent.
  *
- * v3 adds the observed AOT facts on top of v2:
- * - `aot_status_observed` (verify|speed-profile|speed) read from `dumpsys package dexopt` and the
- *   SHA-256 of the exact block it came from;
- * - a declared `aot_state` must match the observed status, or the receipt is TESTED/
- *   AOT_STATE_MISMATCH;
- * - AOT_UNAVAILABLE is legal for any build whose observed status is still verify after a compile
- *   attempt, with cause DEBUGGABLE or ROM_FORCED; otherwise N_D;
- * - PASS/HOMOLOGATED require `debug_build=false`; debug builds are capped at TESTED;
- * - `debug_build` is mandatory for schema >= 3; schema 2 receipts remain parseable as legacy.
+ * v4 makes a SIDEBAND tunnel reconstructible without a false GL readback:
+ * - ReconstructionMethod is GL_READBACK, PANEL_CAPTURE or HDMI_CAPTURE;
+ * - TUNNEL requires PANEL_CAPTURE/HDMI_CAPTURE (GL_READBACK is invalid), capture device,
+ *   distance, resolution and file hash, plane bounds and display mode; chain_hash may be null;
+ * - GL_CHAIN/FALLBACK_GL require GL_READBACK and a non-null chain_hash;
+ * - drops are only accredited with a RENDERER/HWC source; hwc_missed_frames is optional N/D.
  *
- * v2 rules retained: observed tunnel/HWC, nullable metrics without -1, derived distance,
- * GL_READBACK artifact identity, canonical chain hash, APK identity, 7200 s/20 zaps for
- * HOMOLOGATED and owner/review-date for BLOCKED.
+ * v3 rules retained: observed AOT status/evidence, AOT_UNAVAILABLE cause, release-only PASS,
+ * debug_build mandatory for schema >= 3. v2 rules retained: tunnel/HWC, nullable metrics without
+ * -1, derived distance, artifact identity for GL, canonical chain hash, APK identity, HOMOLOGATED
+ * thresholds and BLOCKED owner/review-date.
  */
 data class UhdReceipt(
     val state: UhdReceiptState = UhdReceiptState.UNTESTED,
@@ -150,6 +167,19 @@ data class UhdReceipt(
     val artifactHash: String? = null,
     val capture: String? = null,
     val captureKind: String? = null,
+    /** Panel/HDMI capture provenance: device, distance, resolution and file hash. */
+    val captureDevice: String? = null,
+    val captureDistanceM: Double? = null,
+    val captureResolution: UhdPresented? = null,
+    val captureFileSha256: String? = null,
+    /** SurfaceFlinger plane bounds observed for the tunnel layer. */
+    val planeBounds: ActiveRegion? = null,
+    /** Observed display mode. */
+    val displayMode: UhdDisplayMode? = null,
+    /** Source of the drops counter; required whenever drops is present. */
+    val dropsSource: UhdDropsSource? = null,
+    /** Optional HWC missed-frame counter; absent is N/D, not failure. */
+    val hwcMissedFrames: Long? = null,
     val viewingDistanceMeasuredM: Double? = null,
     val apk: UhdApkIdentity? = null,
     val sessionDurationS: Long? = null,
@@ -178,6 +208,18 @@ data class UhdReceipt(
         require(artifactWidth == null || artifactWidth > 0) { "artifact width must be positive" }
         require(artifactHeight == null || artifactHeight > 0) { "artifact height must be positive" }
         require(artifactHash == null || artifactHash.isNotBlank()) { "artifact hash must not be blank" }
+        require(captureDistanceM == null || captureDistanceM >= 0.0) {
+            "capture distance must not be negative"
+        }
+        require(captureDevice == null || captureDevice.isNotBlank()) {
+            "capture_device must not be blank"
+        }
+        require(captureFileSha256 == null || SHA256.matches(captureFileSha256)) {
+            "capture_file_sha256 must be 64 lowercase hex chars"
+        }
+        require(hwcMissedFrames == null || hwcMissedFrames >= 0L) {
+            "hwc_missed_frames must not be negative"
+        }
         require(aotEvidenceSha256 == null || SHA256.matches(aotEvidenceSha256)) {
             "aot_evidence_sha256 must be 64 lowercase hex chars"
         }
@@ -208,6 +250,35 @@ data class UhdReceipt(
             val required = distanceRequiredM ?: return false
             val measured = viewingDistanceMeasuredM ?: return false
             return kotlin.math.abs(required - measured) > DISTANCE_EPSILON
+        }
+
+    private val isTunnelPath: Boolean
+        get() = presentationPath == UhdPresentationPath.TUNNEL
+
+    private val isGlPath: Boolean
+        get() = presentationPath == UhdPresentationPath.GL_CHAIN ||
+            presentationPath == UhdPresentationPath.FALLBACK_GL
+
+    private val reconstructionRouteMismatch: Boolean
+        get() = when {
+            isTunnelPath -> reconstructionMethod != UhdReconstructionMethod.PANEL_CAPTURE &&
+                reconstructionMethod != UhdReconstructionMethod.HDMI_CAPTURE
+            isGlPath -> reconstructionMethod != UhdReconstructionMethod.GL_READBACK
+            else -> false
+        }
+
+    private val captureDistanceMismatch: Boolean
+        get() {
+            val required = distanceRequiredM ?: return false
+            val capture = captureDistanceM ?: return false
+            return kotlin.math.abs(required - capture) > DISTANCE_EPSILON
+        }
+
+    private val captureResolutionMismatch: Boolean
+        get() {
+            val capture = captureResolution ?: return false
+            val shown = presented ?: return false
+            return capture.width != shown.width || capture.height != shown.height
         }
 
     /** True when a declared non-AOT_UNAVAILABLE state disagrees with the observed dexopt status. */
@@ -255,8 +326,22 @@ data class UhdReceipt(
         if (canvas == null) add("canvas")
         if (canvasLimited == null) add("canvas_limited")
         if (activeRegion == null) add("active_region")
-        if (chainHash.isNullOrBlank()) add("chain_hash")
-        if (reconstructionMethod != UhdReconstructionMethod.GL_READBACK) add("reconstruction_method")
+        if (chainHash.isNullOrBlank() && isGlPath) add("chain_hash")
+        when {
+            isTunnelPath -> {
+                if (reconstructionRouteMismatch) add("reconstruction_method")
+                if (captureDevice.isNullOrBlank()) add("capture_device")
+                if (captureDistanceM == null) add("capture_distance_m")
+                if (captureDistanceMismatch) add("capture_distance_mismatch")
+                if (captureResolution == null) add("capture_resolution")
+                if (captureResolutionMismatch) add("capture_resolution_mismatch")
+                if (captureFileSha256.isNullOrBlank()) add("capture_file_sha256")
+                if (planeBounds == null) add("plane_bounds")
+                if (displayMode == null) add("display_mode")
+            }
+            isGlPath -> if (reconstructionRouteMismatch) add("reconstruction_method")
+        }
+        if (drops != null && dropsSource == null) add("drops_source")
         if (artifactWidth == null) add("artifact_width")
         if (artifactHeight == null) add("artifact_height")
         if (artifactWidth != null && canvas != null && artifactWidth != canvas.width) {
@@ -317,7 +402,7 @@ data class UhdReceipt(
     /** Stable canonical JSON: schema_version first, then a fixed key order, sorted nested maps. */
     fun toJson(): String = buildString(2048) {
         append('{')
-        appendField("schema_version", "3", first = true)
+        appendField("schema_version", "4", first = true)
         appendField("state", quoted(effectiveState.name))
         appendField("requested_state", quoted(state.name))
         appendField("rejection_cause", stringOrNull(rejectionCause))
@@ -350,6 +435,14 @@ data class UhdReceipt(
         appendField("artifact_hash", stringOrNull(artifactHash))
         appendField("capture", stringOrNull(capture))
         appendField("capture_kind", stringOrNull(captureKind))
+        appendField("capture_device", stringOrNull(captureDevice))
+        appendField("capture_distance_m", decimal(captureDistanceM))
+        appendField("capture_resolution", size(captureResolution))
+        appendField("capture_file_sha256", stringOrNull(captureFileSha256))
+        appendField("plane_bounds", region(planeBounds))
+        appendField("display_mode", displayModeJson(displayMode))
+        appendField("drops_source", quoted(dropsSource?.name))
+        appendField("hwc_missed_frames", number(hwcMissedFrames))
         appendField("distance_required_m", decimal(distanceRequiredM))
         appendField("distance_measured_m", decimal(viewingDistanceMeasuredM))
         appendField("apk_sha256", stringOrNull(apk?.sha256))
@@ -386,6 +479,11 @@ data class UhdReceipt(
     private fun region(value: ActiveRegion?): String =
         value?.let { "[" + it.x + "," + it.y + "," + it.width + "," + it.height + "]" } ?: "null"
 
+    private fun displayModeJson(value: UhdDisplayMode?): String =
+        value?.let {
+            "{\"mActiveModeId\":" + quoted(it.activeModeId) + ",\"refresh\":" + decimal(it.refreshHz) + "}"
+        } ?: "null"
+
     private fun stringList(values: List<String>): String =
         values.joinToString(",", prefix = "[", postfix = "]") { quoted(it) }
 
@@ -411,7 +509,7 @@ data class UhdReceipt(
     }
 
     companion object {
-        const val SCHEMA_VERSION: Int = 3
+        const val SCHEMA_VERSION: Int = 4
         private const val DISTANCE_EPSILON = 1.0e-6
         private val SHA256 = Regex("[0-9a-f]{64}")
         private val VOLATILE_CHAIN_KEYS = setOf(
@@ -437,7 +535,10 @@ data class UhdReceipt(
                 "active_region", "tunnel_engaged", "hwc_composition_type", "pts_us", "drops",
                 "cost_ms_p50", "cost_ms_p95", "cost_source", "chain_hash",
                 "reconstruction_method", "artifact_width", "artifact_height", "artifact_hash",
-                "capture", "capture_kind", "distance_required_m", "distance_measured_m",
+                "capture", "capture_kind", "capture_device", "capture_distance_m",
+                "capture_resolution", "capture_file_sha256", "plane_bounds", "display_mode",
+                "drops_source", "hwc_missed_frames",
+                "distance_required_m", "distance_measured_m",
                 "apk_sha256", "apk_flavor", "apk_abi", "apk_signed", "session_duration_s",
                 "zap_count", "thresholds_passed", "blocked_owner", "blocked_review_date",
                 "regions", "missing_fields", "effective_state",
@@ -492,6 +593,14 @@ data class UhdReceipt(
                 artifactHash = stringOrNull(fields, "artifact_hash"),
                 capture = stringOrNull(fields, "capture"),
                 captureKind = stringOrNull(fields, "capture_kind"),
+                captureDevice = stringOrNull(fields, "capture_device"),
+                captureDistanceM = doubleOrNull(fields, "capture_distance_m"),
+                captureResolution = size(fields, "capture_resolution"),
+                captureFileSha256 = stringOrNull(fields, "capture_file_sha256"),
+                planeBounds = region(fields, "plane_bounds"),
+                displayMode = displayMode(fields),
+                dropsSource = dropsSource(fields),
+                hwcMissedFrames = longOrNull(fields, "hwc_missed_frames"),
                 viewingDistanceMeasuredM = doubleOrNull(fields, "distance_measured_m"),
                 apk = apk,
                 sessionDurationS = longOrNull(fields, "session_duration_s"),
@@ -623,6 +732,35 @@ data class UhdReceipt(
             val value = stringOrNull(fields, "reconstruction_method") ?: return null
             return UhdReconstructionMethod.entries.firstOrNull { it.name == value }
                 ?: throw IllegalArgumentException("unknown reconstruction_method " + value)
+        }
+
+        private fun dropsSource(fields: Map<String, JsonValue>): UhdDropsSource? {
+            val value = stringOrNull(fields, "drops_source") ?: return null
+            return UhdDropsSource.entries.firstOrNull { it.name == value }
+                ?: throw IllegalArgumentException("unknown drops_source " + value)
+        }
+
+        private fun displayMode(fields: Map<String, JsonValue>): UhdDisplayMode? {
+            val raw = fields["display_mode"] ?: return null
+            if (raw is JsonValue.Null) return null
+            val obj = raw as? JsonValue.Obj
+                ?: throw IllegalArgumentException("display_mode must be an object")
+            val allowed = setOf("mActiveModeId", "refresh", "refresh_hz")
+            val unknown = obj.fields.keys - allowed
+            require(unknown.isEmpty()) {
+                "unknown display_mode field(s): " + unknown.sorted().joinToString(",")
+            }
+            val mode = (obj.fields["mActiveModeId"] as? JsonValue.Str)?.value
+                ?: throw IllegalArgumentException("display_mode.mActiveModeId must be a string")
+            val refreshRaw = obj.fields["refresh"] ?: obj.fields["refresh_hz"]
+                ?: throw IllegalArgumentException("display_mode.refresh is required")
+            val refresh = double(refreshRaw, "display_mode.refresh")
+            obj.fields["refresh_hz"]?.let { legacy ->
+                require(double(legacy, "display_mode.refresh_hz") == refresh) {
+                    "display_mode.refresh and refresh_hz disagree"
+                }
+            }
+            return UhdDisplayMode(mode, refresh)
         }
 
         private fun aotState(fields: Map<String, JsonValue>): UhdAotState? {
