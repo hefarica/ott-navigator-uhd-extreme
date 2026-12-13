@@ -1,0 +1,904 @@
+--------- beginning of system
+12-12 22:40:37.347 I/ActivityManager(  699): Force stopping com.hfrc.ottnavigator.uhdextreme appid=10133 user=0: from pid 5020
+--------- beginning of main
+12-12 22:40:37.347 E/libprocessgroup(  699): No such cgroup attribute: /sys/fs/cgroup/uid_10133/cgroup.freeze
+12-12 22:40:37.347 W/libprocessgroup(  699): Failed to apply Frozen process profile: No such file or directory
+12-12 22:40:37.349 E/libprocessgroup(  699): No such cgroup attribute: /sys/fs/cgroup/uid_10133/cgroup.freeze
+12-12 22:40:37.349 W/libprocessgroup(  699): Failed to apply Unfrozen process profile: No such file or directory
+12-12 22:40:37.350 W/AppsFilter(  699): netflix return false 
+12-12 22:40:37.350 I/AppsFilter(  699): interaction: PackageSetting{a863b91 com.ape.aure/10117} -> PackageSetting{473baf6 com.hfrc.ottnavigator.uhdextreme/10133} BLOCKED
+12-12 22:40:37.351 I/AppsFilter(  699): interaction: PackageSetting{dac9d92 com.ape.rendererlab/10116} -> PackageSetting{473baf6 com.hfrc.ottnavigator.uhdextreme/10133} BLOCKED
+12-12 22:40:37.367 V/HotPlugDetectionAction(  699): Poll all devices.
+12-12 22:40:37.423 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 0] len: 0, body:, result:success
+12-12 22:40:37.450 V/ActivityTaskManager(  699): packageName  = com.hfrc.ottnavigator.uhdextreme
+12-12 22:40:37.450 W/ActivityTaskManager(  699): callingPackage for (uid=2000, pid=5025) has no WPC
+12-12 22:40:37.453 D/CompatibilityChangeReporter(  699): Compat change id reported: 265464455; UID 10133; state: DISABLED
+12-12 22:40:37.454 D/CompatibilityChangeReporter(  699): Compat change id reported: 265452344; UID 10133; state: DISABLED
+12-12 22:40:37.454 D/CompatibilityChangeReporter(  699): Compat change id reported: 266124927; UID 10133; state: DISABLED
+12-12 22:40:37.454 D/CompatibilityChangeReporter(  699): Compat change id reported: 265451093; UID 10133; state: DISABLED
+12-12 22:40:37.454 D/CompatibilityChangeReporter(  699): Compat change id reported: 265456536; UID 10133; state: DISABLED
+12-12 22:40:37.454 D/CompatibilityChangeReporter(  699): Compat change id reported: 255940284; UID 10133; state: DISABLED
+12-12 22:40:37.455 D/CompatibilityChangeReporter(  699): Compat change id reported: 236283604; UID 10133; state: DISABLED
+12-12 22:40:37.455 D/CompatibilityChangeReporter(  699): Compat change id reported: 263959004; UID 10133; state: DISABLED
+12-12 22:40:37.455 D/CompatibilityChangeReporter(  699): Compat change id reported: 264304459; UID 10133; state: DISABLED
+12-12 22:40:37.455 D/CompatibilityChangeReporter(  699): Compat change id reported: 264301586; UID 10133; state: DISABLED
+12-12 22:40:37.455 D/CompatibilityChangeReporter(  699): Compat change id reported: 254631730; UID 10133; state: DISABLED
+12-12 22:40:37.455 D/CompatibilityChangeReporter(  699): Compat change id reported: 273509367; UID 10133; state: DISABLED
+12-12 22:40:37.455 D/CompatibilityChangeReporter(  699): Compat change id reported: 263259275; UID 10133; state: DISABLED
+12-12 22:40:37.456 D/CompatibilityChangeReporter(  699): Compat change id reported: 174042980; UID 10133; state: DISABLED
+12-12 22:40:37.456 D/CompatibilityChangeReporter(  699): Compat change id reported: 174042936; UID 10133; state: DISABLED
+12-12 22:40:37.456 D/CompatibilityChangeReporter(  699): Compat change id reported: 181136395; UID 10133; state: DISABLED
+12-12 22:40:37.459 D/CompatibilityChangeReporter(  699): Compat change id reported: 194480991; UID 10133; state: ENABLED
+12-12 22:40:37.461 E/CellBroadcastUtils(  699): getDefaultCellBroadcastReceiverPackageName: no package found
+12-12 22:40:37.465 D/CompatibilityChangeReporter(  699): Compat change id reported: 184838306; UID 10133; state: DISABLED
+12-12 22:40:37.465 D/CompatibilityChangeReporter(  699): Compat change id reported: 185004937; UID 10133; state: DISABLED
+12-12 22:40:37.467 D/CompatibilityChangeReporter(  699): Compat change id reported: 205907456; UID 10133; state: ENABLED
+12-12 22:40:37.471 I/ActivityTaskManager(  699): START u0 {flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-12 22:40:37.472 V/WindowManagerShell(  933): Transition requested: android.os.BinderProxy@196f251 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=575 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity } baseActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} topActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} origActivity=null realActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} numActivities=1 lastActiveTime=200987 supportsMultiWindow=false resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@6c00ab6} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{1cc33b7 com.hfrc.ottnavigator.uhdextreme.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 22:40:37.473 D/LaunchOtherAppsUtils(  699): enablestart process : com.hfrc.ottnavigator.uhdextreme , hostingRecord = next-top-activity
+12-12 22:40:37.476 D/CompatibilityChangeReporter(  699): Compat change id reported: 135634846; UID 10133; state: DISABLED
+12-12 22:40:37.477 D/CompatibilityChangeReporter(  699): Compat change id reported: 143937733; UID 10133; state: ENABLED
+12-12 22:40:37.481 D/LaunchOtherAppsUtils(  699): processName = com.hfrc.ottnavigator.uhdextreme, hostingRecord = com.android.server.am.HostingRecord@3f1ce8f, shall not intercept!
+12-12 22:40:37.481 D/LaunchOtherAppsUtils(  699): processName = com.hfrc.ottnavigator.uhdextreme, hostingRecord = com.android.server.am.HostingRecord@c7eb51c, shall not intercept!
+12-12 22:40:37.483 I/MitvPolicyDatabaseManager( 1415): updatePackageUsage com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity (0,1,25)
+12-12 22:40:37.485 I/ActivityManager(  699): Start proc 4053:com.hfrc.ottnavigator.uhdextreme/u0a133 for next-top-activity {com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+12-12 22:40:37.489 D/CompatibilityChangeReporter(  699): Compat change id reported: 265195908; UID 10133; state: ENABLED
+12-12 22:40:37.496 I/BpBinder(  260): onLastStrongRef automatically unlinking death recipients: 
+12-12 22:40:37.509 I/ator.uhdextreme( 4053): Late-enabling -Xcheck:jni
+12-12 22:40:37.554 I/ator.uhdextreme( 4053): Using CollectorTypeCC GC.
+12-12 22:40:37.584 I/NetflixService(  953): onTaskStackChanged
+12-12 22:40:37.585 D/WindowManagerShell(  933): TvPipController: onTaskStackChanged()
+12-12 22:40:37.592 I/adbd    (  621): jdwp connection from 4053
+12-12 22:40:37.625 D/ActivityManager(  699): boost :com.hfrc.ottnavigator.uhdextreme pid:4053
+12-12 22:40:37.628 D/ActivityTaskManager(  699): speedboot-pid is: 4053 procName is: com.hfrc.ottnavigator.uhdextreme durationMs is: 1500
+12-12 22:40:37.628 W/System  ( 4053): No Compatibility callbacks set! Querying change 263076149
+12-12 22:40:37.629 W/System  ( 4053): No Compatibility callbacks set! Querying change 263076149
+12-12 22:40:37.629 D/TVQSService-speedui(  699): handleSchedThreads begin: threads: 4053, procName: com.hfrc.ottnavigator.uhdextreme, mode: 0
+12-12 22:40:37.629 W/System  ( 4053): No Compatibility callbacks set! Querying change 263076149
+12-12 22:40:37.632 W/ContextImpl( 1415): Calling a method in the system process without a qualified user: android.app.ContextImpl.sendBroadcast:1235 android.content.ContextWrapper.sendBroadcast:509 mitv.internal.PackageUsagePolicy.handleUsageEvent:50 mitv.internal.TvServiceDefaultImpl$EventHandler.handleMessage:1901 android.os.Handler.dispatchMessage:106 
+12-12 22:40:37.638 D/DroidLogicBenchService(  953): onForegroundActivitiesChanged pid:4053,uid:10133,fg:true
+12-12 22:40:37.640 D/MiTv-TvService-Parent( 1415): current foreground packagename is com.hfrc.ottnavigator.uhdextreme mFgClassName: com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-12 22:40:37.641 I/Logger  ( 3339): [2] [a.onReceive] receive action : mitv.action.resume.activity
+12-12 22:40:37.641 I/Logger  ( 3339): [2] [a.onReceive] top changed,package:com.hfrc.ottnavigator.uhdextreme,component:com.hfrc.ottnavigator.uhdextreme.MainActivity
+12-12 22:40:37.641 I/Logger  ( 3339): [340] [a.handleMessage] check tv
+12-12 22:40:37.643 D/queryTVStatusInfo( 3339): queryTVStatusInfo
+12-12 22:40:37.644 D/NetflixService(  953): onForegroundActivitiesChanged pid:4053,uid:10133,fg:true
+12-12 22:40:37.644 I/MitvPolicyDatabaseManager( 1415): updatePackageUsage com.google.android.apps.tv.launcherx/com.google.android.apps.tv.launcherx.home.HomeActivity (1,0,0)
+12-12 22:40:37.648 E/MiTv-Utils( 1415): isTvProductFromCharacters character = mbx,nosdcard, isBox = true hastv = false
+12-12 22:40:37.651 D/IntervalStats(  699): Unable to parse usage stats packages: [142, 143, 146]
+12-12 22:40:37.657 D/IntervalStats(  699): Unable to parse usage stats packages: [142, 143, 146, 147]
+12-12 22:40:37.660 I/Logger  ( 3339): [340] [c.a] tv status : {"label":"Google TV","package":"com.google.android.apps.tv.launcherx","status":1}
+12-12 22:40:37.664 D/IntervalStats(  699): Unable to parse usage stats packages: [142, 143, 146, 147, 148]
+12-12 22:40:37.672 D/CompatibilityChangeReporter( 4053): Compat change id reported: 171979766; UID 10133; state: ENABLED
+12-12 22:40:37.673 D/CompatibilityChangeReporter( 4053): Compat change id reported: 242716250; UID 10133; state: ENABLED
+12-12 22:40:37.674 D/IntervalStats(  699): Unable to parse usage stats packages: [142, 143, 146, 147, 148]
+12-12 22:40:37.677 D/IntervalStats(  699): Unable to parse usage stats packages: [142, 143, 146, 148, 150]
+12-12 22:40:37.683 D/IntervalStats(  699): Unable to parse usage stats packages: [142, 143, 146, 148, 157]
+12-12 22:40:37.686 D/CompatibilityChangeReporter(  699): Compat change id reported: 170503758; UID 10133; state: ENABLED
+12-12 22:40:37.698 W/ziparchive( 4053): Unable to open '/data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/base.dm': No such file or directory
+12-12 22:40:37.699 W/ziparchive( 4053): Unable to open '/data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/base.dm': No such file or directory
+12-12 22:40:37.941 D/nativeloader( 4053): Configuring clns-4 for other apk /data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/base.apk. target_sdk_version=36, uses_libraries=, library_path=/data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/lib/arm:/data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/base.apk!/lib/armeabi-v7a, permitted_path=/data:/mnt/expand:/data/user/0/com.hfrc.ottnavigator.uhdextreme
+12-12 22:40:37.970 V/GraphicsEnvironment( 4053): Currently set values for:
+12-12 22:40:37.970 V/GraphicsEnvironment( 4053):   angle_gl_driver_selection_pkgs=[]
+12-12 22:40:37.970 V/GraphicsEnvironment( 4053):   angle_gl_driver_selection_values=[]
+12-12 22:40:37.971 V/GraphicsEnvironment( 4053): ANGLE GameManagerService for com.hfrc.ottnavigator.uhdextreme: false
+12-12 22:40:37.971 V/GraphicsEnvironment( 4053): com.hfrc.ottnavigator.uhdextreme is not listed in per-application setting
+12-12 22:40:37.971 V/GraphicsEnvironment( 4053): Neither updatable production driver nor prerelease driver is supported.
+12-12 22:40:37.983 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 1] len: 0, body:, result:no ack
+12-12 22:40:38.013 I/UHDSTARTUP( 4053): phase=application_oncreate t=1ms delta=1ms
+12-12 22:40:38.015 I/ActivityManager(  699): Flag disabled. Ignoring finishAttachApplication from uid: 10133. pid: 4053
+12-12 22:40:38.064 I/UHDSTARTUP( 4053): phase=activity_oncreate_start t=51ms delta=50ms
+12-12 22:40:38.114 I/UHDSTARTUP( 4053): phase=app_graph_initialize t=101ms delta=50ms
+12-12 22:40:38.127 I/UHDSTARTUP( 4053): phase=set_content t=114ms delta=13ms
+12-12 22:40:38.141 D/DroidLogicBenchService(  953): not bench app, ignore it
+12-12 22:40:38.168 D/CompatibilityChangeReporter( 4053): Compat change id reported: 237531167; UID 10133; state: DISABLED
+12-12 22:40:38.175 W/OpenGLRenderer( 4053): Unknown dataspace 0
+12-12 22:40:38.182 W/WindowManager(  699): Failed looking up window session=Session{ef1977 4053:u0a10133} callers=com.android.server.wm.WindowManagerService.windowForClientLocked:6073 com.android.server.wm.Session.updateRequestedVisibleTypes:696 android.view.IWindowSession$Stub.onTransact:1034 
+12-12 22:40:38.287 I/NetflixService(  953): fg: false  mIsNetflixFg: false
+12-12 22:40:38.346 I/NetflixService(  953): fg: false  mIsNetflixFg: false
+12-12 22:40:38.414 W/WindowOnBackDispatcher( 4053): OnBackInvokedCallback is not enabled for the application.
+12-12 22:40:38.414 W/WindowOnBackDispatcher( 4053): Set 'android:enableOnBackInvokedCallback="true"' in the application manifest.
+12-12 22:40:38.420 D/CoreBackPreview(  699): Window{5df8d02 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@b3d774e, mPriority=0, mIsAnimationCallback=false}
+12-12 22:40:38.421 D/Compose Focus( 4053): Owner FocusChanged(true)
+12-12 22:40:38.539 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 3] len: 0, body:, result:no ack
+12-12 22:40:38.565 W/ProcessStats(  699): Tracking association SourceState{ce91397 com.google.android.apps.tv.launcherx/10069 BTop #2194} whose proc state 2 is better than process ProcessState{c92f9fa com.google.android.katniss:interactor/10066 pkg=com.google.android.katniss} proc state 4 (1376 skipped)
+12-12 22:40:38.686 I/TvQS    ( 2239): [ActiveUploadService] stop service
+12-12 22:40:38.686 I/TvQS    ( 2239): [ActiveUploadService] UploadService onDestroy called
+12-12 22:40:38.933 I/ThermalService(  953): CPU temperatures: [48.300003]
+12-12 22:40:39.095 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 5] len: 0, body:, result:success
+12-12 22:40:39.106 W/ServiceManagerCppClient(  260): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10133 pid=0
+12-12 22:40:39.106 D/PermissionCache(  260): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10133 => denied (478 us)
+12-12 22:40:39.106 W/ServiceManagerCppClient(  260): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10133 pid=0
+12-12 22:40:39.106 D/PermissionCache(  260): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10133 => denied (384 us)
+12-12 22:40:39.107 W/ServiceManagerCppClient(  260): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10133 pid=0
+12-12 22:40:39.107 D/PermissionCache(  260): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10133 => denied (483 us)
+12-12 22:40:39.107 W/ServiceManagerCppClient(  260): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10133 pid=4053
+12-12 22:40:39.107 D/PermissionCache(  260): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10133 => denied (519 us)
+12-12 22:40:39.111 I/mali    ( 4053): Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-12 22:40:39.112 I/mali    ( 4053): Successfully parsed 1 environment variable(s) from /vendor/etc/mali_platform.config.
+12-12 22:40:39.125 I/hwservicemanager(  230): getTransport: Cannot find entry android.hardware.configstore@1.0::ISurfaceFlingerConfigs/default in either framework or device VINTF manifest.
+12-12 22:40:39.129 D/TVQSService-speedui(  699): begin to reset 201147
+12-12 22:40:39.152 I/MesonDisplay(  291): [/mode_policy.c, meson_mode_set_policy, 1177] connector:0 to policy:0
+12-12 22:40:39.152 I/MesonDisplay(  291): [/mode_policy.c, hdr_scene_process, 724] policy:0 is_bestcolorspace:1 state:0
+12-12 22:40:39.152 I/MesonDisplay(  291): [/mode_policy_parser.c, is_support_hdmimode, 110] is_support_hdmimode mode: 2160p60hz
+12-12 22:40:39.152 I/MesonDisplay(  291): [/mode_policy_parser.c, is_support_hdmimode, 110] is_support_hdmimode mode: 2160p60hz
+12-12 22:40:39.152 D/MesonDisplay(  291): meson_write /sys/class/amhdmitx/amhdmitx0/valid_mode, outputmode:2160p60hz420,10bit
+12-12 22:40:39.153 D/MesonDisplay(  291): valid mode is true!
+12-12 22:40:39.153 I/MesonDisplay(  291): [/mode_policy.c, is_support_4kHDR, 499] is_support_4kHDR mode:[420,10bit], deep color:[2160p60hz]
+12-12 22:40:39.153 I/MesonDisplay(  291): [/mode_policy.c, meson_mode_get_policy_output, 1289] final_displaymode:2160p60hz, final_deepcolor:420,10bit, amdv_type:1
+12-12 22:40:39.153 I/MesonDisplay(  291): [/mode_policy.c, meson_mode_set_policy, 1177] connector:0 to policy:0
+12-12 22:40:39.156 E/OpenGLRenderer( 4053): Unable to match the desired swap behavior.
+--------- beginning of kernel
+12-12 22:40:39.174 I/[3 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-12 22:40:39.175 I/[3 T229   ..] servicemanager(    0): Found android.hardware.graphics.allocator.IAllocator/default in device VINTF manifest.
+12-12 22:40:39.645 W/ServiceManagerCppClient(  699): Permission failure: android.permission.ROTATE_SURFACE_FLINGER from uid=10133 pid=0
+12-12 22:40:39.645 D/PermissionCache(  699): checking android.permission.ROTATE_SURFACE_FLINGER for uid=10133 => denied (236 us)
+12-12 22:40:39.645 W/ServiceManagerCppClient(  699): Permission failure: android.permission.INTERNAL_SYSTEM_WINDOW from uid=10133 pid=0
+12-12 22:40:39.645 D/PermissionCache(  699): checking android.permission.INTERNAL_SYSTEM_WINDOW for uid=10133 => denied (116 us)
+12-12 22:40:39.645 W/ServiceManagerCppClient(  699): Permission failure: android.permission.ACCESS_SURFACE_FLINGER from uid=10133 pid=0
+12-12 22:40:39.645 D/PermissionCache(  699): checking android.permission.ACCESS_SURFACE_FLINGER for uid=10133 => denied (158 us)
+12-12 22:40:39.652 W/ziparchive(  699): Unable to open '/data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/base.dm': No such file or directory
+12-12 22:40:39.654 I/ActivityTaskManager(  699): Displayed com.hfrc.ottnavigator.uhdextreme/.MainActivity for user 0: +2s196ms
+12-12 22:40:39.654 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 8] len: 0, body:, result:no ack
+12-12 22:40:39.655 V/WindowManager(  699): Sent Transition #10 createdAt=12-12 22:40:37.460 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=575 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity } baseActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} topActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} origActivity=null realActivity=ComponentInfo{com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity} numActivities=1 lastActiveTime=200987 supportsMultiWindow=false resizeMode=2 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{37dba5a Task{5294243 #575 type=standard A=10133:com.hfrc.ottnavigator.uhdextreme}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=true launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{6ebf48b com.hfrc.ottnavigator.uhdextreme.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-12 22:40:39.655 V/WindowManager(  699):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-12 22:40:39.655 V/WindowManager(  699):     info={id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{37dba5a Task{5294243 #575 type=standard A=10133:com.hfrc.ottnavigator.uhdextreme}}} m=OPEN f=NONE leash=Surface(name=Task=575)/@0x7d9c06f sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{RemoteToken{3f8f9d3 Task{ae67866 #1 type=home}}} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xb523759 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 22:40:39.656 V/WindowManagerShell(  933): onTransitionReady android.os.BinderProxy@196f251: {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@ae65453} m=OPEN f=NONE leash=Surface(name=Task=575)/@0x23df724 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@cf56190} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xf87628d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 22:40:39.656 V/WindowManagerShell(  933): Playing animation for (#10)android.os.BinderProxy@196f251@0
+12-12 22:40:39.656 V/WindowManagerShell(  933):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@f8c11b0
+12-12 22:40:39.656 V/WindowManagerShell(  933):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@a275829
+12-12 22:40:39.656 V/WindowManagerShell(  933):  try handler com.android.wm.shell.pip.tv.TvPipTransition@85337ae
+12-12 22:40:39.657 V/WindowManagerShell(  933):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@4f9e94f
+12-12 22:40:39.657 V/WindowManagerShell(  933): Transition doesn't have explicit remote, search filters for match for {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@ae65453} m=OPEN f=NONE leash=Surface(name=Task=575)/@0x23df724 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@cf56190} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xf87628d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 22:40:39.657 V/WindowManagerShell(  933):  Delegate animation for #10 to null
+12-12 22:40:39.657 V/WindowManagerShell(  933):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@59898dc
+12-12 22:40:39.657 V/WindowManagerShell(  933): start default transition animation, info = {id=10 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@ae65453} m=OPEN f=NONE leash=Surface(name=Task=575)/@0x23df724 sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@cf56190} m=TO_BACK f=NONE leash=Surface(name=Task=1)/@0xf87628d sb=Rect(0, 0 - 1920, 1080) eb=Rect(0, 0 - 1920, 1080) d=0}]}
+12-12 22:40:39.659 V/WindowManagerShell(  933): loadAnimation: anim=android.view.animation.AlphaAnimation@77706bc animAttr=0x9 type=OPEN isEntrance=false
+12-12 22:40:39.659 V/WindowManagerShell(  933): loadAnimation: anim=android.view.animation.AlphaAnimation@8b2f19a animAttr=0x8 type=OPEN isEntrance=true
+12-12 22:40:39.661 V/WindowManagerShell(  933):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@59898dc
+12-12 22:40:39.663 W/BpBinder( 5025): PerfMonitor binderTransact: time=2215ms interface=android.app.IActivityManager code=1598246212
+12-12 22:40:39.667 I/OpenGLRenderer( 4053): Davey! duration=1647ms; Flags=1, FrameTimelineVsyncId=7513, IntendedVsync=201527919773, Vsync=201694753483, InputEventId=0, HandleInputStart=201709159304, AnimationStart=201709179762, PerformTraversalsStart=201709710845, DrawStart=202761527346, FrameDeadline=201546603106, FrameInterval=201708656262, FrameStartTime=16683371, SyncQueued=202836938054, SyncStart=202837048887, IssueDrawCommandsStart=202837984721, SwapBuffers=203159759971, FrameCompleted=203175921763, DequeueBufferDuration=18750, QueueBufferDuration=537292, GpuCompleted=203175921763, SwapBuffersCompleted=203161100138, DisplayPresentTime=0, CommandSubmissionCompleted=203159759971, 
+12-12 22:40:39.678 I/Choreographer( 4053): Skipped 85 frames!  The application may be doing too much work on its main thread.
+12-12 22:40:39.710 I/UHDSTARTUP( 4053): phase=first_frame_posted t=1697ms delta=1583ms
+12-12 22:40:39.711 I/UHDSTARTUP( 4053): phase=probe_start t=1698ms delta=1ms
+12-12 22:40:39.714 I/UHDSTARTUP( 4053): phase=ingest_warm_start t=1701ms delta=3ms
+12-12 22:40:39.730 D/CompatibilityChangeReporter(  699): Compat change id reported: 214016041; UID 10133; state: ENABLED
+12-12 22:40:39.730 I/ImeTracker(  699): com.hfrc.ottnavigator.uhdextreme:f7dd6727: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-12 22:40:39.730 I/ImeTracker(  699): com.hfrc.ottnavigator.uhdextreme:f7dd6727: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-12 22:40:39.736 I/GoogleInputMethodService( 1885): GoogleInputMethodService.onFinishInput():2259 
+12-12 22:40:39.737 I/Module  ( 1885): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 0, locked = false
+12-12 22:40:39.737 I/GoogleInputMethodService( 1885): GoogleInputMethodService.onStartInput():1446 onStartInput(EditorInfo{EditorInfo{packageName=com.hfrc.ottnavigator.uhdextreme, inputType=0, inputTypeString=NULL, enableLearning=false, autoCorrection=false, autoComplete=false, imeOptions=0, privateImeOptions=null, actionName=UNSPECIFIED, actionLabel=null, initialSelStart=-1, initialSelEnd=-1, initialCapsMode=0, label=null, fieldId=0, fieldName=null, extras=null, hintText=null, hintLocales=[]}}, false)
+12-12 22:40:39.738 I/Module  ( 1885): DeviceLockedStatusModuleProvider$Module.updateDeviceLockedStatus():103 repeatCheckTimes = 1, locked = false
+12-12 22:40:39.741 W/PackageConfigPersister(  699): App-specific configuration not found for packageName: com.hfrc.ottnavigator.uhdextreme and userId: 0
+12-12 22:40:39.746 D/OomAdjuster(  699): Not killing cached processes
+12-12 22:40:39.757 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 0
+12-12 22:40:39.759 D/AmlogicKeymaster(  285): Received 359 byte response
+12-12 22:40:39.760 I/FontLog ( 1289): (REDACTED) Received query %s, URI %s
+12-12 22:40:39.761 I/FontLog ( 1289): (REDACTED) Query [%s] resolved to %s
+12-12 22:40:39.769 I/FontLog ( 1289): (REDACTED) Fetch %s end status %s
+12-12 22:40:39.775 I/FontLog ( 1289): (REDACTED) Pulling font file for id = %d, cache size = %d
+12-12 22:40:39.794 I/FontLog ( 1289): (REDACTED) Pulling font file for id = %d, cache size = %d
+12-12 22:40:39.862 I/UHDSTARTUP( 4053): phase=self_check_done t=1849ms delta=148ms
+12-12 22:40:40.081 V/WindowManagerShell(  933): Transition animation finished (aborted=false), notifying core (#10)android.os.BinderProxy@196f251@0
+12-12 22:40:40.083 V/WindowManager(  699): Finish Transition #10: created at 12-12 22:40:37.460 collect-started=0.111ms request-sent=10.885ms started=12.63ms ready=173.097ms sent=2189.733ms finished=2623.603ms
+12-12 22:40:40.085 V/WindowManagerShell(  933): Track 0 became idle
+12-12 22:40:40.085 V/WindowManagerShell(  933): All active transition animations finished
+12-12 22:40:40.134 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.145 W/BackgroundManagerImpl(  924): Memory trim level 20, clearing 0 preloads
+12-12 22:40:40.159 W/BootModeAppToBackground(  924): LauncherX to background
+12-12 22:40:40.162 W/TifLauncherHelper(  924): Allow remove LastInput? com.hfrc.ottnavigator.uhdextreme in foreground
+12-12 22:40:40.167 W/KatnissIntegrationServi(  924): disconnect Katniss service
+12-12 22:40:40.181 D/NetflixService(  953): onForegroundActivitiesChanged pid:924,uid:10069,fg:false
+12-12 22:40:40.181 D/DroidLogicBenchService(  953): onForegroundActivitiesChanged pid:924,uid:10069,fg:false
+12-12 22:40:40.215 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> b] len: 0, body:, result:no ack
+12-12 22:40:40.216 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:40.219 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.219 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:40.220 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.221 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:40.228 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.316 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:40.318 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.318 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:40.319 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.320 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:40.343 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.429 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:40.431 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.432 D/AmlogicKeymaster(  285): Received 165 byte response
+12-12 22:40:40.432 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.433 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:40.440 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.472 E/TaskPersister(  699): File error accessing recents directory (directory doesn't exist?).
+12-12 22:40:40.497 I/zygote  (  449): Delayed USAP Pool refill. New USAPs: 1
+12-12 22:40:40.511 D/Zygote  (  449): Forked child process 5067
+12-12 22:40:40.527 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:40.529 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.529 D/AmlogicKeymaster(  285): Received 165 byte response
+12-12 22:40:40.530 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.531 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:40.559 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.587 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:40:40.587 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:40:40.600 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:40.602 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.602 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:40.603 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.603 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:40.612 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.673 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:40.676 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.677 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:40.678 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.679 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:40.684 D/DroidLogicBenchService(  953): not bench app, ignore it
+12-12 22:40:40.693 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.739 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:40.741 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.742 D/AmlogicKeymaster(  285): Received 165 byte response
+12-12 22:40:40.743 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.743 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:40.750 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.771 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> e] len: 0, body:, result:no ack
+12-12 22:40:40.772 D/HdmiCecController(  699): [P]:AllocatedAddress=[0, 5]
+12-12 22:40:40.772 V/HotPlugDetectionAction(  699): Finish poll all devices.
+12-12 22:40:40.836 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:40.838 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.838 D/AmlogicKeymaster(  285): Received 165 byte response
+12-12 22:40:40.839 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.840 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:40.863 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.883 I/NetflixService(  953): fg: false  mIsNetflixFg: false
+12-12 22:40:40.929 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:40.931 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.931 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:40.932 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.933 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:40.934 I/ThermalService(  953): CPU temperatures: [49.000004]
+12-12 22:40:40.940 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:40.981 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:40.982 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:40.983 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:40.984 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:40.984 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:40.999 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:41.000 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:41.002 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:41.002 D/AmlogicKeymaster(  285): Received 132 byte response
+12-12 22:40:41.003 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:41.003 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:41.010 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:41.134 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:41.135 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:41.136 D/AmlogicKeymaster(  285): Received 132 byte response
+12-12 22:40:41.136 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:41.137 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:41.161 I/UHDSTARTUP( 4053): phase=ingest_store_created t=3148ms delta=1299ms
+12-12 22:40:41.163 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:41.186 I/UHDSTARTUP( 4053): phase=ingest_warm_done t=3173ms delta=25ms
+12-12 22:40:41.229 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:41.231 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:41.232 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:41.232 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:41.233 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:41.239 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:41.281 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:41.282 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:41.283 D/AmlogicKeymaster(  285): Received 34 byte response
+12-12 22:40:41.283 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:41.284 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:41.296 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:41.678 W/netflix ( 2429): type=1400 audit(0.0:372): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:40:41.783 D/AmlogicKeymaster(  285): Received 48 byte response
+12-12 22:40:41.784 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:41.785 D/AmlogicKeymaster(  285): Received 130 byte response
+12-12 22:40:41.785 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:41.786 D/AmlogicKeymaster(  285): Received 36 byte response
+12-12 22:40:41.792 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 4
+12-12 22:40:41.814 D/AmlogicKeymaster(  285): Received 24 byte response
+12-12 22:40:41.842 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 8
+12-12 22:40:41.842 D/AmlogicKeymaster(  285): Received 130 byte response
+12-12 22:40:41.843 D/AmlogicKeymaster(  285): id: 2, ctx: 0xed140120, cmd: 12
+12-12 22:40:41.843 D/AmlogicKeymaster(  285): Received 20 byte response
+12-12 22:40:41.862 I/UHDSTARTUP( 4053): phase=profile_store_created t=3849ms delta=676ms
+12-12 22:40:41.872 I/UHDSTARTUP( 4053): phase=profile_cache_loaded t=3859ms delta=10ms
+12-12 22:40:41.872 I/UHDSTARTUP( 4053): phase=probe_begin t=3859ms delta=0ms
+12-12 22:40:41.980 W/AudioCapabilities( 4053): Unsupported mime audio/vnd.dts.hd;profile=lbr
+12-12 22:40:41.985 W/AudioCapabilities( 4053): Unsupported mime audio/vnd.dts.uhd;profile=p2
+12-12 22:40:41.989 W/AudioCapabilities( 4053): Unsupported mime audio/ffmpeg
+12-12 22:40:41.990 W/AudioCapabilities( 4053): Unsupported mime audio/mpeg-L1
+12-12 22:40:41.992 W/AudioCapabilities( 4053): Unsupported mime audio/mpeg-L2
+12-12 22:40:42.023 W/VideoCapabilities( 4053): Unsupported mime video/avs
+12-12 22:40:42.027 W/VideoCapabilities( 4053): Unsupported mime video/avs2
+12-12 22:40:42.031 W/VideoCapabilities( 4053): Unsupported mime video/dolby-vision
+12-12 22:40:42.036 W/VideoCapabilities( 4053): Unsupported mime video/dolby-vision
+12-12 22:40:42.040 W/VideoCapabilities( 4053): Unsupported mime video/dolby-vision
+12-12 22:40:42.044 W/VideoCapabilities( 4053): Unsupported mime video/dolby-vision
+12-12 22:40:42.048 W/VideoCapabilities( 4053): Unsupported mime video/dolby-vision
+12-12 22:40:42.053 W/VideoCapabilities( 4053): Unsupported mime video/dolby-vision
+12-12 22:40:42.075 W/VideoCapabilities( 4053): Unsupported mime video/x-motion-jpeg
+12-12 22:40:42.079 W/VideoCapabilities( 4053): Unrecognized profile/level 0/4 for video/mpeg2
+12-12 22:40:42.079 I/VideoCapabilities( 4053): Unsupported profile 3 for video/mpeg2
+12-12 22:40:42.079 I/VideoCapabilities( 4053): Unsupported profile 4 for video/mpeg2
+12-12 22:40:42.080 I/VideoCapabilities( 4053): Unsupported profile 5 for video/mpeg2
+12-12 22:40:42.084 I/VideoCapabilities( 4053): Unsupported profile 2 for video/mp4v-es
+12-12 22:40:42.084 I/VideoCapabilities( 4053): Unsupported profile 8 for video/mp4v-es
+12-12 22:40:42.084 I/VideoCapabilities( 4053): Unsupported profile 16 for video/mp4v-es
+12-12 22:40:42.084 I/VideoCapabilities( 4053): Unsupported profile 1024 for video/mp4v-es
+12-12 22:40:42.089 W/VideoCapabilities( 4053): Unsupported mime video/rm10
+12-12 22:40:42.093 W/VideoCapabilities( 4053): Unsupported mime video/rm20
+12-12 22:40:42.097 W/VideoCapabilities( 4053): Unsupported mime video/rm30
+12-12 22:40:42.101 W/VideoCapabilities( 4053): Unsupported mime video/rm40
+12-12 22:40:42.105 W/VideoCapabilities( 4053): Unsupported mime video/vc1
+12-12 22:40:42.109 W/VideoCapabilities( 4053): Unsupported mime video/vc1
+12-12 22:40:42.113 W/VideoCapabilities( 4053): Unsupported mime video/x-vnd.on2.vp6a
+12-12 22:40:42.117 W/VideoCapabilities( 4053): Unsupported mime video/x-vnd.on2.vp6f
+12-12 22:40:42.134 W/VideoCapabilities( 4053): Unsupported mime video/wmv1
+12-12 22:40:42.138 W/VideoCapabilities( 4053): Unsupported mime video/wmv2
+12-12 22:40:42.141 W/VideoCapabilities( 4053): Unsupported mime video/wmv3
+12-12 22:40:42.199 D/ActivityManager(  699): freezing 2931 com.google.android.katniss:search
+12-12 22:40:42.303 I/UHDSTARTUP( 4053): phase=probe_end t=4291ms delta=432ms
+12-12 22:40:42.387 I/UHDSTARTUP( 4053): phase=probe_resolved t=4374ms delta=83ms
+12-12 22:40:42.405 I/UHDSTARTUP( 4053): phase=profile_applied t=4393ms delta=19ms
+12-12 22:40:42.406 I/UHDSTARTUP( 4053): phase=service_start_requested t=4394ms delta=1ms
+12-12 22:40:42.409 I/ActivityManager(  699): Background started FGS: Allowed [callingPackage: com.hfrc.ottnavigator.uhdextreme; callingUid: 10133; uidState: TOP ; uidBFSL: [BFSL]; intent: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.PlaybackService }; code:PROC_STATE_TOP; tempAllowListReason:<null>; targetSdkVersion:36; callerTargetSdkVersion:36; startForegroundCount:0; bindFromPackage:null: isBindService:false]
+12-12 22:40:42.411 D/DroidLogicBenchService(  953): onForegroundServicesChanged pid:4053
+12-12 22:40:42.414 D/CompatibilityChangeReporter(  699): Compat change id reported: 261072174; UID 10133; state: ENABLED
+12-12 22:40:42.421 I/UHDSTARTUP( 4053): phase=service_oncreate t=4408ms delta=14ms
+12-12 22:40:42.473 I/ExoPlayerImpl( 4053): Init 8eb51f3 [AndroidXMedia3/1.8.1] [twilight, MiTV-AFMU1, Xiaomi, 34]
+12-12 22:40:42.490 W/ator.uhdextreme( 4053): Accessing hidden method Landroid/media/AudioTrack;->getLatency()I (unsupported, reflection, allowed)
+12-12 22:40:42.516 I/UHDGLES ( 4053): status=HOLD_NATIVE chain=- effects=0 passthrough= reason=no device profile yet
+12-12 22:40:42.516 I/UHDABR  ( 4053): meter=dual-ewma fast=3s slow=9s default=500000 bandwidthFraction=0.95 minIncreaseMs=10000 maxDecreaseMs=25000
+12-12 22:40:42.520 I/UHDTUNNEL( 4053): hook=true selectorTunneling=true announcedPassthrough=AC3,E_AC3,PCM_MULTICHANNEL
+12-12 22:40:42.521 I/UHDTUNNEL( 4053): codec mime=video/avc name=c2.amlogic.avc.decoder tunneled=true
+12-12 22:40:42.521 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 61: out:0xec300850 frames:1152 rate:48000 whole_latency:24 alsa_latency:24
+12-12 22:40:42.522 I/UHDTUNNEL( 4053): codec mime=video/hevc name=c2.amlogic.hevc.decoder tunneled=true
+12-12 22:40:42.522 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 13: out:0xec303190 frames:1024 rate:48000 whole_latency:21 alsa_latency:21
+12-12 22:40:42.526 I/UHDGLES ( 4053): support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-12 22:40:42.529 D/CompatibilityChangeReporter(  699): Compat change id reported: 161145287; UID 10133; state: ENABLED
+12-12 22:40:42.534 I/UHDGLES ( 4053): status=HOLD_NATIVE chain=- effects=0 passthrough= reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-12 22:40:42.536 D/CompatibilityChangeReporter( 4053): Compat change id reported: 160794467; UID 10133; state: ENABLED
+12-12 22:40:42.551 D/CompatibilityChangeReporter(  699): Compat change id reported: 170668199; UID 10133; state: ENABLED
+12-12 22:40:42.553 D/DroidLogicBenchService(  953): onForegroundServicesChanged pid:4053
+12-12 22:40:42.573 I/UHDSTARTUP( 4053): phase=service_connected t=4560ms delta=152ms
+12-12 22:40:42.734 I/UHDSWITCH( 4053): switch result=requested reason=url format=MPEG_TS
+12-12 22:40:42.743 I/WifiService(  699): acquireWifiLock uid=10133 lockMode=3
+12-12 22:40:42.756 W/NotificationHistory(  699): Attempted to add notif for locked/gone/disabled user 0
+12-12 22:40:42.800 W/        (    0): [1 T912   ..] [W2][    MAIN] [aml_cfg80211_set_power_mgmt 3145]>>> aml_cfg80211_set_power_mgmt(3145)
+12-12 22:40:42.800 W/        (    0): [1 T912   ..] [W2][  MSG_TX] [aml_send_me_set_ps_mode 2117]set power save mode:0
+12-12 22:40:42.800 W/        (    0): [1 T912   ..] [W2][  MSG_TX] [aml_send_msg 431]>>> aml_send_msg(431)
+12-12 22:40:42.801 W/        (    0): [1 T649   ..] [W2][   UTILS] [aml_msgackind 2070]msg ack hostid=0xffffff803eae6880
+12-12 22:40:42.801 W/        (    0): [2 T649   ..] [W2][     CMD] [cmd_complete 66][cmd_complete           66] cmd tkn[47]  flags:0002  result: -4  cmd:5139-ME_SET_PS_MODE_REQ       - reqcfm(5140-ME_SET_PS_MODE_CFM)
+12-12 22:40:42.826 D/TrafficStats( 4053): tagSocket(130) with statsTag=0xffffffff, statsUid=-1
+12-12 22:40:42.869 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":98,"rung":0,"codecMime":null}
+12-12 22:40:42.870 I/UHDABR  ( 4053): estimate_bps=500000 rung=0
+12-12 22:40:42.936 I/ThermalService(  953): CPU temperatures: [48.600002]
+12-12 22:40:43.681 I/audio_hw_hal_alsamgr(  461): alsa format =0x9000000 delay frames =2176 total frames=9216000
+12-12 22:40:43.681 I/audio_hw_hal_alsamgr(  461): alsa format =0xa000000 delay frames =9088 total frames=36864000
+12-12 22:40:43.973 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":null}
+12-12 22:40:43.973 I/UHDABR  ( 4053): estimate_bps=500000 rung=0
+12-12 22:40:44.043 D/ProfileInstaller( 4053): Installing profile for com.hfrc.ottnavigator.uhdextreme
+12-12 22:40:44.590 I/cast_core( 2170): I1212 22:40:44.590806    3084 mdns_app_filter.cc:3465] Mdns cast queries recently sent: queries=1
+12-12 22:40:44.939 I/ThermalService(  953): CPU temperatures: [47.000004]
+12-12 22:40:45.095 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":null}
+12-12 22:40:45.095 I/UHDABR  ( 4053): estimate_bps=500000 rung=0
+12-12 22:40:45.161 D/TrafficStats( 4053): tagSocket(128) with statsTag=0xffffffff, statsUid=-1
+12-12 22:40:45.206 D/OomAdjuster(  699): Not killing cached processes
+12-12 22:40:45.590 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:40:45.590 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:40:45.857 I/audio_hw_hal_alsamgr(  461): alsa format =0x1 delay frames =768 total frames=9781760
+12-12 22:40:46.211 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":97,"rung":0,"codecMime":null}
+12-12 22:40:46.211 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:46.603 D/BoundBrokerSvc( 1289): onUnbind: Intent { act=com.google.android.gms.libs.gmscorelogger.service.START dat=chimera-action:/... cmp=com.google.android.gms/.chimera.PersistentDirectBootAwareApiService }
+12-12 22:40:46.678 W/netflix ( 2429): type=1400 audit(0.0:373): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:40:46.716 D/hdmicecd(  476): [CEC]:printCecMsgBuf, msg: 0f 87 00 e0 91
+12-12 22:40:46.717 D/HDMI    (  699): [R]:<Device Vendor Id> 0F:87:00:E0:91
+12-12 22:40:46.718 D/hdmicecd(  476): [HdmiCecControl]:getPhysicalAddress, physical addr: 2000, last pa: 2000, ret = 0
+12-12 22:40:46.742 D/BoundBrokerSvc( 1289): onUnbind: Intent { act=com.google.android.gms.feedback.internal.IFeedbackService dat=chimera-action:/... cmp=com.google.android.gms/.chimera.GmsApiService }
+12-12 22:40:46.942 I/ThermalService(  953): CPU temperatures: [47.000004]
+12-12 22:40:47.300 W/ssioncontroller( 1064): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~juBTckg2OhGAnuDuH4wu9w==/com.google.android.katniss--w3hOzNU-PoO82hqp1RWAg==/base.apk' with 1 weak references
+12-12 22:40:47.300 W/ssioncontroller( 1064): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~juBTckg2OhGAnuDuH4wu9w==/com.google.android.katniss--w3hOzNU-PoO82hqp1RWAg==/split_config.armeabi_v7a.apk' with 1 weak references
+12-12 22:40:47.300 W/ssioncontroller( 1064): ApkAssets: Deleting an ApkAssets object '<empty> and /data/app/~~juBTckg2OhGAnuDuH4wu9w==/com.google.android.katniss--w3hOzNU-PoO82hqp1RWAg==/split_config.es.apk' with 1 weak references
+12-12 22:40:47.329 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":97,"rung":0,"codecMime":null}
+12-12 22:40:47.329 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:47.891 I/ator.uhdextreme( 4053): Background concurrent copying GC freed 84293(4829KB) AllocSpace objects, 44(1728KB) LOS objects, 49% free, 3939KB/7878KB, paused 112us,42us total 115.919ms
+12-12 22:40:47.898 W/FinalizerDaemon( 4053): type=1400 audit(0.0:374): avc:  denied  { getopt } for  path="/dev/socket/usap_pool_primary" scontext=u:r:untrusted_app:s0:c133,c256,c512,c768 tcontext=u:r:zygote:s0 tclass=unix_stream_socket permissive=0 app=com.hfrc.ottnavigator.uhdextreme
+12-12 22:40:48.452 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:48.452 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:48.571 W/native  ( 3186): W0000 00:00:1797133248.571559    3544 publisher.cc:36] [FTL] No subscribers for event "hvc.api.events.MetricEvent" from publisher "UmaMetricsForwarder"
+12-12 22:40:48.943 I/ThermalService(  953): CPU temperatures: [46.9]
+12-12 22:40:49.569 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:49.569 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:49.772 D/ActivityManager(  699): freezing 1746 com.android.providers.tv
+12-12 22:40:50.594 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:40:50.594 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:40:50.680 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:50.680 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:50.947 I/ThermalService(  953): CPU temperatures: [46.9]
+12-12 22:40:51.678 W/netflix ( 2429): type=1400 audit(0.0:375): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:40:51.786 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:51.786 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:52.344 I/keystore2(  283): system/security/keystore2/src/watchdog.rs:319 - Watchdog thread idle -> terminating. Have a great day.
+12-12 22:40:52.423 D/ActivityManager(  699): freezing 4820 com.mitv.tvhome.oemtab
+12-12 22:40:52.884 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:52.884 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:52.950 I/ThermalService(  953): CPU temperatures: [47.2]
+12-12 22:40:53.743 D/ActivityManager(  699): freezing 1545 com.google.process.gservices
+12-12 22:40:53.978 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:53.978 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:54.951 I/ThermalService(  953): CPU temperatures: [46.800003]
+12-12 22:40:55.073 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:55.073 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:55.154 D/BoundBrokerSvc( 1289): onUnbind: Intent { act=com.google.android.gms.auth.service.START pkg=com.google.android.gms }
+12-12 22:40:55.154 D/OomAdjuster(  699): Not killing cached processes
+12-12 22:40:55.599 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:40:55.599 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:40:56.163 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:56.163 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:56.678 W/netflix ( 2429): type=1400 audit(0.0:376): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:40:56.955 I/ThermalService(  953): CPU temperatures: [46.800003]
+12-12 22:40:57.254 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:40:57.254 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:57.257 D/ActivityManager(  699): freezing 1064 com.google.android.permissioncontroller
+12-12 22:40:57.551 D/AndroidRuntime( 5093): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-12 22:40:57.565 I/AndroidRuntime( 5093): Using default boot image
+12-12 22:40:57.565 I/AndroidRuntime( 5093): Leaving lock profiling enabled
+12-12 22:40:57.581 W/app_process( 5093): Could not reserve sentinel fault page
+12-12 22:40:57.582 I/app_process( 5093): Using CollectorTypeCC GC.
+12-12 22:40:57.835 D/nativeloader( 5093): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-12 22:40:57.862 D/app_process( 5093): Time zone APEX ICU file found: /apex/com.android.tzdata/etc/icu/icu_tzdata.dat
+12-12 22:40:57.862 D/app_process( 5093): I18n APEX ICU file found: /apex/com.android.i18n/etc/icu/icudt72l.dat
+12-12 22:40:57.898 W/app_process( 5093): ClassLoaderContext shared library size mismatch. Expected=2, found=0 (PCL[]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]} | PCL[])
+12-12 22:40:57.904 W/app_process( 5093): ClassLoaderContext classpath size mismatch. expected=0, found=1 (PCL[]{PCL[/system/framework/android.test.runner.jar*1942141770]{PCL[/system/framework/android.test.base.jar*1580027620]#PCL[/system/framework/android.test.mock.jar*925606585]}#PCL[/system/framework/android.test.base.jar*1580027620]} | PCL[/system/framework/android.test.runner.jar*1942141770])
+12-12 22:40:57.955 W/libc    ( 5093): Access denied finding property "ro.product.name_for_attestation"
+12-12 22:40:57.954 W/main    ( 5093): type=1400 audit(0.0:377): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-12 22:40:57.956 W/libc    ( 5093): Access denied finding property "ro.product.device_for_attestation"
+12-12 22:40:57.954 W/main    ( 5093): type=1400 audit(0.0:378): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-12 22:40:57.956 W/libc    ( 5093): Access denied finding property "ro.product.manufacturer_for_attestation"
+12-12 22:40:57.954 W/main    ( 5093): type=1400 audit(0.0:379): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-12 22:40:57.956 W/libc    ( 5093): Access denied finding property "ro.product.brand_for_attestation"
+12-12 22:40:57.954 W/main    ( 5093): type=1400 audit(0.0:380): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-12 22:40:57.956 W/libc    ( 5093): Access denied finding property "ro.product.model_for_attestation"
+12-12 22:40:57.954 W/main    ( 5093): type=1400 audit(0.0:381): avc:  denied  { read } for  name="u:object_r:build_attestation_prop:s0" dev="tmpfs" ino=132 scontext=u:r:shell:s0 tcontext=u:object_r:build_attestation_prop:s0 tclass=file permissive=0
+12-12 22:40:57.959 D/AndroidRuntime( 5093): Calling main entry com.android.commands.uiautomator.Launcher
+12-12 22:40:57.967 D/UiAutomationConnection( 5093): Created on user UserHandle{0}
+12-12 22:40:57.967 I/UiAutomation( 5093): Initialized for user 0 on display 0
+12-12 22:40:57.967 W/UiAutomation( 5093): Created with deprecatead constructor, assumes DEFAULT_DISPLAY
+12-12 22:40:57.969 D/AccessibilityManagerService(  699): changeCurrentUserForTestAutomationIfNeededLocked(0): ignoring because device doesn't support visible background users
+12-12 22:40:57.969 I/UiAutomationManager(  699): Registering UiTestAutomationService (id=com.android.server.accessibility/UiAutomation) when called by user 0
+12-12 22:40:57.974 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.974 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.974 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.974 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.975 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.975 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.975 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.975 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.975 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.975 D/BatterySaverPolicy(  699): accessibility changed to true, updating policy.
+12-12 22:40:57.985 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.985 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.985 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.985 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.985 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.986 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:57.986 D/AudioService(  699): Accessibility volume enabled = false
+12-12 22:40:57.986 D/AudioService(  699): Accessibility volume is not set on single volume device
+12-12 22:40:58.377 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":88,"rung":0,"codecMime":null}
+12-12 22:40:58.377 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:40:58.816 D/bt_vendor(  463): op for 7
+12-12 22:40:58.817 D/bt_upio (  463): upio_set : pio 0 action 2, polarity 1
+12-12 22:40:58.817 D/bt_upio (  463): begin open btwrite.
+12-12 22:40:58.817 E/bt_upio (  463): upio_set : open(/proc/bluetooth/sleep/btwrite) for write failed: No such file or directory (2)
+12-12 22:40:58.957 I/ThermalService(  953): CPU temperatures: [46.9]
+12-12 22:40:58.994 W/uiautomator( 5093): type=1400 audit(0.0:382): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-12 22:40:58.996 W/libc    ( 5093): Access denied finding property "qemu.sf.lcd_density"
+12-12 22:40:58.994 W/uiautomator( 5093): type=1400 audit(0.0:383): avc:  denied  { read } for  name="u:object_r:qemu_sf_lcd_density_prop:s0" dev="tmpfs" ino=310 scontext=u:r:shell:s0 tcontext=u:object_r:qemu_sf_lcd_density_prop:s0 tclass=file permissive=0
+12-12 22:40:58.996 W/libc    ( 5093): Access denied finding property "qemu.sf.lcd_density"
+12-12 22:40:59.024 W/MediaProvider( 1363): isAppCloneUserPair for user 0: false
+12-12 22:40:59.291 W/AccessibilityNodeInfoDumper( 5093): Fetch time: 287ms
+12-12 22:40:59.293 D/AccessibilityManagerService(  699): restoreCurrentUserForTestAutomationIfNeededLocked(): ignoring because device doesn't support visible background users
+12-12 22:40:59.293 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.294 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.294 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.294 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.294 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.295 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.295 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.296 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.299 W/IPCThreadState(  699): Sending oneway calls to frozen process.
+12-12 22:40:59.299 D/BatterySaverPolicy(  699): accessibility changed to false, updating policy.
+12-12 22:40:59.326 I/MIBT.RcStatusDispatcher( 1154): current batter level: 100
+12-12 22:40:59.327 D/MIBT.BtEvent.BtDedicatedEvent( 1154): handleRcBatteryState: level:100 latency:519ms
+12-12 22:40:59.329 D/AndroidRuntime( 5093): Shutting down VM
+12-12 22:40:59.464 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":88,"rung":0,"codecMime":null}
+12-12 22:40:59.464 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:00.000 I/AlarmManager(  699): RTC Bypass wakeup happen , Setting Wakeup Alarm type[3] for android @283517 and next wakeup alarm is @Sat Dec 12 22:37:16 GMT-05:00 2026
+12-12 22:41:00.550 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:00.550 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:00.602 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:00.602 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:00.722 D/hdmicecd(  476): [CEC]:printCecMsgBuf, msg: 0f 87 00 e0 91
+12-12 22:41:00.723 D/HDMI    (  699): [R]:<Device Vendor Id> 0F:87:00:E0:91
+12-12 22:41:00.724 D/hdmicecd(  476): [HdmiCecControl]:getPhysicalAddress, physical addr: 2000, last pa: 2000, ret = 0
+12-12 22:41:00.960 I/ThermalService(  953): CPU temperatures: [46.9]
+12-12 22:41:01.637 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:01.637 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:01.678 W/netflix ( 2429): type=1400 audit(0.0:384): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:02.730 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:02.730 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:02.963 I/ThermalService(  953): CPU temperatures: [46.9]
+12-12 22:41:03.197 D/OomAdjuster(  699): Not killing cached processes
+12-12 22:41:03.829 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:03.829 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:04.918 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:04.919 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:04.966 I/ThermalService(  953): CPU temperatures: [47.100002]
+12-12 22:41:05.325 D/bt_vendor(  463): op for 7
+12-12 22:41:05.325 D/bt_upio (  463): upio_set : pio 0 action 1, polarity 1
+12-12 22:41:05.325 D/bt_upio (  463): begin open btwrite.
+12-12 22:41:05.325 E/bt_upio (  463): upio_set : open(/proc/bluetooth/sleep/btwrite) for write failed: No such file or directory (2)
+12-12 22:41:05.604 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:05.604 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:05.937 D/MitvPowerManagerService(  699): it's time to start NoKeyInput mode
+12-12 22:41:05.938 D/GlobalActionsDialogLite(  933): GLOBAL_ACTIONS_NO_KEY_INPUT
+12-12 22:41:06.006 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:06.006 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:06.678 W/netflix ( 2429): type=1400 audit(0.0:385): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:06.968 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:07.093 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:07.094 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:08.186 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:08.186 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:08.971 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:09.275 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:09.275 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:09.307 I/UDTDiscoverManager( 3339): UDTJmDNSThread now available, no operation
+12-12 22:41:10.363 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:10.364 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:10.609 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:10.609 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:10.973 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:11.454 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:11.454 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:11.678 W/netflix ( 2429): type=1400 audit(0.0:386): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:12.550 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:12.550 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:12.975 I/ThermalService(  953): CPU temperatures: [46.800003]
+12-12 22:41:13.661 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:13.662 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:14.724 D/hdmicecd(  476): [CEC]:printCecMsgBuf, msg: 0f 87 00 e0 91
+12-12 22:41:14.725 D/HDMI    (  699): [R]:<Device Vendor Id> 0F:87:00:E0:91
+12-12 22:41:14.725 D/hdmicecd(  476): [HdmiCecControl]:getPhysicalAddress, physical addr: 2000, last pa: 2000, ret = 0
+12-12 22:41:14.767 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:14.767 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:14.978 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:15.609 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:15.609 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:15.681 I/audio_hw_hal_alsamgr(  461): alsa format =0x9000000 delay frames =2176 total frames=10752000
+12-12 22:41:15.682 I/audio_hw_hal_alsamgr(  461): alsa format =0xa000000 delay frames =8960 total frames=43008000
+12-12 22:41:15.864 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:15.864 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:16.678 W/netflix ( 2429): type=1400 audit(0.0:387): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:16.963 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:16.963 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:16.979 I/ThermalService(  953): CPU temperatures: [47.4]
+12-12 22:41:17.858 I/audio_hw_hal_alsamgr(  461): alsa format =0x1 delay frames =640 total frames=11317760
+12-12 22:41:18.045 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:18.045 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:18.983 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:19.135 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:19.135 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:20.223 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:20.223 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:20.614 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:20.615 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:20.985 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:21.315 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:21.315 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:21.678 W/netflix ( 2429): type=1400 audit(0.0:388): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:22.404 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:22.404 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:22.988 I/ThermalService(  953): CPU temperatures: [46.600002]
+12-12 22:41:23.496 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:23.496 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:24.577 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:24.577 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:24.989 I/ThermalService(  953): CPU temperatures: [46.600002]
+12-12 22:41:25.617 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:25.618 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:25.671 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:25.671 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:26.678 W/netflix ( 2429): type=1400 audit(0.0:389): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:26.752 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:26.753 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:26.991 I/ThermalService(  953): CPU temperatures: [46.600002]
+12-12 22:41:27.348 W/        (    0): [1 T913   ..] [W2][  MSG_TX] [aml_send_sync_trace 4461]sync token[39713]
+12-12 22:41:27.348 W/        (    0): [1 T913   ..] [W2][  MSG_TX] [aml_send_msg 431]>>> aml_send_msg(431)
+12-12 22:41:27.348 W/        (    0): [1 T649   ..] [W2][   UTILS] [aml_msgackind 2070]msg ack hostid=0xffffff8053a4df00
+12-12 22:41:27.348 W/        (    0): [1 T649   ..] [W2][     CMD] [cmd_complete 66][cmd_complete           66] cmd tkn[48]  flags:0000  result: -4  cmd: 105-MM_SYNC_TRACE            - reqcfm(   0-none)
+12-12 22:41:27.861 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:27.862 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:28.726 D/hdmicecd(  476): [CEC]:printCecMsgBuf, msg: 0f 87 00 e0 91
+12-12 22:41:28.727 D/HDMI    (  699): [R]:<Device Vendor Id> 0F:87:00:E0:91
+12-12 22:41:28.728 D/hdmicecd(  476): [HdmiCecControl]:getPhysicalAddress, physical addr: 2000, last pa: 2000, ret = 0
+12-12 22:41:28.965 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:28.966 I/UHDABR  ( 4053): estimate_bps=4065 rung=0
+12-12 22:41:28.994 I/ThermalService(  953): CPU temperatures: [47.2]
+12-12 22:41:29.326 W/bluetooth( 1132): packages/modules/Bluetooth/system/gd/hci/hci_layer.cc:428 on_hci_event: Unhandled event of type 0x57 (Unknown EventCode: 87)
+12-12 22:41:29.511 D/TrafficStats( 4053): tagSocket(3) with statsTag=0xffffffff, statsUid=-1
+12-12 22:41:29.821 D/CompatibilityChangeReporter( 4053): Compat change id reported: 289878283; UID 10133; state: ENABLED
+12-12 22:41:30.075 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":0,"playerState":"BUFFERING","rssMb":93,"rung":0,"codecMime":null}
+12-12 22:41:30.075 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:30.148 I/DMCodecAdapterFactory( 4053): Creating an asynchronous MediaCodec adapter for track type audio
+12-12 22:41:30.158 D/CCodec  ( 4053): allocate(c2.android.aac.decoder)
+12-12 22:41:30.161 I/Codec2Client( 4053): Available Codec2 services: "default" "software"
+12-12 22:41:30.172 I/CCodec  ( 4053): setting up 'default' as default (vendor) store
+12-12 22:41:30.176 I/C2VendorComponentStore(  470): C2VendorComponentStore::createComponent name c2.android.aac.decoder
+12-12 22:41:30.176 I/C2VendorComponentStore(  470): findComponent
+12-12 22:41:30.230 I/CCodec  ( 4053): Created component [c2.android.aac.decoder]
+12-12 22:41:30.231 D/CCodecConfig( 4053): read media type: audio/mp4a-latm
+12-12 22:41:30.233 D/ReflectedParamUpdater( 4053): extent() != 1 for single value type: algo.buffers.max-count.values
+12-12 22:41:30.234 D/ReflectedParamUpdater( 4053): extent() != 1 for single value type: output.subscribed-indices.values
+12-12 22:41:30.234 D/ReflectedParamUpdater( 4053): extent() != 1 for single value type: input.buffers.allocator-ids.values
+12-12 22:41:30.234 D/ReflectedParamUpdater( 4053): extent() != 1 for single value type: output.buffers.allocator-ids.values
+12-12 22:41:30.234 D/ReflectedParamUpdater( 4053): extent() != 1 for single value type: algo.buffers.allocator-ids.values
+12-12 22:41:30.234 D/ReflectedParamUpdater( 4053): extent() != 1 for single value type: output.buffers.pool-ids.values
+12-12 22:41:30.234 D/ReflectedParamUpdater( 4053): extent() != 1 for single value type: algo.buffers.pool-ids.values
+12-12 22:41:30.239 I/CCodecConfig( 4053): query failed after returning 20 values (BAD_INDEX)
+12-12 22:41:30.240 D/CCodecConfig( 4053): c2 config diff is Dict {
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 coded.aac-packaging.value = 0
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 coded.bitrate.value = 64000
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 coded.pl.level = 0
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 coded.pl.profile = 8192
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::i32 coding.drc.album-mode.value = 0
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::float coding.drc.attenuation-factor.value = 1
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::float coding.drc.boost-factor.value = 1
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::i32 coding.drc.compression-mode.value = 3
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::i32 coding.drc.effect-type.value = 3
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::float coding.drc.encoded-level.value = 0.25
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::float coding.drc.reference-level.value = -23
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 input.buffers.max-size.value = 8192
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 input.delay.value = 0
+12-12 22:41:30.240 D/CCodecConfig( 4053):   string input.media-type.value = "audio/mp4a-latm"
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 output.delay.value = 2
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::float output.drc.output-loudness.value = 0.25
+12-12 22:41:30.240 D/CCodecConfig( 4053):   string output.media-type.value = "audio/raw"
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 raw.channel-count.value = 1
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 raw.channel-mask.value = 0
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 raw.max-channel-count.value = 8
+12-12 22:41:30.240 D/CCodecConfig( 4053):   c2::u32 raw.sample-rate.value = 44100
+12-12 22:41:30.240 D/CCodecConfig( 4053): }
+12-12 22:41:30.244 I/MediaCodec( 4053): MediaCodec will operate in async mode
+12-12 22:41:30.244 D/MediaCodec( 4053): flushMediametrics
+12-12 22:41:30.245 D/CCodec  ( 4053): [c2.android.aac.decoder] buffers are bound to CCodec for this session
+12-12 22:41:30.245 D/CCodecConfig( 4053): no c2 equivalents for log-session-id
+12-12 22:41:30.245 D/CCodecConfig( 4053): no c2 equivalents for flags
+12-12 22:41:30.245 D/CCodecConfig( 4053): c2 config diff is   c2::u32 raw.sample-rate.value = 48000
+12-12 22:41:30.246 W/Codec2Client( 4053): query -- param skipped: index = 1107298332.
+12-12 22:41:30.247 D/CCodec  ( 4053): encoding statistics level = 0
+12-12 22:41:30.247 D/CCodec  ( 4053): setup formats input: AMessage(what = 0x00000000) = {
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-album-mode = 0
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-boost-level = 127
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-cut-level = 127
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-effect-type = 3
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-encoded-target-level = -1
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-max-output-channel_count = 8
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-target-ref-level = 92
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t bitrate = 64000
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t channel-count = 1
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t channel-mask = 0
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t level = 0
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t max-input-size = 8192
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t max-output-channel-count = 8
+12-12 22:41:30.247 D/CCodec  ( 4053):   string mime = "audio/mp4a-latm"
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t profile = 2
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t sample-rate = 48000
+12-12 22:41:30.247 D/CCodec  ( 4053): }
+12-12 22:41:30.247 D/CCodec  ( 4053): setup formats output: AMessage(what = 0x00000000) = {
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-album-mode = 0
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-boost-level = 127
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-cut-level = 127
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-effect-type = 3
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-drc-output-loudness = -1
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-encoded-target-level = -1
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-max-output-channel_count = 8
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t aac-target-ref-level = 92
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t channel-count = 1
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t channel-mask = 0
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t max-output-channel-count = 8
+12-12 22:41:30.247 D/CCodec  ( 4053):   string mime = "audio/raw"
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t sample-rate = 48000
+12-12 22:41:30.247 D/CCodec  ( 4053):   int32_t android._config-pcm-encoding = 2
+12-12 22:41:30.247 D/CCodec  ( 4053): }
+12-12 22:41:30.247 I/CCodecConfig( 4053): query failed after returning 20 values (BAD_INDEX)
+12-12 22:41:30.248 D/MediaCodec( 4053): keep callback message for reclaim
+12-12 22:41:30.252 W/Codec2Client( 4053): query -- param skipped: index = 1342179345.
+12-12 22:41:30.252 W/Codec2Client( 4053): query -- param skipped: index = 2415921170.
+12-12 22:41:30.252 W/Codec2Client( 4053): query -- param skipped: index = 1610614798.
+12-12 22:41:30.253 D/C2Store ( 4053): debug.c2.use_dmabufheaps set, forcing DMABUF Heaps
+12-12 22:41:30.253 D/C2Store ( 4053): Using DMABUF Heaps
+12-12 22:41:30.253 I/DMABUFHEAPS( 4053): Using : Non-legacy ION heaps
+12-12 22:41:30.258 D/CCodecBufferChannel( 4053): [c2.android.aac.decoder#739] Created input block pool with allocatorID 16 => poolID 17 - OK (0)
+12-12 22:41:30.260 D/BufferPoolAccessor2.0(  699): bufferpool2 0xba00e5a8 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/18 (fetch/transfer)
+12-12 22:41:30.260 D/BufferPoolAccessor2.0(  699): Destruction - bufferpool2 0xba00e5a8 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 18, 72% unfetched
+12-12 22:41:30.260 D/BufferPoolAccessor2.0(  699): bufferpool2 0xba005368 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/24 (fetch/transfer)
+12-12 22:41:30.260 D/BufferPoolAccessor2.0(  699): Destruction - bufferpool2 0xba005368 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 24, 75% unfetched
+12-12 22:41:30.260 D/BufferPoolAccessor2.0(  699): bufferpool2 0xba003f28 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/24 (fetch/transfer)
+12-12 22:41:30.261 D/BufferPoolAccessor2.0(  699): Destruction - bufferpool2 0xba003f28 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 24, 79% unfetched
+12-12 22:41:30.261 D/BufferPoolAccessor2.0(  699): bufferpool2 0xba0055a8 : 0(0 size) total buffers - 0(0 size) used buffers - 1/7 (recycle/alloc) - 6/26 (fetch/transfer)
+12-12 22:41:30.261 D/BufferPoolAccessor2.0(  699): Destruction - bufferpool2 0xba0055a8 cached: 0/0M, 0/0% in use; allocs: 7, 14% recycled; transfers: 26, 77% unfetched
+12-12 22:41:30.261 D/BufferPoolAccessor2.0(  699): bufferpool2 0xba007d08 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/34 (fetch/transfer)
+12-12 22:41:30.261 D/BufferPoolAccessor2.0(  699): Destruction - bufferpool2 0xba007d08 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 34, 85% unfetched
+12-12 22:41:30.262 D/BufferPoolAccessor2.0(  699): bufferpool2 0xba013e88 : 0(0 size) total buffers - 0(0 size) used buffers - 2/7 (recycle/alloc) - 5/34 (fetch/transfer)
+12-12 22:41:30.262 D/BufferPoolAccessor2.0(  699): Destruction - bufferpool2 0xba013e88 cached: 0/0M, 0/0% in use; allocs: 7, 29% recycled; transfers: 34, 85% unfetched
+12-12 22:41:30.262 I/CCodecBufferChannel( 4053): [c2.android.aac.decoder#739] Created output block pool with allocatorID 16 => poolID 23 - OK
+12-12 22:41:30.263 D/CCodecBufferChannel( 4053): [c2.android.aac.decoder#739] Configured output block pool ids 23 => OK
+12-12 22:41:30.264 I/C2VendorComponentStore(  470): setDmaBufUsage 5
+12-12 22:41:30.264 I/DMABUFHEAPS( 4053): Using DMA-BUF heap named: system
+12-12 22:41:30.265 D/SimpleC2Component(  603): Using output block pool with poolID 23 => got 23 - 0
+12-12 22:41:30.283 I/C2SoftAacDec(  603): Reconfiguring decoder: 0->48000 Hz, 0->1 channels
+12-12 22:41:30.621 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:30.621 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:30.996 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:31.191 I/C2VendorComponentStore(  470): setDmaBufUsage 5
+12-12 22:41:31.195 D/CCodecConfig( 4053): c2 config diff is   c2::u32 raw.channel-mask.value = 4
+12-12 22:41:31.195 D/CCodecBuffers( 4053): [c2.android.aac.decoder#739:Output[N]] popFromStashAndRegister: at 1000000058666us, output format changed to AMessage(what = 0x00000000) = {
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-drc-album-mode = 0
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-drc-boost-level = 127
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-drc-cut-level = 127
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-drc-effect-type = 3
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-drc-output-loudness = -1
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-encoded-target-level = -1
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-max-output-channel_count = 8
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t aac-target-ref-level = 92
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t channel-count = 1
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t channel-mask = 4
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t max-output-channel-count = 8
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   string mime = "audio/raw"
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t sample-rate = 48000
+12-12 22:41:31.195 D/CCodecBuffers( 4053):   int32_t android._config-pcm-encoding = 2
+12-12 22:41:31.195 D/CCodecBuffers( 4053): }
+12-12 22:41:31.198 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":80,"playerState":"BUFFERING","rssMb":96,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:31.198 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:31.202 I/AudioTrack( 4053): getMinFrameCount(): getMinFrameCount=1924: afFrameCount=960, afSampleRate=48000, afLatency=21
+12-12 22:41:31.205 I/AudioTrack( 4053): set(): streamType -1, sampleRate 48000, format 0x1, channelMask 0x1, frameCount 12000, flags 0, notificationFrames 0, sessionId 65, transferType 3, uid 10133, pid 4053
+12-12 22:41:31.205 I/AudioTrack( 4053): set(): Building AudioTrack with attributes: usage=1 content=3 flags=0x810 tags=[]
+12-12 22:41:31.213 E/MesonHwc(  291): getPort 11
+12-12 22:41:31.213 E/MesonHwc(  291): getPort 11
+12-12 22:41:31.215 I/AudioFlinger(  501): openOutput() this 0xf0447930, module 10 Device AUDIO_DEVICE_OUT_HDMI, @:, SamplingRate 48000, Format 0x000001, Channels 0x1, flags 0x41
+12-12 22:41:31.221 D/audio_hw_hal_primary(  461): [adev_open_output_stream_new:7320] enter: dev=0xec584030 handle=c5 devices=0x400/'HDMI,' flags=0x41/'DIRECT,HW_AV_SYNC,' config=(rt=48000 ch_mask=0x1 fmt=0x1) address=''
+12-12 22:41:31.221 D/audio_hw_hal_primary(  461): adev_open_output_stream_new: enter
+12-12 22:41:31.222 I/audio_hw_hal_primary(  461): [adev_open_output_stream:3019] io 197: out:0xec305290 dev:OUT_HDMI(0x400) addr:
+12-12 22:41:31.222 I/audio_hw_hal_primary(  461): [adev_open_output_stream:3021] ch_mask:0x1 rate:48000 format:PCM_16_BIT(0x1) flags:0x41
+12-12 22:41:31.222 I/audio_hw_utils_speed(  461): aml_audio_speed_init_start_ts
+12-12 22:41:31.222 I/audio_hw_utils_speed(  461): aml_audio_speed_clear_start_ts
+12-12 22:41:31.222 I/audio_hw_hal_primary(  461): [adev_open_output_stream:3342] result profile ch_mask:0x1 rate:48000 format:PCM_16_BIT(0x1) streamType:PCM_HWSYNC
+12-12 22:41:31.222 D/audio_hw_hal_timer(  461): func:audio_timer_create  create timer.1 success.
+12-12 22:41:31.222 D/audio_hw_hal_timer(  461): func:audio_timer_create  create timer.2 success.
+12-12 22:41:31.223 D/audio_hw_hal_primary(  461): [adev_open_output_stream_new:7421] timer_id:1
+12-12 22:41:31.223 I/audio_hw_hal_utils(  461): aml_get_stream_dump_file_name line 3056 file_name /data/vendor/audiohal/output_stream_in.pcm
+12-12 22:41:31.223 I/aml_volume_shaper(  461): [aml_volume_shaper_init:412] volume_shaper 0xec3059f0 done !
+12-12 22:41:31.223 I/audio_hw_hal_streamMgr(  461): [aml_stream_register:408]  mutexLock list_empty:0, pStreamInfos:0xef1c76f0 lNode:0xef1c76f0 pStream:0xec305290 aml_out:0xec305290,  streamCount:3
+12-12 22:41:31.223 I/audio_hw_hal_primary(  461): [adev_open_output_stream_new:7520] io 197: out: 0xec305290 card:0 alsa devices:0 exit ------
+12-12 22:41:31.227 I/audio_hw_hal_primary(  461): [out_get_buffer_size:514] out:0xec305290 config.rate=48000, format:PCM_16_BIT(0x1), stream format:PCM_16_BIT(0x1)
+12-12 22:41:31.227 I/AudioFlinger(  501): HAL output buffer size 2068 frames, normal sink buffer size 2068 frames
+12-12 22:41:31.228 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 197: out:0xec305290 frames:1024 rate:48000 whole_latency:21 alsa_latency:21
+12-12 22:41:31.230 I/audio_hw_hal_primary(  461): [out_set_event_callback:2893] io 197: out:0xec305290, callback:0xee5c084d cookie:0xeeb806d0
+12-12 22:41:31.230 I/AudioFlinger(  501): AudioFlinger's thread 0xef160490 tid=5130 ready to run
+12-12 22:41:31.230 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 197: out:0xec305290 frames:896 rate:48000 whole_latency:18 alsa_latency:18
+12-12 22:41:31.231 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 197: out:0xec305290 frames:896 rate:48000 whole_latency:18 alsa_latency:18
+12-12 22:41:31.231 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.235 D/audio_hw_hal_primary(  461): [out_standby_new:5583] io 197: out:0xec305290 streamType:PCM_HWSYNC
+12-12 22:41:31.235 I/audio_hw_hal_primary(  461): already standby, do nothing
+12-12 22:41:31.237 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.239 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.241 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.242 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.243 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.245 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.247 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.249 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.252 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.252 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.254 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.255 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.257 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 197: out:0xec305290 frames:1152 rate:48000 whole_latency:24 alsa_latency:24
+12-12 22:41:31.258 D/AudioFlinger(  501): Client defaulted notificationFrames to 6000 for frameCount 12000
+12-12 22:41:31.266 D/AF::TrackHandle(  501): OpPlayAudio: track:56 usage:1 not muted
+12-12 22:41:31.268 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 197: out:0xec305290 frames:2176 rate:48000 whole_latency:45 alsa_latency:45
+12-12 22:41:31.280 D/AudioFlinger(  501): ro.audio.silent is ignored since no output device is set
+12-12 22:41:31.280 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 197: out:0xec305290 frames:1536 rate:48000 whole_latency:32 alsa_latency:32
+12-12 22:41:31.280 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 13: out:0xec303190 frames:1536 rate:48000 whole_latency:32 alsa_latency:32
+12-12 22:41:31.280 I/audio_hw_hal_primary(  461): [audiohal_get_latency:1045] io 61: out:0xec300850 frames:1536 rate:48000 whole_latency:32 alsa_latency:32
+12-12 22:41:31.495 D/BoundBrokerSvc( 1289): onUnbind: Intent { act=com.google.android.gms.common.BIND_SHARED_PREFS pkg=com.google.android.gms }
+12-12 22:41:31.495 D/OomAdjuster(  699): Not killing cached processes
+12-12 22:41:31.678 W/netflix ( 2429): type=1400 audit(0.0:390): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:32.318 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":1082,"playerState":"BUFFERING","rssMb":98,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:32.319 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:32.999 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:33.425 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":2042,"playerState":"BUFFERING","rssMb":98,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:33.425 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:33.951 E/[3 T229   ..] SELinux(    0): avc:  denied  { find } for pid=5133 uid=2000 name=media.codec scontext=u:r:shell:s0 tcontext=u:object_r:default_android_service:s0 tclass=service_manager permissive=0
+12-12 22:41:34.533 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":3045,"playerState":"BUFFERING","rssMb":99,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:34.533 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:35.002 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:35.261 D/BufferPoolAccessor2.0(  699): evictor expired: 2, evicted: 0
+12-12 22:41:35.626 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:35.626 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:35.644 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":4005,"playerState":"BUFFERING","rssMb":100,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:35.644 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:35.938 D/MitvPowerManagerService(  699): it's time to start NoKeyInput mode
+12-12 22:41:35.940 D/GlobalActionsDialogLite(  933): GLOBAL_ACTIONS_NO_KEY_INPUT
+12-12 22:41:36.261 D/BufferPoolAccessor2.0(  699): evictor expired: 4, evicted: 0
+12-12 22:41:36.678 W/netflix ( 2429): type=1400 audit(0.0:391): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:36.754 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":5050,"playerState":"BUFFERING","rssMb":100,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:36.755 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:37.006 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:37.258 D/BufferPoolAccessor2.0( 4053): bufferpool2 0xe53b2248 : 5(40960 size) total buffers - 0(0 size) used buffers - 19/24 (recycle/alloc) - 7/24 (fetch/transfer)
+12-12 22:41:37.258 D/BufferPoolAccessor2.0( 4053): evictor expired: 1, evicted: 1
+12-12 22:41:37.261 D/BufferPoolAccessor2.0(  603): bufferpool2 0xf0f83bc8 : 3(6144 size) total buffers - 3(6144 size) used buffers - 17/20 (recycle/alloc) - 3/20 (fetch/transfer)
+12-12 22:41:37.261 D/BufferPoolAccessor2.0(  603): evictor expired: 1, evicted: 1
+12-12 22:41:37.368 V/HotPlugDetectionAction(  699): Poll all devices.
+12-12 22:41:37.423 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 0] len: 0, body:, result:success
+12-12 22:41:37.867 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":5050,"playerState":"BUFFERING","rssMb":100,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:37.867 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:37.979 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 1] len: 0, body:, result:no ack
+12-12 22:41:38.539 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 3] len: 0, body:, result:no ack
+12-12 22:41:38.959 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":6010,"playerState":"BUFFERING","rssMb":101,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:38.959 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:39.007 I/ThermalService(  953): CPU temperatures: [47.2]
+12-12 22:41:39.095 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 5] len: 0, body:, result:success
+12-12 22:41:39.233 W/System  (  699): A resource failed to call release. 
+12-12 22:41:39.851 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> 8] len: 0, body:, result:no ack
+12-12 22:41:39.851 E/IPCThreadState(  476): binder thread pool (1 threads) starved for 256 ms
+12-12 22:41:40.049 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":6970,"playerState":"BUFFERING","rssMb":102,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:40.049 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:40.407 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> b] len: 0, body:, result:no ack
+12-12 22:41:40.630 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:40.630 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:40.963 D/hdmicecd(  476): [CEC]:printCecMessage, [4 -> e] len: 0, body:, result:no ack
+12-12 22:41:40.964 D/HdmiCecController(  699): [P]:AllocatedAddress=[0, 5]
+12-12 22:41:40.964 V/HotPlugDetectionAction(  699): Finish poll all devices.
+12-12 22:41:41.010 I/ThermalService(  953): CPU temperatures: [46.600002]
+12-12 22:41:41.140 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":7973,"playerState":"BUFFERING","rssMb":103,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:41.140 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:41.678 W/netflix ( 2429): type=1400 audit(0.0:392): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:42.244 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":8976,"playerState":"BUFFERING","rssMb":104,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:42.244 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:42.727 D/hdmicecd(  476): [CEC]:printCecMsgBuf, msg: 0f 87 00 e0 91
+12-12 22:41:42.728 D/HDMI    (  699): [R]:<Device Vendor Id> 0F:87:00:E0:91
+12-12 22:41:42.729 D/hdmicecd(  476): [HdmiCecControl]:getPhysicalAddress, physical addr: 2000, last pa: 2000, ret = 0
+12-12 22:41:43.013 I/ThermalService(  953): CPU temperatures: [46.600002]
+12-12 22:41:43.360 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":9637,"playerState":"BUFFERING","rssMb":105,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:43.360 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:43.631 I/AidlLazyServiceRegistrar( 4962): Process has 0 (of 1 available) client(s) in use after notification artd has clients: 0
+12-12 22:41:43.631 I/AidlLazyServiceRegistrar( 4962): Trying to shut down the service. No clients in use for any service in process.
+12-12 22:41:43.632 I/AidlLazyServiceRegistrar( 4962): Unregistered all clients and exiting
+12-12 22:41:43.648 I/[3 T229   ..] servicemanager(    0): Notifying artd they don't (previously: do) have clients when we now have no record of a client
+12-12 22:41:43.649 I/[2 T229   ..] servicemanager(    0): Unregistering artd
+12-12 22:41:43.649 I/[2 T229   ..] BpBinder(    0): onLastStrongRef automatically unlinking death recipients:
+12-12 22:41:44.464 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":9957,"playerState":"BUFFERING","rssMb":106,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:44.464 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:44.591 I/cast_core( 2170): I1212 22:41:44.591356    3084 mdns_app_filter.cc:3465] Mdns cast queries recently sent: queries=1
+12-12 22:41:45.016 I/ThermalService(  953): CPU temperatures: [46.600002]
+12-12 22:41:45.564 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":10917,"playerState":"BUFFERING","rssMb":106,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:45.564 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:45.634 D/HeartbeatUDTHandler( 3339): checkUDTStatus
+12-12 22:41:45.634 D/HeartbeatUDTHandler( 3339): mConnectionMap.size() = 0
+12-12 22:41:46.664 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":11920,"playerState":"BUFFERING","rssMb":107,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:46.664 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:46.678 W/netflix ( 2429): type=1400 audit(0.0:393): avc:  denied  { read } for  name="memory" dev="proc" ino=4026532074 scontext=u:r:untrusted_app:s0:c58,c256,c512,c768 tcontext=u:object_r:proc_pressure_mem:s0 tclass=file permissive=0 app=com.netflix.ninja
+12-12 22:41:47.020 I/ThermalService(  953): CPU temperatures: [46.600002]
+12-12 22:41:47.682 I/audio_hw_hal_alsamgr(  461): alsa format =0x9000000 delay frames =2048 total frames=12288000
+12-12 22:41:47.682 I/audio_hw_hal_alsamgr(  461): alsa format =0xa000000 delay frames =8832 total frames=49152000
+12-12 22:41:47.751 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":12880,"playerState":"BUFFERING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:47.751 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:48.854 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13605,"playerState":"BUFFERING","rssMb":109,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:48.854 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:49.022 I/ThermalService(  953): CPU temperatures: [46.7]
+12-12 22:41:49.822 W/StreamStoreFetchEnablem(  924): Waiting for fetches to be enabled in stream ttl refresh -> stream refresh
+12-12 22:41:49.858 I/audio_hw_hal_alsamgr(  461): alsa format =0x1 delay frames =640 total frames=12853760
+12-12 22:41:49.958 I/UHDSTATS( 4053): {"droppedFrames":0,"thermalStatus":"NONE","bufferMs":13925,"playerState":"BUFFERING","rssMb":110,"rung":0,"codecMime":"video/avc"}
+12-12 22:41:49.958 I/UHDABR  ( 4053): estimate_bps=21671 rung=0
+12-12 22:41:50.050 I/[3 T237   ..] logd(    0): logdr: UID=2000 GID=2000 PID=5141 n tail=0 logMask=99 pid=0 start=0ns deadline=0ns

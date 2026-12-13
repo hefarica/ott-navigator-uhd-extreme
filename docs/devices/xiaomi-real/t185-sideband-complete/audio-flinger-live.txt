@@ -1,0 +1,1556 @@
+Libraries NOT loaded:
+Libraries loaded:
+ Library dpe
+  path: /vendor/lib/soundfx/libdpe.so
+  DPE / DPE Labs
+    UUID: 3f16eef0-7459-11ec-9272-020017000b7b
+    TYPE: f70bcbf4-7457-11ec-b4f0-020017000b7b
+    apiVersion: 00020000
+    flags: 00C00204
+ Library virtualx
+  path: /vendor/lib/soundfx/libvirtualx.so
+  VirtualX_V4 / DTS Labs
+    UUID: 61821587-ce3c-4aac-9122-86d874ea1fb1
+    TYPE: 5112a99e-b8b9-4c5e-91fd-a804d29c36b2
+    apiVersion: 00020000
+    flags: 00C00204
+ Library ms12v2dapwrapper
+  path: /vendor/lib/soundfx/libms12v2dapwrapper.so
+  MS12v2 DAP / MS12 Labs
+    UUID: 86cafba6-3ff3-485d-b8df-0de96b34b272
+    TYPE: 34033483-c5e9-4ff6-8b6b-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00C00204
+ Library virtualsurround
+  path: /vendor/lib/soundfx/libvirtualsurround.so
+  Virtualsurround / Amlogic
+    UUID: c8459cd3-4400-4859-b76b-e12cc2aa67ce
+    TYPE: c656ec6f-d6be-4e7f-854b-1218077f3915
+    apiVersion: 00020000
+    flags: 00C00204
+ Library treblebass
+  path: /vendor/lib/soundfx/libtreblebasswrapper.so
+  TrebleBass / Amlogic
+    UUID: 76733af0-2889-11e2-81c1-0800200c9a66
+    TYPE: 7e282240-242e-11e6-bb63-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00C00204
+ Library balance
+  path: /vendor/lib/soundfx/libbalance.so
+  Balance / Amlogic
+    UUID: 6f33b3a0-578e-11e5-892f-0002a5d5c51b
+    TYPE: 7cb34dc0-242e-11e6-bb63-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00C00204
+ Library hpeq
+  path: /vendor/lib/soundfx/libhpeqwrapper.so
+  Hpeq / Amlogic
+    UUID: 049754aa-c4cf-439f-897e-37dd0c381120
+    TYPE: ce2c14af-84df-4c36-acf5-87e428ed05fc
+    apiVersion: 00020000
+    flags: 00C00204
+ Library dynamics_processing
+  path: /vendor/lib/soundfx/libdynproc.so
+  Dynamics Processing / The Android Open Source Project
+    UUID: e0e6539b-1781-7261-676f-6d7573696340
+    TYPE: 7261676f-6d75-7369-6364-28e2fd3ac39e
+    apiVersion: 00020000
+    flags: 00000050
+ Library audio_pre_processing
+  path: /vendor/lib/soundfx/libaudiopreprocessing.so
+  (no effects)
+ Library proxy
+  path: /vendor/lib/soundfx/libeffectproxy.so
+  (no effects)
+ Library loudness_enhancer
+  path: /vendor/lib/soundfx/libldnhncr.so
+  Loudness Enhancer / The Android Open Source Project
+    UUID: fa415329-2034-4bea-b5dc-5b381c8d1e2c
+    TYPE: fe3199be-aed0-413f-87bb-11260eb63cf1
+    apiVersion: 00020000
+    flags: 00000008
+ Library downmix
+  path: /vendor/lib/soundfx/libdownmix.so
+  Multichannel Downmix To Stereo / The Android Open Source Project
+    UUID: 93f04452-e4fe-41cc-91f9-e475b6d1d69f
+    TYPE: 381e49cc-a858-4aa2-87f6-e8388e7601b2
+    apiVersion: 00020000
+    flags: 00000008
+ Library visualizer
+  path: /vendor/lib/soundfx/libvisualizer.so
+  Visualizer / The Android Open Source Project
+    UUID: d069d9e0-8329-11df-9168-0002a5d5c51b
+    TYPE: e46b26a0-dddd-11db-8afd-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000008
+ Library reverb
+  path: /vendor/lib/soundfx/libreverbwrapper.so
+  Insert Preset Reverb / NXP Software Ltd.
+    UUID: 172cdf00-a3bc-11df-a72f-0002a5d5c51b
+    TYPE: 47382d60-ddd8-11db-bf3a-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000048
+  Auxiliary Preset Reverb / NXP Software Ltd.
+    UUID: f29a1400-a3bb-11df-8ddc-0002a5d5c51b
+    TYPE: 47382d60-ddd8-11db-bf3a-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000001
+  Insert Environmental Reverb / NXP Software Ltd.
+    UUID: c7a511a0-a3bb-11df-860e-0002a5d5c51b
+    TYPE: c2e5d5f0-94bd-4763-9cac-4e234d06839e
+    apiVersion: 00020000
+    flags: 00000048
+  Auxiliary Environmental Reverb / NXP Software Ltd.
+    UUID: 4a387fc0-8ab3-11df-8bad-0002a5d5c51b
+    TYPE: c2e5d5f0-94bd-4763-9cac-4e234d06839e
+    apiVersion: 00020000
+    flags: 00000001
+ Library bundle
+  path: /vendor/lib/soundfx/libbundlewrapper.so
+  Volume / NXP Software Ltd.
+    UUID: 119341a0-8469-11df-81f9-0002a5d5c51b
+    TYPE: 09e8ede0-ddde-11db-b4f6-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000050
+  Equalizer / NXP Software Ltd.
+    UUID: ce772f20-847d-11df-bb17-0002a5d5c51b
+    TYPE: 0bed4300-ddd6-11db-8f34-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000048
+  Virtualizer / NXP Software Ltd.
+    UUID: 1d4033c0-8557-11df-9f2d-0002a5d5c51b
+    TYPE: 37cc2c00-dddd-11db-8577-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000250
+  Dynamic Bass Boost / NXP Software Ltd.
+    UUID: 8631f300-72e2-11df-b57e-0002a5d5c51b
+    TYPE: 0634f220-ddd4-11db-a0fc-0002a5d5c51b
+    apiVersion: 00020000
+    flags: 00000248
+XML effect configuration partially loaded, skipped 2 elements.
+Client Allocators:
+Client: 4053
+Primary: 
+Dedicated Pool Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+       7   36864       0       0   Track ID: 56
+Secondary: 
+Primary: 
+Large Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Secondary: 
+Small Shared Allocator Dump:
+  HeapID    Size  Offset   Order   Name
+Notification Clients:
+   pid    uid  name
+   501   1041  audioserver
+   510      0  root
+   699   1000  android.uid.system
+   953   1000  android.uid.system
+  1415   1000  android.uid.system
+  2429  10058  com.netflix.ninja
+  4053  10133  com.hfrc.ottnavigator.uhdextreme
+Global session refs:
+  session  cnt     pid    uid  name
+       65    1    4053  10133  com.hfrc.ottnavigator.uhdextreme
+Hardware status: 0
+Standby Time mSec: 3000
+Vibrator infos(size=0):
+Bluetooth latency modes are enabled
+
+Output thread 0xef338dd0, name AudioOut_D, tid 668, type 0 (MIXER):
+  I/O handle: 13
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 960
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 3840 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+  Timestamp corrected: no
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 960
+  Total writes: 0
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Sink buffer : 0xee643ee0
+  Mixer buffer: 0xee3c4040
+  Effect buffer: 0xee3c6040
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0xee9fbe30 flags 0x2 (AUDIO_OUTPUT_FLAG_PRIMARY)
+  Frames written: 0
+  Suspended frames: 0
+  Hal stream dump:
+
+[AML_HAL]-------------out: 0xec303190------------------
+		-usecase: PCM_NORMAL
+		-out device: 0x2
+		-is tv source stream: false
+		-stream status:0 _STANDBY
+		-standby: true
+		-presentation_position:0    | sec:0  nsec:0
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+  Stream volumes in dB: 0:-24, 1:-inf, 2:-inf, 3:-inf, 4:-58, 5:-inf, 6:-inf, 7:-inf, 8:-inf, 9:0, 10:-58, 11:-inf, 12:0, 13:0, 14:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+   12-12 22:37:20.370 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+
+Output thread 0xee07add0, name AudioOut_3D, tid 685, type 0 (MIXER):
+  I/O handle: 61
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 960
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 3840 bytes
+  Channel count: 2
+  Channel mask: 0x00000003 (front-left, front-right)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 4 bytes
+  Pending config events: none
+  Output devices: 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=180 disc=2 cold=0 nRdy=0 err=0 rate=0.997295 jitterMs(ave=0.0240471 std=1.53898 min=-10.5817 max=15.2672) localSR(47990.8, 4.05683e-06) correctedJitterMs(ave=0.0281254 std=1.35656 min=-10.5817 max=15.2672)
+  Timestamp corrected: no
+  Last write occurred (msecs): 365252
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x3 (front-left, front-right)
+  Normal frame count: 960
+  Total writes: 92
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Sink buffer : 0xee640020
+  Mixer buffer: 0xee3c0020
+  Effect buffer: 0xee3c2020
+  Fast track availMask=0xfe
+  Standby delay ns=3000000000
+  AudioStreamOut: 0xee96b8a0 flags 0x8 (AUDIO_OUTPUT_FLAG_DEEP_BUFFER)
+  Frames written: 88320
+  Suspended frames: 0
+  Hal stream dump:
+
+[AML_HAL]-------------out: 0xec300850------------------
+		-usecase: PCM_DEEP_BUF
+		-out device: 0x2
+		-is tv source stream: false
+		-stream status:0 _STANDBY
+		-standby: true
+		-presentation_position:88000    | sec:13  nsec:466249756
+      Signal power history: (none)
+  Thread throttle time (msecs): 0
+  AudioMixer tracks: 
+  Master mono: off
+  Master balance: 0.000000 (balance 0 channelCount 2 volumes: 1 1)
+  No FastMixer
+Bluetooth latency modes are not enabled
+HAL does not support Bluetooth latency modes
+Supported latency modes: { }
+  Stream volumes in dB: 0:-24, 1:-inf, 2:-inf, 3:0, 4:-58, 5:-inf, 6:-inf, 7:-inf, 8:-inf, 9:0, 10:-58, 11:-inf, 12:0, 13:0, 14:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  0 Tracks
+  0 Effect Chains
+  Local log:
+   12-12 22:37:20.428 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x2 (AUDIO_DEVICE_OUT_SPEAKER)
+   12-12 22:37:25.270 AT::add       (0xf03c0950)          55     no    510      41      15 A  0x000 00000001 00000003  48000  3   1  2  -inf     0     0     0  00000000   1924       0 f         0        0      false       new
+   12-12 22:37:25.322 AT::remove    (0xf03c0950)          55     no    510      41      15 T  0x600 00000001 00000003  48000  3   1  2  -inf     0     0     0  00000000   1924       0 f         0        0      false   51.45 k
+   12-12 22:37:25.325 removeTrack_l (0xf03c0950)          55     no    510      41      15 T  0x600 00000001 00000003  48000  3   1  2  -inf     0     0     0  00000000   1924       0 f         0        0      false   51.45 k
+
+Output thread 0xef160490, name AudioOut_C5, tid 5130, type 1 (DIRECT):
+  I/O handle: 197
+  Standby: yes
+  Sample rate: 48000 Hz
+  HAL frame count: 2068
+  HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  HAL buffer size: 4136 bytes
+  Channel count: 1
+  Channel mask: 0x00000001 (front-left)
+  Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+  Processing frame size: 2 bytes
+  Pending config events: none
+  Output devices: 0x400 (AUDIO_DEVICE_OUT_HDMI)
+  Input device: 0 (AUDIO_DEVICE_NONE)
+  Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+  Timestamp stats: n=712 disc=1 cold=1 nRdy=0 err=0 rate=0.99878 jitterMs(ave=0.0713655 std=1.18321 min=-0.639542 max=23.6192) localSR(47994.4, 8.12377e-07) correctedJitterMs(ave=0.00258459 std=0.0518921 min=-0.195084 max=1.07358)
+  Timestamp corrected: no
+  Last write occurred (msecs): 13420
+  Process time ms stats: ave=0.259478 std=0.0784016 min=0.119208 max=1.12054
+  Hal write jitter ms stats: ave=-0.41036 std=1.21292 min=-27.0151 max=2.30938
+  Threadloop write latency stats: ave=348.664 std=65.5604 min=101.741 max=457.726
+  Master volume: 1.000000
+  Master mute: off
+  Mixer channel Mask: 0x1 (front-left)
+  Normal frame count: 2068
+  Total writes: 543983
+  Delayed writes: 0
+  Blocked in write: no
+  Suspend count: 0
+  Sink buffer : 0xee6033a0
+  Mixer buffer: 0xef248660
+  Effect buffer: 0xef24eb00
+  Fast track availMask=0xfe
+  Standby delay ns=0
+  AudioStreamOut: 0xee969af0 flags 0x41 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_HW_AV_SYNC)
+  Frames written: 1455872
+  Suspended frames: 0
+  Hal stream dump:
+
+[AML_HAL]-------------out: 0xec305290------------------
+		-usecase: PCM_HWSYNC
+		-out device: 0x400
+		-is tv source stream: false
+		-stream status:0 _STANDBY
+		-standby: true
+		-presentation_position:1441792    | sec:378  nsec:664430430
+      Signal power history:
+       12-12 22:43:02.439:    -20.1  -20.0  -20.0  -19.9  -20.1  -19.7  -20.0  -20.0  -19.8  -20.0
+       12-12 22:43:02.951:    -20.1  -19.8  -19.9  -20.1  -19.7  -20.1  -20.0  -19.7  -20.0  -20.0
+       12-12 22:43:03.421:    -19.6  -20.1  -20.0  -19.7  -20.1  -20.0  -19.7  -20.0  -20.0  -20.0
+       12-12 22:43:03.934:    -19.7  -19.9  -20.1  -19.6  -20.1  -20.0  -19.8  -20.0  -20.0  -19.6
+       12-12 22:43:04.445:    -20.0  -20.0  -19.7  -20.1  -20.0  -19.7  -20.0  -20.0  -19.7  -20.0
+       12-12 22:43:04.915:    -19.9  -19.8  -20.0  -20.1  -19.7  -20.0  -20.1  -20.0  -19.6  -20.0
+       12-12 22:43:05.427:    -20.0  -19.7  -20.1  -19.9  -19.8  -20.0  -20.1  -19.7  -20.0  -19.9
+       12-12 22:43:05.899:    -19.8  -20.0  -20.1  -19.7  -20.0  -20.1  -19.8  -20.0  -20.0  -19.8
+       12-12 22:43:06.409:    -19.9  -20.1  -19.9  -20.1  -20.0  -20.1  -19.7  -20.0  -20.0  -19.8
+       12-12 22:43:06.921:    -20.0  -20.1  -19.7  -20.0  -20.1  -19.8  -20.1  -20.0  -19.7  -19.9
+       12-12 22:43:07.389:    -20.1  -19.6  -20.1  -20.0  -19.8  -20.1  -20.0  -19.7  -20.0  -20.0
+       12-12 22:43:07.901:    -20.0  -19.9  -19.9  -20.1  -19.7  -20.1  -20.0  -19.8  -20.0  -20.1
+       12-12 22:43:08.371:    -19.6  -20.1  -20.0  -19.7  -20.2  -20.0  -19.7  -20.0  -20.0  -19.7
+       12-12 22:43:08.883:    -20.1  -20.0  -19.9  -20.0  -20.1  -19.8  -20.0  -20.1  -20.0  -19.6
+       12-12 22:43:09.395:    -20.1  -20.0  -19.7  -20.1  -20.0  -19.8  -20.0  -20.0  -19.7  -20.1
+       12-12 22:43:09.864:    -20.0  -19.8  -20.0  -20.1  -19.8  -20.0  -20.1  -19.7  -20.0  -20.0
+       12-12 22:43:10.376:    -19.8  -20.0  -20.1  -19.7  -20.1  -20.0  -20.1  -19.7  -20.0  -20.0
+       12-12 22:43:10.845:    -19.8  -20.0  -20.1  -19.8  -20.0  -20.1  -19.8  -20.0  -20.0  -19.8
+       12-12 22:43:11.358:    -20.0  -20.1  -19.7  -20.1  -20.0  -19.8  -20.1  -20.0  -19.6  -20.1
+       12-12 22:43:11.870:    -20.0  -20.0  -20.1  -19.9  -20.2  -19.7  -20.1  -20.0  -19.7  -20.0
+       12-12 22:43:12.338:    -20.1  -19.7  -20.1  -20.0  -19.7  -20.1  -20.0  -19.7  -20.0  -20.0
+       12-12 22:43:12.851:    -19.7  -20.1  -19.9  -19.9  -20.0  -20.1  -19.8  -20.0  -20.0  -20.0
+       12-12 22:43:13.320:    -19.7  -20.1  -20.0  -19.7  -20.1  -20.0  -19.7  -20.0  -20.0  -19.7
+       12-12 22:43:13.832:    -20.1  -20.0  -19.9  -20.0  -20.1  -19.8  -20.0  -20.1  -19.8  -20.0
+       12-12 22:43:14.345:    -20.1  -19.8  -19.9  -20.1  -19.7  -20.1  -20.0  -20.0  -19.8  -20.1
+       12-12 22:43:14.813:    -20.0  -19.9  -20.0  -20.1  -19.8  -20.0  -20.1  -19.8  -20.0  -20.0
+       12-12 22:43:15.326:    -19.8  -20.0  -20.2  -19.7  -20.1  -20.0  -19.8  -20.1  -20.0  -19.6
+       12-12 22:43:15.837:    -20.1  -20.0  -19.7  -20.1  -20.0  -20.1  -19.8  -20.0  -20.0  -19.8
+       12-12 22:43:16.307:    -20.0  -20.1  -19.7  -20.1  -20.0  -19.8  -20.1  -20.0  -19.7  -20.0
+       12-12 22:43:16.819:    -20.0  -19.7  -20.2  -20.0  -19.8  -20.0  -20.1  -19.8  -20.0  -20.0
+       12-12 22:43:17.289:    -20.1  -20.0  -20.1  -20.0  -19.8  -20.1  -20.0  -19.7  -20.0  -20.0
+       12-12 22:43:17.801:    -19.7  -20.1  -20.0  -19.8  -20.0  -20.1  -19.8  -20.0  -20.0  -19.8
+       12-12 22:43:18.312:    -20.0  -20.1  -19.7  -20.0  -20.1  -19.8  -20.1  -20.0  -20.0  -19.7
+       12-12 22:43:18.782:    -20.1  -20.0  -19.9  -20.0  -20.1  -19.8  -20.0  -20.1  -19.8  -20.0
+       12-12 22:43:19.292:    -20.1  -19.8  -20.0  -20.2  -19.8  -20.1  -20.0  -19.8  -20.0  -20.1
+       12-12 22:43:19.762:    -19.7  -20.1  -20.0  -19.8  -20.2  -20.0  -20.1  -19.8  -20.0  -20.1
+       12-12 22:43:20.274:    -19.8  -20.0  -20.2  -19.7  -20.1  -20.0  -19.8  -20.0  -20.0  -19.6
+       12-12 22:43:20.786:    -20.1  -20.0  -19.7  -20.2  -20.0  -19.8  -20.0  -20.0  -19.7  -20.1
+       12-12 22:43:21.258:    -20.0  -19.9  -20.0  -20.1  -20.0  -19.8  -20.1  -20.0  -19.6  -20.1
+
+    -13.9 -|
+    -14.9 -|
+    -15.9 -|
+    -16.9 -|
+    -17.9 -|
+    -18.9 -|
+    -19.9 -|*******************************************************************************************************************************************************************************************************
+    -20.9 -|
+    -21.9 -|
+    -22.9 -|
+    -23.9 -|
+    -24.9 -|
+    -25.9 -|
+    -26.9 -|
+           |________________________________________________________________________________________________________________________________________________________________________________________________________
+
+
+  Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+  Stream volumes in dB: 0:0, 1:-10, 2:-10, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+  Normal mixer raw underrun counters: partial=0 empty=0
+  1 Tracks of which 0 are active
+    Type     Id Active Client Session Port Id S  Flags   Format Chn mask  SRate ST Usg CT  G db  L dB  R dB  VS dB   Server FrmCnt  FrmRdy F Underruns  Flushed BitPerfect
+             56     no   4053      65      31 S  0x600 00000001 00000001  48000  3   1  3     0     0     0     0  00163700  12000       0 f         0        0      false
+  0 Effect Chains
+  Local log:
+   12-12 22:41:51.310 CFG_EVENT_CREATE_AUDIO_PATCH: old device  (Empty device types) new device 0x400 (AUDIO_DEVICE_OUT_HDMI)
+   12-12 22:41:51.318 AT::add       (0xf03c0950)          56     no   4053      65      31 A  0x000 00000001 00000001  48000  3   1  3  -inf     0     0     0  00000000  12000   12000 f         0        0      false
+   12-12 22:43:21.815 AT::remove    (0xf03c0950)          56     no   4053      65      31 S  0x600 00000001 00000001  48000  3   1  3     0     0     0     0  00163700  12000       0 f         0        0      false
+
+-------------[AML_HAL] primary audio hal[dev:0xec584030]------------------
+
+-------------[AML_HAL] audio patch Latency-----------------------
+
+[AML_HAL]      TV platform     :          0   |  SoundBar platform :    0
+[AML_HAL] digital_audio_mode   :       AUTO   |  cur_out_devices   :    0x400
+[AML_HAL]      A2DP gain       :   1.000000 |  patch_src         :    INVAL
+[AML_HAL]      SPEAKER gain    :   1.000000 |  HDMI gain         :    1.000000
+[AML_HAL]      ms12 main volume:   1.000000
+[AML_HAL]      ms12 main mute  :          0
+[AML_HAL]      PCM(AAC/HEAAC/MPEG-L1~L3) data only do pre attenuation for DTV-patch&System PCM on DRC-RF mode
+[AML_HAL]      system sound target: -8 dB
+[AML_HAL]      DRC mode: LINE MODE
+
+-------------[AML_HAL] licence decoder --------------------------
+[AML_HAL]    dolby_lib: 2
+[AML_HAL]    build ms12 version: 2
+[AML_HAL]    dts_lib: 2
+[AML_HAL]    MS12 library size:
+             	-V2 Encrypted: 4295660
+             	-V2 Decrypted: 4294016
+             	-V1 Encrypted: -1
+             	-V1 Decrypted: -1
+[AML_HAL]    DDP library size:
+             	-lib32: 1019492
+             	-lib64: -1
+[AML_HAL]    DTS library size:
+             	-lib32: -1
+             	-lib64: -1
+
+-------------[AML_HAL] aml TV out stream -------------------------
+[AML_HAL]    streamCount: 0x3
+[AML_HAL]    stream outs:
+
+AML Audio Patches:
+  patch 0: handle 3
+    [src  0]
+	-id(30), role(SOURCE), type(MIX)
+	-port mix: io handle(197)
+    [sink 0]
+	-id(4), role(SINK), type(DEVICE)
+	-port device: type(0x400) addr()
+  patch 1: handle 2
+    [src  0]
+	-id(8), role(SOURCE), type(MIX)
+	-port mix: io handle(61)
+    [sink 0]
+	-id(1), role(SINK), type(DEVICE)
+	-port device: type(0x2) addr()
+  patch 2: handle 1
+    [src  0]
+	-id(1), role(SOURCE), type(MIX)
+	-port mix: io handle(13)
+    [sink 0]
+	-id(1), role(SINK), type(DEVICE)
+	-port device: type(0x2) addr()
+
+-------------[AML_HAL] audio device patch [not create]-----------
+
+----------------- [BEGIN] Dump Ms12 Info -----------------
+
+[Ms12 Info]    Dolby MS12 SIDK version: Version:2.4.1.f0fd5f62
+[Ms12 Info]    Dolby MS12 SIDK git version: f0fd5f62b7342a4ce5f21a3fc830a8939c776821, branch: ms12-dual-main
+[Ms12 Info]    Dolby MS12 SIDK version serial: 2040001f0fd5f62
+[Ms12 Info]    Dolby MS12 SIDK Last Changed: Date:   Mon Jun 16 01:43:27 2025 -0700
+[Ms12 Info]    Dolby MS12 SIDK Last Build:  Mon Jun 16 08:50:32 AM UTC 2025
+[Ms12 Info]    Dolby MS12 SIDK Builer Name: Amlogic SH multi-media team
+[Ms12 Info]    Dolby MS12 enable, customer info AML-A-INFO:XIAOMI_S7D_Android_U32_v20250617
+[Ms12 Info]    main_volume: 1.000000
+[Ms12 Info]    main buffer size: 0, main current position: 0
+[Ms12 Info]    system buffer size: 0, system current position: 0
+[Ms12 Info]    scheduler state: standby
+-----------------------------------------------------------
+  USE CASE:
+  OTT SIGNAL PROCESSING GRAPH
+  DOLBY DIGITAL PLUS TRANSCODING - DUAL MAIN INPUT
+-----------------------------------------------------------
+  HDMI output type:                 Full HDMI
+  Connected AVR/TV:                 non-ATMOS
+-----------------------------------------------------------
+  System Sound Mixing:              on
+  Application Sound Mixing:         on
+  UI Sound Mixing:                  off
+  File playback:                    off
+  Always Audio Out:                 on
+  Channel Mode Locking:             off
+  Dolby Atmos Lock:                 off
+  UDC Enforce Timeslice:            off
+-----------------------------------------------------------
+  Parameter Settings:
+-----------------------------------------------------------
+  Input Bitstream Main:               /data/main.ac3
+  Input Bitstream Main2:              dummy.ac3
+  Input Wavefile System Sound:        /data/system48000Hz.wav
+  Input Wavefile Application Sound:   /data/app48000Hz.wav
+  AC3 output bitstream:               /data/output.ac3
+  EC3 output bitstream:               /data/output.ec3
+  PCM Stereo Downmix Output Main:     /data/outputdownmix.wav
+  PCM MC Virtualizer Output:          /data/outputmulti.wav
+  PCM MC Output is:                   active
+  RF mode (affects 2ch only):         off
+  Downmix type (2ch):                 LtRt
+  DRC cut/boost factor (2ch):         0%, 0%
+  DRC cut/boost factor (6 or 8ch):    0%, 0%
+  System/Appication sound  Mixing:    on
+  Verbose mode:                       2
+  Evaluation mode:                    off
+
+
+------------------ [END] Dump Ms12 Info-------------------
+[Ms12 Info]    Dolby MS12 Config: Y
+
+-------------[AML_HAL]  ALSA devices status ---------------------
+  [AML_HAL] StreamOut using PCM list:
+    Card_Num:0 PCM_Num:2 Direction:PLAYBACK
+	info:
+		id:TDM-C-T9015-audio-hifi-alsaPORT-i2s fe01a000.t9015-2
+		name:
+		subname:subdevice #0
+		device:2
+		subdevice:0
+		subdevice_count:1
+		subdevices_avail:0
+	hw_params:
+		bit_depth:16
+		channels:2
+		rate:48000
+		period_size:1024
+		period_count:8
+		buffer_size:8192
+	sw_params:
+		start_threshold:1024
+		stop_threshold:8192
+		silence_threshold:0
+		silence_size:0
+	status:
+		state:RUNNING
+		trigger_time:1797133311.368570661
+		tstamp:1797133415.151403919
+		avail:7040
+		avail_max:7040
+		-----
+		hw_ptr:4981888
+		appl_ptr:4983040
+    Card_Num:0 PCM_Num:4 Direction:PLAYBACK
+	info:
+		id:SPDIF-dummy-alsaPORT-spdif soc:dummy-4
+		name:
+		subname:subdevice #0
+		device:4
+		subdevice:0
+		subdevice_count:1
+		subdevices_avail:0
+	hw_params:
+		bit_depth:16
+		channels:2
+		rate:48000
+		period_size:1024
+		period_count:8
+		buffer_size:8192
+	sw_params:
+		start_threshold:2048
+		stop_threshold:8192
+		silence_threshold:0
+		silence_size:0
+	status:
+		state:RUNNING
+		trigger_time:1797133311.368777578
+		tstamp:1797133415.151474419
+		avail:5632
+		avail_max:5632
+		-----
+		hw_ptr:4981760
+		appl_ptr:4984320
+  [AML_HAL] mixer using PCM list:
+	[AML_HAL] device or audioMixer is NULL !
+  [AML_HAL] StreamIn using PCM list: None!
+
+-------------[AML_HAL] ALSA mixer status ------------------------
+Number of controls: 74
+ctl	type	num	name                                    value
+0	INT	2	DAC Digital Playback Volume             251, 251 (range 0->255)
+1	ENUM	1	DAC Extra Digital Gain                  > 0dB, 6dB, 12dB, 18dB, 
+2	ENUM	1	PDM Filter Mode                         Filter Mode 0, > Filter Mode 1, Filter Mode 2, Filter Mode 3, Filter Mode 4, 
+3	ENUM	1	PDM HCIC shift gain from coeff          > keep with coeff, shift with -0x4, 
+4	ENUM	1	PDM Dclk                                > PDM Dclk 3.072m, support 8k/16k/32k/48k/64k/96k, PDM Dclk 1.024m, support 8k/16k, PDM Dclk   768k, support 8k/16k, PDM Dclk 2.048m, support 32k/16k/8k, 
+5	ENUM	1	PDM Low Power mode                      > PDM Normal Mode, PDM Low Power Mode, 
+6	ENUM	1	PDM Train                               > Disabled, Enable, 
+7	ENUM	1	PDM Bypass                              > PCM Data, Raw Data/Bypass Data, 
+8	INT	1	PDM Gain                                40 (range 0->48)
+9	BOOL	1	PDM A Train Debug Enable                Off
+10	ENUM	1	SPDIFIN audio samplerate                > N/A, 32000, 44100, 48000, 88200, 96000, 176400, 192000, 
+11	ENUM	1	SPDIFIN Audio Type                      LPCM, AC3, EAC3, DTS, DTS-HD, TRUEHD, PAUSE, > NOT_READY, 
+12	ENUM	1	Audio spdif format                      Stereo PCM, DTS RAW Mode, > Dolby Digital, DTS, Dolby Digital Plus, DTS-HD, Multi-channel LPCM, Dolby TrueHD, DTS-HD MA, HIGH SR Stereo LPCM, Dolby Digital(Layout B), One Bit Audio, 
+13	BOOL	1	Audio spdif mute                        Off
+14	ENUM	1	Audio spdifin source                    > spdifin pad, spdifout, N/A, HDMIRX, 
+15	BOOL	1	Audio hdmi-out mute                     Off
+16	INT	1	spdif out channel status                34603010 (range 0->-1)
+17	INT	1	SPDIF CLK Fine Setting                  6144000 (range 0->2000000)
+18	BOOL	1	Audio spdif_b mute                      Off
+19	ENUM	1	Audio spdif_b format                    Stereo PCM, DTS RAW Mode, Dolby Digital, DTS, > Dolby Digital Plus, DTS-HD, Multi-channel LPCM, Dolby TrueHD, DTS-HD MA, HIGH SR Stereo LPCM, Dolby Digital(Layout B), One Bit Audio, 
+20	INT	1	SPDIF_B CLK Fine Setting                24576000 (range 0->2000000)
+21	INT	1	spdif_b out channel status              235929602 (range 0->-1)
+22	ENUM	1	Loopback datain source                  TDMIN_A, TDMIN_B, TDMIN_C, SPDIFIN, > PDMIN, 
+23	ENUM	1	Loopback tdmin lb source                TDMOUT_A, TDMOUT_B, > TDMOUT_C, TDMIN_A, TDMIN_B, TDMIN_C, TDMIN_A_D, TDMIN_B_D, TDMIN_C_D, 
+24	INT	1	TDMOUT_A GAIN                           255 (range 0->255)
+25	BOOL	1	TDMOUT_A Mute                           Off
+26	INT	1	TDMOUT_C GAIN                           255 (range 0->255)
+27	BOOL	1	TDMOUT_C Mute                           Off
+28	ENUM	1	Lineout left P switch                   None, > LOLP_SEL_DACL, LOLP_SEL_DACL_INV, 
+29	ENUM	1	Lineout left N switch                   None, > LOLN_SEL_DACL_INV, LOLN_SEL_DACL, 
+30	ENUM	1	Lineout right P switch                  None, > LORP_SEL_DACR, LORP_SEL_DACR_INV, 
+31	ENUM	1	Lineout right N switch                  None, > LORN_SEL_DACR_INV, LORN_SEL_DACR, 
+32	ENUM	1	Hardware resample enable                > Disable, Enable:32K, Enable:44K, Enable:48K, Enable:88K, Enable:96K, Enable:176K, Enable:192K, Enable:16K, 
+33	ENUM	1	Hw resample module                      TDMIN_A, TDMIN_B, TDMIN_C, SPDIFIN, PDMIN, FRATV, TDMIN_LB, LOOPBACK_A, > FRHDMIRX, LOOPBACK_B, SPDIFIN_LB, EARCRX_DMAC, FRHDMIRX_PAO, RESERVED_0, RESERVED_1, VAD, 
+34	ENUM	1	Audio In Source                         TDMIN_A, TDMIN_B, TDMIN_C, SPDIFIN, PDMIN, FRATV, TDMIN_LB, LOOPBACK_A, FRHDMIRX, LOOPBACK_B, SPDIFIN_LB, EARCRX_DMAC, RESERVED_0, RESERVED_1, RESERVED_2, VAD, 
+35	ENUM	1	Audio Out Sink                          TDMIN_A, TDMIN_B, TDMIN_C, SPDIFIN, PDMIN, FRATV, TDMIN_LB, LOOPBACK_A, FRHDMIRX, LOOPBACK_B, SPDIFIN_LB, EARCRX_DMAC, RESERVED_0, RESERVED_1, RESERVED_2, VAD, 
+36	BOOL	1	AED DC cut enable                       On
+37	BOOL	1	AED Noise Detect enable                 Off
+38	BOOL	1	AED EQ enable                           Off
+39	BYTE	400	AED EQ Parameters                       00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 80, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00
+40	BOOL	1	AED Multi-band DRC enable               Off
+41	BYTE	80	AED Crossover Filter Parameters         00, 00, 03, 19, 00, 00, 06, 32, 00, 00, 03, 19, 03, 04, fa, 54, 00, 7b, 12, 10, 00, 7d, 85, ef, 03, 04, f4, 22, 00, 7d, 85, ef, 03, 04, fa, 54, 00, 7b, 12, 10, 00, 08, 38, 8a, 00, 10, 71, 13, 00, 08, 38, 8a, 03, 81, c1, 39, 00, 1f, 20, ee, 00, 47, 57, ed, 03, 71, 50, 25, 00, 47, 57, ed, 03, 81, c1, 39, 00, 1f, 20, ee
+42	BYTE	120	AED Multi-band DRC Parameters           00, 01, 2a, a0, 00, 7e, d5, 60, 00, 00, 0e, ff, 00, 7f, f1, 01, 00, 00, 95, a8, 00, 7f, 6a, 58, 00, 00, 00, 00, 00, 00, 00, 00, 00, 04, 00, 00, 00, 00, 00, 00, 00, 02, e5, 78, 00, 7d, 1a, 88, 00, 00, 0e, ff, 00, 7f, f1, 01, 00, 01, 2a, a0, 00, 7e, d5, 60, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 04, 00, 00, 00, 05, ba, 29, 00, 7a, 45, d7, 00, 00, 0e, ff, 00, 7f, f1, 01, 00, 05, ba, 29, 00, 7a, 45, d7, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 04, 00, 00
+43	BOOL	1	AED Full-band DRC enable                Off
+44	BYTE	72	AED Full-band DRC Parameters            00, 00, 4a, ea, 00, 7f, b5, 16, 00, 02, e5, 78, 00, 7d, 1a, 88, 00, 00, 00, 00, 00, 00, 00, 00, 00, 00, 0e, ff, 00, 7f, f1, 01, 00, 00, 0e, ff, 00, 7f, f1, 01, ce, 00, 00, 00, 00, 04, 00, 00, 00, 05, ba, 29, 00, 7a, 45, d7, 00, 00, 00, 90, ce, 00, 00, 00, 00, 04, 00, 00, 00, 00, 00, 00
+45	INT	1	AED Lch volume                          207 (range 0->255)
+46	INT	1	AED Rch volume                          207 (range 0->255)
+47	INT	1	AED master volume                       831 (range 0->1023)
+48	INT	1	AED Clip THD                            8388607 (range 0->8388607)
+49	INT	1	AED Mixer Gain LL                       262144 (range 0->67108863)
+50	INT	1	AED Mixer Gain RL                       0 (range 0->67108863)
+51	INT	1	AED Mixer Gain LR                       0 (range 0->67108863)
+52	INT	1	AED Mixer Gain RR                       262144 (range 0->67108863)
+53	BOOL	1	VAD enable                              Off
+54	ENUM	1	VAD Source sel                          TDMIN_A, TDMIN_B, TDMIN_C, SPDIFIN, > PDMIN, LOOPBACK_B, TDMIN_LB, LOOPBACK_A, 
+55	BOOL	1	VAD Switch                              Off
+56	BOOL	1	VAD Test                                Off
+57	INT	1	VAD wake up timeout fs count            200 (range 0->4096)
+58	INT	1	SPDIFIN Channel Status                  0 (range 0->-1)
+59	ENUM	1	SPDIFOUT Lane0 Left Channel Swap        > Swap To CH0, Swap To CH1, Swap To CH2, Swap To CH3, Swap To CH4, Swap To CH5, Swap To CH6, Swap To CH7, 
+60	ENUM	1	SPDIFOUT Lane0 Right Channel Swap       Swap To CH0, > Swap To CH1, Swap To CH2, Swap To CH3, Swap To CH4, Swap To CH5, Swap To CH6, Swap To CH7, 
+61	ENUM	1	SPDIFOUT Mixer Channel                  > Disable Mix, Lane0 Mix Left and Right Channel, 
+62	INT	1	SPDIFOUT Channel Status                 34603010 (range 0->-1)
+63	ENUM	1	audio locker enable                     Disable, Enable, 
+64	ENUM	1	audio inskew set                        > 0, 1, 2, 3, 4, 5, 6, 
+65	ENUM	1	tdmout_c binv set                       > 0, 1, 
+66	BOOL	1	DTV clk force MPLL                      Off
+67	ENUM	1	Audio HAL Format                        > PCM, DTS_EXPRESS, DOLBY_DIGITAL, DTS, DOLBY_DIGITAL_PLUS, DTS_HD, MULTI_CHANNEL PCM, DOLBY_TRUEHD, DTS_HD_MA, HIFI PCM, DOLBY_AC4, DOLBY_MAT, DOLBY_DDP_ATMOS, DOLBY_THD_ATMOS, DOLBY_MAT_ATMOS, DOLBY_AC4_ATMOS, DTS_HP, DOLBY_DDP_ATMOS_PROMPT_ON_ATMOS, DOLBY_THD_ATMOS_PROMPT_ON_ATMOS, DOLBY_MAT_ATMOS_PROMPT_ON_ATMOS, DOLBY_AC4_ATMOS_PROMPT_ON_ATMOS, 
+68	BYTE	1	AML chip id                             47
+69	INT	1	Media Video Delay                       0 (range 0->0)
+70	ENUM	1	HDMITX Audio Source Select              Spdif, Spdif_b, Tdm_A, Tdm_B, > Tdm_C, 
+71	ENUM	1	Audio I2S to HDMITX Format              > Stereo PCM, DTS RAW Mode, Dolby Digital, DTS, Dolby Digital Plus, DTS-HD, Multi-channel LPCM, Dolby TrueHD, DTS-HD MA, HIGH SR Stereo LPCM, Dolby Digital(Layout B), One Bit Audio, 
+72	INT	1	Audio I2S to HDMITX Mask                0 (range 0->15)
+73	INT	1	AI Sort Result                          0 (range 0->0)
+
+  ++++++++++++++++++++++ patch sets ++++++++++++++++++++++
+  - patch set num: 0
+   - id: 3
+    - port_config(0xec58a070)
+	-id(30), role(AUDIO_PORT_ROLE_SOURCE), type(AUDIO_PORT_TYPE_MIX)
+	-config_mask(0x7)
+	-sample_rate(48000), channel_mask(0x1), format(0x1)
+	-gain.index(0)
+	-gain.mode(0)
+	-gain.channel_mask(0)
+	-gain.value0(0)
+	-gain.value1(0)
+	-gain.value2(0)
+	-gain.ramp_duration_ms(0)
+	-port mix: iohandle(197)
+    - port_config(0xec58adf4)
+	-id(4), role(AUDIO_PORT_ROLE_SINK), type(AUDIO_PORT_TYPE_DEVICE)
+	-config_mask(0x7)
+	-sample_rate(32000), channel_mask(0x1), format(0xa000000)
+	-gain.index(0)
+	-gain.mode(0)
+	-gain.channel_mask(0)
+	-gain.value0(0)
+	-gain.value1(0)
+	-gain.value2(0)
+	-gain.ramp_duration_ms(0)
+	-port device: type(0x400) addr()
+  - patch set num: 1
+   - id: 2
+    - port_config(0xec586050)
+	-id(8), role(AUDIO_PORT_ROLE_SOURCE), type(AUDIO_PORT_TYPE_MIX)
+	-config_mask(0x7)
+	-sample_rate(48000), channel_mask(0x3), format(0x1)
+	-gain.index(0)
+	-gain.mode(0)
+	-gain.channel_mask(0)
+	-gain.value0(0)
+	-gain.value1(0)
+	-gain.value2(0)
+	-gain.ramp_duration_ms(0)
+	-port mix: iohandle(61)
+    - port_config(0xec586dd4)
+	-id(1), role(AUDIO_PORT_ROLE_SINK), type(AUDIO_PORT_TYPE_DEVICE)
+	-config_mask(0)
+	-sample_rate(0), channel_mask(0), format(0)
+	-gain.index(0)
+	-gain.mode(0)
+	-gain.channel_mask(0)
+	-gain.value0(0)
+	-gain.value1(0)
+	-gain.value2(0)
+	-gain.ramp_duration_ms(0)
+	-port device: type(0x2) addr()
+  - patch set num: 2
+   - id: 1
+    - port_config(0xec580020)
+	-id(1), role(AUDIO_PORT_ROLE_SOURCE), type(AUDIO_PORT_TYPE_MIX)
+	-config_mask(0x7)
+	-sample_rate(48000), channel_mask(0x3), format(0x1)
+	-gain.index(0)
+	-gain.mode(0)
+	-gain.channel_mask(0)
+	-gain.value0(0)
+	-gain.value1(0)
+	-gain.value2(0)
+	-gain.ramp_duration_ms(0)
+	-port mix: iohandle(13)
+    - port_config(0xec580da4)
+	-id(1), role(AUDIO_PORT_ROLE_SINK), type(AUDIO_PORT_TYPE_DEVICE)
+	-config_mask(0)
+	-sample_rate(0), channel_mask(0), format(0)
+	-gain.index(0)
+	-gain.mode(0)
+	-gain.channel_mask(0)
+	-gain.value0(0)
+	-gain.value1(0)
+	-gain.value2(0)
+	-gain.ramp_duration_ms(0)
+	-port device: type(0x2) addr()
+  ++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+
+
+  HDMI Connect status: 1
+  HDMI Arc Connect status: 0 
+  last hdmi/arc audio cap:
+   - PCM
+     -  is support 0
+   - DTS
+     -  is support 0
+   - DTSHD
+     -  is support 0
+   - DD
+     -  is support 1
+     -  max_channels: 6
+     -    samplerate: [192k][ ] [176.4k][ ] [96k][ ] [88.2k][ ] [48k][ ] [44.1k][ ] [32k][ ]
+     -  max_bit_rate: 0
+     - atmos_support: false
+   - DDP
+     -  is support 0
+-------------[MITV_HAL]-------------
+-[MITV_HAL]      xiaoai_work           : 0
+-[MITV_HAL]      MiTTSisOn             : 0
+-[MITV_HAL]      mitv_gain             : 0.000000
+-[MITV_HAL]      gain_type             : 0
+
+  Spdif Connect status: 0
+  HDMI Connect status: 1
+  USB Headset Connect status: 0
+  Bluetooth a2dp Connect status: 0
+  HeadPhone Connect status: 0
+  Spdif Mute status: 0
+  Spdif Wait reconf: 0
+  Wait Format reconf: 0
+  Mute spdif count: 0
+  Device switch mute: 1
+  Forceuse device: 0x0
+  HP/Speaker cowork: 0x0
+  shutdown status: 0
+-------------[Misound is not used]-------------
+
+-------------[AML_HAL] primary audio hal End---------------------
+
+USB audio module:
+  No output streams.
+
+  No input streams.
+
+Reroute submix audio module:
+ route[0], rate=0 addr=[]
+ route[1], rate=0 addr=[]
+ route[2], rate=0 addr=[]
+ route[3], rate=0 addr=[]
+ route[4], rate=0 addr=[]
+ route[5], rate=0 addr=[]
+ route[6], rate=0 addr=[]
+ route[7], rate=0 addr=[]
+ route[8], rate=0 addr=[]
+ route[9], rate=48000 addr=[]
+
+Patches:
+  Patch 12: No software bridge (thread 0x0 => thread 0x0) thread 0xef338dd0 num sinks (1) first device type 00000002
+  Patch 20: No software bridge (thread 0x0 => thread 0x0) thread 0xee07add0 num sinks (1) first device type 00000002
+  Patch 28: No software bridge (thread 0x0 => thread 0x0) thread 0xef160490 num sinks (1) first device type 00000400
+
+Device Effects:
+
+Sound Dose:
+CSD is disabled
+Rejected setParameters:
+
+App setParameters:
+
+System setParameters:
+    12-12 22:37:24.320 UID     0, 1 KVP received: hal_param_soundbar_mode=0
+    12-12 22:37:25.081 UID  1000, 1 KVP received: BT_SCO=off
+    12-12 22:37:25.081 UID  1000, 1 KVP received: A2dpSuspended=false
+    12-12 22:37:25.082 UID  1000, 1 KVP received: LeAudioSuspended=false
+    12-12 22:37:25.122 UID     0, 1 KVP received: hal_param_enable_drc_rf_mode=1
+    12-12 22:37:25.125 UID     0, 1 KVP received: cmd_aed_lr_ch_volume_mute=0
+    12-12 22:37:25.128 UID     0, 1 KVP received: hal_param_dialogue_enhancement=0
+    12-12 22:37:25.140 UID     0, 1 KVP received: hal_param_dmx_mode=0
+    12-12 22:37:25.142 UID     0, 1 KVP received: hal_param_force_ddp=0
+    12-12 22:37:25.147 UID     0, 1 KVP received: dtsx_spk_drc=1
+    12-12 22:37:25.152 UID     0, 1 KVP received: hal_param_out_dev_delay_time_ms=0
+    12-12 22:37:25.161 UID     0, 1 KVP received: hal_param_out_dev_delay_time_ms=65536
+    12-12 22:37:25.164 UID     0, 1 KVP received: hal_param_out_dev_delay_time_ms=131072
+    12-12 22:37:25.171 UID     0, 1 KVP received: hal_param_out_dev_delay_time_ms=196608
+    12-12 22:37:25.184 UID     0, 1 KVP received: hal_param_spdif_coexist_other=1
+    12-12 22:37:25.200 UID     0, 1 KVP received: audio_enhancement_gain=0
+    12-12 22:37:25.203 UID     0, 1 KVP received: audio_enhancement_enable=0
+    12-12 22:37:25.300 UID     0, 1 KVP received: aq_tuning=aiaq -enable 0
+    12-12 22:37:26.951 UID     0, 1 KVP received: hdmi_format=5
+    12-12 22:37:52.557 UID  1000, 1 KVP received: mitv_home=off
+Historical Thread Log 12-12 22:37:20.451 - 
+- Output thread 0xef148130, name AudioOut_55, tid 691, type 4 (OFFLOAD):
+-   I/O handle: 85
+-   Standby: yes
+-   Sample rate: 22050 Hz
+-   HAL frame count: 32768
+-   HAL format: 0xb000000 (AUDIO_FORMAT_DTS)
+-   HAL buffer size: 32768 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0xb000000 (AUDIO_FORMAT_DTS)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=1 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 32768
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xee164040
+-   Mixer buffer: 0xf34a2000
+-   Effect buffer: 0xf3624000
+-   Fast track availMask=0xfe
+-   Standby delay ns=1000000000
+-   AudioStreamOut: 0xee96b620 flags 0x51 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_HW_AV_SYNC)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec301090------------------
+- 		-usecase: RAW_HWSYNC
+- 		-out device: 0x2
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:-inf, 1:-inf, 2:-inf, 3:-inf, 4:-inf, 5:-inf, 6:-inf, 7:-inf, 8:-inf, 9:-inf, 10:-inf, 11:-inf, 12:-inf, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:20.458 - 
+- Input thread 0xedf34ea0, name AudioIn_E, tid 693, type 3 (RECORD):
+-   I/O handle: 14
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 1024
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 4096 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xf436c930 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------in: 0xee044510------------------
+- [AML_HAL] io_handle          :         14 | source  :                 MIC | device : IN_BUILTIN_MIC(0x80000004)
+- [AML_HAL] config channels    :          2 | rate             :      48000 | format           : 0
+- [AML_HAL] hal_channel_mask   :        0xc | requested_rate   :      48000 | hal_format       : PCM_16_BIT(0x1)
+- [AML_HAL] standby            :          1 | mute_flag        :          0 |
+- 
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:20.469 - 
+- Input thread 0xedf34ea0, name AudioIn_16, tid 695, type 3 (RECORD):
+-   I/O handle: 22
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 1024
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 4096 bytes
+-   Channel count: 2
+-   Channel mask: 0x0000000c (left, right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=0 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   AudioStreamIn: 0xf436c5b0 flags 0 (AUDIO_INPUT_FLAG_NONE)
+-   Frames read: 0
+-   No active record clients
+-   Hal stream dump:
+-       Signal power history: (none)
+-   Fast capture thread: no
+-   Fast track available: no
+-   FastCapture not initialized
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:28.794 
+Historical Thread Log 12-12 22:37:28.955 - 
+- Output thread 0xee0c6dc0, name AudioMmapOut_85, tid 1328, type 5 (MMAP_PLAYBACK):
+-   I/O handle: 133
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 2048
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 8192 bytes
+-   Channel count: 2
+-   Channel mask: 0x00000003 (front-left, front-right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Attributes: content type 0 usage 0 source 0
+-   Session: 0 port Id: 0
+-   No active clients
+-   Stream type: 3 Stream volume: 1.000000 HAL volume: 1.000000 Stream mute 0
+-   Master volume: 1.000000 Master mute 0
+-   0 Tracks
+- 
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:28.998 - 
+- Output thread 0xef1542e0, name AudioOut_9D, tid 1334, type 1 (DIRECT):
+-   I/O handle: 157
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 2058
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 8232 bytes
+-   Channel count: 2
+-   Channel mask: 0x00000003 (front-left, front-right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x3 (front-left, front-right)
+-   Normal frame count: 2058
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xef2464c0
+-   Mixer buffer: 0xef150260
+-   Effect buffer: 0xef15c400
+-   Fast track availMask=0xfe
+-   Standby delay ns=0
+-   AudioStreamOut: 0xee96a860 flags 0x41 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_HW_AV_SYNC)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec302950------------------
+- 		-usecase: PCM_HWSYNC
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-       Signal power history: (none)
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:-inf, 1:-inf, 2:-inf, 3:-inf, 4:-inf, 5:-inf, 6:-inf, 7:-inf, 8:-inf, 9:-inf, 10:-inf, 11:-inf, 12:-inf, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.089 - 
+- Output thread 0xef148130, name AudioOut_65, tid 1288, type 1 (DIRECT):
+-   I/O handle: 101
+-   Standby: yes
+-   Sample rate: 32000 Hz
+-   HAL frame count: 768
+-   HAL format: 0xa000000 (AUDIO_FORMAT_E_AC3)
+-   HAL buffer size: 768 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0xa000000 (AUDIO_FORMAT_E_AC3)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 768
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xf0446940
+-   Mixer buffer: 0xee6c2600
+-   Effect buffer: 0xee6c0020
+-   Fast track availMask=0xfe
+-   Standby delay ns=20000000
+-   AudioStreamOut: 0xee96bb70 flags 0x1 (AUDIO_OUTPUT_FLAG_DIRECT)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec301090------------------
+- 		-usecase: RAW_DIRECT
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.099 - 
+- Output thread 0xef140010, name AudioOut_6D, tid 1296, type 4 (OFFLOAD):
+-   I/O handle: 109
+-   Standby: yes
+-   Sample rate: 22050 Hz
+-   HAL frame count: 32768
+-   HAL format: 0xb000000 (AUDIO_FORMAT_DTS)
+-   HAL buffer size: 32768 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0xb000000 (AUDIO_FORMAT_DTS)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=1 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 32768
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xee164040
+-   Mixer buffer: 0xf34a2000
+-   Effect buffer: 0xf3624000
+-   Fast track availMask=0xfe
+-   Standby delay ns=1000000000
+-   AudioStreamOut: 0xee96a900 flags 0x11 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec304a50------------------
+- 		-usecase: RAW_DIRECT
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.104 - 
+- Output thread 0xef14c1c0, name AudioOut_75, tid 1315, type 4 (OFFLOAD):
+-   I/O handle: 117
+-   Standby: yes
+-   Sample rate: 22050 Hz
+-   HAL frame count: 32768
+-   HAL format: 0xb000000 (AUDIO_FORMAT_DTS)
+-   HAL buffer size: 32768 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0xb000000 (AUDIO_FORMAT_DTS)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=1 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 32768
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xee140020
+-   Mixer buffer: 0xf27f6000
+-   Effect buffer: 0xf26f7000
+-   Fast track availMask=0xfe
+-   Standby delay ns=1000000000
+-   AudioStreamOut: 0xee96bad0 flags 0x51 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_HW_AV_SYNC)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec300010------------------
+- 		-usecase: RAW_HWSYNC
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.114 - 
+- Output thread 0xef1440a0, name AudioOut_7D, tid 1327, type 4 (OFFLOAD):
+-   I/O handle: 125
+-   Standby: yes
+-   Sample rate: 44100 Hz
+-   HAL frame count: 8192
+-   HAL format: 0x22000000 (AUDIO_FORMAT_AC4)
+-   HAL buffer size: 8192 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x22000000 (AUDIO_FORMAT_AC4)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=1 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 8192
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xef2421a0
+-   Mixer buffer: 0xee14c020
+-   Effect buffer: 0xee170060
+-   Fast track availMask=0xfe
+-   Standby delay ns=1000000000
+-   AudioStreamOut: 0xee96a040 flags 0x11 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec305290------------------
+- 		-usecase: RAW_DIRECT
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.118 - 
+- Output thread 0xee0c6dc0, name AudioMmapOut_8D, tid 1330, type 5 (MMAP_PLAYBACK):
+-   I/O handle: 141
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 2048
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 8192 bytes
+-   Channel count: 2
+-   Channel mask: 0x00000003 (front-left, front-right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Attributes: content type 0 usage 0 source 0
+-   Session: 0 port Id: 0
+-   No active clients
+-   Stream type: 3 Stream volume: 1.000000 HAL volume: 1.000000 Stream mute 0
+-   Master volume: 1.000000 Master mute 0
+-   0 Tracks
+- 
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.122 - 
+- Output thread 0xef158370, name AudioOut_95, tid 1331, type 4 (OFFLOAD):
+-   I/O handle: 149
+-   Standby: yes
+-   Sample rate: 32000 Hz
+-   HAL frame count: 2048
+-   HAL format: 0x9000000 (AUDIO_FORMAT_AC3)
+-   HAL buffer size: 2048 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x9000000 (AUDIO_FORMAT_AC3)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=0 disc=1 cold=0 nRdy=0 err=0 jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 2048
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xee8018e0
+-   Mixer buffer: 0xef240020
+-   Effect buffer: 0xef24c980
+-   Fast track availMask=0xfe
+-   Standby delay ns=1000000000
+-   AudioStreamOut: 0xee96a4a0 flags 0x51 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_COMPRESS_OFFLOAD|AUDIO_OUTPUT_FLAG_HW_AV_SYNC)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec3018d0------------------
+- 		-usecase: RAW_HWSYNC
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.128 - 
+- Output thread 0xef1542e0, name AudioOut_A5, tid 1336, type 1 (DIRECT):
+-   I/O handle: 165
+-   Standby: yes
+-   Sample rate: 32000 Hz
+-   HAL frame count: 768
+-   HAL format: 0xa000000 (AUDIO_FORMAT_E_AC3)
+-   HAL buffer size: 768 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0xa000000 (AUDIO_FORMAT_E_AC3)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 768
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xf0441660
+-   Mixer buffer: 0xee6c32a0
+-   Effect buffer: 0xee6c3f40
+-   Fast track availMask=0xfe
+-   Standby delay ns=0
+-   AudioStreamOut: 0xee96a9a0 flags 0x41 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_HW_AV_SYNC)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec302950------------------
+- 		-usecase: RAW_HWSYNC
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.133 - 
+- Output thread 0xef150250, name AudioOut_AD, tid 1337, type 1 (DIRECT):
+-   I/O handle: 173
+-   Standby: yes
+-   Sample rate: 32000 Hz
+-   HAL frame count: 2048
+-   HAL format: 0x9000000 (AUDIO_FORMAT_AC3)
+-   HAL buffer size: 2048 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x9000000 (AUDIO_FORMAT_AC3)
+-   Processing frame size: 1 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 2048
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xee8052a0
+-   Mixer buffer: 0xef244340
+-   Effect buffer: 0xef24a7e0
+-   Fast track availMask=0xfe
+-   Standby delay ns=20000000
+-   AudioStreamOut: 0xee969b40 flags 0x1 (AUDIO_OUTPUT_FLAG_DIRECT)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec304210------------------
+- 		-usecase: RAW_DIRECT
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:29.139 - 
+- Output thread 0xef160490, name AudioOut_B5, tid 1340, type 1 (DIRECT):
+-   I/O handle: 181
+-   Standby: yes
+-   Sample rate: 32000 Hz
+-   HAL frame count: 2068
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 4136 bytes
+-   Channel count: 1
+-   Channel mask: 0x00000001 (front-left)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 2 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Timestamp stats: n=1 disc=1 cold=0 nRdy=0 err=0 rate=nan jitterMs(unavail) localSR(nan, nan) correctedJitterMs(unavail)
+-   Timestamp corrected: no
+-   Master volume: 1.000000
+-   Master mute: off
+-   Mixer channel Mask: 0x1 (front-left)
+-   Normal frame count: 2068
+-   Total writes: 0
+-   Delayed writes: 0
+-   Blocked in write: no
+-   Suspend count: 0
+-   Sink buffer : 0xee6033a0
+-   Mixer buffer: 0xef24eb00
+-   Effect buffer: 0xef248660
+-   Fast track availMask=0xfe
+-   Standby delay ns=0
+-   AudioStreamOut: 0xee96a310 flags 0x41 (AUDIO_OUTPUT_FLAG_DIRECT|AUDIO_OUTPUT_FLAG_HW_AV_SYNC)
+-   Frames written: 0
+-   Suspended frames: 0
+-   Hal stream dump:
+- 
+- [AML_HAL]-------------out: 0xec308c50------------------
+- 		-usecase: PCM_HWSYNC
+- 		-out device: 0x400
+- 		-is tv source stream: false
+- 		-stream status:0 _STANDBY
+- 		-standby: true
+- 		-presentation_position:0    | sec:0  nsec:0
+-       Signal power history: (none)
+-   Master balance: 0.000000  Left: 1.000000  Right: 1.000000
+-   Stream volumes in dB: 0:0, 1:-45, 2:-45, 3:0, 4:-10, 5:-10, 6:-inf, 7:-10, 8:-10, 9:-96, 10:0, 11:0, 12:0, 13:0, 14:0
+-   Normal mixer raw underrun counters: partial=0 empty=0
+-   0 Tracks
+-   0 Effect Chains
+-   Local log:
+
+Historical Thread Log 12-12 22:37:55.637 - 
+- Output thread 0xee0c6dc0, name AudioMmapOut_BD, tid 3927, type 5 (MMAP_PLAYBACK):
+-   I/O handle: 189
+-   Standby: yes
+-   Sample rate: 48000 Hz
+-   HAL frame count: 2048
+-   HAL format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   HAL buffer size: 8192 bytes
+-   Channel count: 2
+-   Channel mask: 0x00000003 (front-left, front-right)
+-   Processing format: 0x1 (AUDIO_FORMAT_PCM_16_BIT)
+-   Processing frame size: 4 bytes
+-   Pending config events: none
+-   Output devices:  (Empty device types)
+-   Input device: 0 (AUDIO_DEVICE_NONE)
+-   Audio source: 0 (AUDIO_SOURCE_DEFAULT)
+-   Attributes: content type 2 usage 14 source 0
+-   Session: 57 port Id: 29
+-   No active clients
+-   Stream type: 3 Stream volume: 1.000000 HAL volume: 1.000000 Stream mute 0
+-   Master volume: 1.000000 Master mute 0
+-   0 Tracks
+- 
+-   0 Effect Chains
+-   Local log:
+
+
+IAudioFlinger binder call profile:
+1 createTrack n=2 ave=33.2942 std=40.1113 min=4.93125 max=61.6571
+8 setMasterMute n=4 ave=0.198353 std=0.298928 min=0.031998 max=0.646249
+11 setMasterBalance n=2 ave=0.052915 std=0.0258688 min=0.034623 max=0.071207
+18 setMicMute n=5 ave=1.43182 std=1.83768 min=0.236415 max=4.63579
+19 getMicMute n=11 ave=5.35407 std=15.3711 min=0.078498 max=51.6194
+21 setParameters n=20 ave=2.65578 std=3.71639 min=0.457874 max=17.6453
+22 getParameters n=193 ave=2.6103 std=5.47482 min=0.366457 max=56.4437
+23 registerClient n=7 ave=3.76656 std=8.52173 min=0.084664 max=22.9614
+33 getRenderPosition n=6881 ave=0.27964 std=0.337975 min=0.152789 max=20.4853
+35 newAudioUniqueId n=4 ave=0.539884 std=0.670875 min=0.055374 max=1.48108
+36 acquireAudioSessionId n=2 ave=0.0472485 std=0.0022988 min=0.045623 max=0.048874
+37 releaseAudioSessionId n=1 ave=0.044332 min=0.044332 max=0.044332
+47 setLowRamDevice n=1 ave=0.098124 min=0.098124 max=0.098124
+53 getAudioHwSyncForSession n=1 ave=10.9889 min=10.9889 max=10.9889
+54 systemReady n=1 ave=0.083791 min=0.083791 max=0.083791
+58 setAudioHalPids n=1 ave=0.040123 min=0.040123 max=0.040123
+61 getMmapPolicyInfos n=2 ave=1.71627 std=0.510501 min=1.35529 max=2.07725
+63 getAAudioHardwareBurstMinUsec n=1 ave=0.031916 min=0.031916 max=0.031916
+71 getSoundDoseInterface n=1 ave=0.041416 min=0.041416 max=0.041416
+1598311760 dump n=1 ave=24.7862 min=24.7862 max=24.7862
+
+IEffect binder call profile:
+
+DeviceHalHidl binder call profile:
+createAudioPatch n=3 ave=0.799179 std=0.0845792 min=0.701707 max=0.853207
+dump n=6 ave=2.55698 std=3.67744 min=0.156916 max=7.95908
+getAudioPort n=1 ave=0.510956 min=0.510956 max=0.510956
+getHwAvSync n=1 ave=9.01516 min=9.01516 max=9.01516
+getMasterMute n=1 ave=0.059791 min=0.059791 max=0.059791
+getMasterVolume n=1 ave=0.068916 min=0.068916 max=0.068916
+getMicMute n=11 ave=5.26597 std=15.3709 min=0.06004 max=51.53
+getParameters n=583 ave=0.817265 std=3.00573 min=0.083789 max=53.944
+initCheck n=3 ave=0.141138 std=0.0166063 min=0.125958 max=0.158874
+openInputStream n=2 ave=0.594873 std=0.161633 min=0.480581 max=0.709165
+openOutputStream n=24 ave=2.50928 std=2.6848 min=0.591499 max=10.8224
+setConnectedState n=3 ave=2.09229 std=1.68013 min=0.622083 max=3.92362
+setMasterMute n=3 ave=0.0553733 std=0.00393498 min=0.050873 max=0.058166
+setMasterVolume n=3 ave=0.0616377 std=0.0072253 min=0.054873 max=0.069249
+setMicMute n=15 ave=0.407021 std=0.942582 min=0.055164 max=3.78762
+setMode n=1 ave=0.107998 min=0.107998 max=0.107998
+setParameters n=63 ave=0.687998 std=1.36195 min=0.077748 max=10.5485
+setVoiceVolume n=1 ave=0.17104 min=0.17104 max=0.17104
+supportsAudioPatches n=4 ave=0.166436 std=0.0439043 min=0.110874 max=0.218289
+
+EffectHalHidl binder call profile:
+
+StreamInHalHidl binder call profile:
+dump n=2 ave=0.251811 std=0.0295521 min=0.230915 max=0.272708
+getAudioProperties n=6 ave=0.142089 std=0.0445664 min=0.091915 max=0.202956
+getBufferSize n=4 ave=0.102686 std=0.0451138 min=0.056499 max=0.149665
+getFrameSize n=2 ave=0.071936 std=0.00256397 min=0.070123 max=0.073749
+standby n=4 ave=0.244404 std=0.122269 min=0.130956 max=0.387498
+
+StreamOutHalHidl binder call profile:
+createMmapBuffer n=1 ave=0.302541 min=0.302541 max=0.302541
+dump n=22 ave=0.580425 std=0.377222 min=0.312874 max=1.84771
+flush n=1 ave=0.375498 min=0.375498 max=0.375498
+getAudioProperties n=70 ave=0.33671 std=0.483869 min=0.070708 max=3.03629
+getBufferSize n=26 ave=0.242776 std=0.294115 min=0.081373 max=1.55104
+getFrameSize n=28 ave=0.16225 std=0.142818 min=0.064915 max=0.723748
+getHalPid n=2 ave=2.16794 std=2.7911 min=0.194332 max=4.14154
+getLatency n=88 ave=0.468741 std=0.585294 min=0.102748 max=3.98879
+getMmapPosition n=1 ave=0.777874 min=0.777874 max=0.777874
+getParameters n=19 ave=1.2717 std=1.28143 min=0.40754 max=4.54342
+getRecommendedLatencyModes n=2 ave=0.126186 std=0.00497944 min=0.122665 max=0.129707
+setEventCallback n=20 ave=0.861515 std=1.01049 min=0.135664 max=3.44691
+setLatencyModeCallback n=2 ave=0.349769 std=0.231077 min=0.186373 max=0.513165
+setParameters n=39 ave=0.522115 std=0.5188 min=0.187291 max=3.00183
+setVolume n=5 ave=4.309 std=9.10089 min=0.169249 max=20.589
+standby n=14 ave=0.881683 std=1.22574 min=0.08454 max=4.44954
+supportsDrain n=8 ave=0.527582 std=1.15955 min=0.091915 max=3.39633
+supportsPauseAndResume n=18 ave=0.474929 std=1.1269 min=0.060291 max=4.84979
+updateSourceMetadata n=6 ave=0.750936 std=1.09561 min=0.147748 max=2.97087
+
+TimeCheck:
+now 22:43:35.157
+secondChanceCount 0
+analysis [  ]
+timeout [  ]
+pending [ { IAudioFlinger::dump scheduled 22:43:35.142 deadline :38.142 tid 599 } ]
+retired [ { IAudioFlinger::getRenderPosition scheduled 22:43:21.393 deadline :24.393 tid 599 } { IAudioFlinger::getRenderPosition scheduled 22:43:21.423 deadline :24.423 tid 599 } { IAudioFlinger::getRenderPosition scheduled 22:43:21.453 deadline :24.453 tid 599 } { IAudioFlinger::getRenderPosition scheduled 22:43:21.484 deadline :24.484 tid 599 } { IAudioFlinger::getRenderPosition scheduled 22:43:21.515 deadline :24.515 tid 599 } { StreamOutHalHidl::getLatency scheduled 22:43:21.771 deadline  tid 5130 } { StreamOutHalHidl::getLatency scheduled 22:43:21.793 deadline  tid 5130 } { StreamOutHalHidl::getLatency scheduled 22:43:21.815 deadline  tid 5130 } { StreamOutHalHidl::updateSourceMetadata scheduled 22:43:21.816 deadline  tid 5130 } { StreamOutHalHidl::standby scheduled 22:43:21.839 deadline  tid 5130 } { StreamOutHalHidl::dump scheduled 22:43:35.145 deadline  tid 599 } { StreamOutHalHidl::dump scheduled 22:43:35.145 deadline  tid 599 } { StreamOutHalHidl::dump scheduled 22:43:35.146 deadline  tid 599 } { DeviceHalHidl::dump scheduled 22:43:35.148 deadline  tid 599 } { DeviceHalHidl::dump scheduled 22:43:35.155 deadline  tid 599 } { DeviceHalHidl::dump scheduled 22:43:35.155 deadline  tid 599 } ]

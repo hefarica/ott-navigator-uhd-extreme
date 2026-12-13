@@ -1,0 +1,33 @@
+t185 2026-12-12T22:39:00.4729081-05:00
+http_pid=38404
+18082
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 664
+WaitTime: 686
+Complete
+UI hierchary dumped to: /sdcard/t185-ui.xml
+texts=Emisión en directo | Guía de TV | Biblioteca multimedia | Buscar | Emisoras de radio | Ajustes
+mCurrentFocus=Window{b8ad0d7 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+Libraries NOT loaded:
+Libraries loaded:
+ Library dpe
+  path: /vendor/lib/soundfx/libdpe.so
+  DPE / DPE Labs
+    UUID: 3f16eef0-7459-11ec-9272-020017000b7b
+    TYPE: f70bcbf4-7457-11ec-b4f0-020017000b7b
+    apiVersion: 00020000
+    flags: 00C00204
+ Library virtualx
+  path: /vendor/lib/soundfx/libvirtualx.so
+  VirtualX_V4 / DTS Labs
+    UUID: 61821587-ce3c-4aac-9122-86d874ea1fb1
+    TYPE: 5112a99e-b8b9-4c5e-91fd-a804d29c36b2
+    apiVersion: 00020000
+    flags: 00C00204
+ Library ms12v2dapwrapper
+  path: /vendor/lib/soundfx/libms12v2dapwrapper.so
+  MS12v2 DAP / MS12 Labs
+    UUID: 86cafba6-3ff3-485d-b8df-0de96b34b272

@@ -1,0 +1,11 @@
+t185 run2 2026-12-12T22:40:27.0302132-05:00
+Starting: Intent { cmp=com.hfrc.ottnavigator.uhdextreme/.MainActivity (has extras) }
+Status: ok
+LaunchState: COLD
+Activity: com.hfrc.ottnavigator.uhdextreme/.MainActivity
+TotalTime: 2196
+WaitTime: 2214
+Complete
+mCurrentFocus=Window{5df8d02 u0 com.hfrc.ottnavigator.uhdextreme/com.hfrc.ottnavigator.uhdextreme.MainActivity}
+UI hierchary dumped to: /sdcard/t185-play.xml
+texts=Emisión en directo | Guía de TV | Biblioteca multimedia | Buscar | Emisoras de radio | Ajustes | ▣  Reproduciendo

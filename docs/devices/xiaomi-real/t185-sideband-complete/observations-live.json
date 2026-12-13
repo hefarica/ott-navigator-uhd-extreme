@@ -1,0 +1,73 @@
+{
+  "task": "t185",
+  "receipt": "receipt-v2-sideband-live-n_d.json",
+  "receipt_state": "N_D",
+  "receipt_requested_state": "PASS",
+  "no_pass_claim": true,
+  "device": "MiTV-AFMU1 / Android 14 API34 / armeabi-v7a",
+  "fixture": {
+    "file": "fixture-1080p-sdr-tone.ts",
+    "size_bytes": 31941576,
+    "sha256": "FB3097815F980D13D750868BB015FDCB914C3692019E0D7213BADE8C44F3D873",
+    "video": "H.264 1920x1080 25 fps yuv420p",
+    "audio": "AAC 48 kHz mono continuous 440 Hz tone",
+    "duration_s": 30,
+    "served": "127.0.0.1:18082 via adb reverse; local only"
+  },
+  "live_run": {
+    "started": "2026-12-12T22:40:42-05:00",
+    "player_state": "PLAYING",
+    "dropped_frames": 0,
+    "rss_mb": "126-132",
+    "policy": "path=TUNNEL hook=true presented=1920x1080 hdr=false requestTunneling=true glDisabled=true canvas=1920x1080 canvasLimited=false",
+    "gl": "UHDGLES HOLD_NATIVE reason=TUNNEL active: GL chain disabled by exclusivity (presented=1920x1080)",
+    "tunnel_audio": "Mediahal_VideoTunnelRenderer [syncWithAudio] audio have started; audio_hw_hal_stream sync_mode:tunnel; Tunnelrender(12)",
+    "hwc_layer": {
+      "name": "SurfaceView[com.hfrc.ottnavigator.uhdextreme/MainActivity](BLAST)#147",
+      "composition_type": "SIDEBAND",
+      "sideband_stream": "0xf4ad3050",
+      "transform": "IDENTITY (ROT_0)",
+      "geom_layer_bounds": [0, 0, 1920, 1080]
+    },
+    "display": {
+      "mActiveModeId": 3,
+      "physical_size": [3840, 2160],
+      "refresh_hz": 59.94006,
+      "logical_frame": [1920, 1080],
+      "physical_frame": [3840, 2160],
+      "app_override": [1920, 1080]
+    },
+    "pts": {
+      "raw_log": "now audio pts 90000005279 vpts 90000007200",
+      "raw_vpts": 90000007200,
+      "assumed_unit": "ns",
+      "pts_us_derived": 90000007,
+      "note": "vpts converted from ns to us by /1000 truncation; raw value preserved here"
+    }
+  },
+  "apk": {
+    "sha256": "a7952b69bfa350bffbc2784c0a73d6e1b20b892f59707899368aaa148594f4c9",
+    "bytes": 12801714,
+    "flavor": "base",
+    "abi": "armeabi-v7a",
+    "debuggable": true,
+    "signed": true,
+    "signer": "CN=Android Debug, O=Android, C=US",
+    "device_path": "/data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/base.apk",
+    "device_sha256": "a7952b69bfa350bffbc2784c0a73d6e1b20b892f59707899368aaa148594f4c9"
+  },
+  "missing_for_pass": {
+    "reconstruction_method": "SIDEBAND tunnel bypasses GL; no GL_READBACK was possible",
+    "artifact_width_height_hash": "no GL readback artifact; screenshot is a display capture, not a GL readback",
+    "chain_hash": "no canonical GL chain hash for a SIDEBAND tunnel",
+    "distance_measured_m": "no physical viewing-distance measurement; required 2.0 m for 1080"
+  },
+  "cleanup": {
+    "setting": "uhd_tunneling deleted",
+    "reverse": "tcp:18082 removed",
+    "server": "stopped",
+    "app": "force-stopped",
+    "display": "1920x1080 density 320",
+    "launcher": "focused"
+  }
+}

@@ -1,0 +1,17 @@
+sha=A7952B69BFA350BFFBC2784C0A73D6E1B20B892F59707899368AAA148594F4C9 size=12801714
+Performing Streamed Install
+adb.exe: failed to install app\port\app\build\outputs\apk\base\debug\app-base-armeabi-v7a-debug.apk: Failure [INSTALL_FAILED_UPDATE_INCOMPATIBLE: Existing package com.hfrc.ottnavigator.uhdextreme signatures do not match newer version; ignoring!]
+
+    flags=0x0
+    versionName=0.1.0-phase1-base
+    flags=[ HAS_CODE ALLOW_CLEAR_USER_DATA ]
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+package:/data/app/~~cBylDkp9twrS1IINW9vf_g==/com.hfrc.ottnavigator.uhdextreme-XxY_RBNHVTTb-gVRxszGAg==/base.apk
+Success
+Performing Streamed Install
+Success
+    flags=0x0
+    versionName=0.1.0-phase1-base
+    flags=[ DEBUGGABLE HAS_CODE ALLOW_CLEAR_USER_DATA ]
+        android.permission.POST_NOTIFICATIONS: granted=true, flags=[ USER_SENSITIVE_WHEN_GRANTED|USER_SENSITIVE_WHEN_DENIED]
+package:/data/app/~~49N78217U-a9YbZufTGU-g==/com.hfrc.ottnavigator.uhdextreme-4t9sN43rmVG0GxZoYUhIrQ==/base.apk
