@@ -43,8 +43,15 @@ solo commit y sin justificación previa.
 
 ### D5 · Autorización anticipada
 
-Quedan pre-autorizadas, al pasar sus criterios: `t161`, `t162`, `t166`.
-Son aditivas y no tocan `fix/playback`.
+Quedan pre-autorizadas, al pasar sus criterios: `t161`, `t162`, `t166` y, desde
+2026-12-13, `t163`–`t173`.
+Son aditivas y no tocan `fix/playback` salvo en sus rutas de playback/UHD declaradas.
+
+La preautorización exige, por bloque:
+- tests verdes y build reproducible;
+- recibo `UhdReceipt` cuando toque vídeo/geometría/color;
+- commit separado por frente (HDR, recibo, fallback, túnel, export, cadena);
+- ningún FAIL/BLOCKED se commitea como si fuera PASS.
 
 ## Consecuencias
 
