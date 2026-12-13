@@ -1,0 +1,7 @@
+panel	entry_rid	entry_bounds	down1_rid	down1_bounds	down2_rid	down2_bounds	up2_rid	up2_bounds	rail_escape	moves_down	moves_total	back_rid	verdict
+Ajustes	text:	[1376,0][1472,76]	text:	[1000,76][1920,148]	text:	[1000,148][1920,220]	text:	[1376,0][1472,76]	False	2	3	uhd_home_rail_slot_6	PASS
+Emisoras_de_radio	text:	[106,0][202,92]	text:Todas	[144,120][216,155]	text:Sin emisoras cargadas.	[144,187][920,222]	text:	[106,0][202,92]	False	2	3	uhd_home_rail_slot_5	PASS
+Biblioteca_multimedia	text:	[106,0][202,92]	text:Todo	[148,88][207,123]	text:Sin contenido VOD cargado. Conecta un proveedor con películas o series.	[148,159][1884,194]	text:	[106,0][202,92]	False	2	3	uhd_home_rail_slot_4	PASS
+Buscar	text:	[182,52][278,148]	text:	[216,140][1816,236]	text:Buscar por canales o programas	[188,251][1844,286]	text:	[182,52][278,148]	False	2	3	uhd_home_rail_slot_1	PASS
+Emision_en_directo	text:	[106,16][202,112]	text:	[112,96][772,168]	text:	[112,168][772,264]	text:	[106,16][202,112]	False	2	3	uhd_home_rail_slot_2	PASS
+Guia_de_TV	text:	[106,0][202,92]	text:Selecciona un canal para cargar su guía.	[148,104][1884,139]	text:Selecciona un canal para cargar su guía.	[148,104][1884,139]	text:	[106,0][202,92]	False	1	2	uhd_home_rail_slot_3	PASS

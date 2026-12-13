@@ -40,6 +40,8 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.focus.FocusDirection
+import androidx.compose.ui.focus.FocusManager
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.focusTarget
@@ -48,6 +50,7 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.input.key.Key
@@ -86,6 +89,7 @@ import com.hfrc.ottnavigator.uhdextreme.AppGraph
 import com.hfrc.ottnavigator.uhdextreme.R
 import com.hfrc.ottnavigator.uhdextreme.net.EpgListing
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
+import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackSnapshot
 import com.hfrc.ottnavigator.uhdextreme.playback.UhdPlayerViewConfig
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingKind
 import com.hfrc.ottnavigator.uhdextreme.settings.SettingsCatalog
@@ -97,17 +101,59 @@ import kotlinx.coroutines.delay
 private const val FOCUS_LOG_TAG = "UhdExtremeFocus"
 
 /**
+ * T192 cold start: the first composition retries the entry focus on consecutive frames before
+ * falling back to the next focusable node. Measured ANR context (t13): with zero focused nodes the
+ * app cannot draw a ring and the window looks unfocused; this handshake removes that window.
+ */
+private const val STARTUP_FOCUS_ATTEMPTS: Int = 8
+
+/**
  * T191: re-arms the focus of a panel after an INTERNAL subview change (page or category switch),
  * which disposes the row that owned the focus and would otherwise leave the surface with no focus
  * origin. A requester that is not attached is reported, never swallowed.
  */
-private fun requestPanelEntry(requester: FocusRequester, surface: String) {
-    try {
+private fun requestPanelEntry(requester: FocusRequester, surface: String): Boolean {
+    return try {
         requester.requestFocus()
+        true
     } catch (t: IllegalStateException) {
         android.util.Log.w(FOCUS_LOG_TAG, "panel entry requestFocus($surface) failed: ${t.message}")
+        false
     }
 }
+
+/**
+ * T192: DPAD ownership while a panel is open.
+ *
+ * Measured defect (t13 on 13ab6a9): with Buscar / Biblioteca / Emisoras open, the panel asked for
+ * focus on entry (t11) but did NOT own the directional keys. An unhandled DPAD event falls through
+ * to Compose's global spatial search, and the Home rail — full height at the left edge — is a valid
+ * candidate in that search, so the second DOWN escaped to a rail slot.
+ *
+ * Two structural guarantees, both inherited by every panel (`enabled` is derived from
+ * `panel != HomePanel.HOME`, never from a panel name):
+ * 1. [consumeVertical] keeps UP/DOWN inside the surface: the surface moves the focus itself and
+ *    consumes the event, so an edge is a no-op instead of a jump to Home. LEFT/RIGHT stay with the
+ *    default search so the Buscar text field keeps its cursor keys.
+ * 2. [railFocusable] turns the Home rail into a non-focusable region while a panel is open, so no
+ *    direction — including LEFT/RIGHT — can find a Home candidate.
+ */
+private fun Modifier.panelDpadCapture(focusManager: FocusManager, enabled: Boolean): Modifier =
+    if (!enabled) {
+        this
+    } else {
+        this.onPreviewKeyEvent { event ->
+            if (event.type != KeyEventType.KeyDown) return@onPreviewKeyEvent false
+            val direction = when (event.key) {
+                Key.DirectionUp -> FocusDirection.Up
+                Key.DirectionDown -> FocusDirection.Down
+                else -> return@onPreviewKeyEvent false
+            }
+            // Consumed even at an edge: the panel owns the key, Home gets it back when it closes.
+            focusManager.moveFocus(direction)
+            true
+        }
+    }
 
 /**
  * Independent Navigator home and side panels.
@@ -119,10 +165,12 @@ private fun requestPanelEntry(requester: FocusRequester, surface: String) {
  * is the already-tested UhdApp backend, not a second player.
  */
 private object OriginalLook {
-    val rail = Color(0xE635363D)
-    val panel = Color(0xF0171919)
-    val panelHeader = Color(0xFF121316)
-    val accent = Color(0xFF807663)
+    // T16: every value below is a measured token of the original (REA t14 §B.1); the port's own
+    // colours (#E635363D rail, #FFF2F0EA text, #AAA79E dim, #807663 accent) are gone.
+    val rail = Color(FocusHighlightSpec.BG_DARK_RGB)          // ?attr/bg_dark  #FF202020
+    val panel = Color(FocusHighlightSpec.BG_DARK_RGB)         // ?attr/bg_dark  #FF202020
+    val panelHeader = Color(FocusHighlightSpec.BG_DARK_RGB)   // ?attr/bg_dark  #FF202020
+    val accent = Color(FocusHighlightSpec.BG_NORMAL_RGB)      // ?attr/bg_normal #FF606060
 
     /**
      * T190: the panel-identity FILL (`railSelected`, 0x33FFFFFF) is deliberately gone. It was
@@ -130,13 +178,14 @@ private object OriginalLook {
      * lavender on every recomposition while the real focus moved. Panel identity survives only as
      * ink ([accentBright]); a filled box cannot be told apart from the focus treatment.
      */
-    const val ACCENT_BRIGHT_RGB: Long = 0xFFD7C49AL
-    const val TEXT_RGB: Long = 0xFFF2F0EAL
+    const val ACCENT_BRIGHT_RGB: Long = FocusHighlightSpec.FG_HIGHLIGHT_RGB // #FFB0D0FF
+    const val TEXT_RGB: Long = FocusHighlightSpec.FG_NORMAL_RGB             // #FFF0F0F0
+    const val DIM_RGB: Long = 0xFFB0B0B0L
     val accentBright = Color(ACCENT_BRIGHT_RGB)
     val text = Color(TEXT_RGB)
-    val dim = Color(0xFFAAA79E)
-    val line = Color(0x22FFFFFF)
-    val danger = Color(0xFFFFB74D)
+    val dim = Color(FocusHighlightSpec.dimInkArgb())          // fg_normal @ 0.7 (measured icon alpha)
+    val line = Color(FocusHighlightSpec.withAlpha(FocusHighlightSpec.FG_NORMAL_RGB, 0.13f))
+    val danger = Color(FocusHighlightSpec.FG_HIGHLIGHT_RGB)
 }
 
 private val Fira = FontFamily(
@@ -216,15 +265,17 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
      * the screen does not have. A failed request is reported, never swallowed: the mirror is
      * cleared so the next real event re-seeds it.
      */
-    fun requestHomeFocus(id: String?) {
+    fun requestHomeFocus(id: String?): Boolean {
         val target = HomeFocusPolicy.restoreTarget(id, homeFocusRequesters.keys)
-        try {
+        return try {
             homeFocusRequesters[target]?.requestFocus()
+            true
         } catch (t: IllegalStateException) {
             // Not attached yet: composition/teardown race. The next DPAD event is handled by the
             // focused node itself (homeActionNode forwards its own id), and the failure is logged.
             focusedHomeId = null
             android.util.Log.w(FOCUS_LOG_TAG, "requestFocus($target) failed: ${t.message}")
+            false
         }
     }
 
@@ -237,18 +288,19 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
      * owner is the row that opened a subpanel; the panel entry node is the fallback. A requester
      * that is not attached (row scrolled out of the lazy list) is reported, never swallowed.
      */
-    fun requestPanelFocus(target: HomePanel) {
+    fun requestPanelFocus(target: HomePanel): Boolean {
         val preferred = pendingPanelEntry
         pendingPanelEntry = null
         val candidates = listOfNotNull(preferred, panelFocusRequesters[target])
         for (requester in candidates) {
             try {
                 requester.requestFocus()
-                return
+                return true
             } catch (t: IllegalStateException) {
                 android.util.Log.w(FOCUS_LOG_TAG, "panel entry requestFocus($target) failed: ${t.message}")
             }
         }
+        return false
     }
 
     /** Section opened from Home: the Home id is the restore target when BACK returns. */
@@ -352,6 +404,26 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         }
     }
 
+    // T192 cold start: the effect above only runs when `panel`/`focusEpoch` change, so a request
+    // that lands before the first node is attached would be lost and the app would come up with
+    // zero focused nodes (no ring, and a window that looks unfocused). This handshake retries on
+    // the first frames and finally falls back to the next focusable node.
+    LaunchedEffect(Unit) {
+        repeat(STARTUP_FOCUS_ATTEMPTS) {
+            // Name deliberately not `focused`: that identifier is reserved for a per-node focus
+            // flag by the highlight invariant (FocusHighlightInvariantTest).
+            val entryFocusApplied = if (panel == HomePanel.HOME) {
+                requestHomeFocus(restoreHomeId)
+            } else {
+                requestPanelFocus(panel)
+            }
+            if (entryFocusApplied) return@LaunchedEffect
+            withFrameNanos { }
+        }
+        android.util.Log.w(FOCUS_LOG_TAG, "cold start: no entry focus after $STARTUP_FOCUS_ATTEMPTS frames, moving to the first focusable node")
+        focusManager.moveFocus(FocusDirection.Next)
+    }
+
     BoxWithConstraints(
         modifier = Modifier
             .fillMaxSize()
@@ -365,6 +437,9 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             // LaunchedEffect(panel, focusEpoch) on a real return from a panel — so the defensive
             // copy is removed instead of guarded.
             .focusTarget()
+            // T192: while a panel is open the panel owns UP/DOWN (see panelDpadCapture). It is
+            // installed once for every panel surface, derived from `panel != HOME`.
+            .panelDpadCapture(focusManager, enabled = panel != HomePanel.HOME)
             .onPreviewKeyEvent { event ->
                 if (event.key == Key.Back) {
                     if (event.type == KeyEventType.KeyDown) {
@@ -416,6 +491,9 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                 // focus a node that does not exist and strand the rail; returning false lets the
                 // normal spatial search move between the rail slots and back into the panel.
                 onDirection = { id, dir -> panel == HomePanel.HOME && moveHomeFocus(id, dir) },
+                // T192: the open panel owns the surface, so the rail is not a focus candidate
+                // while it is open (a full-height rail at the left edge was the DOWN escape).
+                homeFocusable = panel == HomePanel.HOME,
             )
         }
 
@@ -542,7 +620,7 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             ) {
                 BasicText(
                     text = message,
-                    style = TextStyle(fontFamily = Fira, color = OriginalLook.accentBright, fontSize = 13.sp),
+                    style = TextStyle(fontFamily = Fira, color = OriginalLook.accentBright, fontSize = OriginalType.snap(13).sp),
                 )
             }
         }
@@ -615,6 +693,7 @@ private fun Rail(
     focusRequesters: Map<String, FocusRequester>,
     onFocused: (String) -> Unit,
     onDirection: (String, HomeFocusDirection) -> Boolean,
+    homeFocusable: Boolean,
 ) {
     Column(
         modifier = Modifier
@@ -646,6 +725,7 @@ private fun Rail(
                 focusRequester = focusRequesters.getValue(slot.first),
                 onFocused = onFocused,
                 onDirection = { dir -> onDirection(slot.first, dir) },
+                focusable = homeFocusable,
             ) { onSelect(slot.third, slot.first) }
             if (index < slots.lastIndex) {
                 Spacer(Modifier.height(layout.railGap.dp))
@@ -679,10 +759,13 @@ private fun Modifier.homeActionNode(
     label: String,
     activate: () -> Unit,
     onDirection: (HomeFocusDirection) -> Boolean,
+    focusable: Boolean = true,
     onFocusChange: (Boolean) -> Unit = {},
 ): Modifier = this
     .trackFocus(onFocusChange)
-    .focusable()
+    // T192: Home nodes stop being focus candidates while a panel is open; the open panel owns the
+    // surface (see panelDpadCapture). In Home this is always true and behaviour is unchanged.
+    .focusable(enabled = focusable)
     .pointerInput(tag, activate) { detectTapGestures { activate() } }
     .onKeyEvent { event ->
         if (event.type != KeyEventType.KeyDown) {
@@ -723,6 +806,7 @@ private fun RailItem(
     focusRequester: FocusRequester,
     onFocused: (String) -> Unit,
     onDirection: (HomeFocusDirection) -> Boolean,
+    focusable: Boolean,
     onClick: () -> Unit,
 ) {
     var focused by remember { mutableStateOf(false) }
@@ -739,7 +823,7 @@ private fun RailItem(
             modifier = Modifier
                 .matchParentSize()
                 .focusRequester(focusRequester)
-                .homeActionNode(slotTag, description, onClick, onDirection) { isFocused ->
+                .homeActionNode(slotTag, description, onClick, onDirection, focusable = focusable) { isFocused ->
                     focused = isFocused
                     if (isFocused) onFocused(slotTag)
                 },
@@ -763,11 +847,11 @@ private fun RailItem(
                     fontSizeDp = glyphSizeDp,
                     // Ink only: accentBright marks the open panel, the boost marks the real focus.
                     color = if (focused) {
-                        Color(FocusHighlightSpec.boostInkArgb(OriginalLook.ACCENT_BRIGHT_RGB, true))
+                        Color(FocusHighlightSpec.inkArgb(true))
                     } else if (selected) {
                         OriginalLook.accentBright
                     } else {
-                        HomeVisualSpec.railInk
+                        Color(FocusHighlightSpec.withAlpha(FocusHighlightSpec.FG_NORMAL_RGB, FocusHighlightSpec.ICON_ALPHA))
                     },
                     modifier = Modifier.matchParentSize(),
                 )
@@ -795,15 +879,18 @@ private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
     val dateWidthPx = with(density) { layout.dateWidth.dp.toPx() }
     val timeStyle = TextStyle(
         fontFamily = Fira,
-        fontSize = baseTimeSize.sp,
+        fontSize = OriginalType.snap(baseTimeSize).sp,
         fontWeight = FontWeight.SemiBold,
-        color = HomeVisualSpec.clockInk,
+        color = Color(FocusHighlightSpec.withAlpha(FocusHighlightSpec.FG_NORMAL_RGB, FocusHighlightSpec.CLOCK_ALPHA)),
+        // T16: the measured clock drawable is fg_normal at 0.9 over a dark contour.
+        shadow = Shadow(color = Color(0xFF101010), offset = Offset(1f, 1f), blurRadius = 2f),
     )
     val dateStyle = TextStyle(
         fontFamily = Fira,
-        fontSize = baseDateSize.sp,
+        fontSize = OriginalType.snap(baseDateSize).sp,
         letterSpacing = HomeVisualSpec.DATE_LETTER_SPACING.sp,
-        color = HomeVisualSpec.clockInk,
+        color = Color(FocusHighlightSpec.withAlpha(FocusHighlightSpec.FG_NORMAL_RGB, FocusHighlightSpec.CLOCK_ALPHA)),
+        shadow = Shadow(color = Color(0xFF101010), offset = Offset(1f, 1f), blurRadius = 2f),
     )
     val timeScale = remember(timeText, clockWidthPx, density.density, density.fontScale, baseTimeSize) {
         val measured = measurer.measure(
@@ -841,7 +928,7 @@ private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
                 text = timeText,
                 modifier = Modifier.clearAndSetSemantics {},
                 style = timeStyle.copy(
-                    fontSize = (baseTimeSize * timeScale).coerceAtLeast(10f).sp,
+                    fontSize = OriginalType.snap((baseTimeSize * timeScale).coerceAtLeast(10f)).sp,
                     lineHeight = (baseTimeSize * timeScale).coerceAtLeast(10f).sp,
                 ),
                 maxLines = 1,
@@ -860,7 +947,7 @@ private fun Clock(layout: HomeLayout, modifier: Modifier = Modifier) {
                 text = dateText,
                 modifier = Modifier.clearAndSetSemantics {},
                 style = dateStyle.copy(
-                    fontSize = (baseDateSize * dateScale).coerceAtLeast(10f).sp,
+                    fontSize = OriginalType.snap((baseDateSize * dateScale).coerceAtLeast(10f)).sp,
                     letterSpacing = (HomeVisualSpec.DATE_LETTER_SPACING * dateScale).sp,
                 ),
                 maxLines = 1,
@@ -946,7 +1033,7 @@ private fun PrimaryActionTile(
         IconGlyph(
             glyph = icon,
             sizeDp = layout.primaryIconSize,
-            color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.PRIMARY_INK_RGB, focused)),
+            color = Color(FocusHighlightSpec.iconInkArgb(focused, FocusHighlightSpec.ICON_ALPHA_STRONG)),
             modifier = iconOffset,
         )
         BasicText(
@@ -961,9 +1048,9 @@ private fun PrimaryActionTile(
                 .testTag("${tag}_label"),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = layout.primaryLabelSize.sp,
+                fontSize = OriginalType.snap(layout.primaryLabelSize).sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.PRIMARY_INK_RGB, focused)),
+                color = Color(FocusHighlightSpec.inkArgb(focused)),
                 textAlign = TextAlign.Center,
                 lineHeight = (layout.primaryLabelSize * 1.05f).sp,
             ),
@@ -1019,7 +1106,7 @@ private fun IconGlyph(
             .clearAndSetSemantics {},
         style = TextStyle(
             fontFamily = Mdi,
-            fontSize = fontSizeDp.sp,
+            fontSize = OriginalType.snap(fontSizeDp).sp,
             lineHeight = sizeDp.sp,
             color = color,
             textAlign = TextAlign.Center,
@@ -1100,7 +1187,7 @@ private fun SecondaryActionTile(
         IconGlyph(
             glyph = icon,
             sizeDp = layout.secondaryIconSize,
-            color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.SECONDARY_INK_RGB, focused)),
+            color = Color(FocusHighlightSpec.iconInkArgb(focused, FocusHighlightSpec.ICON_ALPHA_STRONG)),
             modifier = iconOffset,
         )
         BasicText(
@@ -1115,9 +1202,9 @@ private fun SecondaryActionTile(
                 .testTag("${tag}_label"),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = layout.secondaryLabelSize.sp,
+                fontSize = OriginalType.snap(layout.secondaryLabelSize).sp,
                 fontWeight = FontWeight.SemiBold,
-                color = Color(FocusHighlightSpec.boostInkArgb(HomeVisualSpec.SECONDARY_INK_RGB, focused)),
+                color = Color(FocusHighlightSpec.inkArgb(focused)),
                 textAlign = TextAlign.Center,
                 lineHeight = (layout.secondaryLabelSize * 1.07f).sp,
             ),
@@ -1147,8 +1234,8 @@ private fun MiniPlaying(state: AppUiState, modifier: Modifier = Modifier, onOpen
             text = "▣  " + (state.ingest.selectedStream?.name ?: "Reproduciendo"),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = 14.sp,
-                color = Color(FocusHighlightSpec.boostInkArgb(OriginalLook.TEXT_RGB, focused)),
+                fontSize = OriginalType.snap(14).sp,
+                color = Color(FocusHighlightSpec.inkArgb(focused)),
             ),
         )
     }
@@ -1200,7 +1287,7 @@ private fun LivePanel(
                 BasicText(
                     text = "Conecta tu proveedor para cargar los canales.",
                     modifier = Modifier.padding(horizontal = 16.dp),
-                    style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.dim),
+                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(14).sp, color = OriginalLook.dim),
                 )
                 return@Column
             }
@@ -1241,7 +1328,7 @@ private fun LivePanel(
                     BasicText(
                         text = "Sin canales en este proveedor.",
                         modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                        style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.dim),
+                        style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(14).sp, color = OriginalLook.dim),
                     )
                 }
                 LazyColumn(Modifier.fillMaxSize()) {
@@ -1309,7 +1396,7 @@ private fun ReproductorPanel(
                     modifier = Modifier.testTag("uhd_reproductor_title"),
                     style = TextStyle(
                         fontFamily = Fira,
-                        fontSize = 18.sp,
+                        fontSize = OriginalType.snap(18).sp,
                         fontWeight = FontWeight.SemiBold,
                         color = OriginalLook.text,
                     ),
@@ -1317,7 +1404,7 @@ private fun ReproductorPanel(
                 Spacer(Modifier.weight(1f))
                 BasicText(
                     text = MdiIcons.play,
-                    style = TextStyle(fontFamily = Mdi, fontSize = 18.sp, color = OriginalLook.dim),
+                    style = TextStyle(fontFamily = Mdi, fontSize = OriginalType.snap(18).sp, color = OriginalLook.dim),
                 )
             }
             LazyColumn(Modifier.fillMaxSize()) {
@@ -1397,14 +1484,14 @@ private fun ReproductorRowView(
                 text = label,
                 style = TextStyle(
                     fontFamily = Fira,
-                    fontSize = 16.sp,
+                    fontSize = OriginalType.snap(16).sp,
                     color = if (editable) OriginalLook.text else OriginalLook.dim,
                 ),
             )
             if (subtitle != null) {
                 BasicText(
                     text = subtitle,
-                    style = TextStyle(fontFamily = Fira, fontSize = 11.sp, color = OriginalLook.dim),
+                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(11).sp, color = OriginalLook.dim),
                 )
             }
         }
@@ -1412,7 +1499,7 @@ private fun ReproductorRowView(
             text = value,
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = 13.sp,
+                fontSize = OriginalType.snap(13).sp,
                 color = if (value == "UNKNOWN") OriginalLook.dim else OriginalLook.text,
             ),
         )
@@ -1468,7 +1555,7 @@ private fun SettingsPanel(
                     text = "Ajustes",
                     style = TextStyle(
                         fontFamily = Fira,
-                        fontSize = 18.sp,
+                        fontSize = OriginalType.snap(18).sp,
                         fontWeight = FontWeight.SemiBold,
                         color = OriginalLook.text,
                     ),
@@ -1532,40 +1619,37 @@ private fun SettingsRowView(
     ) {
         BasicText(
             text = row.icon,
-            style = TextStyle(fontFamily = Mdi, fontSize = 19.sp, color = OriginalLook.text.copy(alpha = 0.85f)),
+            style = TextStyle(fontFamily = Mdi, fontSize = OriginalType.snap(19).sp, color = OriginalLook.text.copy(alpha = 0.85f)),
         )
         Column(Modifier.weight(1f)) {
             BasicText(
                 text = row.label,
                 style = TextStyle(
                     fontFamily = Fira,
-                    fontSize = 17.sp,
+                    fontSize = OriginalType.snap(17).sp,
                     fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                     color = Color(
-                        FocusHighlightSpec.boostInkArgb(
-                            if (selected) OriginalLook.ACCENT_BRIGHT_RGB else OriginalLook.TEXT_RGB,
-                            focused,
-                        ),
+                        if (selected) OriginalLook.ACCENT_BRIGHT_RGB else FocusHighlightSpec.inkArgb(focused),
                     ),
                 ),
             )
             if (row.premium) {
                 BasicText(
                     text = "Esta función requiere premium",
-                    style = TextStyle(fontFamily = Fira, fontSize = 12.sp, color = OriginalLook.dim),
+                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(12).sp, color = OriginalLook.dim),
                 )
             }
         }
         if (row.value.isNotEmpty()) {
             BasicText(
                 text = row.value,
-                style = TextStyle(fontFamily = Fira, fontSize = 12.sp, color = OriginalLook.dim),
+                style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(12).sp, color = OriginalLook.dim),
             )
         }
         if (row.chevron) {
             BasicText(
                 text = MdiIcons.chevron,
-                style = TextStyle(fontFamily = Mdi, fontSize = 15.sp, color = OriginalLook.dim),
+                style = TextStyle(fontFamily = Mdi, fontSize = OriginalType.snap(15).sp, color = OriginalLook.dim),
             )
         }
     }
@@ -1596,7 +1680,7 @@ private fun ProviderPanel(
                     text = "Proveedor",
                     style = TextStyle(
                         fontFamily = Fira,
-                        fontSize = 18.sp,
+                        fontSize = OriginalType.snap(18).sp,
                         fontWeight = FontWeight.SemiBold,
                         color = OriginalLook.text,
                     ),
@@ -1630,10 +1714,11 @@ private fun GuidePanel(
             PanelHeader("Guía de TV", onClose = onClose, focusRequester = entryFocus)
             val selected = state.ingest.selectedStream
             if (selected == null) {
-                BasicText(
+                // T192: the empty state is a focusable stop, so DOWN can leave the header and the
+                // panel is navigable even with no provider connected (same rule as Biblioteca).
+                PanelInfoRow(
                     text = "Selecciona un canal para cargar su guía.",
                     modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
-                    style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.dim),
                 )
                 LazyColumn(Modifier.fillMaxSize()) {
                     items(channels.take(100), key = { it.streamId }) { stream ->
@@ -1650,13 +1735,12 @@ private fun GuidePanel(
                 BasicText(
                     text = selected.name,
                     modifier = Modifier.padding(horizontal = 18.dp, vertical = 8.dp),
-                    style = TextStyle(fontFamily = Fira, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = OriginalLook.text),
+                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(17).sp, fontWeight = FontWeight.SemiBold, color = OriginalLook.text),
                 )
                 if (listing.isEmpty()) {
-                    BasicText(
+                    PanelInfoRow(
                         text = "Sin EPG para este canal.",
                         modifier = Modifier.padding(horizontal = 18.dp),
-                        style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.dim),
                     )
                 }
                 LazyColumn(Modifier.fillMaxSize()) {
@@ -1703,7 +1787,7 @@ private fun SearchPanel(
                 onValueChange = { query = it },
                 singleLine = true,
                 cursorBrush = SolidColor(OriginalLook.accentBright),
-                textStyle = TextStyle(fontFamily = Fira, fontSize = 20.sp, color = OriginalLook.text),
+                textStyle = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(20).sp, color = OriginalLook.text),
                 modifier = Modifier
                     .fillMaxWidth()
                     .background(OriginalLook.panelHeader)
@@ -1715,10 +1799,9 @@ private fun SearchPanel(
                     .padding(horizontal = 14.dp, vertical = 10.dp),
             )
             if (query.isBlank()) {
-                BasicText(
+                PanelInfoRow(
                     text = "Buscar por canales o programas",
                     modifier = Modifier.padding(top = 10.dp),
-                    style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim),
                 )
             }
             LazyColumn(Modifier.fillMaxSize().padding(top = 8.dp)) {
@@ -1749,15 +1832,14 @@ private fun LibraryPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
     ) {
         Column(Modifier.fillMaxSize()) {
             PanelHeader("Biblioteca multimedia", onClose = onClose, focusRequester = entryFocus)
-            Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
-                BasicText("Todo", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.text, fontWeight = FontWeight.SemiBold))
-                BasicText("Favoritos", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
-                BasicText("Carpetas", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
-            }
-            BasicText(
+            PanelTabRow(
+                labels = listOf("Todo", "Favoritos", "Carpetas"),
+                selectedIndex = 0,
+                modifier = Modifier.fillMaxWidth().padding(horizontal = 18.dp),
+            )
+            PanelInfoRow(
                 text = "Sin contenido VOD cargado. Conecta un proveedor con películas o series.",
                 modifier = Modifier.padding(horizontal = 18.dp, vertical = 18.dp),
-                style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim),
             )
         }
     }
@@ -1785,16 +1867,15 @@ private fun RadioPanel(
                 .background(OriginalLook.panel.copy(alpha = 0.90f)),
         ) {
             PanelHeader("Emisoras de radio", onClose = onClose, focusRequester = entryFocus)
-            Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
-                BasicText("Todas", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.text, fontWeight = FontWeight.SemiBold))
-                BasicText("Favoritas", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
-                BasicText("Recientes", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
-            }
+            PanelTabRow(
+                labels = listOf("Todas", "Favoritas", "Recientes"),
+                selectedIndex = 0,
+                modifier = Modifier.fillMaxWidth().padding(16.dp),
+            )
             if (stations.isEmpty()) {
-                BasicText(
+                PanelInfoRow(
                     text = "Sin emisoras cargadas.",
                     modifier = Modifier.padding(horizontal = 16.dp),
-                    style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim),
                 )
             } else {
                 LazyColumn(Modifier.fillMaxSize()) {
@@ -1849,7 +1930,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                     text = page?.title ?: ControlsCatalog.TITLE,
                     style = TextStyle(
                         fontFamily = Fira,
-                        fontSize = 18.sp,
+                        fontSize = OriginalType.snap(18).sp,
                         fontWeight = FontWeight.SemiBold,
                         color = OriginalLook.text,
                     ),
@@ -1857,7 +1938,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                 Spacer(Modifier.weight(1f))
                 BasicText(
                     text = MdiIcons.gamepad,
-                    style = TextStyle(fontFamily = Mdi, fontSize = 18.sp, color = OriginalLook.dim),
+                    style = TextStyle(fontFamily = Mdi, fontSize = OriginalType.snap(18).sp, color = OriginalLook.dim),
                 )
             }
             val current = page
@@ -1880,16 +1961,16 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                             Column(Modifier.weight(1f)) {
                                 BasicText(
                                     text = target.title,
-                                    style = TextStyle(fontFamily = Fira, fontSize = 17.sp, color = OriginalLook.text),
+                                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(17).sp, color = OriginalLook.text),
                                 )
                                 BasicText(
                                     text = target.summary,
-                                    style = TextStyle(fontFamily = Fira, fontSize = 12.sp, color = OriginalLook.dim),
+                                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(12).sp, color = OriginalLook.dim),
                                 )
                             }
                             BasicText(
                                 text = "›",
-                                style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.dim),
+                                style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(16).sp, color = OriginalLook.dim),
                             )
                         }
                     }
@@ -1906,7 +1987,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                                     .padding(start = 240.dp, end = 18.dp),
                                 style = TextStyle(
                                     fontFamily = Fira,
-                                    fontSize = 13.sp,
+                                    fontSize = OriginalType.snap(13).sp,
                                     fontWeight = FontWeight.SemiBold,
                                     color = OriginalLook.dim,
                                 ),
@@ -1923,12 +2004,12 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                                 Column(Modifier.weight(1f)) {
                                     BasicText(
                                         text = row.label,
-                                        style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.text),
+                                        style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(16).sp, color = OriginalLook.text),
                                     )
                                     if (row.premium) {
                                         BasicText(
                                             text = "Esta función requiere premium",
-                                            style = TextStyle(fontFamily = Fira, fontSize = 11.sp, color = OriginalLook.dim),
+                                            style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(11).sp, color = OriginalLook.dim),
                                         )
                                     }
                                 }
@@ -1936,7 +2017,7 @@ private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
                                     text = row.value ?: "UNKNOWN",
                                     style = TextStyle(
                                         fontFamily = Fira,
-                                        fontSize = 13.sp,
+                                        fontSize = OriginalType.snap(13).sp,
                                         color = if (row.value == null) OriginalLook.dim else OriginalLook.text,
                                     ),
                                 )
@@ -2059,7 +2140,7 @@ private fun InfoPanel(
                     text = title,
                     style = TextStyle(
                         fontFamily = Fira,
-                        fontSize = 18.sp,
+                        fontSize = OriginalType.snap(18).sp,
                         fontWeight = FontWeight.SemiBold,
                         color = OriginalLook.text,
                     ),
@@ -2067,7 +2148,7 @@ private fun InfoPanel(
                 Spacer(Modifier.weight(1f))
                 BasicText(
                     text = MdiIcons.info,
-                    style = TextStyle(fontFamily = Mdi, fontSize = 18.sp, color = OriginalLook.dim),
+                    style = TextStyle(fontFamily = Mdi, fontSize = OriginalType.snap(18).sp, color = OriginalLook.dim),
                 )
             }
             LazyColumn(Modifier.fillMaxSize()) {
@@ -2094,20 +2175,20 @@ private fun InfoPanel(
                                 text = row.label,
                                 style = TextStyle(
                                     fontFamily = Fira,
-                                    fontSize = 16.sp,
-                                    color = Color(FocusHighlightSpec.boostInkArgb(OriginalLook.TEXT_RGB, focused)),
+                                    fontSize = OriginalType.snap(16).sp,
+                                    color = Color(FocusHighlightSpec.inkArgb(focused)),
                                 ),
                             )
                             BasicText(
                                 text = subtitle,
-                                style = TextStyle(fontFamily = Fira, fontSize = 11.sp, color = OriginalLook.dim),
+                                style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(11).sp, color = OriginalLook.dim),
                             )
                         }
                         BasicText(
                             text = value,
                             style = TextStyle(
                                 fontFamily = Fira,
-                                fontSize = 13.sp,
+                                fontSize = OriginalType.snap(13).sp,
                                 color = if (value == "UNKNOWN") OriginalLook.dim else OriginalLook.text,
                             ),
                         )
@@ -2144,8 +2225,8 @@ private fun PlayerActionLabel(
             .padding(horizontal = 12.dp, vertical = 7.dp),
         style = TextStyle(
             fontFamily = Fira,
-            fontSize = fontSize.sp,
-            color = Color(FocusHighlightSpec.boostInkArgb(OriginalLook.TEXT_RGB, focused)),
+            fontSize = OriginalType.snap(fontSize).sp,
+            color = Color(FocusHighlightSpec.inkArgb(focused)),
         ),
     )
 }
@@ -2159,6 +2240,10 @@ private fun PlayerLayer(
     entryFocus: FocusRequester,
 ) {
     val snapshot = state.playback
+    // The service exposes its controller as a plain var. serviceConnected is the observable edge
+    // that changes when the service binds, so the PlayerView must bind from it even when the
+    // controller did not exist on the first composition.
+    val serviceConnected = state.serviceConnected
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
             factory = { context ->
@@ -2172,7 +2257,28 @@ private fun PlayerLayer(
                     )
                 }
             },
-            update = { view -> view.player = AppGraph.controller?.exoPlayer },
+            update = { view ->
+                // Re-read the controller on every update; captured serviceConnected/snapshot
+                // values make this lambda run again after a late service bind or player change.
+                val player = if (serviceConnected || snapshot.active) {
+                    AppGraph.controller?.exoPlayer
+                } else {
+                    null
+                }
+                android.util.Log.i(
+                    "UHDVIEW",
+                    "update player=" + (player != null) +
+                        " serviceConnected=" + serviceConnected +
+                        " active=" + snapshot.active +
+                        " same=" + (view.player === player),
+                )
+                if (view.player !== player) {
+                    // Detach/attach forces Media3 to bind the current surface even when the
+                    // controller was created and prepared after this PlayerView's first layout.
+                    view.player = null
+                    view.player = player
+                }
+            },
             modifier = Modifier.fillMaxSize(),
         )
         if (!snapshot.renderedFirstFrame) {
@@ -2183,11 +2289,11 @@ private fun PlayerLayer(
             ) {
                 BasicText(
                     text = state.ingest.selectedStream?.name ?: "Canal",
-                    style = TextStyle(fontFamily = Fira, fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = OriginalLook.text),
+                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(26).sp, fontWeight = FontWeight.SemiBold, color = OriginalLook.text),
                 )
                 BasicText(
                     text = if (snapshot.active) "Conectando…" else "Sin reproducción",
-                    style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.dim),
+                    style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(16).sp, color = OriginalLook.dim),
                 )
             }
         }
@@ -2200,18 +2306,90 @@ private fun PlayerLayer(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             PlayerActionLabel("‹  Inicio", fontSize = 15, onClick = onHome, focusRequester = entryFocus)
-            PlayerActionLabel("Play/Pausa", fontSize = 14) { actions.togglePlayPause() }
-            PlayerActionLabel("Calidad", fontSize = 14) { actions.cycleQuality() }
-            PlayerActionLabel("Siguiente", fontSize = 14) { actions.nextChannel() }
+            PlayerActionLabel("Play/Pausa", fontSize = 15) { actions.togglePlayPause() }
+            PlayerActionLabel("Calidad", fontSize = 15) { actions.cycleQuality() }
+            PlayerActionLabel("Siguiente", fontSize = 15) { actions.nextChannel() }
             BasicText(
                 text = (state.ingest.selectedStream?.name ?: "Canal"),
-                style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text.copy(alpha = 0.85f)),
+                style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(14).sp, color = OriginalLook.text.copy(alpha = 0.85f)),
+            )
+        }
+        BasicText(
+            text = playerDiagnostics(snapshot),
+            modifier = Modifier
+                .align(Alignment.BottomEnd)
+                .padding(end = 56.dp, bottom = 74.dp),
+            style = TextStyle(fontFamily = Fira, fontSize = OriginalType.snap(11).sp, color = OriginalLook.dim),
+            maxLines = 4,
+        )
+    }
+}
+
+/** Existing PlayerLayer diagnostic text; measurements only, never a capability claim. */
+private fun playerDiagnostics(snapshot: PlaybackSnapshot): String =
+    "tracks avail=[" + snapshot.availableTracks.joinToString("|") + "]" +
+        " sel=[" + snapshot.selectedTracks.joinToString("|") + "]" +
+        " video=" + (snapshot.videoFormat ?: "N_D") +
+        " decoder=" + (snapshot.decoderInit ?: "N_D") +
+        " buffer=" + snapshot.bufferMs + "ms" +
+        " errorCode=" + (snapshot.errorCode?.toString() ?: "N_D") +
+        " errorName=" + (snapshot.errorCodeName ?: "N_D") +
+        " errorCause=" + (snapshot.errorCause ?: "N_D") +
+        (if (snapshot.error != null) " error=" + snapshot.error else "")
+
+// ----------------------------------------------------------------------------- small pieces
+
+/**
+ * T192: a passive tab row. It looks exactly like the plain text row it replaces, but each tab is a
+ * focusable stop with the shared focus treatment, so a panel that has no rows yet (Biblioteca,
+ * Emisoras without a provider) still has an UP/DOWN path inside the surface. No tab runs an action.
+ */
+@Composable
+private fun PanelTabRow(labels: List<String>, selectedIndex: Int, modifier: Modifier = Modifier) {
+    Row(modifier, horizontalArrangement = Arrangement.spacedBy(18.dp)) {
+        labels.forEachIndexed { index, label ->
+            var focused by remember { mutableStateOf(false) }
+            val selected = index == selectedIndex
+            BasicText(
+                text = label,
+                modifier = Modifier
+                    .trackFocus { focused = it }
+                    .focusable()
+                    .focusHighlight(focused),
+                style = TextStyle(
+                    fontFamily = Fira,
+                    fontSize = OriginalType.snap(15).sp,
+                    fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                    color = Color(
+                        if (focused) FocusHighlightSpec.FG_HIGHLIGHT_RGB else if (selected) OriginalLook.TEXT_RGB else OriginalLook.DIM_RGB,
+                    ),
+                ),
             )
         }
     }
 }
 
-// ----------------------------------------------------------------------------- small pieces
+/**
+ * T192: a passive informational row (empty state or search hint). It is a focusable stop so the
+ * panel keeps a vertical path with UP/DOWN; it executes no action.
+ */
+@Composable
+private fun PanelInfoRow(text: String, modifier: Modifier = Modifier) {
+    var focused by remember { mutableStateOf(false) }
+    BasicText(
+        text = text,
+        modifier = modifier
+            .fillMaxWidth()
+            .trackFocus { focused = it }
+            .focusable()
+            .focusHighlight(focused),
+        style = TextStyle(
+            fontFamily = Fira,
+            fontSize = OriginalType.snap(15).sp,
+            color = OriginalLook.dim,
+        ),
+    )
+}
 
 @Composable
 private fun PanelHeader(
@@ -2243,7 +2421,7 @@ private fun PanelHeader(
             modifier = Modifier.weight(1f),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = 16.sp,
+                fontSize = OriginalType.snap(16).sp,
                 fontWeight = FontWeight.SemiBold,
                 color = OriginalLook.text,
             ),
@@ -2280,20 +2458,17 @@ private fun PanelRow(
     ) {
         BasicText(
             text = icon,
-            style = TextStyle(fontFamily = Mdi, fontSize = 16.sp, color = OriginalLook.text.copy(alpha = 0.8f)),
+            style = TextStyle(fontFamily = Mdi, fontSize = OriginalType.snap(16).sp, color = OriginalLook.text.copy(alpha = 0.8f)),
         )
         BasicText(
             text = label,
             modifier = Modifier.weight(1f),
             style = TextStyle(
                 fontFamily = Fira,
-                fontSize = 15.sp,
+                fontSize = OriginalType.snap(15).sp,
                 fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
                 color = Color(
-                    FocusHighlightSpec.boostInkArgb(
-                        if (selected) OriginalLook.ACCENT_BRIGHT_RGB else OriginalLook.TEXT_RGB,
-                        focused,
-                    ),
+                    if (selected) OriginalLook.ACCENT_BRIGHT_RGB else FocusHighlightSpec.inkArgb(focused),
                 ),
             ),
             maxLines = 1,
@@ -2301,7 +2476,7 @@ private fun PanelRow(
         )
         BasicText(
             text = MdiIcons.chevron,
-            style = TextStyle(fontFamily = Mdi, fontSize = 13.sp, color = OriginalLook.dim),
+            style = TextStyle(fontFamily = Mdi, fontSize = OriginalType.snap(13).sp, color = OriginalLook.dim),
         )
     }
 }
@@ -2328,9 +2503,9 @@ private fun IconText(
             .padding(2.dp),
         style = TextStyle(
             fontFamily = Mdi,
-            fontSize = size.sp,
+            fontSize = OriginalType.snap(size).sp,
             color = Color(
-                FocusHighlightSpec.boostInkArgb(color.toArgb().toLong() and 0xFFFFFFFFL, focused),
+                if (focused) FocusHighlightSpec.FG_HIGHLIGHT_RGB else (color.toArgb().toLong() and 0xFFFFFFFFL),
             ),
         ),
     )

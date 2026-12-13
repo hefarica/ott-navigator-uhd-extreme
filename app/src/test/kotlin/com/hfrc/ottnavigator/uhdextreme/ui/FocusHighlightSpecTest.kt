@@ -6,90 +6,142 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * T190 · numeric contract of the one focus-highlight primitive.
+ * T16 · numeric contract of the focus fill, replacing the invented ring of t3.
  *
- * These values are the target of the 80..120 ms transition and of the simultaneous visual
- * treatment required by the task (shaded fill + ice outline + moderate ink boost + soft shadow).
- * They are asserted on the same functions the UI calls, so a change of the drawn treatment
- * without a change of this contract fails here.
+ * Every value asserted here is the one measured on the original APK (REA t14): the focus is a
+ * FILLED rounded rectangle (`bg_rounded_light`: radius 2 dp, `solid=?attr/bg_light`, no stroke),
+ * with `fg_highlight` as the focused ink. The rendered `bg_light` of the reference capture is
+ * #163A5D at ~0.63 alpha; `style/AppTheme` declares #FFA0A0A0 and both are pinned.
  */
 class FocusHighlightSpecTest {
 
     @Test
-    fun `transition is declared and inside the 80-120 ms window`() {
+    fun `transition is a declared port decision inside the 80-120 ms window`() {
         assertEquals(100, FocusHighlightSpec.FOCUS_TRANSITION_MS)
-        assertTrue(
-            "transition ${FocusHighlightSpec.FOCUS_TRANSITION_MS} ms is outside 80..120 ms",
-            FocusHighlightSpec.FOCUS_TRANSITION_MS in 80..120,
-        )
+        assertTrue(FocusHighlightSpec.FOCUS_TRANSITION_MS in 80..120)
     }
 
     @Test
-    fun `unfocused treatment paints nothing`() {
+    fun `unfocused treatment paints nothing and keeps the measured radius`() {
         val idle = FocusHighlightSpec.treatment(active = false)
         assertFalse(idle.active)
         assertEquals(FocusHighlightSpec.TRANSPARENT_ARGB, idle.fillArgb)
-        assertEquals(FocusHighlightSpec.TRANSPARENT_ARGB, idle.outlineArgb)
-        assertEquals(0f, idle.glowAlpha, 0f)
-        assertEquals(0f, idle.inkBoostFraction, 0f)
-        // The width is a constant of the modifier, it is not a paint amount.
-        assertEquals(2f, idle.outlineWidthDp, 0.001f)
+        assertEquals(2f, idle.cornerRadiusDp, 0.001f)
     }
 
     @Test
-    fun `focused treatment combines fill, outline, glow and ink boost`() {
+    fun `focused treatment is the measured fill with a 2dp radius and nothing else`() {
         val active = FocusHighlightSpec.treatment(active = true)
         assertTrue(active.active)
-
-        // 1) semi-transparent shaded background, alpha 0.10..0.18
-        val fillAlpha = ((active.fillArgb shr 24) and 0xFF) / 255f
-        assertTrue("fill alpha $fillAlpha out of 0.10..0.18", fillAlpha in 0.10f..0.18f)
-        assertEquals(0xE8L, (active.fillArgb shr 16) and 0xFF) // ice #E8F4FF
-        assertEquals(0xF4L, (active.fillArgb shr 8) and 0xFF)
-        assertEquals(0xFFL, active.fillArgb and 0xFF)
-
-        // 2) visible ice-blue outline, 1..2 dp, fully opaque
-        assertEquals(0xFFL, (active.outlineArgb shr 24) and 0xFF)
-        assertTrue(active.outlineWidthDp in 1f..2f)
-
-        // 3) soft outer shadow
-        assertTrue(active.glowAlpha > 0f)
-        assertTrue(active.glowRadiusDp > 0f)
-        assertTrue(FocusHighlightSpec.GLOW_STEPS >= 2)
-
-        // 4) moderate ink boost: brighter, never burned out
-        assertTrue(active.inkBoostFraction > 0f)
-        assertTrue(active.inkBoostFraction < 0.5f)
+        // corner radius of bg_rounded_light.xml
+        assertEquals(2f, active.cornerRadiusDp, 0.001f)
+        // alpha 0.63 of the measured compositing (0xA1 = round(0.63 * 255))
+        assertEquals(0xA1L, (active.fillArgb shr 24) and 0xFF)
+        // Measured reference colour, kept as the declared token.
+        assertEquals(0xFF163A5DL, FocusHighlightSpec.FOCUS_FILL_RGB)
+        // Calibrated pre-mix actually painted (lands on the measured pixel over bg_dark #202020).
+        assertEquals(0xFF0D2D50L, FocusHighlightSpec.FOCUS_FILL_PREMIX_RGB)
+        assertEquals(0x0DL, (active.fillArgb shr 16) and 0xFF)
+        assertEquals(0x2DL, (active.fillArgb shr 8) and 0xFF)
+        assertEquals(0x50L, active.fillArgb and 0xFF)
+        // The theme token is documented, not used for the fill.
+        assertEquals(0xFFA0A0A0L, FocusHighlightSpec.THEME_BG_LIGHT_RGB)
+        assertEquals(0.63f, FocusHighlightSpec.FOCUS_FILL_ALPHA, 0.001f)
     }
 
     @Test
-    fun `ink boost brightens every channel and keeps the alpha`() {
-        val base = 0xFF9A9A9AL
-        assertEquals("inactive ink is untouched", base, FocusHighlightSpec.boostInkArgb(base, false))
-
-        val boosted = FocusHighlightSpec.boostInkArgb(base, true)
-        assertEquals("alpha must not change", 0xFFL, (boosted shr 24) and 0xFF)
-        for (shift in listOf(16, 8, 0)) {
-            val before = (base shr shift) and 0xFF
-            val after = (boosted shr shift) and 0xFF
-            assertTrue("channel at $shift must brighten ($before -> $after)", after > before)
-            assertTrue("channel at $shift is burned out ($after)", after < 0xFF)
-        }
-    }
-
-    @Test
-    fun `ink boost is bounded for every Home ink token`() {
-        val tokens = listOf(
-            HomeVisualSpec.RAIL_INK_RGB,
-            HomeVisualSpec.PRIMARY_INK_RGB,
-            HomeVisualSpec.SECONDARY_INK_RGB,
-            HomeVisualSpec.CLOCK_INK_RGB,
+    fun `the composite over the darkest surface stays close to the measured pixel`() {
+        // The port draws over ?attr/bg_dark = #202020 (measured); the calibrated pre-mix must render
+        // the measured pixel #14283E there (probe: docs/.../T190-FOCUS/t16-probe.tsv).
+        val composite = composite(FocusHighlightSpec.FOCUS_FILL_ARGB, FocusHighlightSpec.BG_DARK_RGB)
+        assertTrue("composite ${hex(composite)} drifts from the measured #14283E", delta(composite, 0xFF14283EL) <= 2)
+        // Acceptance window measured on the reference capture: #11253D .. #162A40.
+        assertTrue(
+            "composite ${hex(composite)} outside the measured window",
+            withinCompositeWindow(composite),
         )
-        for (token in tokens) {
-            val boosted = FocusHighlightSpec.boostInkArgb(token, true)
-            val delta = ((boosted shr 16) and 0xFF) - ((token shr 16) and 0xFF)
-            assertTrue("token ${token.toString(16)} must brighten", delta > 0)
-            assertTrue("token ${token.toString(16)} boost is not moderate: $delta", delta <= 0x40)
-        }
     }
+
+    @Test
+    fun `ink follows fg_highlight when focused and fg_normal otherwise`() {
+        assertEquals(0xFFB0D0FFL, FocusHighlightSpec.inkArgb(true))
+        assertEquals(0xFFF0F0F0L, FocusHighlightSpec.inkArgb(false))
+        // secondary ink: fg_normal at the measured icon alpha (0.7 -> 0xB3)
+        assertEquals(0xB3L, (FocusHighlightSpec.dimInkArgb() shr 24) and 0xFF)
+        assertEquals(0xF0L, (FocusHighlightSpec.dimInkArgb() shr 16) and 0xFF)
+        assertEquals(0.7f, FocusHighlightSpec.ICON_ALPHA, 0.001f)
+        assertEquals(0.8f, FocusHighlightSpec.ICON_ALPHA_STRONG, 0.001f)
+        assertEquals(0.9f, FocusHighlightSpec.CLOCK_ALPHA, 0.001f)
+    }
+
+    @Test
+    fun `theme tokens keep their measured values`() {
+        assertEquals(0xFF202020L, FocusHighlightSpec.BG_DARK_RGB)
+        assertEquals(0xFF606060L, FocusHighlightSpec.BG_NORMAL_RGB)
+        assertEquals(0xFFF0F0F0L, FocusHighlightSpec.FG_NORMAL_RGB)
+        assertEquals(0xFFB0D0FFL, FocusHighlightSpec.FG_HIGHLIGHT_RGB)
+        assertEquals(0xFFF0F0F0L, OriginalPalettes.APP_THEME.fgNormal)
+        assertEquals(0xFFA0A0A0L, OriginalPalettes.APP_THEME.bgLight)
+        assertEquals(0xFF163A5DL, OriginalPalettes.DEFAULT.bgLight)
+    }
+
+    @Test
+    fun `palette catalogue is the source of the five tokens`() {
+        val names = OriginalPalettes.ALL.map { it.name }
+        assertTrue("the catalogue must contain the measured palettes", names.size >= 30)
+        assertEquals("names are unique", names.size, names.distinct().size)
+        for (palette in OriginalPalettes.ALL) {
+            assertTrue("${palette.name} bgLight alpha is implausible", ((palette.bgLight shr 24) and 0xFF) >= 0x10)
+            assertTrue("${palette.name} must declare the five tokens", palette.bgDark != 0L && palette.fgNormal != 0L)
+        }
+        // measured values from the REA table
+        assertEquals(0xFF546E7AL, OriginalPalettes.resolve("BlueGray").bgLight)
+        assertEquals(0xFF222D32L, OriginalPalettes.resolve("Dark").bgLight)
+        assertEquals(0xFF8E8268L, OriginalPalettes.resolve("EclecticShades").bgLight)
+        assertEquals(OriginalPalettes.DEFAULT, OriginalPalettes.resolve("no-such-palette"))
+        assertEquals(OriginalPalettes.DEFAULT, OriginalPalettes.resolve(null))
+    }
+
+    @Test
+    fun `typography folds every size into the measured scale`() {
+        assertEquals(listOf(11f, 12f, 13f, 15f, 17f, 22f), OriginalType.SCALE_SP)
+        assertEquals(11f, OriginalType.snap(7), 0.001f)   // IngestScreen 7sp outlier
+        assertEquals(22f, OriginalType.snap(24), 0.001f)  // stray 24sp
+        assertEquals(17f, OriginalType.snap(18), 0.001f)
+        assertEquals(15f, OriginalType.snap(14), 0.001f)  // tie -> larger
+        assertEquals(22f, OriginalType.snap(26), 0.001f)
+        assertEquals(11f, OriginalType.snap(9), 0.001f)
+        for (size in listOf(7, 9, 10, 14, 16, 18, 19, 20, 24, 26, 30)) {
+            assertTrue("snap($size) is off-scale", OriginalType.snap(size) in OriginalType.SCALE_SP)
+        }
+        assertEquals(15f, OriginalType.snap(15f), 0.001f)
+        assertEquals("sans-serif-condensed", OriginalType.FAMILY)
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private fun composite(fillArgb: Long, backgroundArgb: Long): Long {
+        val alpha = ((fillArgb shr 24) and 0xFF) / 255.0
+        fun channel(shift: Int): Long {
+            val f = (fillArgb shr shift) and 0xFF
+            val b = (backgroundArgb shr shift) and 0xFF
+            return Math.round(alpha * f + (1 - alpha) * b)
+        }
+        return (0xFFL shl 24) or (channel(16) shl 16) or (channel(8) shl 8) or channel(0)
+    }
+
+    private fun delta(a: Long, b: Long): Int =
+        (0..2).sumOf { shift ->
+            kotlin.math.abs(((a shr (shift * 8)) and 0xFF) - ((b shr (shift * 8)) and 0xFF)).toInt()
+        }
+
+    private fun withinCompositeWindow(argb: Long): Boolean {
+        fun inRange(shift: Int, low: Long, high: Long): Boolean {
+            val value = (argb shr shift) and 0xFF
+            return value in low..high
+        }
+        return inRange(16, 0x11, 0x16) && inRange(8, 0x25, 0x2A) && inRange(0, 0x3D, 0x40)
+    }
+
+    private fun hex(argb: Long): String = "#" + argb.toString(16).padStart(8, '0')
 }

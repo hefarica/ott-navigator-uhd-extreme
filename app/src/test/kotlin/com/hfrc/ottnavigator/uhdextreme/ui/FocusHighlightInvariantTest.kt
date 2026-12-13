@@ -188,8 +188,8 @@ class FocusHighlightInvariantTest {
         assertTrue(FocusHighlightSpec.FOCUS_TRANSITION_MS in 80..120)
         assertTrue(primitive.contains("const val FOCUS_TRANSITION_MS: Int = 100"))
         assertEquals(
-            "fill/outline and glow must both use the declared constant",
-            2,
+            "the fill must use the declared transition constant",
+            1,
             Regex("durationMillis = FocusHighlightSpec.FOCUS_TRANSITION_MS").findAll(primitive).count(),
         )
     }
@@ -209,9 +209,12 @@ class FocusHighlightInvariantTest {
         )) {
             assertFalse("focusHighlight must not change geometry, found '$forbidden'", body.contains(forbidden))
         }
-        for (required in listOf(".drawBehind", ".background(", ".border(")) {
+        // T16: the measured treatment is a single filled rounded rectangle — no stroke, no shadow.
+        for (required in listOf(".background(")) {
             assertTrue("focusHighlight must draw with '$required'", body.contains(required))
         }
+        assertFalse("the original has no stroke: bg_rounded_light declares no <stroke>", body.contains(".border("))
+        assertFalse("the original has no glow/shadow", body.contains("drawBehind"))
     }
 
     // ------------------------------------------------------------------ frozen Home contract
