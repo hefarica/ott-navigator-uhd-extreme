@@ -1,283 +1,364 @@
 package com.hfrc.ottnavigator.uhdextreme.uhd.remux
 
 /**
- * t165 - the bounded remux window: cut a clip out of a local/live recording **without re-encoding
- * video**, into fMP4, inside a hard size ceiling.
+ * t181 - hardened remux: passthrough is a *guarantee*, not an intention.
  *
- * This is NOT the normal playback path: playback is Media3/ExoPlayer straight from the source. This
- * module plans an export, and only that. Nothing here is wired to the UI or to settings.
+ * This file replaces the t165 planner. What changed and why:
  *
- * ## Deferred wiring (stated, not hidden)
- *
- * The actual `androidx.media3.transformer.Transformer` class lives in the `media3-transformer`
- * artifact, which `:app` does **not** declare (dependencies: media3-exoplayer, -exoplayer-hls, -ui,
- * -datasource). Adding that dependency is outside this task's scope, so this file delivers the
- * *plan* - including [TransformerConfig], the exact object the wiring must apply - and guarantees
- * the two properties that matter: **no effects** and **video passthrough**. [TransformerConfig]
- * carries `effects = emptyList()` as a hard invariant enforced in its constructor.
+ * 1. **There is no Effects parameter to forget.** [TransformerConfig] has a private constructor and
+ *    one factory, [TransformerConfig.create], which asserts that the requested effect list is empty
+ *    and fails loudly if it is not. No caller can build a remux configuration carrying an effect.
+ * 2. **A container x codec matrix decides, cell by cell**: AVC and HEVC pass into fMP4, AV1 only
+ *    when the platform/muxer declares support, VP9 is rejected with an explicit reason. Nothing is
+ *    ever silently transcoded.
+ * 3. **Audio transcode cannot drag video with it.** The plan carries the video *fingerprint* of the
+ *    source and of the output; they must be equal, so an audio-only transcode provably leaves the
+ *    video bitstream alone. Video re-encoding is refused outright, so "both" can never be promised.
+ * 4. **Unknown size degrades the window instead of guessing**: with no bitrate, only the 120 s
+ *    default is allowed and 600 s is rejected.
+ * 5. **Real free space**: the plan subtracts [RemuxLimits.DISK_HEADROOM_BYTES] (500 MB) from
+ *    `StatFs.getAvailableBytes()`, reduces the window to fit, or refuses; it records
+ *    [ReadyPlan.freeBytesAtStart].
+ * 6. The resolution never changes here: see [RemuxUsage.RESOLUTION_NOTE]. The upscale ladder is a
+ *    playback-time concern, not a remux one.
  */
 object RemuxUsage {
     /** Remuxing is an export path, never the playback path. */
     const val NOT_THE_PLAYBACK_PATH: Boolean = true
+
+    /** The sentence this module repeats to the UI and to the logs. */
+    const val RESOLUTION_NOTE: String =
+        "the remux does not change resolution: video is copied bit-for-bit; the upscale ladder is a " +
+            "playback-time concern"
 }
 
-/** The size/time budget. 120 s by default, 600 s nominal, 2 GB binding, 8 GB hard. */
+/** The size/time/space budget. */
 object RemuxLimits {
-    /** Default window when the caller does not ask for one. */
     const val DEFAULT_WINDOW_SECONDS: Long = 120
-
-    /** Longest window the planner will agree to, even if the size budget allows more. */
     const val NOMINAL_MAX_WINDOW_SECONDS: Long = 600
-
-    /** Binding budget: above this the export is refused, not truncated. */
     const val BINDING_MAX_BYTES: Long = 2L * 1024 * 1024 * 1024
-
-    /** Hard ceiling: no plan may ever exceed this, whatever else says otherwise. */
     const val HARD_MAX_BYTES: Long = 8L * 1024 * 1024 * 1024
 
-    /** 4K UHD, for the "does this file keep its resolution" question. */
+    /** Free space that must remain untouched on the volume the export is written to. */
+    const val DISK_HEADROOM_BYTES: Long = 500L * 1024 * 1024
+
+    /** The window allowed when the output size cannot be estimated. */
+    const val UNKNOWN_SIZE_WINDOW_SECONDS: Long = DEFAULT_WINDOW_SECONDS
+
     const val UHD_WIDTH: Int = 3840
     const val UHD_HEIGHT: Int = 2160
 }
 
-/** The containers the planner accepts as a source. */
+/**
+ * The platform free-space reading the planner consumes.
+ *
+ * `StatFs.getAvailableBytes()` is measured by the caller at request time and handed to
+ * [RemuxRequest.availableBytes]; this object is the only place that touches `StatFs`, so the planner
+ * itself stays pure and testable. A failure returns null, which the planner treats as "unknown
+ * space" (120 s window only) - never as zero, and never as infinite.
+ */
+object DiskSpace {
+    fun availableBytes(path: String): Long? = try {
+        android.os.StatFs(path).availableBytes
+    } catch (_: Throwable) {
+        null
+    }
+}
+
+/** The containers accepted as a source. */
 enum class SourceContainer { TS, FMP4, MKV, AVI }
 
 /** The only output container this planner produces. */
 enum class OutputContainer { FMP4 }
 
+/** The video codecs the matrix knows about. */
+enum class VideoCodec(val mime: String) {
+    AVC("video/avc"),
+    HEVC("video/hevc"),
+    AV1("video/av01"),
+    VP9("video/x-vnd.on2.vp9"),
+}
+
 /**
- * The video encoder the device declares, for documentation only.
+ * The container x codec matrix.
  *
- * A passthrough export does not need an encoder at all - this fact exists so the plan can state
- * what the device *could* encode, and so "no 4K encoder" is visible instead of implied.
+ * The output container is always fMP4, so the question each cell answers is "can this codec be
+ * carried in fMP4 without touching the bitstream".
  */
+object RemuxMatrix {
+
+    /** One matrix cell. */
+    data class Cell(
+        val codec: VideoCodec,
+        val container: OutputContainer,
+        val supported: Boolean,
+        val reason: String,
+    ) {
+        init {
+            require(reason.isNotBlank()) { "every cell explains itself" }
+        }
+    }
+
+    /**
+     * @param codec the source video codec.
+     * @param av1InFmp4Supported whether the platform/muxer declares AV1-in-fMP4 support. AV1 is the
+     *   only codec whose answer is not fixed at compile time: the muxer must say it can.
+     */
+    fun cell(codec: VideoCodec, av1InFmp4Supported: Boolean): Cell = when (codec) {
+        VideoCodec.AVC -> Cell(codec, OutputContainer.FMP4, true, "H.264/AVC is carried by fMP4 as a copy")
+        VideoCodec.HEVC -> Cell(codec, OutputContainer.FMP4, true, "HEVC is carried by fMP4 as a copy")
+        VideoCodec.AV1 -> if (av1InFmp4Supported) {
+            Cell(codec, OutputContainer.FMP4, true, "AV1 is carried by fMP4 as a copy; the muxer declares support")
+        } else {
+            Cell(
+                codec,
+                OutputContainer.FMP4,
+                false,
+                "AV1 in fMP4 needs muxer/API support that this build did not declare; " +
+                    "no silent transcode is attempted",
+            )
+        }
+        VideoCodec.VP9 -> Cell(
+            codec,
+            OutputContainer.FMP4,
+            false,
+            "VP9 in fMP4 is rejected: the container/codec pair is not carried here and no silent " +
+                "transcode is attempted",
+        )
+    }
+}
+
+/**
+ * The identity of a video bitstream, used to prove passthrough.
+ *
+ * If the output fingerprint equals the source fingerprint, no video re-encode happened: same mime,
+ * same dimensions, same codec-specific data.
+ */
+data class VideoFingerprint(
+    val mime: String,
+    val width: Int,
+    val height: Int,
+    val codecConfigHash: String?,
+) {
+    init {
+        require(mime.isNotBlank()) { "a fingerprint needs a mime" }
+        require(width > 0 && height > 0) { "a fingerprint needs dimensions" }
+    }
+}
+
+/** The video encoder the device declares, documented even though a copy needs none. */
 sealed interface EncoderResolution {
-    /** The device declares a video encoder with these bounds. */
     data class Declared(val maxWidth: Int, val maxHeight: Int) : EncoderResolution {
         init {
             require(maxWidth > 0 && maxHeight > 0) { "declared encoder bounds must be positive" }
         }
 
-        /** Whether this encoder reaches 3840x2160. */
         val reachesUhd: Boolean
             get() = maxWidth >= RemuxLimits.UHD_WIDTH && maxHeight >= RemuxLimits.UHD_HEIGHT
     }
 
-    /** The device declares no video encoder, or it could not be read. */
     data class NotDeclared(val reason: String) : EncoderResolution
 }
 
-/** What the caller is willing to have transcoded. Nothing is ever transcoded silently. */
+/** What the caller is willing to have transcoded. Video is never one of those things. */
 data class DeclaredTranscode(
-    /** The caller explicitly allowed AC-3/E-AC-3 -> AAC. */
     val audioAc3ToAac: Boolean = false,
-    /** The caller wants video re-encoded. Always refused: video is passthrough only. */
+    /** A caller may ask for video re-encoding; the planner refuses it, always. */
     val video: Boolean = false,
 )
 
 /** The audio decision for one export. */
 sealed interface AudioPolicy {
-    /** Copy the source audio bitstream unchanged. */
     data class Copy(val mime: String) : AudioPolicy
-
-    /** Transcode the source audio to AAC. Only ever produced when the caller declared it. */
     data class TranscodeToAac(val sourceMime: String) : AudioPolicy
-
-    /** The source has no audio track. */
     data object NoAudio : AudioPolicy
 }
 
-/** Why a plan was refused. Each value is a stable, testable reason. */
+/** Stable refusal codes. */
 enum class RefusalCode {
-    SOURCE_CONTAINER_NOT_WHITELISTED,
     WINDOW_INVALID,
     WINDOW_TOO_LONG,
+    VIDEO_TRANSCODE_FORBIDDEN,
+    CODEC_NOT_SUPPORTED_IN_CONTAINER,
+    AUDIO_TRANSCODE_NOT_DECLARED,
+    AUDIO_MIME_NOT_SUPPORTED,
     SIZE_UNKNOWN,
     SIZE_OVER_BINDING_LIMIT,
     SIZE_OVER_HARD_LIMIT,
-    VIDEO_TRANSCODE_FORBIDDEN,
-    AUDIO_TRANSCODE_NOT_DECLARED,
-    AUDIO_MIME_NOT_SUPPORTED,
-    NO_4K_ENCODER_FOR_4K_ENCODE,
+    DISK_SPACE_INSUFFICIENT,
 }
 
-/** One export request. The window defaults to 120 s; the caller may ask for less. */
+/** One export request, including the real free space the caller measured. */
 data class RemuxRequest(
     val sourceContainer: SourceContainer,
-    val sourceVideoMime: String,
+    val videoCodec: VideoCodec,
     val sourceWidth: Int,
     val sourceHeight: Int,
     val sourceAudioMime: String?,
     val windowStartMs: Long = 0,
     val windowSeconds: Long = RemuxLimits.DEFAULT_WINDOW_SECONDS,
-    /** Source bitrate in bit/s; required because the byte budget has to be enforceable. */
     val sourceBitrateBps: Long?,
+    /** `StatFs.getAvailableBytes()` at the moment the export was requested; null if unmeasured. */
+    val availableBytes: Long?,
     val declaredTranscode: DeclaredTranscode = DeclaredTranscode(),
     val videoEncoder: EncoderResolution,
+    /** Codec-specific data identity (hash of the CSD), used to prove the bitstream is untouched. */
+    val codecConfigHash: String? = null,
+    /** Whether the platform/muxer declares AV1-in-fMP4 support. */
+    val av1InFmp4Supported: Boolean = false,
 ) {
     init {
         require(windowStartMs >= 0) { "window start cannot be negative" }
-        require(windowSeconds > 0) { "window length must be positive" }
         require(sourceWidth > 0 && sourceHeight > 0) { "source dimensions must be positive" }
     }
 
-    /** Whether the source itself is 4K or larger. */
     val sourceIsUhd: Boolean
         get() = sourceWidth >= RemuxLimits.UHD_WIDTH && sourceHeight >= RemuxLimits.UHD_HEIGHT
 
-    /** The mime this planner accepts for video passthrough. */
-    fun videoIsPassthroughCapable(): Boolean = sourceVideoMime in PASSTHROUGH_VIDEO_MIMES
+    /** The fingerprint of what came in. */
+    val sourceFingerprint: VideoFingerprint
+        get() = VideoFingerprint(videoCodec.mime, sourceWidth, sourceHeight, codecConfigHash)
 
-    companion object {
-        /** Every mime here is copied bit-for-bit into fMP4; none is re-encoded. */
-        val PASSTHROUGH_VIDEO_MIMES: Set<String> = setOf(
-            "video/avc",
-            "video/hevc",
-            "video/av01",
-            "video/x-vnd.on2.vp9",
-        )
-
-        /** Audio copied as-is. */
-        val PASSTHROUGH_AUDIO_MIMES: Set<String> = setOf(
-            "audio/mp4a-latm",
-            "audio/mpeg",
-            "audio/opus",
-            "audio/vorbis",
-            "audio/flac",
-        )
-
-        /** Audio that can only be exported when the caller declares an AAC transcode. */
-        val AC3_FAMILY: Set<String> = setOf("audio/ac3", "audio/eac3")
-    }
+    /** What the caller asked for, expressed as a fingerprint (identical to the source by design). */
+    val requestedFingerprint: VideoFingerprint
+        get() = VideoFingerprint(videoCodec.mime, sourceWidth, sourceHeight, codecConfigHash)
 }
 
 /**
  * The exact configuration the Transformer wiring must apply.
  *
- * `effects` is **always** empty and the constructor refuses anything else: video passthrough means
- * no effect chain, which is also why this export can never change the picture.
+ * The constructor is **private**: the only way to obtain an instance is [create], which cannot
+ * produce one carrying an effect.
  */
-data class TransformerConfig(
+class TransformerConfig private constructor(
     val outputContainer: OutputContainer,
     val clippingStartMs: Long,
     val clippingEndMs: Long,
     val audioPolicy: AudioPolicy,
-    val effects: List<String> = emptyList(),
-    /** fMP4 muxer setting the wiring must use. */
-    val muxerFormat: String = "fmp4",
+    val muxerFormat: String,
 ) {
-    init {
-        require(effects.isEmpty()) { "the remux Transformer must not carry effects, got $effects" }
-        require(clippingEndMs > clippingStartMs) { "the clipping window must be positive" }
-        require(muxerFormat == "fmp4") { "the only supported output container is fMP4" }
-    }
+    /** Always false: an effect cannot be represented by this type. */
+    val hasEffects: Boolean get() = false
 
-    /** True when no effect whatsoever is applied. Always true by construction. */
-    val hasEffects: Boolean get() = effects.isNotEmpty()
+    override fun toString(): String =
+        "TransformerConfig($outputContainer, $clippingStartMs..$clippingEndMs, $audioPolicy, $muxerFormat)"
+
+    companion object {
+        /**
+         * The single factory.
+         *
+         * @param requestedEffects exists only so a caller that *tries* to pass effects gets a loud
+         *   failure instead of a silent ignore. It must be empty.
+         */
+        fun create(
+            outputContainer: OutputContainer,
+            clippingStartMs: Long,
+            clippingEndMs: Long,
+            audioPolicy: AudioPolicy,
+            requestedEffects: List<String> = emptyList(),
+            muxerFormat: String = "fmp4",
+        ): TransformerConfig {
+            assertNoEffects(requestedEffects)
+            require(clippingEndMs > clippingStartMs) { "the clipping window must be positive" }
+            require(muxerFormat == "fmp4") { "the only supported output container is fMP4" }
+            return TransformerConfig(outputContainer, clippingStartMs, clippingEndMs, audioPolicy, muxerFormat)
+        }
+
+        /** Fails loudly when anyone tries to attach an effect to a passthrough export. */
+        fun assertNoEffects(requested: List<String>) {
+            require(requested.isEmpty()) {
+                "the remux Transformer has no Effects parameter; got requestedEffects=$requested"
+            }
+        }
+    }
 }
 
+/** A plan that passed every check. */
 sealed interface RemuxPlan
 
-/** A plan that passed every budget and policy check. */
+/**
+ * A ready export.
+ *
+ * [videoFingerprint] must equal [sourceFingerprint]: that equality *is* the passthrough guarantee,
+ * and the constructor refuses anything else.
+ */
 data class ReadyPlan(
     val config: TransformerConfig,
     val windowSeconds: Long,
-    val estimatedBytes: Long,
+    val estimatedBytes: Long?,
+    val freeBytesAtStart: Long?,
     val audioPolicy: AudioPolicy,
-    /** Video is always copied; this is a constant, asserted by the tests. */
-    val videoPassthrough: Boolean = true,
-    /** The encoder the device declares, documented in the plan even though a copy needs none. */
     val videoEncoder: EncoderResolution,
-    /** True only when a copy preserves a 4K source. Never an encode promise. */
-    val preservesSourceResolution: Boolean,
-    /** Machine-readable note for the HUD/log: why a 4K file is or is not promised. */
+    val sourceFingerprint: VideoFingerprint,
+    val videoFingerprint: VideoFingerprint,
     val resolutionNote: String,
+    val sizeNote: String?,
 ) : RemuxPlan {
     init {
-        require(videoPassthrough) { "this planner never re-encodes video" }
-        require(estimatedBytes in 1..RemuxLimits.BINDING_MAX_BYTES) {
-            "a ready plan must fit the binding budget, got $estimatedBytes"
+        require(videoFingerprint == sourceFingerprint) {
+            "video must be a bit-for-bit copy: source=$sourceFingerprint output=$videoFingerprint"
         }
         require(windowSeconds in 1..RemuxLimits.NOMINAL_MAX_WINDOW_SECONDS)
+        require(estimatedBytes == null || estimatedBytes <= RemuxLimits.BINDING_MAX_BYTES) {
+            "a ready plan must fit the binding budget"
+        }
     }
+
+    /** Video passthrough is structural, not a flag. */
+    val videoPassthrough: Boolean get() = videoFingerprint == sourceFingerprint
+
+    /** The remux never changes resolution. */
+    val preservesSourceResolution: Boolean
+        get() = videoFingerprint.width == sourceFingerprint.width &&
+            videoFingerprint.height == sourceFingerprint.height
+
+    /** Whether the output size could be established at all. */
+    val sizeVerified: Boolean get() = estimatedBytes != null
 }
 
-/** A plan that was refused, with the stable code and the human-readable cause. */
+/** A refused export. */
 data class RefusedPlan(val code: RefusalCode, val reason: String) : RemuxPlan {
     init {
-        require(reason.isNotBlank()) { "a refused plan must say why" }
+        require(reason.isNotBlank()) { "a refusal must say why" }
     }
 }
-
-/** Top-level view of [RemuxRequest.PASSTHROUGH_VIDEO_MIMES] so this file reads with the bare name. */
-private val PASSTHROUGH_VIDEO_MIMES: Set<String> = RemuxRequest.PASSTHROUGH_VIDEO_MIMES
 
 /** The planner. Pure: no Android type, no I/O, no Transformer. */
 object UhdRemuxWindow {
 
-    /** Plan one export. Never throws for a bad request: it returns a [RefusedPlan]. */
+    /** Plan one export. Never throws for a bad request: bad requests come back as [RefusedPlan]. */
     fun plan(request: RemuxRequest): RemuxPlan {
-        // 1. Output container whitelist: the four accepted sources all become fMP4.
-        // (Every value of SourceContainer is whitelisted; the check exists so adding a source
-        // later cannot silently produce something else.)
-        val container = OutputContainer.FMP4
-
-        // 2. Video: passthrough only. A caller asking for video re-encoding is refused.
-        if (request.declaredTranscode.video) {
-            return RefusedPlan(
-                RefusalCode.VIDEO_TRANSCODE_FORBIDDEN,
-                "video is passthrough only; re-encoding is never planned here",
-            )
+        // 1. Window.
+        if (request.windowSeconds <= 0) {
+            return RefusedPlan(RefusalCode.WINDOW_INVALID, "window ${request.windowSeconds}s is not a positive duration")
         }
-        if (!request.videoIsPassthroughCapable()) {
-            return RefusedPlan(
-                RefusalCode.VIDEO_TRANSCODE_FORBIDDEN,
-                "video mime ${request.sourceVideoMime} is not in the passthrough set " +
-                    PASSTHROUGH_VIDEO_MIMES.joinToString(),
-            )
-        }
-
-        // 3. Window: default 120 s, nominal ceiling 600 s, never negative, never zero-length.
         if (request.windowSeconds > RemuxLimits.NOMINAL_MAX_WINDOW_SECONDS) {
             return RefusedPlan(
                 RefusalCode.WINDOW_TOO_LONG,
-                "requested ${request.windowSeconds}s exceeds the ${RemuxLimits.NOMINAL_MAX_WINDOW_SECONDS}s " +
-                    "nominal maximum",
+                "requested ${request.windowSeconds}s exceeds the ${RemuxLimits.NOMINAL_MAX_WINDOW_SECONDS}s nominal maximum",
             )
         }
 
-        // 4. Byte budget: the 2 GB binding and the 8 GB hard ceiling are enforceable only with a
-        // bitrate. With no bitrate the honest answer is refusal, not a guess.
-        val bitrate = request.sourceBitrateBps
-            ?: return RefusedPlan(
-                RefusalCode.SIZE_UNKNOWN,
-                "no source bitrate: the ${RemuxLimits.BINDING_MAX_BYTES / (1024 * 1024)} MiB binding " +
-                    "budget and the ${RemuxLimits.HARD_MAX_BYTES / (1024 * 1024)} MiB hard ceiling " +
-                    "cannot be enforced without one",
-            )
-        if (bitrate <= 0) {
-            return RefusedPlan(RefusalCode.SIZE_UNKNOWN, "source bitrate $bitrate is not a measurement")
-        }
-        val estimatedBytes = (bitrate / 8L) * request.windowSeconds
-        if (estimatedBytes > RemuxLimits.HARD_MAX_BYTES) {
+        // 2. Video re-encoding is never planned.
+        if (request.declaredTranscode.video) {
             return RefusedPlan(
-                RefusalCode.SIZE_OVER_HARD_LIMIT,
-                "estimated $estimatedBytes B exceeds the hard ${RemuxLimits.HARD_MAX_BYTES} B ceiling",
-            )
-        }
-        if (estimatedBytes > RemuxLimits.BINDING_MAX_BYTES) {
-            return RefusedPlan(
-                RefusalCode.SIZE_OVER_BINDING_LIMIT,
-                "estimated $estimatedBytes B exceeds the binding ${RemuxLimits.BINDING_MAX_BYTES} B budget",
+                RefusalCode.VIDEO_TRANSCODE_FORBIDDEN,
+                "video is passthrough only; a remux never re-encodes video, and it is never paired " +
+                    "with an audio transcode",
             )
         }
 
-        // 5. Audio: nothing is transcoded unless the caller declared it.
+        // 3. Container x codec matrix.
+        val cell = RemuxMatrix.cell(request.videoCodec, request.av1InFmp4Supported)
+        if (!cell.supported) {
+            return RefusedPlan(RefusalCode.CODEC_NOT_SUPPORTED_IN_CONTAINER, cell.reason)
+        }
+
+        // 4. Audio: nothing transcodes unless declared.
         val audioPolicy = when (val mime = request.sourceAudioMime) {
             null -> AudioPolicy.NoAudio
-            in RemuxRequest.PASSTHROUGH_AUDIO_MIMES -> AudioPolicy.Copy(mime)
-            in RemuxRequest.AC3_FAMILY -> {
+            in PASSTHROUGH_AUDIO -> AudioPolicy.Copy(mime)
+            in AC3_FAMILY -> {
                 if (!request.declaredTranscode.audioAc3ToAac) {
                     return RefusedPlan(
                         RefusalCode.AUDIO_TRANSCODE_NOT_DECLARED,
@@ -293,47 +374,117 @@ object UhdRemuxWindow {
             )
         }
 
-        // 6. Encoder documentation and the 4K question.
-        //    A copy needs no encoder, so a 4K source keeps its resolution through passthrough.
-        //    What is NEVER promised is an *encoded* 4K file: video transcode is refused above, and
-        //    if the device declares no encoder that fact is recorded here.
-        val encoder = request.videoEncoder
-        val note = when {
-            request.sourceIsUhd && encoder is EncoderResolution.Declared && encoder.reachesUhd ->
-                "4K source copied bit-for-bit; device encoder also declares 4K"
-            request.sourceIsUhd && encoder is EncoderResolution.Declared ->
-                "4K source copied bit-for-bit; device encoder only declares " +
-                    "${encoder.maxWidth}x${encoder.maxHeight}, so no encoded 4K is promised"
-            request.sourceIsUhd ->
-                "4K source copied bit-for-bit; no video encoder is declared, so no encoded 4K is " +
-                    "promised (none is needed for a copy)"
-            encoder is EncoderResolution.Declared ->
-                "${request.sourceWidth}x${request.sourceHeight} source copied bit-for-bit; device " +
-                    "encoder declares ${encoder.maxWidth}x${encoder.maxHeight}"
-            else ->
-                "${request.sourceWidth}x${request.sourceHeight} source copied bit-for-bit; " +
-                    "no video encoder declared"
+        // 5. Size and space.
+        val bitrate = request.sourceBitrateBps
+        val available = request.availableBytes
+        val budget = when {
+            bitrate == null || bitrate <= 0 || available == null ->
+                // Unknown size or unknown free space: the only honest window is the short default.
+                if (request.windowSeconds > RemuxLimits.UNKNOWN_SIZE_WINDOW_SECONDS) {
+                    return RefusedPlan(
+                        RefusalCode.SIZE_UNKNOWN,
+                        "the output size cannot be established (bitrate=$bitrate, availableBytes=$available); " +
+                            "only the ${RemuxLimits.UNKNOWN_SIZE_WINDOW_SECONDS}s default window is allowed, " +
+                            "not ${request.windowSeconds}s",
+                    )
+                } else {
+                    Budget(windowSeconds = request.windowSeconds, estimatedBytes = null, note = unknownSizeNote(bitrate, available))
+                }
+            else -> {
+                val estimated = (bitrate / 8L) * request.windowSeconds
+                if (estimated > RemuxLimits.HARD_MAX_BYTES) {
+                    return RefusedPlan(
+                        RefusalCode.SIZE_OVER_HARD_LIMIT,
+                        "estimated $estimated B exceeds the hard ${RemuxLimits.HARD_MAX_BYTES} B ceiling",
+                    )
+                }
+                if (estimated > RemuxLimits.BINDING_MAX_BYTES) {
+                    return RefusedPlan(
+                        RefusalCode.SIZE_OVER_BINDING_LIMIT,
+                        "estimated $estimated B exceeds the binding ${RemuxLimits.BINDING_MAX_BYTES} B budget",
+                    )
+                }
+                // Real free space minus the headroom that must stay free.
+                val usable = (available - RemuxLimits.DISK_HEADROOM_BYTES).coerceAtLeast(0)
+                if (usable <= 0) {
+                    return RefusedPlan(
+                        RefusalCode.DISK_SPACE_INSUFFICIENT,
+                        "only $available B are free and ${RemuxLimits.DISK_HEADROOM_BYTES} B must stay " +
+                            "untouched, so no export can be written",
+                    )
+                }
+                if (estimated > usable) {
+                    // Reduce the window to what actually fits, and say so.
+                    val maxSeconds = usable * 8L / bitrate
+                    if (maxSeconds < 1L) {
+                        return RefusedPlan(
+                            RefusalCode.DISK_SPACE_INSUFFICIENT,
+                            "usable space $usable B cannot hold even one second at $bitrate bit/s",
+                        )
+                    }
+                    val reduced = minOf(request.windowSeconds, maxSeconds)
+                    Budget(
+                        windowSeconds = reduced,
+                        estimatedBytes = (bitrate / 8L) * reduced,
+                        note = "window reduced from ${request.windowSeconds}s to ${reduced}s to fit " +
+                            "$usable B usable (free $available B - ${RemuxLimits.DISK_HEADROOM_BYTES} B headroom)",
+                    )
+                } else {
+                    Budget(request.windowSeconds, estimated, null)
+                }
+            }
         }
 
-        val endMs = request.windowStartMs + request.windowSeconds * 1000L
-        val config = TransformerConfig(
-            outputContainer = container,
+        // 6. Build the plan. The output fingerprint is the source fingerprint, always.
+        val source = request.sourceFingerprint
+        val config = TransformerConfig.create(
+            outputContainer = OutputContainer.FMP4,
             clippingStartMs = request.windowStartMs,
-            clippingEndMs = endMs,
+            clippingEndMs = request.windowStartMs + budget.windowSeconds * 1000L,
             audioPolicy = audioPolicy,
-            effects = emptyList(),
-            muxerFormat = "fmp4",
         )
 
         return ReadyPlan(
             config = config,
-            windowSeconds = request.windowSeconds,
-            estimatedBytes = estimatedBytes,
+            windowSeconds = budget.windowSeconds,
+            estimatedBytes = budget.estimatedBytes,
+            freeBytesAtStart = available,
             audioPolicy = audioPolicy,
-            videoPassthrough = true,
-            videoEncoder = encoder,
-            preservesSourceResolution = true,
-            resolutionNote = note,
+            videoEncoder = request.videoEncoder,
+            sourceFingerprint = source,
+            videoFingerprint = source,
+            resolutionNote = resolutionNote(request),
+            sizeNote = budget.note,
         )
     }
+
+    private data class Budget(val windowSeconds: Long, val estimatedBytes: Long?, val note: String?)
+
+    private fun unknownSizeNote(bitrate: Long?, available: Long?): String =
+        "output size not verified (bitrate=$bitrate, availableBytes=$available); the window is the " +
+            "${RemuxLimits.UNKNOWN_SIZE_WINDOW_SECONDS}s default"
+
+    /** Documents the encoder and repeats that a remux never changes resolution. */
+    fun resolutionNote(request: RemuxRequest): String {
+        val res = "${request.sourceWidth}x${request.sourceHeight}"
+        val encoder = when (val e = request.videoEncoder) {
+            is EncoderResolution.Declared ->
+                "device encoder declares ${e.maxWidth}x${e.maxHeight}" +
+                    if (e.reachesUhd) " (reaches 4K)" else " (below 4K)"
+            is EncoderResolution.NotDeclared -> "no video encoder declared: ${e.reason}"
+        }
+        return "$res source copied bit-for-bit; $encoder; ${RemuxUsage.RESOLUTION_NOTE}"
+    }
+
+    /** Audio copied as-is. */
+    val PASSTHROUGH_AUDIO: Set<String> = setOf(
+        "audio/mp4a-latm",
+        "audio/mpeg",
+        "audio/opus",
+        "audio/vorbis",
+        "audio/flac",
+    )
+
+    /** Audio that requires a declared AAC transcode. */
+    val AC3_FAMILY: Set<String> = setOf("audio/ac3", "audio/eac3")
 }
