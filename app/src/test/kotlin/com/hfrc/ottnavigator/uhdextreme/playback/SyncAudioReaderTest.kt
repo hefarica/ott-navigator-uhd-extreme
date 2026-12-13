@@ -8,6 +8,26 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class SyncAudioReaderTest {
+    @Test fun neverReclassifyOnOneSyncWordOrHealthyPlayback() {
+        val p = LiveAudioProbe()
+        val header = byteArrayOf(0,0,1,-67,0,0,-128,0,1,0,-1,-15,0)
+        repeat(2) { p.inspect(257,header,0,header.size) }
+        assertFalse(p.isolate(true))
+        p.inspect(257,header,0,header.size)
+        assertFalse(p.isolate(false))
+        assertTrue(p.isolate(true))
+        assertEquals(15,p.repair[257])
+        assertFalse(p.isolate(true))
+    }
+    @Test fun blockedAudioAfterMalformedSamplesAndHealthySecondPid() {
+        val p = LiveAudioProbe()
+        repeat(95) { p.packet(257); p.packet(258); p.sample(257); p.sample(258) }
+        p.bad(257)
+        assertFalse(p.isolate(true))
+        assertTrue(p.isolate(true,true))
+        assertEquals(setOf(257),p.excluded)
+    }
+
     @Test fun isolateOnlyBrokenPidWhenStartupCannotAdvance() {
         val p = LiveAudioProbe()
         repeat(180) { p.packet(257); p.packet(258) }

@@ -23,20 +23,53 @@ import androidx.media3.extractor.ts.TsPayloadReader
 internal class LiveAudioProbe {
     private class State(var packets: Int = 0, var errors: Int = 0, var samples: Int = 0)
     private val tracks = mutableMapOf<Int,State>()
+    private val signatures = mutableMapOf<Int,MutableMap<Int,Int>>()
+    @Volatile var repair = emptyMap<Int,Int>()
+        private set
+
+    /** Look only at the elementary sync word at a PES start. Never cache audio bytes. */
+    @Synchronized fun inspect(pid: Int, data: ByteArray, start: Int, end: Int) {
+        if (start < 0 || end > data.size || end-start < 11) return
+        fun u(a: Int) = data[a].toInt() and 255
+        if (u(start) != 0 || u(start+1) != 0 || u(start+2) != 1) return
+        val offset = start + 9 + u(start+8)
+        if (offset+1 >= end) return
+        val a = u(offset)
+        val b = u(offset+1)
+        val kind = when {
+            a == 11 && b == 119 -> TsExtractor.TS_STREAM_TYPE_AC3
+            a == 255 && b and 246 == 240 -> TsExtractor.TS_STREAM_TYPE_AAC_ADTS
+            a == 86 && b and 224 == 224 -> TsExtractor.TS_STREAM_TYPE_AAC_LATM
+            a == 172 && b in 64..65 -> TsExtractor.TS_STREAM_TYPE_AC4
+            a == 255 && b and 224 == 224 && b and 6 != 0 -> TsExtractor.TS_STREAM_TYPE_MPA
+            else -> 0
+        }
+        val seen = signatures.getOrPut(pid) { mutableMapOf() }
+        seen[kind] = (seen[kind] ?: 0)+1
+    }
     @Volatile var excluded = emptySet<Int>()
         private set
     @Synchronized fun packet(id: Int) { if (id >= 0) tracks.getOrPut(id) { State() }.packets++ }
     @Synchronized fun bad(id: Int) { if (id >= 0) tracks.getOrPut(id) { State() }.errors++ }
     @Synchronized fun sample(id: Int) { if (id >= 0) tracks.getOrPut(id) { State() }.samples++ }
-    @Synchronized fun isolate(blocked: Boolean): Boolean {
+    @Synchronized fun isolate(blocked: Boolean, starved: Boolean = false): Boolean {
         if (!blocked || excluded.isNotEmpty()) return false
+        if (repair.isEmpty()) {
+            repair = signatures.mapNotNull { (id,counts) ->
+                val best = counts.maxByOrNull { it.value } ?: return@mapNotNull null
+                if (best.key != 0 && best.key != TsExtractor.TS_STREAM_TYPE_AC3 &&
+                    best.value >= 3 && best.value * 5 >= counts.values.sum() * 4) id to best.key else null
+            }.toMap()
+            if (repair.isNotEmpty()) return true
+        }
         excluded = tracks.filterValues { v ->
+            starved && (v.errors > 0 || v.packets >= 64 && v.samples < 12) ||
             v.errors >= 2 && v.samples < 10 || v.samples == 0 && (v.errors > 0 || v.packets >= 160)
         }.keys.toSet()
         return excluded.isNotEmpty()
     }
     @Synchronized fun stats() = tracks.entries.joinToString(" ") { (id,s) ->
-        "pid=$id packets=" + s.packets + " errors=" + s.errors + " samples=" + s.samples
+        "pid=$id packets=" + s.packets + " errors=" + s.errors + " samples=" + s.samples + " sync=" + signatures[id]
     }
 }
 private class InvalidAudioHeader : RuntimeException()
@@ -46,7 +79,8 @@ private class InvalidAudioHeader : RuntimeException()
  * Do not restart the demuxer, mute good audio or treat unrelated loader errors as corruption.
  */
 internal class SyncAudioReader(
-    private val reader: TsPayloadReader,
+    private var reader: TsPayloadReader,
+    private val alternative: ((Int) -> TsPayloadReader?)? = null,
     private val probe: LiveAudioProbe = LiveAudioProbe(),
     private val notifySkip: (Int) -> Unit = { Log.w("UHDTS","invalid_ac3_sync skipped=$it") }
 ) : TsPayloadReader by reader {
@@ -54,6 +88,8 @@ internal class SyncAudioReader(
     private var pid = -1
     private var muted = false
     private var invalid = false
+    private var corrected = false
+    override fun seek() = reader.seek()
     override fun init(adjuster: TimestampAdjuster, output: ExtractorOutput, ids: TsPayloadReader.TrackIdGenerator) {
         reader.init(adjuster, object : ForwardingExtractorOutput(output) {
             override fun track(id: Int, type: Int): TrackOutput {
@@ -80,6 +116,14 @@ internal class SyncAudioReader(
                 }
             }
         },ids)
+        val kind = probe.repair[pid]
+        if (!muted && kind != null) {
+            val other = alternative?.invoke(kind) ?: return
+            reader = other
+            corrected = true
+            reader.init(adjuster,output,TsPayloadReader.TrackIdGenerator(pid,8192))
+            Log.i("UHDTS","corrected audio PID=$pid type=$kind")
+        }
     }
     override fun consume(data: ParsableByteArray, flags: Int) {
         val end = data.limit()
@@ -87,7 +131,14 @@ internal class SyncAudioReader(
             data.setPosition(end)
             return
         }
+        if (corrected) {
+            reader.consume(data,flags)
+            return
+        }
         probe.packet(pid)
+        if (flags and TsPayloadReader.FLAG_PAYLOAD_UNIT_START_INDICATOR != 0) {
+            probe.inspect(pid,data.data,data.position,end)
+        }
         try {
             reader.consume(data, flags)
         } catch (bad: RuntimeException) {
@@ -112,7 +163,7 @@ internal class LiveTsReaders(
     override fun createPayloadReader(streamType: Int, esInfo: TsPayloadReader.EsInfo): TsPayloadReader? {
         val reader = stock.createPayloadReader(streamType, esInfo) ?: return null
         return when (streamType) {
-            TsExtractor.TS_STREAM_TYPE_AC3, TsExtractor.TS_STREAM_TYPE_E_AC3 -> SyncAudioReader(reader,probe)
+            TsExtractor.TS_STREAM_TYPE_AC3, TsExtractor.TS_STREAM_TYPE_E_AC3 -> SyncAudioReader(reader,{ kind -> stock.createPayloadReader(kind,esInfo) },probe)
             else -> reader
         }
     }

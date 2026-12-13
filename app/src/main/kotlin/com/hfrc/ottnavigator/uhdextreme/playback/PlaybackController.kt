@@ -966,8 +966,16 @@ class PlaybackController(
             resetGraph = true
         }
         if (liveStream && currentFormat == StreamFormat.MPEG_TS &&
-            audioProbe.isolate(error.errorCode in setOf(1004,4005) && exoPlayer.currentPosition < 1000L)) {
+            audioProbe.isolate(error.errorCode in setOf(1004,4005) && exoPlayer.currentPosition < 1000L, true)) {
             Log.w("UHDTS","isolate during startup " + audioProbe.stats())
+        }
+        if (liveStream && !nativeOnly && Build.MODEL == "MiTV-AFMU1" && error.errorCode == 7001) {
+            // Video frame processor failed. Recreate one native output before opening the retry.
+            hintUhd = true
+            validatedRoute = true
+            routePending = false
+            resetGraph = true
+            Log.w("UHDTS","hardware fallback for video processing error")
         }
         val httpStatus = httpStatusOf(error)
         if (LiveRecoveryPolicy.shouldReloadLive(
@@ -1027,7 +1035,8 @@ class PlaybackController(
         if (!active || !liveStream || errorMessage != null) return
         if (currentFormat == StreamFormat.MPEG_TS && exoPlayer.playWhenReady &&
             exoPlayer.playbackState == Player.STATE_BUFFERING && SystemClock.elapsedRealtime()-requestMs > 6_000L &&
-            exoPlayer.currentPosition < 1000L && bufferMs() < 500 && audioProbe.isolate(true)) {
+            exoPlayer.currentPosition < 1000L && bufferMs() < 500 && audioProbe.isolate(true,
+                loadPolicy.reserve.phase == LiveReserve.Phase.CRUISE || renderedFirstFrame && exoPlayer.audioFormat != null)) {
             Log.w("UHDTS","isolate audio at startup " + audioProbe.stats())
             startPlayback(url,currentFormat,"live_audio")
             return
@@ -1110,7 +1119,8 @@ class PlaybackController(
             val fill = loadPolicy.reserve.phase.name
             if (lastFill != fill) {
                 lastFill = fill
-                Log.i("UHDQOS","phase=" + fill + " reserveMs=" + bufferMs() +
+                if (fill == "CRUISE" && bufferMs() < 500L) Log.w("UHDTS","starved " + audioProbe.stats())
+            Log.i("UHDQOS","phase=" + fill + " reserveMs=" + bufferMs() +
                     " estimateBps=" + abrPlan.meter.bitrateEstimate + " elapsedMs=" +
                     (SystemClock.elapsedRealtime() - requestMs))
             }
