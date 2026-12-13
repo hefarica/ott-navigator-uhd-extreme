@@ -26,6 +26,13 @@ data class PlaybackSnapshot(
     val lastSwitch: String = "",
     val digits: String = "",
     val error: String? = null,
+    val availableTracks: List<String> = emptyList(),
+    val selectedTracks: List<String> = emptyList(),
+    val videoFormat: String? = null,
+    val decoderInit: String? = null,
+    val errorCode: Int? = null,
+    val errorCodeName: String? = null,
+    val errorCause: String? = null,
 ) {
     /** A short line for the settings/profile screen and the notification. */
     val summary: String
