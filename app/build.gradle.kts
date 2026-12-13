@@ -33,6 +33,17 @@ android {
         versionName = rootProject.version.toString()
     }
 
+    // Real native packaging: the hello-world is a smoke library, not a player engine.
+    // It proves that each ABI split carries its own .so (and therefore a distinct hash)
+    // before the FFmpeg/mpv tasks replace it with a real native component.
+    externalNativeBuild {
+        cmake {
+            path = file("../native/helloworld/CMakeLists.txt")
+            version = "3.31.6"
+        }
+    }
+    ndkVersion = "27.3.13750724"
+
     // ------------------------------------------------------------------------------------
     // Flavors: "modules" dimension.
     //   base : open/compliance build. NO mpv, NO Conviva, NO ffmpeg/mpv native artifacts,

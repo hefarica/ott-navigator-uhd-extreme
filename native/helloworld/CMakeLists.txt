@@ -1,6 +1,7 @@
-# Minimal CMake project used only to prove the NDK CMake toolchain + Ninja chain
-# on this Windows host. It is NOT part of :app (the app module has no
-# externalNativeBuild) and produces no code that ships.
+# Minimal CMake project used to prove the NDK CMake toolchain + Ninja chain
+# and, since the native-packaging task, the per-ABI .so split in :app.
+# It is a smoke library, not a player engine; replace it with the real FFmpeg/mpv
+# component when that task lands.
 #
 # Configure with the NDK toolchain file produced by the NDK:
 #   cmake -S <this dir> -B build -G Ninja `
