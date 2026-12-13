@@ -1,5 +1,7 @@
 # OTT Navigator UHD Extreme · Cristal
 
+**Inicio temático en evaluación.** [Opciones de la portada](docs/INICIO-TEMATICO.md) y [demostración para abrir sin conexión](docs/prototipos/Inicio-Tematico.html). Incluye el motor del piloto 39. En el televisor la portada sigue pendiente de validación.
+
 **Piloto 39 en Xiaomi.** La base de retorno sigue siendo la 31. Ver [recuperación y pruebas en TNT 4K](docs/CONTINUIDAD-EN-DIRECTO.md) y [huella y tiempos de la 39](docs/evidence/directo-39.json). La medición del corte controlado y la del corte espontáneo corresponden a condiciones distintas.
 
 **Punto de retorno de Xiaomi 31** · [Código etiquetado](https://github.com/hefarica/ott-navigator-uhd-extreme/tree/xiaomi-retorno-31-20261213) · [Huella de la copia instalada](docs/SSOT-APK.md) · [Cómo restaurarla](docs/SOP-APK.md) · [Mediciones del directo](docs/evidence/live-edge-31-2026-12-13.json)
