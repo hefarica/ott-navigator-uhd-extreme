@@ -144,6 +144,9 @@ class PlaybackController(
     private var knownHlsLive = false
     private var returnPending = false
     private var pausedCut = false
+    private var returnEpoch = 0L
+    private var pendingRetry: Runnable? = null
+    private var serviceWaitUntil = 0L
     private var hasPlayed = false
     private val cutProbe = LiveCutProbe(context)
     private val handoffWorker = java.util.concurrent.Executors.newSingleThreadExecutor()
@@ -209,8 +212,9 @@ class PlaybackController(
 
     // Live requests share the same connection slot. Never use a cached playlist or
     // resend the file byte position of a previous linear transport.
-    private fun liveEngine() = ResilientHttpEngine(
-            policy = HttpRetryPolicy(maxRetries = 1, baseDelayMs = 180L),
+    private fun liveEngine() = newLiveEngine(1)
+    private fun newLiveEngine(retries: Int) = ResilientHttpEngine(
+            policy = HttpRetryPolicy(maxRetries = retries, baseDelayMs = 180L),
             hooks = resilienceHooks, limiter = connectionLimiter,
             connectTimeoutMs = 3_500, readTimeoutMs = 4_500,
             headersProvider = {
@@ -223,8 +227,10 @@ class PlaybackController(
     private fun linearLive(): DataSource.Factory {
         val expected = playbackGeneration
         val slot = nextSlot
+        // A single policy owns each live reconnect. Do not multiply its attempts at the HTTP layer.
+        val retries = if (returning.recovering) 0 else 1
         return DataSource.Factory {
-            val transport = ResilientDataSource(::liveEngine).apply { liveSlot = slot }
+            val transport = ResilientDataSource { newLiveEngine(retries) }.apply { liveSlot = slot }
             LiveBody(transport,cutProbe::take) { kind ->
                 val detected = SystemClock.elapsedRealtime()
                 mainHandler.post {
@@ -512,6 +518,10 @@ class PlaybackController(
                 }
             }
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (!playWhenReady && returnPending && active && !released) {
+                    invalidateReturn()
+                    pausedCut = true
+                }
                 if (playWhenReady && pausedCut && active && !released) {
                     pausedCut = false
                     requestLiveReturn("resume")
@@ -636,7 +646,7 @@ class PlaybackController(
 
     fun togglePlayPause() {
         if (!active) return
-        if (exoPlayer.isPlaying) {
+        if (exoPlayer.playWhenReady) {
             exoPlayer.pause()
         } else {
             exoPlayer.play()
@@ -769,7 +779,7 @@ class PlaybackController(
     private fun startPlayback(url: String, format: StreamFormat, reason: String) {
         playbackGeneration++
         val request = playbackGeneration
-        if (reason != "live_edge") cancelHandoff()
+        if (reason != "live_edge") invalidateReturn()
         if (!reason.startsWith("retry_") && !reason.startsWith("live_")) {
             validatedRoute = false
             routePending = false
@@ -1072,7 +1082,7 @@ class PlaybackController(
      */
     private fun handleLiveEnded() {
         if (!active || released) return
-        if (liveStream && hasPlayed) {
+        if (liveStream && (hasPlayed || returning.recovering)) {
             requestLiveReturn("ended")
             return
         }
@@ -1112,11 +1122,23 @@ class PlaybackController(
             val cut = generateSequence<Throwable>(error) { it.cause }.take(10)
                 .filterIsInstance<LiveBodyCut>().firstOrNull()
             val http = httpStatusOf(error)
-            val network = error.errorCode in 2000..2008 &&
-                (http == null || http == 404 || http == 408 || http in 500..599)
-            if (cut != null || error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW ||
-                (hasPlayed && network)) {
-                val accepted = requestLiveReturn(cut?.kind ?: if (network) "network" else "window")
+            val fault = LiveReconnect.classify(error,http,error.errorCode)
+            Log.i("UHDLIVE","failure=$fault ioCode=" + error.errorCode + " http=" + (http ?: 0))
+            if (fault == LiveFault.DENIED) {
+                refuseLive()
+                qoe?.onError(error.errorCodeName,QoeErrorTaxonomy.category(error.errorCode),fatal = true)
+                return
+            }
+            val reason = when {
+                fault == LiveFault.SERVICE -> "service"
+                fault == LiveFault.STALE -> "stale"
+                fault == LiveFault.NETWORK -> "network"
+                cut != null -> cut.kind
+                error.errorCode == PlaybackException.ERROR_CODE_BEHIND_LIVE_WINDOW -> "window"
+                else -> null
+            }
+            if (reason != null) {
+                val accepted = requestLiveReturn(reason)
                 qoe?.onError(error.errorCodeName,QoeErrorTaxonomy.category(error.errorCode),fatal = !accepted)
                 return
             }
@@ -1156,7 +1178,7 @@ class PlaybackController(
             lastSwitch = "live_reload_404"
             Log.w(TAG_SWITCH, "switch result=live_reload_404")
             mainHandler.postDelayed({
-                if (active && !released && expected == playbackGeneration) startPlayback(failedUrl, currentFormat, "live_reload_404")
+                if (active && !released && expected == playbackGeneration && exoPlayer.playWhenReady) startPlayback(failedUrl, currentFormat, "live_reload_404")
             }, Mechanics.Buffering.quick_switch.toLong())
         } else if (retryCount < Mechanics.Buffering.retry_times) {
             retryCount++
@@ -1164,7 +1186,7 @@ class PlaybackController(
             lastSwitch = "retry " + retryCount
             Log.w(TAG_SWITCH, "switch result=retry count=" + retryCount + " code=" + error.errorCode)
             mainHandler.postDelayed({
-                if (active && !released && expected == playbackGeneration) startPlayback(failedUrl, currentFormat, "retry_" + retryCount)
+                if (active && !released && expected == playbackGeneration && (!liveStream || exoPlayer.playWhenReady)) startPlayback(failedUrl, currentFormat, "retry_" + retryCount)
             }, delay)
         } else {
             errorMessage = "playback error code " + error.errorCode
@@ -1200,8 +1222,25 @@ class PlaybackController(
         nextSlot = null
     }
 
-    private fun resetEdge() {
+    private fun invalidateReturn() {
+        returnEpoch++
+        pendingRetry?.let { mainHandler.removeCallbacks(it) }
+        pendingRetry = null
+        returnPending = false
         cancelHandoff()
+    }
+
+    private fun refuseLive() {
+        invalidateReturn()
+        mainHandler.removeCallbacks(edgeRunnable)
+        errorMessage = "El acceso al directo requiere revisión."
+        exoPlayer.stop()
+        publish()
+    }
+
+    private fun resetEdge() {
+        invalidateReturn()
+        serviceWaitUntil = 0L
         mainHandler.removeCallbacks(edgeRunnable)
         underflow.reset()
         returning.reset()
@@ -1231,50 +1270,91 @@ class PlaybackController(
             pausedCut = true
             return true
         }
-        val delay = returning.retryDelay(SystemClock.elapsedRealtime(),Mechanics.Buffering.retry_times)
+        val now = SystemClock.elapsedRealtime()
+        if (reason == "service") serviceWaitUntil = now + 30_000L
+        val persistent = reason in setOf("network","stale","read","eof","empty","ended","warm",
+            "window","resume","service","no_input")
+        val delay = returning.retryDelay(now,Mechanics.Buffering.retry_times,persistent)
         if (delay == null) {
-            errorMessage = "No volvió la señal. Pulsa Aceptar para volver al directo."
-            Log.w("UHDLIVE","recovery exhausted")
+            errorMessage = "La imagen no avanza. Pulsa Aceptar para reintentar."
             exoPlayer.stop()
             publish()
             return false
         }
         rememberPlaylist()
         val expected = playbackGeneration
+        val ticket = ++returnEpoch
         returnPending = true
         mainHandler.removeCallbacks(edgeRunnable)
-        Log.i("UHDLIVE","cut=$reason delayMs=$delay clock=" + (edgeClock?.submittedUs != null) +
+        val due = maxOf(now+delay,serviceWaitUntil)
+        Log.i("UHDLIVE","cut=$reason delayMs=" + (due-now) + " clock=" + (edgeClock?.submittedUs != null) +
             " reserveMs=" + bufferMs() + " activeHttp=" + connectionLimiter.active)
-        mainHandler.postDelayed({
-            if (expected != playbackGeneration || !active || released) return@postDelayed
-            if (!exoPlayer.playWhenReady) {
-                returnPending = false
-                pausedCut = true
-                return@postDelayed
+        val retry = object : Runnable {
+            private var wasOffline = false
+            override fun run() {
+                if (ticket != returnEpoch || expected != playbackGeneration || !active || released ||
+                    !returnPending || errorMessage != null) return
+                if (!exoPlayer.playWhenReady) {
+                    invalidateReturn()
+                    pausedCut = true
+                    return
+                }
+                val offline = runCatching {
+                    val cm = context.getSystemService(Context.CONNECTIVITY_SERVICE) as android.net.ConnectivityManager
+                    cm.activeNetwork == null
+                }.getOrDefault(false)
+                val current = SystemClock.elapsedRealtime()
+                val wait = LiveReconnect.waitForReturn(offline,if (wasOffline) serviceWaitUntil else due,current)
+                if (offline && !wasOffline) Log.i("UHDLIVE","waitingForNetwork=true")
+                wasOffline = wasOffline || offline
+                if (wait > 0) { mainHandler.postDelayed(this,wait); return }
+                pendingRetry = null
+                if (canWarm && LiveReconnect.shouldPrime(currentFormat == StreamFormat.MPEG_TS,
+                        exoPlayer.isPlaying,bufferMs()) && url.startsWith("http",true)) {
+                    warmReturn(url,expected,ticket)
+                } else installReturn(url,expected,null)
             }
-            if (canWarm && currentFormat == StreamFormat.MPEG_TS && exoPlayer.isPlaying &&
-                bufferMs() > 800 && url.startsWith("http",ignoreCase = true)) {
-                warmReturn(url,expected)
-            } else installReturn(url,expected,null)
-        },delay)
+        }
+        pendingRetry = retry
+        mainHandler.post(retry)
         return true
     }
 
-    private fun warmReturn(url: String, expected: Long) {
+    private fun warmReturn(url: String, expected: Long, ticket: Long) {
         val limit = if (sourceHeight >= 2160) 1024 * 1024 else 384 * 1024
         val start = SystemClock.elapsedRealtime()
         preparing = handoffWorker.submit {
+            var fault = LiveFault.NETWORK
             val body = try {
-                LiveHandoff.prepare(liveEngine(),url,limit)
-            } catch (_: java.io.IOException) {
+                LiveHandoff.prepare(newLiveEngine(0),url,limit)
+            } catch (failure: java.io.IOException) {
+                fault = LiveReconnect.classify(failure,(failure as? ResilientHttpException)?.failure?.statusCode,0)
                 null
             }
             if (Thread.currentThread().isInterrupted) {
                 body?.close()
             } else mainHandler.post {
+                if (ticket != returnEpoch || expected != playbackGeneration || released || !active) {
+                    if (body != null) {
+                        if (released) Thread { body.close() }.start() else handoffWorker.execute { body.close() }
+                    }
+                    return@post
+                }
+                preparing = null
                 Log.i("UHDLIVE","warmMs=" + (SystemClock.elapsedRealtime()-start) +
                     " prefixBytes=" + (body?.size ?: 0) + " activeHttp=" + connectionLimiter.active)
-                installReturn(url,expected,body)
+                if (body != null) {
+                    installReturn(url,expected,body)
+                } else {
+                    // Never replace a queued, playable source with an unsuccessful prefetch.
+                    returnPending = false
+                    Log.i("UHDLIVE","retainedMs=" + bufferMs() + " failure=" + fault)
+                    when (fault) {
+                        LiveFault.DENIED -> refuseLive()
+                        LiveFault.SERVICE -> requestLiveReturn("service",canWarm=true)
+                        else -> requestLiveReturn("warm",canWarm=true)
+                    }
+                }
             }
         }
     }
@@ -1325,6 +1405,10 @@ class PlaybackController(
         }
         if (exoPlayer.playWhenReady && exoPlayer.playbackState == Player.STATE_BUFFERING &&
             !renderedFirstFrame && startupAt >= 0 && SystemClock.elapsedRealtime() - startupAt > 25000L) {
+            if (waitingForTracks && bufferMs() == 0L && (hasPlayed || returning.recovering)) {
+                requestLiveReturn("no_input")
+                return
+            }
             // A channel can fail before there is a decoder. Do not display old format data forever.
             if (retryCount < 1) {
                 retryCount++
@@ -1429,6 +1513,8 @@ class PlaybackController(
     private fun playerState(): PlayerState {
         if (errorMessage != null) return PlayerState.ERROR
         if (!active) return PlayerState.IDLE
+        if (pausedCut && !exoPlayer.playWhenReady) return PlayerState.PAUSED
+        if (returnPending && !exoPlayer.isPlaying) return PlayerState.BUFFERING
         return when (exoPlayer.playbackState) {
             Player.STATE_IDLE -> PlayerState.IDLE
             Player.STATE_BUFFERING -> PlayerState.BUFFERING

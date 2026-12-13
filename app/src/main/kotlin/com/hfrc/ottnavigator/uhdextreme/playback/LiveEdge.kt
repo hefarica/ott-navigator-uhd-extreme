@@ -1,6 +1,5 @@
 package com.hfrc.ottnavigator.uhdextreme.playback
 
-import java.io.IOException
 
 /** One clock per TS extractor session. Compare in the 33-bit sender clock, never in
  * ExoPlayer's local position (which starts near zero after every reconnect).
@@ -55,7 +54,7 @@ internal class LiveEdgeClock(private val previousUs: Long? = null) {
                 skippedBytes += bytes.coerceAtLeast(0)
                 // A corrupt or permanently frozen source must not fill the allocator while
                 // withholding metadata. Releasing this MediaSource also releases the dead bytes.
-                if (skippedBytes > MAX_SKIP_BYTES) throw IOException("stale live transport")
+                if (skippedBytes > MAX_SKIP_BYTES) throw StaleLiveTransport()
                 return null
             }
             if (waitingKey) {
@@ -93,15 +92,12 @@ internal class LiveReturn {
         healthySince = -1L
         startedAt = -1L
     }
-    fun retryDelay(now: Long, limit: Int): Long? {
+    fun retryDelay(now: Long, limit: Int, persistent: Boolean = false, minimum: Long = 0L): Long? {
         healthySince = -1L
-        if (attempts >= limit) return null
+        if (!persistent && attempts >= limit) return null
         if (!recovering) startedAt = now
-        return when (++attempts) {
-            1 -> 0L
-            2 -> 250L
-            else -> 750L
-        }
+        if (attempts < Int.MAX_VALUE) attempts++
+        return LiveReconnect.delayMs(attempts,minimum)
     }
     fun firstFrame(now: Long): Long? {
         if (!recovering) return null
