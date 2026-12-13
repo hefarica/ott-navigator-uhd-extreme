@@ -1,5 +1,7 @@
 # SSOT de la APK · OTT Navigator UHD Extreme
 
+[Inventario de la 31](INVENTARIO-31.md) y [resguardo verificado de la APK](../scripts/Guardar-ApkValidada.ps1). El retorno de Xiaomi conserva el binario original. Las pruebas de continuidad y portada se mantienen en ramas independientes.
+
 **13 de diciembre de 2026 · Rama `ui/cristal-rea` · Piloto en Xiaomi · REA-0 abierto · Homologación 0/3**
 
 Esta ficha identifica el ejecutable instalado, su código y la evidencia disponible para tomar decisiones. La [especificación de presentación UHD](../SPEC-INAPP-4K.md) y el [ADR de sucesión](adr/ADR-0001-SUCCESSION.md) conservan la autoridad normativa. El [estado de las puertas históricas](STATE.md) y la [referencia visual](VISUAL-SSOT.md) conservan su alcance original.

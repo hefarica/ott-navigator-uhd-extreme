@@ -1,5 +1,7 @@
 # SOP · Operación y validación de UHD Extreme
 
+[Inventario de la 31](INVENTARIO-31.md) y [resguardo verificado de la APK](../scripts/Guardar-ApkValidada.ps1). El retorno de Xiaomi conserva el binario original. Las pruebas de continuidad y portada se mantienen en ramas independientes.
+
 **Vigente para el piloto Cristal del 13 de diciembre de 2026** · [Versión y huellas](SSOT-APK.md) · [Criterios de producto](../SPEC-INAPP-4K.md)
 
 Este procedimiento sirve para actualizar sin perder una cuenta, recuperar un directo y decidir si una versión puede avanzar a homologación. El operador del mando y el responsable de registrar las medidas deben coordinarse. Una sola persona opera el dispositivo durante cada prueba.
