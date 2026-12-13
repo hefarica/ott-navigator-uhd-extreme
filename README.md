@@ -23,6 +23,11 @@ The gate-by-gate truth table with dates, commits and evidence is
 **[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)** and the seven-gate report is
 **[docs/QA_REPORT.md](docs/QA_REPORT.md)**.
 
+**License / replica scope:** there is **no root `LICENSE`** yet. Read
+**[docs/REPLICA-SCOPE.md](docs/REPLICA-SCOPE.md)** before distributing: the code has no
+declared grant, the extracted wallpaper is private-parity only, and Fira/Material icons
+carry their own notices.
+
 ## Status at a glance
 
 | item | status | evidence |
