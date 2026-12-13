@@ -33,6 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -94,6 +95,19 @@ import kotlinx.coroutines.delay
 
 /** Logcat tag for the Home focus hand-off; the only place focus failures are reported. */
 private const val FOCUS_LOG_TAG = "UhdExtremeFocus"
+
+/**
+ * T191: re-arms the focus of a panel after an INTERNAL subview change (page or category switch),
+ * which disposes the row that owned the focus and would otherwise leave the surface with no focus
+ * origin. A requester that is not attached is reported, never swallowed.
+ */
+private fun requestPanelEntry(requester: FocusRequester, surface: String) {
+    try {
+        requester.requestFocus()
+    } catch (t: IllegalStateException) {
+        android.util.Log.w(FOCUS_LOG_TAG, "panel entry requestFocus($surface) failed: ${t.message}")
+    }
+}
 
 /**
  * Independent Navigator home and side panels.
@@ -179,6 +193,18 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
     val homeFocusRequesters = remember {
         HomeFocusPolicy.FOCUSABLE.associateWith { FocusRequester() }
     }
+    // T191: every non-Home surface owns exactly ONE entry requester, attached to its first
+    // navigable node. Home keeps its own 13 requesters, so a panel entry can never be confused
+    // with a Home id and the DPAD graph of Home stays untouched.
+    val panelFocusRequesters = remember { HomePanel.values().associateWith { FocusRequester() } }
+    // Rows that open a subpanel own a requester too, so BACK restores that exact row.
+    val rowFocusRequesters = remember { mutableMapOf<String, FocusRequester>() }
+    fun rowFocusRequester(key: String): FocusRequester =
+        rowFocusRequesters.getOrPut(key) { FocusRequester() }
+    // Panels opened from another panel are stacked; BACK pops one level instead of jumping Home.
+    val panelParents = remember { mutableStateListOf<HomePanel>() }
+    val panelReturnRequesters = remember { mutableMapOf<HomePanel, FocusRequester>() }
+    var pendingPanelEntry by remember { mutableStateOf<FocusRequester?>(null) }
     val connected = state.ingest.connected
     val playbackActive = state.playback.active
 
@@ -202,12 +228,51 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
         }
     }
 
+    /**
+     * T191: gives the incoming surface exactly one focused node.
+     *
+     * Before this, opening a panel disposed the Home node that owned the focus and nobody asked
+     * for a new one, so the panel composed with zero focused nodes: DPAD had no origin and the
+     * whole section looked dead (the operator's "no es navegable el resto de la UI"). The preferred
+     * owner is the row that opened a subpanel; the panel entry node is the fallback. A requester
+     * that is not attached (row scrolled out of the lazy list) is reported, never swallowed.
+     */
+    fun requestPanelFocus(target: HomePanel) {
+        val preferred = pendingPanelEntry
+        pendingPanelEntry = null
+        val candidates = listOfNotNull(preferred, panelFocusRequesters[target])
+        for (requester in candidates) {
+            try {
+                requester.requestFocus()
+                return
+            } catch (t: IllegalStateException) {
+                android.util.Log.w(FOCUS_LOG_TAG, "panel entry requestFocus($target) failed: ${t.message}")
+            }
+        }
+    }
+
+    /** Section opened from Home: the Home id is the restore target when BACK returns. */
     fun openPanel(target: HomePanel, fromId: String) {
+        panelParents.clear()
+        panelReturnRequesters.clear()
+        pendingPanelEntry = null
         restoreHomeId = fromId
         panel = target
     }
 
+    /** Subpanel opened from a panel: BACK pops one level and focuses the row that opened it. */
+    fun pushPanel(target: HomePanel, opener: FocusRequester?) {
+        if (panel == target) return
+        pendingPanelEntry = null
+        panelParents.add(panel)
+        if (opener != null) panelReturnRequesters[target] = opener
+        panel = target
+    }
+
     fun closeHome() {
+        panelParents.clear()
+        panelReturnRequesters.clear()
+        pendingPanelEntry = null
         restoreHomeId = focusedHomeId ?: restoreHomeId
         panel = HomePanel.HOME
     }
@@ -240,7 +305,15 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
 
     fun handleBack(): Boolean {
         if (panel != HomePanel.HOME) {
-            closeHome()
+            // T191: BACK pops ONE level. From a subpanel it returns to the parent panel with the
+            // opener row focused; only a first-level panel returns to Home.
+            val parent = panelParents.removeLastOrNull()
+            if (parent != null) {
+                pendingPanelEntry = panelReturnRequesters.remove(panel)
+                panel = parent
+            } else {
+                closeHome()
+            }
             return true
         }
         // State-only here: focus transfer happens after clearFocus + frames in LaunchedEffect,
@@ -270,6 +343,12 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
             requestHomeFocus(restoreHomeId)
             withFrameNanos { }
             previewHandledBack = false
+        } else {
+            // T191: no Home node survives into a panel and nothing else asked for focus, so the
+            // surface was left with zero focused nodes. One frame lets the panel compose and
+            // attach its requesters, then the panel takes the single focus owner.
+            withFrameNanos { }
+            requestPanelFocus(panel)
         }
     }
 
@@ -332,7 +411,11 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                 },
                 focusRequesters = homeFocusRequesters,
                 onFocused = { focusedHomeId = it },
-                onDirection = { id, dir -> moveHomeFocus(id, dir) },
+                // T191: the explicit Home graph only owns the DPAD while Home is the surface.
+                // With a panel open the 6 action nodes are not composed, so the graph would try to
+                // focus a node that does not exist and strand the rail; returning false lets the
+                // normal spatial search move between the rail slots and back into the panel.
+                onDirection = { id, dir -> panel == HomePanel.HOME && moveHomeFocus(id, dir) },
             )
         }
 
@@ -358,7 +441,9 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                 MiniPlaying(
                     state = state,
                     modifier = Modifier.align(Alignment.BottomStart),
-                    onOpen = { panel = HomePanel.PLAYER },
+                    // T191: opening PLAYER is a section entry like any other, so BACK returns to
+                    // the Home element that held the focus.
+                    onOpen = { openPanel(HomePanel.PLAYER, focusedHomeId ?: HomeFocusPolicy.INITIAL) },
                 )
             }
         } else {
@@ -367,51 +452,81 @@ fun OriginalHome(state: AppUiState, actions: UiActions) {
                     state = state,
                     actions = actions,
                     onClose = { closeHome() },
-                    onAddProvider = { panel = HomePanel.PROVIDER },
-                    onPlay = { panel = HomePanel.PLAYER },
+                    onAddProvider = { opener -> pushPanel(HomePanel.PROVIDER, opener) },
+                    onPlay = { opener -> pushPanel(HomePanel.PLAYER, opener) },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.LIVE),
+                    rowFocusRequester = { key -> rowFocusRequester(key) },
                 )
                 HomePanel.GUIDE -> GuidePanel(
                     state = state,
                     actions = actions,
                     onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.GUIDE),
                 )
-                HomePanel.LIBRARY -> LibraryPanel(onClose = { panel = HomePanel.HOME })
+                HomePanel.LIBRARY -> LibraryPanel(
+                    onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.LIBRARY),
+                )
                 HomePanel.RADIO -> RadioPanel(
                     state = state,
                     actions = actions,
-                    onClose = { panel = HomePanel.HOME },
-                    onPlay = { panel = HomePanel.PLAYER },
+                    onClose = { closeHome() },
+                    onPlay = { opener -> pushPanel(HomePanel.PLAYER, opener) },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.RADIO),
+                    rowFocusRequester = { key -> rowFocusRequester(key) },
                 )
                 HomePanel.SEARCH -> SearchPanel(
                     state = state,
                     onClose = { closeHome() },
-                    onPlay = { panel = HomePanel.PLAYER },
+                    onPlay = { opener -> pushPanel(HomePanel.PLAYER, opener) },
                     actions = actions,
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.SEARCH),
+                    rowFocusRequester = { key -> rowFocusRequester(key) },
                 )
                 HomePanel.SETTINGS -> SettingsPanel(
                     state = state,
                     onClose = { closeHome() },
-                    onOpen = { next -> panel = next },
+                    onOpen = { next, opener -> pushPanel(next, opener) },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.SETTINGS),
+                    rowFocusRequester = { key -> rowFocusRequester(key) },
                 )
                 HomePanel.REPRODUCTOR -> ReproductorPanel(
                     state = state,
                     actions = actions,
                     onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.REPRODUCTOR),
                 )
-                HomePanel.GENERAL -> GeneralPanel(state = state, onClose = { closeHome() })
-                HomePanel.PROVIDER_DATA -> ProviderDataPanel(state = state, onClose = { closeHome() })
-                HomePanel.CONTROLES -> ControlsPanel(onClose = { closeHome() })
+                HomePanel.GENERAL -> GeneralPanel(
+                    state = state,
+                    onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.GENERAL),
+                )
+                HomePanel.PROVIDER_DATA -> ProviderDataPanel(
+                    state = state,
+                    onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.PROVIDER_DATA),
+                )
+                HomePanel.CONTROLES -> ControlsPanel(
+                    onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.CONTROLES),
+                )
                 HomePanel.PROVIDER -> ProviderPanel(
                     state = state,
                     actions = actions,
                     onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.PROVIDER),
                 )
-                HomePanel.ABOUT -> AboutPanel(state = state, onClose = { closeHome() })
+                HomePanel.ABOUT -> AboutPanel(
+                    state = state,
+                    onClose = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.ABOUT),
+                )
                 HomePanel.PLAYER -> PlayerLayer(
                     state = state,
                     actions = actions,
                     layout = layout,
                     onHome = { closeHome() },
+                    entryFocus = panelFocusRequesters.getValue(HomePanel.PLAYER),
                 )
                 HomePanel.HOME -> Unit
             }
@@ -1046,10 +1161,15 @@ private fun LivePanel(
     state: AppUiState,
     actions: UiActions,
     onClose: () -> Unit,
-    onAddProvider: () -> Unit,
-    onPlay: () -> Unit,
+    onAddProvider: (FocusRequester) -> Unit,
+    onPlay: (FocusRequester) -> Unit,
+    entryFocus: FocusRequester,
+    rowFocusRequester: (String) -> FocusRequester,
 ) {
     var showStreams by remember { mutableStateOf(false) }
+    // T191: switching the inner view (category -> channel list) disposes the row that owned the
+    // focus, so the panel re-arms its own entry node instead of leaving the surface inert.
+    LaunchedEffect(showStreams) { requestPanelEntry(entryFocus, "LIVE") }
     val ingest = state.ingest
     val categories = ingest.categories
     val streams = ingest.streams
@@ -1067,8 +1187,14 @@ private fun LivePanel(
                 .padding(vertical = 10.dp),
         ) {
             if (!ingest.connected) {
-                PanelHeader("Emisión en directo", onClose = onClose)
-                PanelRow(MdiIcons.playlist, "Añadir proveedor", onClick = onAddProvider)
+                PanelHeader("Emisión en directo", onClose = onClose, focusRequester = entryFocus)
+                val addProvider = rowFocusRequester("live-add-provider")
+                PanelRow(
+                    MdiIcons.playlist,
+                    "Añadir proveedor",
+                    focusRequester = addProvider,
+                    onClick = { onAddProvider(addProvider) },
+                )
                 PanelRow(MdiIcons.settings, "Ajustes", onClick = onClose)
                 Spacer(Modifier.height(10.dp))
                 BasicText(
@@ -1079,7 +1205,7 @@ private fun LivePanel(
                 return@Column
             }
             if (!showStreams) {
-                PanelHeader("Emisión en directo", onClose = onClose)
+                PanelHeader("Emisión en directo", onClose = onClose, focusRequester = entryFocus)
                 PanelRow(
                     MdiIcons.playlist,
                     ingest.panelLabel.ifBlank { "Proveedor" },
@@ -1110,7 +1236,7 @@ private fun LivePanel(
                     )
                 }
             } else {
-                PanelHeader("Todos los canales", onBack = { showStreams = false }, onClose = onClose)
+                PanelHeader("Todos los canales", onBack = { showStreams = false }, onClose = onClose, focusRequester = entryFocus)
                 if (streams.isEmpty()) {
                     BasicText(
                         text = "Sin canales en este proveedor.",
@@ -1120,12 +1246,14 @@ private fun LivePanel(
                 }
                 LazyColumn(Modifier.fillMaxSize()) {
                     items(streams.take(200), key = { it.streamId }) { stream ->
+                        val playRequester = rowFocusRequester("live-stream-" + stream.streamId)
                         PanelRow(
                             MdiIcons.live,
                             ChannelRowFormatter.format(stream.name, stream.num, showNumbers),
+                            focusRequester = playRequester,
                             onClick = {
                                 actions.ingestPlayLive(stream.streamId)
-                                onPlay()
+                                onPlay(playRequester)
                             },
                         )
                     }
@@ -1142,8 +1270,11 @@ private fun ReproductorPanel(
     state: AppUiState,
     actions: UiActions,
     onClose: () -> Unit,
+    entryFocus: FocusRequester,
 ) {
     var page by remember { mutableStateOf<String?>(null) }
+    // T191: a subpage switch disposes the list that owned the focus; re-arm the panel entry.
+    LaunchedEffect(page) { requestPanelEntry(entryFocus, "REPRODUCTOR") }
     val model = state.settingsModel
     val profile = state.profile
     // Read the revision so an accepted mutation recomposes the rows.
@@ -1170,6 +1301,7 @@ private fun ReproductorPanel(
                     20,
                     OriginalLook.text,
                     onClick = { if (page == null) onClose() else page = null },
+                    focusRequester = entryFocus,
                 )
                 Spacer(Modifier.weight(1f))
                 BasicText(
@@ -1291,7 +1423,9 @@ private fun ReproductorRowView(
 private fun SettingsPanel(
     state: AppUiState,
     onClose: () -> Unit,
-    onOpen: (HomePanel) -> Unit,
+    onOpen: (HomePanel, FocusRequester) -> Unit,
+    entryFocus: FocusRequester,
+    rowFocusRequester: (String) -> FocusRequester,
 ) {
     var selected by remember { mutableStateOf("Proveedor") }
     val context = LocalContext.current
@@ -1328,7 +1462,7 @@ private fun SettingsPanel(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                IconText(MdiIcons.back, 20, OriginalLook.text, onClick = onClose)
+                IconText(MdiIcons.back, 20, OriginalLook.text, onClick = onClose, focusRequester = entryFocus)
                 Spacer(Modifier.weight(1f))
                 BasicText(
                     text = "Ajustes",
@@ -1344,20 +1478,24 @@ private fun SettingsPanel(
             }
             LazyColumn(Modifier.fillMaxSize()) {
                 items(rows) { row ->
+                    // T191: the row that opens a subpanel keeps its own requester, so BACK comes
+                    // back to exactly this row instead of dumping the focus at the panel header.
+                    val rowRequester = rowFocusRequester("settings-" + row.label)
                     SettingsRowView(
                         row = row,
                         selected = selected == row.label,
+                        focusRequester = rowRequester,
                         onClick = {
                             selected = row.label
                             when (row.label) {
-                                "Proveedor" -> onOpen(HomePanel.PROVIDER)
-                                "Datos del proveedor" -> onOpen(HomePanel.PROVIDER_DATA)
-                                "Reproductor" -> onOpen(HomePanel.REPRODUCTOR)
-                                "General" -> onOpen(HomePanel.GENERAL)
-                                "Controles" -> onOpen(HomePanel.CONTROLES)
-                                "Tele-guía EPG" -> onOpen(HomePanel.GUIDE)
-                                "Biblioteca multimedia" -> onOpen(HomePanel.LIBRARY)
-                                "Acerca de la aplicación" -> onOpen(HomePanel.ABOUT)
+                                "Proveedor" -> onOpen(HomePanel.PROVIDER, rowRequester)
+                                "Datos del proveedor" -> onOpen(HomePanel.PROVIDER_DATA, rowRequester)
+                                "Reproductor" -> onOpen(HomePanel.REPRODUCTOR, rowRequester)
+                                "General" -> onOpen(HomePanel.GENERAL, rowRequester)
+                                "Controles" -> onOpen(HomePanel.CONTROLES, rowRequester)
+                                "Tele-guía EPG" -> onOpen(HomePanel.GUIDE, rowRequester)
+                                "Biblioteca multimedia" -> onOpen(HomePanel.LIBRARY, rowRequester)
+                                "Acerca de la aplicación" -> onOpen(HomePanel.ABOUT, rowRequester)
                                 else -> Unit
                             }
                         },
@@ -1369,12 +1507,19 @@ private fun SettingsPanel(
 }
 
 @Composable
-private fun SettingsRowView(row: SettingsRow, selected: Boolean, onClick: () -> Unit) {
+private fun SettingsRowView(
+    row: SettingsRow,
+    selected: Boolean,
+    onClick: () -> Unit,
+    focusRequester: FocusRequester? = null,
+) {
     var focused by remember { mutableStateOf(false) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(if (row.premium) 44.dp else 36.dp)
+            // T191: the row owns a requester so a subpanel can return the focus to it.
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             // T190: the box is the focus treatment and nothing else. The open-folder row keeps
             // its identity as weight/ink (below), never as a filled box that could pass for focus.
             .trackFocus { focused = it }
@@ -1429,7 +1574,12 @@ private fun SettingsRowView(row: SettingsRow, selected: Boolean, onClick: () -> 
 // ----------------------------------------------------------------------------- provider
 
 @Composable
-private fun ProviderPanel(state: AppUiState, actions: UiActions, onClose: () -> Unit) {
+private fun ProviderPanel(
+    state: AppUiState,
+    actions: UiActions,
+    onClose: () -> Unit,
+    entryFocus: FocusRequester,
+) {
     Box(Modifier.fillMaxSize().background(OriginalLook.panel.copy(alpha = 0.97f))) {
         Column(Modifier.fillMaxSize()) {
             Row(
@@ -1441,7 +1591,7 @@ private fun ProviderPanel(state: AppUiState, actions: UiActions, onClose: () -> 
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                IconText(MdiIcons.back, 20, OriginalLook.text, onClick = onClose)
+                IconText(MdiIcons.back, 20, OriginalLook.text, onClick = onClose, focusRequester = entryFocus)
                 BasicText(
                     text = "Proveedor",
                     style = TextStyle(
@@ -1462,7 +1612,12 @@ private fun ProviderPanel(state: AppUiState, actions: UiActions, onClose: () -> 
 // ----------------------------------------------------------------------------- guide / search / library / radio
 
 @Composable
-private fun GuidePanel(state: AppUiState, actions: UiActions, onClose: () -> Unit) {
+private fun GuidePanel(
+    state: AppUiState,
+    actions: UiActions,
+    onClose: () -> Unit,
+    entryFocus: FocusRequester,
+) {
     val listing = state.ingest.epgListings
     val channels = state.ingest.streams
     Box(
@@ -1472,7 +1627,7 @@ private fun GuidePanel(state: AppUiState, actions: UiActions, onClose: () -> Uni
             .background(OriginalLook.panel.copy(alpha = 0.94f)),
     ) {
         Column(Modifier.fillMaxSize()) {
-            PanelHeader("Guía de TV", onClose = onClose)
+            PanelHeader("Guía de TV", onClose = onClose, focusRequester = entryFocus)
             val selected = state.ingest.selectedStream
             if (selected == null) {
                 BasicText(
@@ -1518,8 +1673,10 @@ private fun GuidePanel(state: AppUiState, actions: UiActions, onClose: () -> Uni
 private fun SearchPanel(
     state: AppUiState,
     onClose: () -> Unit,
-    onPlay: () -> Unit,
+    onPlay: (FocusRequester) -> Unit,
     actions: UiActions,
+    entryFocus: FocusRequester,
+    rowFocusRequester: (String) -> FocusRequester,
 ) {
     var query by remember { mutableStateOf("") }
     var fieldFocused by remember { mutableStateOf(false) }
@@ -1540,7 +1697,7 @@ private fun SearchPanel(
             .background(OriginalLook.panel.copy(alpha = 0.92f)),
     ) {
         Column(Modifier.fillMaxSize().padding(horizontal = 38.dp, vertical = 28.dp)) {
-            PanelHeader("Buscar", onClose = onClose)
+            PanelHeader("Buscar", onClose = onClose, focusRequester = entryFocus)
             BasicTextField(
                 value = query,
                 onValueChange = { query = it },
@@ -1566,12 +1723,14 @@ private fun SearchPanel(
             }
             LazyColumn(Modifier.fillMaxSize().padding(top = 8.dp)) {
                 items(results, key = { it.key }) { result ->
+                    val playRequester = rowFocusRequester("search-" + result.key)
                     PanelRow(
                         if (result.program) MdiIcons.calendar else MdiIcons.live,
                         result.label,
+                        focusRequester = playRequester,
                         onClick = {
                             actions.ingestPlayLive(result.stream.streamId)
-                            onPlay()
+                            onPlay(playRequester)
                         },
                     )
                 }
@@ -1581,7 +1740,7 @@ private fun SearchPanel(
 }
 
 @Composable
-private fun LibraryPanel(onClose: () -> Unit) {
+private fun LibraryPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
     Box(
         Modifier
             .fillMaxSize()
@@ -1589,7 +1748,7 @@ private fun LibraryPanel(onClose: () -> Unit) {
             .background(OriginalLook.panel.copy(alpha = 0.94f)),
     ) {
         Column(Modifier.fillMaxSize()) {
-            PanelHeader("Biblioteca multimedia", onClose = onClose)
+            PanelHeader("Biblioteca multimedia", onClose = onClose, focusRequester = entryFocus)
             Row(Modifier.fillMaxWidth().padding(horizontal = 18.dp), horizontalArrangement = Arrangement.spacedBy(22.dp)) {
                 BasicText("Todo", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.text, fontWeight = FontWeight.SemiBold))
                 BasicText("Favoritos", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
@@ -1609,7 +1768,9 @@ private fun RadioPanel(
     state: AppUiState,
     actions: UiActions,
     onClose: () -> Unit,
-    onPlay: () -> Unit,
+    onPlay: (FocusRequester) -> Unit,
+    entryFocus: FocusRequester,
+    rowFocusRequester: (String) -> FocusRequester,
 ) {
     val stations = RadioCatalog.stations(state.ingest.categories, state.ingest.streams)
     val showNumbers = remember(state.settingsRevision) {
@@ -1623,7 +1784,7 @@ private fun RadioPanel(
                 .fillMaxHeight()
                 .background(OriginalLook.panel.copy(alpha = 0.90f)),
         ) {
-            PanelHeader("Emisoras de radio", onClose = onClose)
+            PanelHeader("Emisoras de radio", onClose = onClose, focusRequester = entryFocus)
             Row(Modifier.fillMaxWidth().padding(16.dp), horizontalArrangement = Arrangement.spacedBy(18.dp)) {
                 BasicText("Todas", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.text, fontWeight = FontWeight.SemiBold))
                 BasicText("Favoritas", style = TextStyle(fontFamily = Fira, fontSize = 15.sp, color = OriginalLook.dim))
@@ -1638,12 +1799,14 @@ private fun RadioPanel(
             } else {
                 LazyColumn(Modifier.fillMaxSize()) {
                     items(stations, key = { it.streamId }) { station ->
+                        val playRequester = rowFocusRequester("radio-" + station.streamId)
                         PanelRow(
                             MdiIcons.radio,
                             RadioCatalog.label(station, showNumbers),
+                            focusRequester = playRequester,
                             onClick = {
                                 actions.ingestPlayLive(station.streamId)
-                                onPlay()
+                                onPlay(playRequester)
                             },
                         )
                     }
@@ -1654,8 +1817,10 @@ private fun RadioPanel(
 }
 
 @Composable
-private fun ControlsPanel(onClose: () -> Unit) {
+private fun ControlsPanel(onClose: () -> Unit, entryFocus: FocusRequester) {
     var page by remember { mutableStateOf<ControlPage?>(null) }
+    // T191: a page switch disposes the list that owned the focus; re-arm the panel entry.
+    LaunchedEffect(page) { requestPanelEntry(entryFocus, "CONTROLES") }
     Box(
         modifier = Modifier
             .fillMaxSize()
@@ -1677,6 +1842,7 @@ private fun ControlsPanel(onClose: () -> Unit) {
                     20,
                     OriginalLook.text,
                     onClick = { if (page == null) onClose() else page = null },
+                    focusRequester = entryFocus,
                 )
                 Spacer(Modifier.weight(1f))
                 BasicText(
@@ -1784,7 +1950,7 @@ private fun ControlsPanel(onClose: () -> Unit) {
 }
 
 @Composable
-private fun ProviderDataPanel(state: AppUiState, onClose: () -> Unit) {
+private fun ProviderDataPanel(state: AppUiState, onClose: () -> Unit, entryFocus: FocusRequester) {
     val ingest = state.ingest
     val stats = ingest.metadata.stats
     val values = linkedMapOf(
@@ -1813,11 +1979,11 @@ private fun ProviderDataPanel(state: AppUiState, onClose: () -> Unit) {
         "Conexiones máximas permitidas" to "dato del panel; solo lectura",
         "API version" to "sin campo en AppUiState",
     )
-    InfoPanel("Datos del proveedor", ProviderDataCatalog.rows, values, subtitles, onClose)
+    InfoPanel("Datos del proveedor", ProviderDataCatalog.rows, values, subtitles, onClose, entryFocus)
 }
 
 @Composable
-private fun GeneralPanel(state: AppUiState, onClose: () -> Unit) {
+private fun GeneralPanel(state: AppUiState, onClose: () -> Unit, entryFocus: FocusRequester) {
     val values = linkedMapOf(
         "Idioma de la aplicación" to Locale.getDefault().toLanguageTag(),
         "Perfiles de usuario" to "requiere premium (t68)",
@@ -1833,11 +1999,11 @@ private fun GeneralPanel(state: AppUiState, onClose: () -> Unit) {
                 " · fallos probe=" + state.probeFailureCount
             ),
     )
-    InfoPanel("General", GeneralAboutCatalog.general, values, subtitles, onClose)
+    InfoPanel("General", GeneralAboutCatalog.general, values, subtitles, onClose, entryFocus)
 }
 
 @Composable
-private fun AboutPanel(state: AppUiState, onClose: () -> Unit) {
+private fun AboutPanel(state: AppUiState, onClose: () -> Unit, entryFocus: FocusRequester) {
     val context = LocalContext.current
     val version = remember(context) { packageVersion(context) }
     val values = linkedMapOf(
@@ -1851,7 +2017,7 @@ private fun AboutPanel(state: AppUiState, onClose: () -> Unit) {
             ),
         "Canal de actualización" to "t68 observado: stable (no editable)",
     )
-    InfoPanel("Acerca de la aplicación", GeneralAboutCatalog.about, values, subtitles, onClose)
+    InfoPanel("Acerca de la aplicación", GeneralAboutCatalog.about, values, subtitles, onClose, entryFocus)
 }
 
 private fun packageVersion(context: android.content.Context): String = try {
@@ -1869,6 +2035,7 @@ private fun InfoPanel(
     values: Map<String, String>,
     subtitles: Map<String, String>,
     onClose: () -> Unit,
+    entryFocus: FocusRequester,
 ) {
     Box(
         modifier = Modifier
@@ -1886,7 +2053,7 @@ private fun InfoPanel(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                IconText(MdiIcons.back, 20, OriginalLook.text, onClick = onClose)
+                IconText(MdiIcons.back, 20, OriginalLook.text, onClick = onClose, focusRequester = entryFocus)
                 Spacer(Modifier.weight(1f))
                 BasicText(
                     text = title,
@@ -1907,10 +2074,17 @@ private fun InfoPanel(
                 items(rows) { row ->
                     val value = values[row.label] ?: "UNKNOWN"
                     val subtitle = subtitles[row.label] ?: "sin control sustentado"
+                    // T191: these read-only rows were not focusable, so the panel had a single
+                    // navigable node (the back icon) and DPAD could not move inside it. They take
+                    // the same focus treatment as any other row; the value itself stays read-only.
+                    var focused by remember { mutableStateOf(false) }
                     Row(
                         modifier = Modifier
                             .fillMaxWidth()
                             .height(46.dp)
+                            .trackFocus { focused = it }
+                            .focusable()
+                            .focusHighlight(focused)
                             .padding(start = 240.dp, end = 18.dp),
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(14.dp),
@@ -1918,7 +2092,11 @@ private fun InfoPanel(
                         Column(Modifier.weight(1f)) {
                             BasicText(
                                 text = row.label,
-                                style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.text),
+                                style = TextStyle(
+                                    fontFamily = Fira,
+                                    fontSize = 16.sp,
+                                    color = Color(FocusHighlightSpec.boostInkArgb(OriginalLook.TEXT_RGB, focused)),
+                                ),
                             )
                             BasicText(
                                 text = subtitle,
@@ -1947,12 +2125,19 @@ private fun InfoPanel(
  * same focus treatment as every other surface instead of a fixed translucent chip.
  */
 @Composable
-private fun PlayerActionLabel(text: String, fontSize: Int, onClick: () -> Unit) {
+private fun PlayerActionLabel(
+    text: String,
+    fontSize: Int,
+    focusRequester: FocusRequester? = null,
+    onClick: () -> Unit,
+) {
     var focused by remember { mutableStateOf(false) }
     BasicText(
         text = text,
         modifier = Modifier
             .background(Color.Black.copy(alpha = 0.55f))
+            // T191: the overlay action owns the PLAYER panel entry.
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .trackFocus { focused = it }
             .clickable(onClick = onClick)
             .focusHighlight(focused)
@@ -1966,7 +2151,13 @@ private fun PlayerActionLabel(text: String, fontSize: Int, onClick: () -> Unit) 
 }
 
 @Composable
-private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayout, onHome: () -> Unit) {
+private fun PlayerLayer(
+    state: AppUiState,
+    actions: UiActions,
+    layout: HomeLayout,
+    onHome: () -> Unit,
+    entryFocus: FocusRequester,
+) {
     val snapshot = state.playback
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
@@ -2008,7 +2199,7 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
             horizontalArrangement = Arrangement.spacedBy(16.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            PlayerActionLabel("‹  Inicio", fontSize = 15, onClick = onHome)
+            PlayerActionLabel("‹  Inicio", fontSize = 15, onClick = onHome, focusRequester = entryFocus)
             PlayerActionLabel("Play/Pausa", fontSize = 14) { actions.togglePlayPause() }
             PlayerActionLabel("Calidad", fontSize = 14) { actions.cycleQuality() }
             PlayerActionLabel("Siguiente", fontSize = 14) { actions.nextChannel() }
@@ -2023,7 +2214,12 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
 // ----------------------------------------------------------------------------- small pieces
 
 @Composable
-private fun PanelHeader(title: String, onBack: (() -> Unit)? = null, onClose: () -> Unit) {
+private fun PanelHeader(
+    title: String,
+    onBack: (() -> Unit)? = null,
+    onClose: () -> Unit,
+    focusRequester: FocusRequester? = null,
+) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -2033,11 +2229,14 @@ private fun PanelHeader(title: String, onBack: (() -> Unit)? = null, onClose: ()
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
+        // T191: the first navigable node of a panel is its entry owner; every panel passes its
+        // own requester here, so the surface always has exactly one focus origin when it opens.
         IconText(
             icon = if (onBack != null) MdiIcons.back else MdiIcons.chevron,
             size = 18,
             color = OriginalLook.text,
             onClick = onBack ?: onClose,
+            focusRequester = focusRequester,
         )
         BasicText(
             text = title,
@@ -2061,12 +2260,15 @@ private fun PanelRow(
     label: String,
     selected: Boolean = false,
     onClick: () -> Unit,
+    focusRequester: FocusRequester? = null,
 ) {
     var focused by remember { mutableStateOf(false) }
     Row(
         modifier = Modifier
             .fillMaxWidth()
             .height(36.dp)
+            // T191: a row that opens a panel keeps its requester so BACK can restore it.
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             // T190: same rule as the rail — the box is the focus treatment, selection is ink.
             .trackFocus { focused = it }
             .clickable(onClick = onClick)
@@ -2105,11 +2307,20 @@ private fun PanelRow(
 }
 
 @Composable
-private fun IconText(icon: String, size: Int, color: Color, onClick: (() -> Unit)? = null) {
+private fun IconText(
+    icon: String,
+    size: Int,
+    color: Color,
+    onClick: (() -> Unit)? = null,
+    focusRequester: FocusRequester? = null,
+) {
     var focused by remember { mutableStateOf(false) }
     BasicText(
         text = icon,
         modifier = Modifier
+            // T191: wherever a panel or a row needs a focus owner, it is attached here before the
+            // focus target, never to a shared/global requester.
+            .then(if (focusRequester != null) Modifier.focusRequester(focusRequester) else Modifier)
             .trackFocus { focused = it }
             .clickable(enabled = onClick != null) { onClick?.invoke() }
             .focusable(enabled = onClick != null)
