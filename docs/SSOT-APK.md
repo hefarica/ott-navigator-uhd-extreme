@@ -1,5 +1,7 @@
 # SSOT de la APK · OTT Navigator UHD Extreme
 
+**Piloto 39 en Xiaomi.** La base de retorno sigue siendo la 31. Ver [recuperación y pruebas en TNT 4K](CONTINUIDAD-EN-DIRECTO.md) y [huella y tiempos de la 39](evidence/directo-39.json). La medición del corte controlado y la del corte espontáneo corresponden a condiciones distintas.
+
 [Inventario de la 31](INVENTARIO-31.md) y [resguardo verificado de la APK](../scripts/Guardar-ApkValidada.ps1). El retorno de Xiaomi conserva el binario original. Las pruebas de continuidad y portada se mantienen en ramas independientes.
 
 **13 de diciembre de 2026 · Rama `ui/cristal-rea` · Piloto en Xiaomi · REA-0 abierto · Homologación 0/3**

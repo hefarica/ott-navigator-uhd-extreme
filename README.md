@@ -1,5 +1,7 @@
 # OTT Navigator UHD Extreme · Cristal
 
+**Piloto 39 en Xiaomi.** La base de retorno sigue siendo la 31. Ver [recuperación y pruebas en TNT 4K](docs/CONTINUIDAD-EN-DIRECTO.md) y [huella y tiempos de la 39](docs/evidence/directo-39.json). La medición del corte controlado y la del corte espontáneo corresponden a condiciones distintas.
+
 **Punto de retorno de Xiaomi 31** · [Código etiquetado](https://github.com/hefarica/ott-navigator-uhd-extreme/tree/xiaomi-retorno-31-20261213) · [Huella de la copia instalada](docs/SSOT-APK.md) · [Cómo restaurarla](docs/SOP-APK.md) · [Mediciones del directo](docs/evidence/live-edge-31-2026-12-13.json)
 
 El 13 de diciembre se recuperó la reproducción en el Xiaomi con Cristal 31. La señal observada fue 720p sobre superficie UHD, con salida PCM y descartes de vídeo pendientes de optimizar. Las ramas `respaldo/continuidad-33-20261213` y `respaldo/guia-36-20261213` conservan las pruebas posteriores.
