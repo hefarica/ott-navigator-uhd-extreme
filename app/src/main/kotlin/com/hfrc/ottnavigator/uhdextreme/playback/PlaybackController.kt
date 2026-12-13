@@ -274,7 +274,29 @@ class PlaybackController(
     private var audioProbe = LiveAudioProbe()
     private var decoderLoss = -1
     private var lastCoachTick = -1000L
-    private fun newPlayer(): ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
+    private val sync = ChannelAudioSync()
+    private var syncKey: String? = null
+    private fun syncIdentity(url: String): String? {
+        val uri = android.net.Uri.parse(url)
+        val id = uri.lastPathSegment?.substringBefore('.')?.toLongOrNull() ?: return null
+        val host = uri.host ?: return null
+        val digest = java.security.MessageDigest.getInstance("SHA-256").digest("$host/$id".toByteArray())
+        return "av." + digest.take(12).joinToString("") { "%02x".format(it) }
+    }
+    val audioTrimMs: Int get() = sync.requestedMs
+    val audioAdjustable: Boolean get() = active && liveStream && sync.pcmActive && exoPlayer.audioFormat != null
+    fun adjustAudio(ms: Int, remember: Boolean) {
+        val next = ms.coerceIn(-12000,12000)
+        sync.requestedMs = next
+        if (remember) {
+            val key = syncKey ?: return
+            LabStore.worker.execute {
+                LabStore.prefs?.edit()?.let { if (next == 0) it.remove(key) else it.putInt(key,next) }?.apply()
+            }
+        }
+        Log.i("UHDAUDIO","trimMs=$next pcm=" + sync.pcmActive + " commit=$remember")
+    }
+    private fun newPlayer(): ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough,sync))
         .setBandwidthMeter(abrPlan.meter)
         .setTrackSelector(trackSelector)
         .setLoadControl(loadPolicy)
@@ -657,6 +679,8 @@ class PlaybackController(
             routePending = false
             liveProgress.reset()
             audioProbe = LiveAudioProbe()
+            syncKey = if (url.contains("/live/")) syncIdentity(url) else null
+            sync.requestedMs = syncKey?.let { LabStore.prefs?.getInt(it,0) }?.coerceIn(-12000,12000) ?: 0
             retryCount = 0
         }
         currentUrl = url
@@ -1095,7 +1119,8 @@ class PlaybackController(
             "${format?.width}x${format?.height} surface=${surfaceWidth}x$surfaceHeight " +
             "route=" + (if (nativeOnly) "NATIVE_DIRECT" else shaderEffects.status().mode.name) + " action=$action" +
             " audio=" + (exoPlayer.audioFormat?.sampleMimeType ?: "none") +
-            " audioFrames=" + (exoPlayer.audioDecoderCounters?.renderedOutputBufferCount ?: -1))
+            " audioFrames=" + (exoPlayer.audioDecoderCounters?.renderedOutputBufferCount ?: -1) +
+            " trimMs=" + sync.requestedMs + " pcm=" + sync.pcmActive)
         when (action) {
             LiveProgress.Action.OK -> Unit
             LiveProgress.Action.REOPEN -> startPlayback(url, currentFormat, "live_stall")
@@ -1280,6 +1305,7 @@ class PlaybackController(
 private class ProbeRenderersFactory(
     context: Context,
     private val announcedPassthrough: Set<AudioEncoding>,
+    private val sync: ChannelAudioSync,
 ) : DefaultRenderersFactory(context) {
 
     override fun buildAudioSink(
@@ -1304,6 +1330,7 @@ private class ProbeRenderersFactory(
             Mechanics.Player.surround_7_1_channels,
         )
         return DefaultAudioSink.Builder(context)
+            .setAudioProcessors(arrayOf<androidx.media3.common.audio.AudioProcessor>(sync))
             .setAudioCapabilities(capabilities)
             .setEnableFloatOutput(false)
             .setEnableAudioTrackPlaybackParams(enableAudioTrackPlaybackParams)

@@ -140,10 +140,13 @@ private fun VideoSurface(state: AppUiState) {
         } },
         modifier = Modifier.fillMaxSize(),
         onReset = null,
-        onRelease = { it.player = null },
+        onRelease = { it.keepScreenOn = false; it.player = null },
         update = { view ->
             val player = if (active || service) AppGraph.controller?.exoPlayer else null
             if (view.player !== player) view.player = player
+            // Limit the stay-awake request to a visible player, including its menu overlay.
+            view.keepScreenOn = active && state.playback.error == null &&
+                (state.playback.playerState.name == "PLAYING" || state.playback.playerState.name == "BUFFERING")
         })
 }
 
@@ -197,6 +200,15 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     val event = guide.getOrNull(slot)
     var osd by remember { mutableStateOf(true) }
     var action by remember { mutableStateOf(0) }
+    var trim by remember(tv.tuned) { mutableStateOf<Int?>(null) }
+    var originalTrim by remember(tv.tuned) { mutableStateOf(0) }
+    fun closeTrim(save: Boolean) {
+        val adjusted = trim ?: return
+        AppGraph.controller?.adjustAudio(if (save) adjusted else originalTrim,save)
+        trim = null
+        action = 0
+        osd = false
+    }
     var interaction by remember { mutableStateOf(0) }
     var digits by remember { mutableStateOf("") }
     var hint by remember { mutableStateOf("") }
@@ -266,7 +278,15 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
                 3 -> zap(1)
                 4 -> tv.playing?.let { tv.favourite(it.streamId) }
                 5 -> LabActivity.open(activity)
-                else -> navigate(CrystalPanel.HOME)
+                6 -> navigate(CrystalPanel.HOME)
+                7 -> {
+                    val controller = AppGraph.controller
+                    if (controller?.audioAdjustable == true) {
+                        originalTrim = controller.audioTrimMs
+                        trim = originalTrim
+                        digits = ""
+                    } else hint = "El ajuste A/V necesita audio PCM de un canal en directo"
+                }
             }
             tv.pane == Pane.RAIL -> open(side[tv.rail])
             !input.connected && !input.loading -> {
@@ -286,6 +306,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
     }
     fun goBack() {
         when {
+            trim != null -> closeTrim(false)
             digits.isNotEmpty() -> digits = ""
             player -> back()
             home -> if (snapshot.active && tv.playing != null) push(CrystalPanel.PLAYER) else tv.home = 1
@@ -311,6 +332,21 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         }
     }
     fun key(code: Int): Boolean {
+        if (player && trim != null) {
+            val step = when (code) {
+                K.KEYCODE_DPAD_LEFT -> -50
+                K.KEYCODE_DPAD_RIGHT -> 50
+                K.KEYCODE_DPAD_UP -> 1000
+                K.KEYCODE_DPAD_DOWN -> -1000
+                K.KEYCODE_0 -> -(trim ?: 0)
+                K.KEYCODE_DPAD_CENTER, K.KEYCODE_ENTER -> { closeTrim(true); return true }
+                K.KEYCODE_BACK -> return false
+                else -> return true
+            }
+            trim = ((trim ?: 0) + step).coerceIn(-12000,12000)
+            AppGraph.controller?.adjustAudio(trim ?: 0,false)
+            return true
+        }
         val delta = if (code == K.KEYCODE_DPAD_UP || code == K.KEYCODE_DPAD_LEFT) -1 else 1
         val vertical = code == K.KEYCODE_DPAD_UP || code == K.KEYCODE_DPAD_DOWN
         val horizontal = code == K.KEYCODE_DPAD_LEFT || code == K.KEYCODE_DPAD_RIGHT
@@ -333,7 +369,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
             home && vertical -> tv.home = range(tv.home,delta,menu.size)
             home && horizontal -> if (snapshot.active) push(CrystalPanel.PLAYER) else open(tv.home)
             player && vertical -> zap(-delta)
-            player && horizontal -> { interaction++; action = range(action,delta,7) }
+            player && horizontal -> { interaction++; action = range(action,delta,8) }
             browser && horizontal -> {
                 tv.pane = Pane.values()[range(tv.pane.ordinal,delta,Pane.values().size)]
             }
@@ -362,6 +398,14 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         if (snapshot.active && !player) Box(Modifier.fillMaxSize().background(Color(0x58000A14)))
         when {
             home -> TvHome(tv,now,::open)
+            player && trim != null -> Column(Modifier.align(Alignment.BottomCenter).padding(bottom=20.dp)
+                .background(Color(0xA916273C),RoundedCornerShape(8.dp)).padding(16.dp),
+                horizontalAlignment = Alignment.CenterHorizontally) {
+                val value = trim ?: 0
+                Ink("Sincronía del canal   ·   " + (if (value > 0) "+" else "") + value + " ms",19,strong=true)
+                Ink("← Adelantar sonido     ·     Retrasar sonido →      50 ms",15,tint=ice)
+                Ink("Arriba +1 s    ·    Abajo −1 s    ·    0 Restablecer    ·    OK Guardar    ·    Atrás Cancelar",13)
+            }
             player -> PlayerHud(tv,state,osd,action) { action = it; interaction++; confirm() }
             else -> GuideColumns(tv,state,groups,group,channels,index,guide,slot,now,::confirm)
         }
@@ -529,7 +573,7 @@ private fun PlayerHud(tv: CrystalState, state: AppUiState, show: Boolean, focus:
                 Ink(channel?.name ?: "Emisión en directo",23,strong=true)
                 Ink(when {
                     snapshot.error != null -> "No avanza la señal. Aceptar para reintentar."
-                    snapshot.playerState.name == "PLAYING" -> "Audio activo"
+                    snapshot.playerState.name == "PLAYING" -> "Esperando imagen…"
                     else -> "Conectando…"
                 },16,tint=ice)
             }
@@ -546,9 +590,9 @@ private fun PlayerHud(tv: CrystalState, state: AppUiState, show: Boolean, focus:
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                     listOf("Canales",if (snapshot.playerState.name == "PAUSED") "Reanudar" else "Pausa",
-                        "Calidad", "Siguiente", if(channel?.streamId in tv.favourites) "★ Guardado" else "☆ Favorito","LAB","Inicio")
+                        "Calidad", "Siguiente", if(channel?.streamId in tv.favourites) "★ Guardado" else "☆ Favorito","LAB","Inicio","A/V")
                         .forEachIndexed { i,title ->
-                            Ink(title,15,Modifier.marked(focus==i) { select(i) }.padding(horizontal=11.dp,vertical=7.dp),strong=true)
+                            Ink(title,14,Modifier.marked(focus==i) { select(i) }.padding(horizontal=8.dp,vertical=7.dp),strong=true)
                         }
                 }
             }
