@@ -137,6 +137,9 @@ class PlaybackController(
     private var errorMessage: String? = null
     private val liveProgress = LiveProgress(stallMs = 1_600L)
     private val underflow = LiveUnderflow()
+    private val partial = LiveBufferWatch()
+    private var serviceFailures = 0
+    private var warmTimeout: Runnable? = null
     private val returning = LiveReturn()
     @Volatile private var edgeClock: LiveEdgeClock? = null
     private var lastSenderUs: Long? = null
@@ -395,11 +398,13 @@ class PlaybackController(
             if (released || !active || !liveStream || errorMessage != null) return
             val now = SystemClock.elapsedRealtime()
             val visible = exoPlayer.videoFormat == null || (surfaceWidth > 0 && surfaceHeight > 0)
-            val starved = !returnPending && hasPlayed && renderedFirstFrame && visible &&
+            val rebuffering = !returnPending && hasPlayed && renderedFirstFrame && visible &&
                 exoPlayer.playWhenReady && !exoPlayer.isPlayingAd &&
                 exoPlayer.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
-                exoPlayer.playbackState == Player.STATE_BUFFERING && bufferMs() < 250
-            if (underflow.expired(now,starved)) {
+                exoPlayer.playbackState == Player.STATE_BUFFERING
+            val level = if (rebuffering) bufferMs() else 0L
+            if (underflow.expired(now,rebuffering && level < 250) ||
+                partial.expired(now,rebuffering,if (rebuffering) exoPlayer.currentPosition else 0L,level)) {
                 requestLiveReturn("empty")
                 return
             }
@@ -590,9 +595,11 @@ class PlaybackController(
                         " reserveMs=" + bufferMs())
                 }
                 if (liveStream && !returnPending && !renderedFirstFrame) {
+                    serviceFailures = 0
                     returning.firstFrame(SystemClock.elapsedRealtime())?.let { duration ->
                         val clock = edgeClock
-                        Log.i("UHDLIVE","recoveredMs=$duration skipped=" + (clock?.skipped ?: 0) +
+                        Log.i("UHDLIVE","recoveredMs=$duration attempts=" + returning.attempts +
+                            " discardedBytes=" + (clock?.discardedBytes ?: 0L) + " skipped=" + (clock?.skipped ?: 0) +
                             " firstDeltaUs=" + clock?.firstDeltaUs() + " clockReset=" + clock?.discontinuity +
                             " activeHttp=" + connectionLimiter.active)
                     }
@@ -792,6 +799,7 @@ class PlaybackController(
         }
         mainHandler.removeCallbacks(edgeRunnable)
         underflow.reset()
+        partial.reset()
         edgeClock = null
         currentUrl = url
         currentFormat = format
@@ -1082,7 +1090,7 @@ class PlaybackController(
      */
     private fun handleLiveEnded() {
         if (!active || released) return
-        if (liveStream && (hasPlayed || returning.recovering)) {
+        if (liveStream) {
             requestLiveReturn("ended")
             return
         }
@@ -1216,6 +1224,8 @@ class PlaybackController(
     }
 
     private fun cancelHandoff() {
+        warmTimeout?.let { mainHandler.removeCallbacks(it) }
+        warmTimeout = null
         preparing?.cancel(true)
         preparing = null
         nextSlot?.take()?.let { body -> handoffWorker.execute { body.close() } }
@@ -1241,8 +1251,10 @@ class PlaybackController(
     private fun resetEdge() {
         invalidateReturn()
         serviceWaitUntil = 0L
+        serviceFailures = 0
         mainHandler.removeCallbacks(edgeRunnable)
         underflow.reset()
+        partial.reset()
         returning.reset()
         lastSenderUs = null
         lastPlaylistPoint = null
@@ -1271,23 +1283,20 @@ class PlaybackController(
             return true
         }
         val now = SystemClock.elapsedRealtime()
-        if (reason == "service") serviceWaitUntil = now + 30_000L
-        val persistent = reason in setOf("network","stale","read","eof","empty","ended","warm",
-            "window","resume","service","no_input")
-        val delay = returning.retryDelay(now,Mechanics.Buffering.retry_times,persistent)
-        if (delay == null) {
-            errorMessage = "La imagen no avanza. Pulsa Aceptar para reintentar."
-            exoPlayer.stop()
-            publish()
-            return false
+        if (reason == "service") {
+            serviceFailures = minOf(serviceFailures + 1,3)
+            serviceWaitUntil = now + LiveReconnect.serviceWait(serviceFailures)
         }
+        // Only selected live, recoverable events reach this path. Permanent access and
+        // decoder errors retain their own separate limits in handlePlayerError.
+        val delay = checkNotNull(returning.retryDelay(now,Mechanics.Buffering.retry_times,persistent=true))
         rememberPlaylist()
         val expected = playbackGeneration
         val ticket = ++returnEpoch
         returnPending = true
         mainHandler.removeCallbacks(edgeRunnable)
         val due = maxOf(now+delay,serviceWaitUntil)
-        Log.i("UHDLIVE","cut=$reason delayMs=" + (due-now) + " clock=" + (edgeClock?.submittedUs != null) +
+        Log.i("UHDLIVE","cut=$reason attempt=" + returning.attempts + " delayMs=" + (due-now) + " clock=" + (edgeClock?.submittedUs != null) +
             " reserveMs=" + bufferMs() + " activeHttp=" + connectionLimiter.active)
         val retry = object : Runnable {
             private var wasOffline = false
@@ -1323,11 +1332,21 @@ class PlaybackController(
     private fun warmReturn(url: String, expected: Long, ticket: Long) {
         val limit = if (sourceHeight >= 2160) 1024 * 1024 else 384 * 1024
         val start = SystemClock.elapsedRealtime()
+        // Bounded even if an opener never returns. Cancellation never releases the HTTP
+        // permit early. A late result is closed by the generation check below.
+        val expiry = Runnable {
+            if (ticket == returnEpoch && expected == playbackGeneration && active && !released && returnPending) {
+                invalidateReturn()
+                requestLiveReturn("warm")
+            }
+        }
+        warmTimeout = expiry
+        mainHandler.postDelayed(expiry,12_000L)
         preparing = handoffWorker.submit {
             var fault = LiveFault.NETWORK
             val body = try {
                 LiveHandoff.prepare(newLiveEngine(0),url,limit)
-            } catch (failure: java.io.IOException) {
+            } catch (failure: Exception) {
                 fault = LiveReconnect.classify(failure,(failure as? ResilientHttpException)?.failure?.statusCode,0)
                 null
             }
@@ -1340,6 +1359,8 @@ class PlaybackController(
                     }
                     return@post
                 }
+                mainHandler.removeCallbacks(expiry)
+                warmTimeout = null
                 preparing = null
                 Log.i("UHDLIVE","warmMs=" + (SystemClock.elapsedRealtime()-start) +
                     " prefixBytes=" + (body?.size ?: 0) + " activeHttp=" + connectionLimiter.active)
@@ -1405,7 +1426,9 @@ class PlaybackController(
         }
         if (exoPlayer.playWhenReady && exoPlayer.playbackState == Player.STATE_BUFFERING &&
             !renderedFirstFrame && startupAt >= 0 && SystemClock.elapsedRealtime() - startupAt > 25000L) {
-            if (waitingForTracks && bufferMs() == 0L && (hasPlayed || returning.recovering)) {
+            val left = edgeClock?.overlapRemainingUs ?: -1L
+            if (left > 0 && SystemClock.elapsedRealtime() - startupAt < 90_000L) return
+            if (bufferMs() == 0L && (waitingForTracks || hasPlayed || returning.recovering)) {
                 requestLiveReturn("no_input")
                 return
             }
@@ -1455,9 +1478,10 @@ class PlaybackController(
             LiveProgress.Action.OK -> Unit
             LiveProgress.Action.REOPEN -> requestLiveReturn("stall")
             LiveProgress.Action.STOP -> {
-                errorMessage = "La imagen no avanza. Pulsa Aceptar para reintentar."
-                exoPlayer.stop()
-                publish()
+                // Exhausted rapid frame retries. Reset a stuck output once and
+                // continue on the same serial, increasing live backoff.
+                resetGraph = true
+                requestLiveReturn("stall")
             }
         }
     }
@@ -1588,7 +1612,8 @@ class PlaybackController(
                 bufferMs = bufferMs(),
                 thermal = thermal,
                 statsLine = lastStatsLine,
-                lastSwitch = lastSwitch,
+                lastSwitch = if (active && liveStream && returning.recovering && !exoPlayer.isPlaying)
+                    "live_return " + returning.attempts else lastSwitch,
                 digits = directEntry.text,
                 videoFormat = exoPlayer.videoFormat?.takeIf { renderedFirstFrame }?.let { "${it.width}×${it.height} · ${it.sampleMimeType}" +
                     if (audioProbe.excluded.isNotEmpty() && exoPlayer.audioFormat == null) " · Sin audio válido" else "" },

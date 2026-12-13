@@ -21,7 +21,14 @@ internal class LiveEdgeClock(private val previousUs: Long? = null) {
     private var shiftUs = 0L
     private var waitingKey = false
     private var initialized = false
+    val splicing get() = previousUs != null
     private var skippedBytes = 0L
+    private var latestVideo = Long.MIN_VALUE
+    private var checkpoint = Long.MIN_VALUE
+    @Volatile var discardedBytes = 0L
+        private set
+    @Volatile var overlapRemainingUs = -1L
+        private set
     @Volatile private var originUs: Long? = null
     @Volatile var skipped = 0
         private set
@@ -32,7 +39,7 @@ internal class LiveEdgeClock(private val previousUs: Long? = null) {
         private set
 
     // Called by the loader. The same trim is applied to audio, video and timed metadata.
-    fun map(timeUs: Long, offsetUs: Long, video: Boolean, key: Boolean, bytes: Int): Long? {
+    fun map(timeUs: Long, offsetUs: Long, video: Boolean, key: Boolean, bytes: Int, staged: Boolean = false): Long? {
         if (!initialized) {
             initialized = true
             val base = -offsetUs
@@ -52,12 +59,25 @@ internal class LiveEdgeClock(private val previousUs: Long? = null) {
             if (timeUs <= floor || (waitingKey && !(video && key))) {
                 skipped++
                 skippedBytes += bytes.coerceAtLeast(0)
-                // A corrupt or permanently frozen source must not fill the allocator while
-                // withholding metadata. Releasing this MediaSource also releases the dead bytes.
-                if (skippedBytes > MAX_SKIP_BYTES) throw StaleLiveTransport()
+                discardedBytes += bytes.coerceAtLeast(0)
+                if (video && timeUs > latestVideo) {
+                    latestVideo = timeUs
+                    overlapRemainingUs = (floor - timeUs).coerceAtLeast(0L)
+                    if (checkpoint == Long.MIN_VALUE) checkpoint = timeUs
+                }
+                // UHD may exceed 12 MiB before reaching the first fresh GOP. Continue
+                // only while video PTS advances and rejected data is staged outside
+                // the decoder. Frozen or looping bodies still have a hard limit.
+                if (skippedBytes > MAX_SKIP_BYTES) {
+                    if (!staged || latestVideo == Long.MIN_VALUE || latestVideo - checkpoint < 250_000L ||
+                        latestVideo > floor + 10_000_000L) throw StaleLiveTransport()
+                    checkpoint = latestVideo
+                    skippedBytes = 0
+                }
                 return null
             }
             if (waitingKey) {
+                overlapRemainingUs = -1L
                 shiftUs = timeUs
                 originUs = shiftUs - offsetUs
                 waitingKey = false
@@ -82,7 +102,8 @@ internal class LiveEdgeClock(private val previousUs: Long? = null) {
 
 /** One monotonic attempt budget shared by EOF, network errors and a stalled player. */
 internal class LiveReturn {
-    private var attempts = 0
+    var attempts = 0
+        private set
     private var healthySince = -1L
     var startedAt = -1L
         private set

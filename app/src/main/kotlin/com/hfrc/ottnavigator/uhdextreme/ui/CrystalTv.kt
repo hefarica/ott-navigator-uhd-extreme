@@ -572,7 +572,11 @@ private fun PlayerHud(tv: CrystalState, state: AppUiState, show: Boolean, focus:
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Ink(channel?.name ?: "Emisión en directo",23,strong=true)
                 Ink(when {
+                    snapshot.error == "El acceso al directo requiere revisión." -> snapshot.error.orEmpty()
                     snapshot.error != null -> "No avanza la señal. Aceptar para reintentar."
+                    snapshot.playerState.name == "PAUSED" -> "En pausa"
+                    snapshot.lastSwitch.startsWith("live_return ") ->
+                        "Reconectando al directo · Intento " + snapshot.lastSwitch.substringAfter(' ')
                     snapshot.playerState.name == "PLAYING" -> "Esperando imagen…"
                     else -> "Conectando…"
                 },16,tint=ice)

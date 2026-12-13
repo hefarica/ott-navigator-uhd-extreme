@@ -484,12 +484,34 @@ private class EdgeReader(
                 val track = super.track(id,type)
                 if (type != C.TRACK_TYPE_VIDEO && type != C.TRACK_TYPE_AUDIO) return track
                 return object : ForwardingTrackOutput(track) {
+                    private var pending = if (clock.splicing)
+                        OverlapBuffer(if (type == C.TRACK_TYPE_VIDEO) 4 * 1024 * 1024 else 256 * 1024)
+                    else null
+                    override fun sampleData(data: ParsableByteArray, length: Int) {
+                        val tail = pending
+                        if (tail == null) { super.sampleData(data,length); return }
+                        tail.append(data.data,data.position,length)
+                        data.skipBytes(length)
+                    }
                     override fun sampleMetadata(timeUs: Long, flags: Int, size: Int, offset: Int,
                         cryptoData: TrackOutput.CryptoData?) {
                         val base = adjuster.timestampOffsetUs
-                        val pts = if (timeUs == C.TIME_UNSET || base == C.TIME_UNSET) timeUs else
-                            clock.map(timeUs,base,type == C.TRACK_TYPE_VIDEO,
-                                flags and C.BUFFER_FLAG_KEY_FRAME != 0,size) ?: return
+                        val tail = pending
+                        val pts = if (timeUs == C.TIME_UNSET || base == C.TIME_UNSET) {
+                            if (tail == null) timeUs else null
+                        } else clock.map(timeUs,base,type == C.TRACK_TYPE_VIDEO,
+                            flags and C.BUFFER_FLAG_KEY_FRAME != 0,size,staged = tail != null)
+                        if (pts == null) {
+                            tail?.discard(offset)
+                            return
+                        }
+                        if (tail != null) {
+                            if (size < 0 || offset < 0 || size > tail.size - offset) throw StaleLiveTransport()
+                            val data = ParsableByteArray(tail.bytes,tail.size)
+                            data.setPosition(tail.size - size - offset)
+                            super.sampleData(data,size + offset)
+                            pending = null
+                        }
                         super.sampleMetadata(pts,flags,size,offset,cryptoData)
                     }
                 }

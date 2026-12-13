@@ -46,10 +46,32 @@ internal object LiveReconnect {
         else -> 8000L
     })
 
+    fun serviceWait(consecutive: Int) = when (consecutive) {
+        1 -> 8_000L
+        2 -> 15_000L
+        else -> 30_000L
+    }
     fun shouldPrime(ts: Boolean, playing: Boolean, reserveMs: Long) = ts && playing && reserveMs > 800
     fun waitForReturn(offline: Boolean, deadline: Long, now: Long): Long = when {
         offline -> 1250L
         deadline > now -> minOf(1250L, deadline - now)
         else -> 0
+    }
+}
+
+/** BUFFERING after first frame can stop with a partial queue and no new packets. */
+internal class LiveBufferWatch {
+    private var since = -1L
+    private var position = 0L
+    private var level = 0L
+    fun reset() { since = -1L }
+    fun expired(now: Long, stalled: Boolean, pos: Long, reserve: Long): Boolean {
+        if (!stalled) { reset(); return false }
+        if (since < 0 || pos > position || reserve >= level + 100L) {
+            since = now
+            position = pos
+            level = reserve
+        }
+        return now - since >= 5_000L
     }
 }
