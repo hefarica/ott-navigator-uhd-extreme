@@ -1,0 +1,19 @@
+test_blurred_contour_fails (__main__.HarnessTest.test_blurred_contour_fails) ... ok
+test_cli_pass_and_nd_exit_codes (__main__.HarnessTest.test_cli_pass_and_nd_exit_codes) ... ok
+test_declared_text_face_grid_regions_are_measured (__main__.HarnessTest.test_declared_text_face_grid_regions_are_measured) ... ok
+test_fixture_capture_kind_is_nd_not_pass (__main__.HarnessTest.test_fixture_capture_kind_is_nd_not_pass) ... ok
+test_missing_capture_field_is_invalid (__main__.HarnessTest.test_missing_capture_field_is_invalid) ... ok
+test_missing_capture_is_nd_not_pass (__main__.HarnessTest.test_missing_capture_is_nd_not_pass) ... ok
+test_missing_presented_size_is_invalid (__main__.HarnessTest.test_missing_presented_size_is_invalid) ... ok
+test_overshoot_fails (__main__.HarnessTest.test_overshoot_fails) ... ok
+test_sharp_capture_passes_at_1080 (__main__.HarnessTest.test_sharp_capture_passes_at_1080) ... ok
+test_sharp_capture_passes_at_2160_with_2_5m (__main__.HarnessTest.test_sharp_capture_passes_at_2160_with_2_5m) ... ok
+test_t166_fixture_is_pattern_source_not_player_capture (__main__.HarnessTest.test_t166_fixture_is_pattern_source_not_player_capture) ... ok
+test_thresholds_are_selected_by_presented_size (__main__.HarnessTest.test_thresholds_are_selected_by_presented_size) ... ok
+test_too_close_distance_fails (__main__.HarnessTest.test_too_close_distance_fails) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 12.844s
+
+OK
+PY_EXIT=0
