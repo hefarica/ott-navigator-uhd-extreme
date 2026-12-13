@@ -107,6 +107,16 @@ class PlaybackShaderController(
         update(ShaderEffectStatus(ShaderMode.CLEARED, reason = "effects cleared"))
     }
 
+    /**
+     * The tunnel owns the video plane, so the GL chain must not run. Keep the visible HOLD status
+     * with the exclusivity reason instead of silently dropping the effects.
+     */
+    fun disableForTunnel(reason: String) {
+        applyEffects(emptyList())
+        applied = false
+        update(ShaderEffectStatus(ShaderMode.HOLD_NATIVE, reason = reason))
+    }
+
     private fun apply() {
         val resolvedProfile = profile
         if (resolvedProfile == null) {
@@ -114,15 +124,14 @@ class PlaybackShaderController(
             return
         }
         val explicit = explicitChain
-        val selection: ShaderChainSelection = if (explicit != null) {
-            ShaderChainSelection(
+        val selection: ShaderChainSelection = when {
+            explicit != null -> ShaderChainSelection(
                 chain = explicit,
                 tier = explicit.profile,
                 enabled = true,
                 reason = "explicit chain " + explicit.profile.wire,
             )
-        } else {
-            ShaderChainSelector.select(resolvedProfile)
+            else -> ShaderChainSelector.select(resolvedProfile)
         }
         val chain = selection.chain
         if (!selection.enabled || chain == null) {

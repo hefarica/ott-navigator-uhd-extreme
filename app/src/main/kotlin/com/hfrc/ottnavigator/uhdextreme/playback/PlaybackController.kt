@@ -4,16 +4,21 @@ import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
 import android.media.AudioFormat
+import android.media.MediaCodecInfo
+import android.media.MediaCodecList
 import android.os.BatteryManager
 import android.os.Build
 import android.os.Handler
 import android.os.Looper
 import android.os.PowerManager
 import android.os.SystemClock
+import android.provider.Settings
 import android.util.Log
 import androidx.media3.common.MediaItem
 import androidx.media3.common.PlaybackException
 import androidx.media3.common.Player
+import androidx.media3.common.C
+import androidx.media3.common.Tracks
 import androidx.media3.common.VideoSize
 import androidx.media3.datasource.DataSource
 import androidx.media3.datasource.DefaultDataSource
@@ -49,6 +54,8 @@ import com.hfrc.ottnavigator.uhdextreme.player.StreamFormat
 import com.hfrc.ottnavigator.uhdextreme.qoe.Media3PlayerQoeListener
 import com.hfrc.ottnavigator.uhdextreme.qoe.QoeErrorTaxonomy
 import com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserver
+import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPolicyInput
+import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresentationPolicy
 import com.hfrc.ottnavigator.uhdextreme.util.AndroidStats
 
 /**
@@ -60,8 +67,9 @@ import com.hfrc.ottnavigator.uhdextreme.util.AndroidStats
  *
  * LAW points encoded here (each is grep-provable):
  * - no `KEY_OPERATING_RATE` is ever set: the controller does not touch MediaCodec/MediaFormat;
- * - tunneled playback is never enabled: the track-selection parameters are never given a
- *   tunneling flag (Media3's default is disabled) and no codec tunneling is requested;
+ * - tunneled playback is off by default; only the opt-in hidden verification setting
+ *   `uhd_tunneling` requests it through the public
+ *   `DefaultTrackSelector.Parameters.Builder.setTunnelingEnabled(true)` (no renderer reflection);
  * - audio passthrough is built only from the probe-announced encodings; PCM decoding and a
  *   `DefaultAudioSink` are always configured, but bitstream encodings are added only when the
  *   profile announced them;
@@ -160,6 +168,18 @@ class PlaybackController(
      */
     private val abrPlan: AbrPlan = AbrCalibration.plan()
 
+    /**
+     * Tunnelling is opt-in through a hidden verification global only. It is applied with the
+     * public `setTunnelingEnabled` parameter; the renderer is never touched by reflection.
+     */
+    private val tunnelHookEnabled: Boolean = try {
+        TunnelPolicy.isRequested(
+            Settings.Global.getString(context.contentResolver, TunnelPolicy.SETTING),
+        )
+    } catch (t: Throwable) {
+        false
+    }
+
     private val trackSelector = DefaultTrackSelector(
         context,
         AdaptiveTrackSelection.Factory(
@@ -168,7 +188,11 @@ class PlaybackController(
             AdaptiveTrackSelection.DEFAULT_MIN_DURATION_TO_RETAIN_AFTER_DISCARD_MS,
             AbrCalibration.BANDWIDTH_FRACTION,
         ),
-    )
+    ).apply {
+        if (tunnelHookEnabled) {
+            setParameters(buildUponParameters().setTunnelingEnabled(true).build())
+        }
+    }
 
     /**
      * Serializes source and quality switches on the main thread; rapid zaps coalesce to the latest
@@ -237,9 +261,10 @@ class PlaybackController(
             }
 
             override fun onVideoSizeChanged(videoSize: VideoSize) {
-                // The SR passes need the decoded video size; this is the first moment the plan
-                // can be built for this source. This callback is main-thread, like the player.
+                // The SR passes need the decoded video size; this is also the first moment the
+                // UhdPresentationPolicy can decide TUNNEL vs GL from real source dimensions.
                 shaderEffects.onVideoSizeChanged(videoSize.width, videoSize.height)
+                applyTunnelRoute(videoSize.width, videoSize.height)
                 publish()
             }
 
@@ -276,6 +301,7 @@ class PlaybackController(
             exoPlayer.addAnalyticsListener(qoeListener)
         }
         applyPreset(governor.rung)
+        logTunnelFacts()
         val gles = GlesSupportCheck.from(context)
         Log.i(
             TAG_GLES,
@@ -535,12 +561,114 @@ class PlaybackController(
     private fun applyPreset(rung: Int) {
         val preset = presets.getOrNull(rung) ?: return
         try {
-            exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
-                .buildUpon()
-                .setMaxVideoSize(preset.maxWidth, preset.maxHeight)
-                .build()
+            if (tunnelHookEnabled) {
+                // Preserve the route the policy set (TUNNEL true / GL_CHAIN false) while the
+                // thermal/quality rung changes only the size constraint.
+                trackSelector.setParameters(
+                    trackSelector.buildUponParameters()
+                        .setMaxVideoSize(preset.maxWidth, preset.maxHeight)
+                        .setTunnelingEnabled(trackSelector.parameters.tunnelingEnabled)
+                        .build(),
+                )
+            } else {
+                exoPlayer.trackSelectionParameters = exoPlayer.trackSelectionParameters
+                    .buildUpon()
+                    .setMaxVideoSize(preset.maxWidth, preset.maxHeight)
+                    .build()
+            }
         } catch (t: Throwable) {
             Log.w(TAG_SWITCH, "switch result=preset_failed preset=" + preset.label)
+        }
+    }
+
+    /** Ask the public Media3 API for the tunnel; never touches the renderer. */
+    private fun setTunnelingParameter(enabled: Boolean) {
+        try {
+            trackSelector.setParameters(
+                trackSelector.buildUponParameters()
+                    .setTunnelingEnabled(enabled)
+                    .build(),
+            )
+        } catch (t: Throwable) {
+            Log.w(TAG_TUNNEL, "setTunnelingEnabled(" + enabled + ") failed: " + t.javaClass.simpleName)
+        }
+    }
+
+    /** Route decided only by UhdPresentationPolicy; GL and tunnel are exclusive over the video. */
+    private fun applyTunnelRoute(width: Int, height: Int) {
+        val hdr = currentVideoIsHdr()
+        val input: UhdPolicyInput = TunnelRouting.inputFor(width, height, hdr, tunnelHookEnabled)
+        val decision = UhdPresentationPolicy.decide(input)
+        val route = TunnelRouting.fromDecision(decision)
+        setTunnelingParameter(route.requestTunneling)
+        if (route.disableGlChain) {
+            shaderEffects.disableForTunnel(route.reason)
+        } else {
+            shaderEffects.refresh()
+        }
+        Log.i(
+            TAG_TUNNEL,
+            "policy path=" + decision.path +
+                " hook=" + tunnelHookEnabled +
+                " presented=" + width + "x" + height +
+                " hdr=" + hdr +
+                " requestTunneling=" + route.requestTunneling +
+                " glDisabled=" + route.disableGlChain +
+                " routeCause=" + (decision.routeCause ?: "-") +
+                " canvas=" + decision.canvasWidth + "x" + decision.canvasHeight +
+                " canvasLimited=" + decision.canvasLimited,
+        )
+    }
+
+    /** HDR class from the selected video format's ColorInfo, SDR when no format is known yet. */
+    private fun currentVideoIsHdr(): Boolean {
+        return try {
+            for (group in exoPlayer.currentTracks.groups) {
+                if (group.type != C.TRACK_TYPE_VIDEO) continue
+                for (index in 0 until group.length) {
+                    val color = group.getTrackFormat(index).colorInfo ?: continue
+                    if (color.colorTransfer == C.COLOR_TRANSFER_ST2084 ||
+                        color.colorTransfer == C.COLOR_TRANSFER_HLG
+                    ) {
+                        return true
+                    }
+                }
+            }
+            false
+        } catch (t: Throwable) {
+            false
+        }
+    }
+
+    /** Audio/codec conditions relevant to tunnel engagement, measured with public APIs. */
+    private fun logTunnelFacts() {
+        Log.i(
+            TAG_TUNNEL,
+            "hook=" + tunnelHookEnabled +
+                " selectorTunneling=" + trackSelector.parameters.tunnelingEnabled +
+                " announcedPassthrough=" + announcedPassthrough.joinToString(","),
+        )
+        try {
+            val list = MediaCodecList(MediaCodecList.ALL_CODECS)
+            for (mime in listOf("video/avc", "video/hevc")) {
+                val decoder = list.codecInfos.firstOrNull { info ->
+                    !info.isEncoder && info.supportedTypes.any { it.equals(mime, ignoreCase = true) }
+                }
+                if (decoder == null) {
+                    Log.i(TAG_TUNNEL, "codec mime=" + mime + " tunneled=no-decoder")
+                    continue
+                }
+                val capabilities = decoder.getCapabilitiesForType(mime)
+                val tunneled = capabilities.isFeatureSupported(
+                    MediaCodecInfo.CodecCapabilities.FEATURE_TunneledPlayback,
+                )
+                Log.i(
+                    TAG_TUNNEL,
+                    "codec mime=" + mime + " name=" + decoder.name + " tunneled=" + tunneled,
+                )
+            }
+        } catch (t: Throwable) {
+            Log.w(TAG_TUNNEL, "codec tunnel probe failed: " + t.javaClass.simpleName)
         }
     }
 
@@ -753,6 +881,7 @@ class PlaybackController(
         const val TAG_STATS: String = "UHDSTATS"
         const val TAG_SWITCH: String = "UHDSWITCH"
         const val TAG_GLES: String = "UHDGLES"
+        const val TAG_TUNNEL: String = "UHDTUNNEL"
         const val USER_AGENT: String = "OTTNavigatorUHD/0.1 (Android)"
 
         /** The contract cadence: at least one UHDSTATS line per second while playing. */
