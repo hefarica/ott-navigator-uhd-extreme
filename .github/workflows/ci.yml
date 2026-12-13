@@ -20,7 +20,13 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v3
         with:
-          packages: "platforms;android-36 build-tools;36.0.0 platform-tools"
+          packages: >-
+            platforms;android-36 build-tools;36.0.0 platform-tools
+            ndk;27.3.13750724 cmake;3.31.6
+      - name: Verify native toolchain
+        run: |
+          "$ANDROID_HOME/cmake/3.31.6/bin/cmake" --version | grep -Fx 'cmake version 3.31.6'
+          grep -Fx 'Pkg.Revision = 27.3.13750724' "$ANDROID_HOME/ndk/27.3.13750724/source.properties"
       - uses: gradle/actions/setup-gradle@v4
       - name: Gradle tests and base debug APK (retry transient repository errors)
         run: |
