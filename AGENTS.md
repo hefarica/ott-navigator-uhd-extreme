@@ -4,11 +4,13 @@
 
 Por instrucción expresa de Héctor Riascos del 2026-12-11, ChatGPT/root coordina la integración y DeepSeek colabora como responsable de las tareas QA que se le asignen. Este acuerdo organiza este repositorio; no modifica las autorizaciones ni las instrucciones posteriores del usuario.
 
-**Fase activa: REA-0. Gate OPEN. Dispositivos certificados: 0/3.** No iniciar módulos de las fases 1–7 hasta que el coordinador cierre REA-0 con evidencia de la misma sesión. Una fase, un commit consolidado, un gate.
+**Fase activa: REA-0 OPEN (no cierra la ejecución 4K; ver [ADR-0001](docs/adr/ADR-0001-SUCCESSION.md) D3). Gate OPEN. Dispositivos certificados: 0/3.** Los módulos preautorizados por ADR-0001 D5 (`t161`, `t162`, `t166`) pueden integrarse al pasar D2; los gates abiertos no bloquean fixes verificados, solo el cierre del goal. Una fase, un commit consolidado, un gate.
 
 ## SPEC-INAPP-4K — NORMATIVO
 
 **[SPEC-INAPP-4K.md](SPEC-INAPP-4K.md) es obligatorio y prevalece sobre cualquier interpretación anterior de upscale/remux/filtros.** Toda fuente servida por la app debe pasar por la escalera multi-etapa a 3840×2160 o por un fallback declarado con causa y recibo. Upscale, filtro y remux son ejes distintos; ninguno requiere encoder. El túnel 4K es otro eje y no sustituye la escalera. No se admite `BLOCKED` por “no hay API” sin investigación previa. Leer la spec completa antes de implementar P0–P5.5, geometría/SAR, HDR, cadena GL, recibo, remux o export. **I-13:** la ruta la decide solo `UhdPresentationPolicy`; **I-14:** ningún recibo sin `presented_size`/`presentation_path`; **I-15:** el umbral de aceptación se selecciona por `presented_size`.
+
+Gobernanza de integración: **[ADR-0001 · sucesión](docs/adr/ADR-0001-SUCCESSION.md)**. La rama de referencia de producto es `fix/playback`; `master` puede estar atrasada y no se usa como referencia hasta que se actualice explícitamente.
 
 Antes de trabajar, leer [el reparto y protocolo](docs/coordination/COORDINATION.md), [la solicitud a DeepSeek](docs/coordination/DEEPSEEK-REQUEST.md) y el estado de recursos indicado allí. No interpretar este archivo como un acuse recibido: el traspaso requiere una respuesta real de DeepSeek.
 
@@ -29,7 +31,7 @@ DeepSeek: empezar por DS-01, confirmar lectura y registrar tus procesos/ensayos 
 2. Proveedor real: max_connections=1. No abrir un stream, iniciar zapping ni reintentos mientras exista otra sesión o su cierre sea UNKNOWN. El dueño saliente debe cerrar y esperar la terminación efectiva de sus jobs antes de transferir. La lista REA local de cuatro canales no consume la sesión del proveedor.
 3. Usar el wrapper de exclusión de Gradle existente. No lanzar builds simultáneos ni borrar caches/build de un proceso activo. El lock de Gradle no protege ADB, UI o conexiones.
 4. Preservar cambios propios y ajenos. No hacer reset/clean/checkout destructivo, borrar evidencias, reescribir fix/playback/master/tag, ni resolver conflictos eligiendo todo ours/theirs. El coordinador integra el checkpoint en rea0-audit-20261211 con padre 8d68e098 y lease exacto.
-5. DeepSeek entrega su colaboración en docs/coordination/deepseek/ o como patch separado. No hacer nuevos commits/pushes de este plan de reparación en fix/playback sin la integración coordinada. No mezclar cambios funcionales con el checkpoint REA.
+5. DeepSeek entrega su colaboración en docs/coordination/deepseek/ o como patch separado. No hacer nuevos commits/pushes de este plan de reparación en fix/playback sin la integración coordinada, **salvo lo preautorizado en ADR-0001 D5** (t161, t162, t166 al cumplir D2). No mezclar cambios funcionales con el checkpoint REA.
 6. No borrar, debilitar ni omitir tests existentes. FeatureInventoryTest 14/14 se conserva. Los tests de presencia no acreditan efectos ni defaults; cada afirmación funcional requiere su ejecución y ev_id.
 7. Separar páginas, nodos XML, controles catalogados, navegación y claves. Hay 285 claves extraídas en este APK; no forzar 275 ni llamar claves a los controles. Los valores observados no demuestran valores de fábrica.
 8. Mantener HTTPS, login/persistencia en app y térmica como UNKNOWN hasta medirlos. Un 513 vacío es NO CONCLUYENTE. No afirmar IDR exacto, capacidad de códec, HDR transformado, FrameProof o certificación por etiquetas/optimización estática.

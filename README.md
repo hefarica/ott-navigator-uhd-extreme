@@ -11,17 +11,17 @@ and scope: **[docs/UI_REPLICA.md](docs/UI_REPLICA.md)**; reference screenshots i
 `docs/devices/evidence/original-*.png` and `replica-*.png`. Submenus and premium modules are
 still being wired, so this is not declared an exact complete clone.
 
-**Gate status (unchanged):** build green; release APK signed and verified; device execution
-for the original gate matrix remains INDETERMINATE where shown below.
+**Reference branch:** `fix/playback`. `master` is behind and is **not** the product
+reference until it is explicitly updated; a clean read of `master` may show older phase-1 text.
 
-**Current status: build green; release APK signed and verified; CI added; every device
-execution remains INDETERMINATE (Xiaomi ADB offline, Fire TV/generic offline).** The
-gate-by-gate truth table with dates, commits and evidence is
+**Gate status:** build green; release APK signed and verified; **cold start is FAIL**
+(0/5 runs under 2.5 s on the corrected Xiaomi target); device rows below are FAIL/BLOCKED
+where measured, never PASS by absence of evidence.
+
+The gate-by-gate truth table with dates, commits and evidence is
 **[docs/STATE.md](docs/STATE.md)**, the acceptance matrix with current hashes is
 **[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md)** and the seven-gate report is
-**[docs/QA_REPORT.md](docs/QA_REPORT.md)**. This README was rewritten in G1-b because the
-previous phase-1 text claimed that `:app` did not exist and that no APK could be built;
-both statements were false.
+**[docs/QA_REPORT.md](docs/QA_REPORT.md)**.
 
 ## Status at a glance
 
@@ -29,11 +29,11 @@ both statements were false.
 |---|---|---|
 | G0 access + real inventory audit | **DONE** | [docs/ACCESS.md](docs/ACCESS.md), [docs/AUDIT.md](docs/AUDIT.md) (51 FUNCIONAL / 6 STUB / 0 ROTO / 6 FALTA), commit `5f008be` |
 | G1 clean build, base + full × 3 ABI | **DONE** (t43) | [docs/BUILD.md](docs/BUILD.md) append t43; 6 APKs; `assembleBaseRelease` exit 0 + size gate PASS |
-| G2 device access (ADB) | **INDETERMINATE** | a Xiaomi runtime is real and was corrected (`MiTV-AFMU1`, API 34/S905X5M, 2 GB); cold start measured **0/5 <2.5 s**; now ADB offline; Fire TV/generic offline. 0 target PASS ([docs/G2_STARTUP.md](docs/G2_STARTUP.md), [docs/G2_STARTUP_FIX.md](docs/G2_STARTUP_FIX.md)) |
+| G2 device access (ADB) | **FAIL cold start; device access BLOCKED** | corrected Xiaomi runtime `MiTV-AFMU1` (API 34/S905X5M, 2 GB): cold start **4162/3760/4003/3840/3828 ms → 0/5 <2.5 s**, median 3840 ms; no crash/ANR. The older alternate-runtime 1/5 is historical, not the corrected target. Fire TV/generic offline. **0 target PASS** ([docs/G2_STARTUP_FIX.md](docs/G2_STARTUP_FIX.md), [docs/G2_STARTUP.md](docs/G2_STARTUP.md)) |
 | G3 real panel login | **HOST + APP HTTP PASS (emulator); HTTPS INDETERMINATE** | host/app: login 200 `auth=1`, 737 categorías, 26 525 canales; app auto-resumes the encrypted session after restart (fix `13275e9`); HTTPS :25463 has no listener; invalid credentials return 513 (provider deviation) ([docs/G3_LOGIN_HOST.md](docs/G3_LOGIN_HOST.md)) |
 | G4 first frame on a device | **TS/HLS executed; long-run dropped INDETERMINATE (external input); first frame FAIL** | Real panel: clean TS >30 min; 3h49 session buffer 24–31 s, RSS 146–156 MB, 0 crashes; the clean repetition received 5 external `channel_up` in 5 s and stalled, so the 12,819 dropped of the long session is **INDETERMINATE, not app FAIL**. HLS 10 min after redirect fix (buffer 22–35 s, RSS 133–155 MB, dropped 0); first PLAYING ~6,2 s (not <4 s); sticks/2 h INDETERMINATE ([docs/PLAYBACK_TEST.md](docs/PLAYBACK_TEST.md)) |
 | G5 30× zapping on a device | **PARTIAL (50 real zaps + 20 quality changes OK; visual/audio and sticks pending)** | 50 real stream IDs via debug receiver with `max_connections=1`: 50/50 switches, 0 403/404/timeout, 0 crashes, session intact; 20 quality changes via debug `quality`: 20/20, stream PLAYING, RSS 137 MB, dropped 0; per-change visual/audio capture and sticks not executed |
-| G6 quality aggression / engines | **PARTIAL (network cut OK; 403/404/timeout + 2 h pending)** | 10 s network cut during real HLS stayed PLAYING (buffer ~30→27→34 s, no error/crash); loopback retry tests green; real forced 403/404/timeout and 2 h per stick not executed. libmpv/VVC software/shaders-wired remain BLOCKED ([docs/NATIVE_ENGINE.md](docs/NATIVE_ENGINE.md)) |
+| G6 quality aggression / engines | **PARTIAL (network cut OK; 403/404/timeout + 2 h pending)** | 10 s network cut during real HLS stayed PLAYING (buffer ~30→27→34 s, no error/crash); loopback retry tests green; real forced 403/404/timeout and 2 h per stick not executed. libmpv/VVC software remain BLOCKED; **GPU GLES shader chain is wired to the player** (t147/t148: CAS/RCAS tier-1080p, 0 dropped, 25 FPS), but SR/HDR/4K are not demonstrated ([docs/NATIVE_ENGINE.md](docs/NATIVE_ENGINE.md)) |
 | G7 signed release / distribution / CI | **PARTIAL (signed release + CI + local crash reporting done)** | signed release in `dist/`, `apksigner` exit 0, `audit_no_gms` PASS, CI workflow green with transient-429 retry; local **crash reporting executed** (`UHDCRASH`, redacted file under `files/crashes/`, test 3/3) per [docs/CRASH_REPORTING.md](docs/CRASH_REPORTING.md); 26 `@Ignore` documented as ESTIMADO in [docs/UNRESOLVED.md](docs/UNRESOLVED.md); 2 h on sticks still pending |
 
 Static test evidence: the cited t33 matrix (commit `c201102`) recorded **738 test executions,
@@ -55,11 +55,11 @@ the full matrix must be re-run after the tree stops changing. Signed APK hashes 
 :core:player         EngineId/PlayerEngine contract + deterministic fallback selector
 :core:modules        module registry / flag contract
 :core:net            strict Xtream client, M3U/M3U8 + XMLTV parsers, URL builders, tests
-:player:media3       placeholder (real Media3 engine currently lives in :app/PlaybackController)
+:player:media3       placeholder contract; the real Media3 engine and shader wiring live in :app/PlaybackController + PlaybackShaderController
 :player:mpv          placeholder (libmpv is UNAVAILABLE on this host)
 :qoe:api, :qoe:otel  QoE sink API/registry/dispatcher and OpenTelemetry mapping
 :qoe:conviva         compiles against stubs (real SDK + customer key BLOCKED)
-:module:shaders      shader assets + chains + frame-budget policy (not wired into the player)
+:module:shaders      shader assets + chains + frame-budget policy; GPU GLES chain wired via :app/PlaybackShaderController (t147/t148), default CAS/RCAS tier-1080p
 :module:vvc          VVC probe/policy only (software decode BLOCKED)
 :module:lua          Lua module contract/sandbox (real Lua lives in the absent mpv)
 :module:ll           low-latency module contract (not wired)
@@ -103,13 +103,12 @@ after the `base`/`full` flavors (Gradle reports the task as ambiguous). Use
 `:app:assembleBaseDebug`, `:app:assembleFullDebug`, `:app:testBaseDebugUnitTest`,
 `:app:testFullDebugUnitTest`.
 
-`assembleRelease` **compiles** (t43 built `:app:assembleBaseRelease`, exit 0, size gate PASS) but
-the APK is **unsigned** until a later gate adds signing. Verified in this session: the outputs
-are named `app-base-<abi>-release-unsigned.apk`, `app/build.gradle.kts` declares no
-`signingConfig`, and `apksigner verify` answers
-`DOES NOT VERIFY — ERROR: Missing META-INF/MANIFEST.MF`. Distribution/signing is gate **G7** in
-AUDIT §5; the t45 brief mentioned G3 — that discrepancy is unresolved and no signing should be
-assumed today.
+`assembleRelease` **compiles** (t43 built `:app:assembleBaseRelease`, exit 0, size gate PASS).
+The **historical t43 release was unsigned** (`app-base-<abi>-release-unsigned.apk`); that is
+not the current distribution artifact. G7 produced a signed release in `dist/` with
+`apksigner` exit 0; the signed hash and acceptance record are in
+[docs/ACCEPTANCE.md](docs/ACCEPTANCE.md) §7 and [docs/STATE.md](docs/STATE.md). Do not use the
+unsigned t43 artifact as the product APK.
 
 ## Artifacts of record (G1 / t43)
 
@@ -136,7 +135,7 @@ lock.
 
 | target | status | evidence |
 |---|---|---|
-| Xiaomi Mi TV Stick 4K (`MiTV_AFMU1`) | **INDETERMINATE** — a Xiaomi runtime (API 34, `MiTV-AFMU1`, S905X5M) answers ADB at 192.168.1.2:5555 but is a **MISMATCH**; the expected t8 target was not present, and cold start on the alternate runtime missed the target (1/5 under 2.5 s) | [docs/G2_STARTUP.md](docs/G2_STARTUP.md), [docs/devices/xiaomi-mitv-4k/summary.md](docs/devices/xiaomi-mitv-4k/summary.md) |
+| Xiaomi Mi TV Stick 4K (`MiTV_AFMU1`) | **FAIL cold start; device access BLOCKED** — corrected runtime `MiTV-AFMU1` (API 34, S905X5M, 2 GB): **0/5** cold starts <2,5 s (4162/3760/4003/3840/3828 ms). The older alternate-runtime **1/5** is historical and not the corrected target. No target PASS. | [docs/G2_STARTUP_FIX.md](docs/G2_STARTUP_FIX.md), [docs/devices/xiaomi-mitv-4k/summary.md](docs/devices/xiaomi-mitv-4k/summary.md) |
 | Fire TV Stick 4K (`AFTKA`) | BLOCKED — not on the LAN | [docs/devices/firetv-aftka/summary.md](docs/devices/firetv-aftka/summary.md) |
 | generic Android (phone/emulator) | BLOCKED — no runtime available | [docs/devices/generic-android/summary.md](docs/devices/generic-android/summary.md) |
 
