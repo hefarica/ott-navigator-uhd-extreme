@@ -1,0 +1,20 @@
+line 38: assertEquals(3840, decision.canvasWidth)
+line 40: assertFalse(decision.canvasLimited)
+line 41: assertNull(decision.canvasLimitedCause)
+line 52: assertFalse(decision.canvasLimited)
+line 63: assertFalse(decision.canvasLimited)
+line 71: assertEquals(3840, decision.canvasWidth)
+line 73: assertFalse(decision.canvasLimited)
+line 84: assertTrue(decision.canvasLimited)
+line 85: assertEquals(UhdPresentationPolicy.CAUSE_CANVAS_BELOW_4K, decision.canvasLimitedCause)
+line 89: fun `B480 at 1280x720 doubles to 2560x1440 and marks the canvas limited`() {
+line 95: assertTrue(decision.canvasLimited)
+line 96: assertEquals(UhdPresentationPolicy.CAUSE_CANVAS_BELOW_4K, decision.canvasLimitedCause)
+line 107: assertTrue(decision.canvasLimited)
+line 108: assertEquals(UhdPresentationPolicy.CAUSE_CANVAS_BELOW_4K, decision.canvasLimitedCause)
+line 113: val decision = decide(3840, 2160, SourceBand.B576, ColorClass.SDR,
+line 116: assertEquals(3840, decision.canvasWidth)
+line 118: assertFalse(decision.canvasLimited)
+line 119: assertNull(decision.canvasLimitedCause)
+line 124: val decision = decide(3840, 2160, SourceBand.GE2160, ColorClass.SDR,
+line 127: assertEquals(3840, decision.canvasWidth)

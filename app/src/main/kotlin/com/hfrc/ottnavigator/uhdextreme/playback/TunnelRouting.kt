@@ -50,12 +50,16 @@ object TunnelRouting {
         isHdr: Boolean,
         hookEnabled: Boolean,
         pressure: UhdPressure = UhdPressure.NONE,
+        presentedWidth: Int = width,
+        presentedHeight: Int = height,
+        maxTextureSize: Int? = null,
     ): UhdPolicyInput = UhdPolicyInput(
-        presented = UhdPresented(width, height),
+        presented = UhdPresented(presentedWidth, presentedHeight),
         band = bandForHeight(height),
         color = if (isHdr) ColorClass.HDR else ColorClass.SDR,
         tunnelSupported = hookEnabled,
         pressure = pressure,
+        maxTextureSize = maxTextureSize,
     )
 
     /** Translate the policy decision; no route is invented here. */

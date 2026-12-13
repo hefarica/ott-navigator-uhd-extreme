@@ -1,0 +1,7 @@
+t192 evidence:
+- UHDCAP maxTextureSize=16383 fact=Measured(value=16383) glExtensions=109 (offscreen EGL ES2 context, stable).
+- Policy: UhdPolicyInput.maxTextureSize; capWidth/capHeight = min(3840,2160, limit); 2048 -> 2048x2048 limited=true; 16384 -> 3840x2160 limited=false; Xiaomi 16383 -> no cap for 4K.
+- 720p: surface 1920x1080, source 1280x720 -> canvas 3840x2160 limited=false; ACTIVE effects=5.
+- 480p: PlayerView RESIZE_MODE_FIT shrinks 4:3 surface 1920x1080 -> 1440x1080; policy canvas 2880x2160 limited=true; N_D vs 1920 oracle; cause declared, no falsified 1920.
+- RSS while 4K canvas ACTIVE: TOTAL PSS 105105 KB, TOTAL RSS 174076 KB (~170 MB).
+- no 4K claim; no UI/settings changes; no commit.

@@ -1,0 +1,9 @@
+line 96: val maxTextureSize: Int? = null,
+line 128: const val CAUSE_MAX_TEXTURE_BELOW_4K: String = "MAX_TEXTURE_SIZE_BELOW_4K"
+line 184: val maxTexture = input.maxTextureSize?.takeIf { it > 0 } ?: UHD_CANVAS_WIDTH
+line 185: val capWidth = minOf(UHD_CANVAS_WIDTH, maxTexture)
+line 186: val capHeight = minOf(UHD_CANVAS_HEIGHT, maxTexture)
+line 187: val width = canvasAxis(input.presented.width, factor, capWidth)
+line 188: val height = canvasAxis(input.presented.height, factor, capHeight)
+line 192: maxTexture < UHD_CANVAS_WIDTH -> CAUSE_MAX_TEXTURE_BELOW_4K
+line 213: private fun canvasAxis(presentedPx: Int, factor: Double, cap: Int): Int {

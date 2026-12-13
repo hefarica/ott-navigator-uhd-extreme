@@ -1,0 +1,31 @@
+t190 surface policy measurement on MiTV-AFMU1 API34
+method: surface size from Player.Listener.onSurfaceSizeChanged (SurfaceHolder.surfaceChanged); source from VideoSize; am start -W; tap mini-player
+
+=== 720p surface 1920x1080 ===
+
+=== 480p surface observed 1440x1080 (PlayerView fit), N_D vs 1920 oracle ===
+--------- beginning of main
+12-12 23:23:57.807  7519  7519 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=no device profile yet
+12-12 23:23:57.814  7519  7519 I UHDTUNNEL: hook=false selectorTunneling=false announcedPassthrough=AC3,E_AC3,PCM_MULTICHANNEL
+12-12 23:23:57.815  7519  7519 I UHDTUNNEL: codec mime=video/avc name=c2.amlogic.avc.decoder tunneled=true
+12-12 23:23:57.817  7519  7519 I UHDTUNNEL: codec mime=video/hevc name=c2.amlogic.hevc.decoder tunneled=true
+12-12 23:23:57.819  7519  7519 I UHDGLES : support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-12 23:23:57.824  7519  7519 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-12 23:24:04.494  7519  7519 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=decoded source size not known; N_D
+12-12 23:24:04.616  7519  7519 I UHDGLES : status=ACTIVE chain=tier-1080p effects=2 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=profile is not coherent (probe failed or facts contradicted): conservative 1080p ceiling, sharpen-only chain (CAS/RCAS, no SR); hold_native only if the GPU probe fails
+12-12 23:24:04.625  7519  7519 I UHDGLES : status=ACTIVE chain=uhd-P5-3s effects=6 passthrough= canvas=3840x2160 active=2880x2160 pillarbox=480 reason=GL_CHAIN: resolver P5 (3 scale stages), CAS after scale
+12-12 23:24:04.625  7519  7519 I UHDTUNNEL: policy path=GL_CHAIN hook=false presented=1920x1080 source=720x480 hdr=false requestTunneling=false glDisabled=false routeCause=- canvas=3840x2160 canvasLimited=false
+12-12 23:24:04.692  7519  7519 I UHDTUNNEL: policy path=GL_CHAIN hook=false presented=1440x1080 source=720x480 hdr=false requestTunneling=false glDisabled=false routeCause=- canvas=2880x2160 canvasLimited=true
+
+=== 720p surface 1920x1080 (current build) ===
+--------- beginning of main
+12-12 23:30:59.931  7647  7647 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=no device profile yet
+12-12 23:30:59.938  7647  7647 I UHDTUNNEL: hook=false selectorTunneling=false announcedPassthrough=AC3,E_AC3,PCM_MULTICHANNEL
+12-12 23:30:59.940  7647  7647 I UHDTUNNEL: codec mime=video/avc name=c2.amlogic.avc.decoder tunneled=true
+12-12 23:30:59.941  7647  7647 I UHDTUNNEL: codec mime=video/hevc name=c2.amlogic.hevc.decoder tunneled=true
+12-12 23:30:59.944  7647  7647 I UHDGLES : support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-12 23:30:59.948  7647  7647 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-12 23:31:06.635  7647  7647 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=decoded source size not known; N_D
+12-12 23:31:06.757  7647  7647 I UHDGLES : status=ACTIVE chain=tier-1080p effects=2 passthrough= canvas=0x0 active=0x0 pillarbox=0 reason=profile is not coherent (probe failed or facts contradicted): conservative 1080p ceiling, sharpen-only chain (CAS/RCAS, no SR); hold_native only if the GPU probe fails
+12-12 23:31:06.764  7647  7647 I UHDGLES : status=ACTIVE chain=uhd-P3-2s effects=5 passthrough= canvas=3840x2160 active=3840x2160 pillarbox=0 reason=GL_CHAIN: resolver P3 (2 scale stages), CAS after scale
+12-12 23:31:06.765  7647  7647 I UHDTUNNEL: policy path=GL_CHAIN hook=false presented=1920x1080 source=1280x720 hdr=false requestTunneling=false glDisabled=false routeCause=- canvas=3840x2160 canvasLimited=false

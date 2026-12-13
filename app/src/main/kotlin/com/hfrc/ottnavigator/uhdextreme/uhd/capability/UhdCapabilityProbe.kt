@@ -319,6 +319,14 @@ class MediaCodecCodecSource : CodecSource {
  */
 class GlEsGlSource : GlSource {
     override fun read(): GlFacts {
+        val current = readCurrent()
+        if (current.maxTextureSize != null) return current
+        // No EGL context exists on the startup worker. Create a tiny offscreen ES2 context so
+        // GL_MAX_TEXTURE_SIZE is actually measured instead of returning a fabricated 0.
+        return readOffscreen() ?: current
+    }
+
+    private fun readCurrent(): GlFacts {
         val size = IntArray(1)
         var error: String? = null
         try {
@@ -326,13 +334,17 @@ class GlEsGlSource : GlSource {
         } catch (t: Throwable) {
             error = t.javaClass.simpleName
         }
-        val extensions = try {
-            android.opengl.GLES20.glGetString(android.opengl.GLES20.GL_EXTENSIONS)
-                ?.split(' ')
-                ?.filter { it.isNotBlank() }
-                ?.toSet()
-        } catch (t: Throwable) {
-            error = error ?: t.javaClass.simpleName
+        val extensions = if (size[0] > 0) {
+            try {
+                android.opengl.GLES20.glGetString(android.opengl.GLES20.GL_EXTENSIONS)
+                    ?.split(' ')
+                    ?.filter { it.isNotBlank() }
+                    ?.toSet()
+            } catch (t: Throwable) {
+                error = error ?: t.javaClass.simpleName
+                null
+            }
+        } else {
             null
         }
         return GlFacts(
@@ -340,6 +352,88 @@ class GlEsGlSource : GlSource {
             extensions = extensions,
             error = error,
         )
+    }
+
+    private fun readOffscreen(): GlFacts? {
+        var display: android.opengl.EGLDisplay? = null
+        var context: android.opengl.EGLContext? = null
+        var surface: android.opengl.EGLSurface? = null
+        return try {
+            display = android.opengl.EGL14.eglGetDisplay(android.opengl.EGL14.EGL_DEFAULT_DISPLAY)
+            if (display == android.opengl.EGL14.EGL_NO_DISPLAY) return null
+            val version = IntArray(2)
+            if (!android.opengl.EGL14.eglInitialize(display, version, 0, version, 1)) return null
+            val configAttrs = intArrayOf(
+                android.opengl.EGL14.EGL_RENDERABLE_TYPE,
+                android.opengl.EGL14.EGL_OPENGL_ES2_BIT,
+                android.opengl.EGL14.EGL_SURFACE_TYPE,
+                android.opengl.EGL14.EGL_PBUFFER_BIT,
+                android.opengl.EGL14.EGL_RED_SIZE, 8,
+                android.opengl.EGL14.EGL_GREEN_SIZE, 8,
+                android.opengl.EGL14.EGL_BLUE_SIZE, 8,
+                android.opengl.EGL14.EGL_ALPHA_SIZE, 8,
+                android.opengl.EGL14.EGL_NONE,
+            )
+            val configs = arrayOfNulls<android.opengl.EGLConfig>(1)
+            val count = IntArray(1)
+            if (!android.opengl.EGL14.eglChooseConfig(display, configAttrs, 0, configs, 0, 1, count, 0) || count[0] <= 0) {
+                return null
+            }
+            val config = configs[0] ?: return null
+            context = android.opengl.EGL14.eglCreateContext(
+                display,
+                config,
+                android.opengl.EGL14.EGL_NO_CONTEXT,
+                intArrayOf(android.opengl.EGL14.EGL_CONTEXT_CLIENT_VERSION, 2, android.opengl.EGL14.EGL_NONE),
+                0,
+            )
+            if (context == android.opengl.EGL14.EGL_NO_CONTEXT) return null
+            surface = android.opengl.EGL14.eglCreatePbufferSurface(
+                display,
+                config,
+                intArrayOf(
+                    android.opengl.EGL14.EGL_WIDTH, 1,
+                    android.opengl.EGL14.EGL_HEIGHT, 1,
+                    android.opengl.EGL14.EGL_NONE,
+                ),
+                0,
+            )
+            if (surface == android.opengl.EGL14.EGL_NO_SURFACE) return null
+            if (!android.opengl.EGL14.eglMakeCurrent(display, surface, surface, context)) return null
+            val size = IntArray(1)
+            android.opengl.GLES20.glGetIntegerv(android.opengl.GLES20.GL_MAX_TEXTURE_SIZE, size, 0)
+            val extensions = android.opengl.GLES20.glGetString(android.opengl.GLES20.GL_EXTENSIONS)
+                ?.split(' ')
+                ?.filter { it.isNotBlank() }
+                ?.toSet()
+            GlFacts(
+                maxTextureSize = if (size[0] > 0) size[0] else null,
+                extensions = extensions,
+                error = null,
+            )
+        } catch (t: Throwable) {
+            GlFacts(maxTextureSize = null, extensions = null, error = t.javaClass.simpleName)
+        } finally {
+            try {
+                if (display != null && display != android.opengl.EGL14.EGL_NO_DISPLAY) {
+                    android.opengl.EGL14.eglMakeCurrent(
+                        display,
+                        android.opengl.EGL14.EGL_NO_SURFACE,
+                        android.opengl.EGL14.EGL_NO_SURFACE,
+                        android.opengl.EGL14.EGL_NO_CONTEXT,
+                    )
+                    if (surface != null && surface != android.opengl.EGL14.EGL_NO_SURFACE) {
+                        android.opengl.EGL14.eglDestroySurface(display, surface)
+                    }
+                    if (context != null && context != android.opengl.EGL14.EGL_NO_CONTEXT) {
+                        android.opengl.EGL14.eglDestroyContext(display, context)
+                    }
+                    android.opengl.EGL14.eglTerminate(display)
+                }
+            } catch (_: Throwable) {
+                // Cleanup is best effort; the measured value is already captured.
+            }
+        }
     }
 }
 

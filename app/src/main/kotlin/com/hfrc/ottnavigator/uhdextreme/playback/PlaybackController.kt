@@ -54,6 +54,8 @@ import com.hfrc.ottnavigator.uhdextreme.player.StreamFormat
 import com.hfrc.ottnavigator.uhdextreme.qoe.Media3PlayerQoeListener
 import com.hfrc.ottnavigator.uhdextreme.qoe.QoeErrorTaxonomy
 import com.hfrc.ottnavigator.uhdextreme.qoe.QoePlayerObserver
+import com.hfrc.ottnavigator.uhdextreme.uhd.capability.UhdCapabilityProbe
+import com.hfrc.ottnavigator.uhdextreme.uhd.capability.valueOrNull
 import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPolicyInput
 import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresentationPolicy
 import com.hfrc.ottnavigator.uhdextreme.util.AndroidStats
@@ -133,6 +135,11 @@ class PlaybackController(
     private var currentUrl: String? = null
     private var currentFormat: StreamFormat = StreamFormat.UNKNOWN
     private var currentChannel: TestChannel? = null
+    private var sourceWidth = 0
+    private var sourceHeight = 0
+    private var surfaceWidth = 0
+    private var surfaceHeight = 0
+    private var maxTextureSize: Int? = null
 
     private val connectionLimiter = SingleConnectionLimiter(maxConnections)
     private val resilienceHooks = UrlResilienceHooks(
@@ -249,6 +256,25 @@ class PlaybackController(
             "meter=dual-ewma fast=3s slow=9s default=500000 bandwidthFraction=0.95 " +
                 "minIncreaseMs=10000 maxDecreaseMs=25000",
         )
+        Thread {
+            try {
+                val report = UhdCapabilityProbe.android(context).probe()
+                val measured = report.maxTextureSize.valueOrNull()
+                Log.i(
+                    "UHDCAP",
+                    "maxTextureSize=" + (measured?.toString() ?: "N_D") +
+                        " fact=" + report.maxTextureSize +
+                        " glExtensions=" + (report.glExtensions.valueOrNull()?.size ?: "N_D"),
+                )
+                mainHandler.post {
+                    maxTextureSize = measured
+                    applyTunnelRoute()
+                    publish()
+                }
+            } catch (t: Throwable) {
+                Log.i("UHDCAP", "maxTextureSize=N_D probeFailure=" + t.javaClass.simpleName)
+            }
+        }.apply { name = "uhd-capability-probe" }.start()
         exoPlayer.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_ENDED) handleLiveEnded()
@@ -256,15 +282,39 @@ class PlaybackController(
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
-                if (isPlaying) playingSinceMs = SystemClock.elapsedRealtime()
+                if (isPlaying) {
+                    playingSinceMs = SystemClock.elapsedRealtime()
+                    syncSourceFromFormat()
+                    applyTunnelRoute()
+                }
+                publish()
+            }
+
+            override fun onTracksChanged(tracks: Tracks) {
+                syncSourceFromFormat()
+                applyTunnelRoute()
                 publish()
             }
 
             override fun onVideoSizeChanged(videoSize: VideoSize) {
-                // The SR passes need the decoded video size; this is also the first moment the
-                // UhdPresentationPolicy can decide TUNNEL vs GL from real source dimensions.
-                shaderEffects.onVideoSizeChanged(videoSize.width, videoSize.height)
-                applyTunnelRoute(videoSize.width, videoSize.height)
+                sourceWidth = videoSize.width
+                sourceHeight = videoSize.height
+                // The SR passes need the decoded video size; the policy also needs the real
+                // surface size, which arrives through onSurfaceSizeChanged.
+                shaderEffects.onVideoSizeChanged(
+                    videoSize.width,
+                    videoSize.height,
+                    videoSize.pixelWidthHeightRatio,
+                )
+                applyTunnelRoute()
+                publish()
+            }
+
+            override fun onSurfaceSizeChanged(width: Int, height: Int) {
+                if (width <= 0 || height <= 0) return
+                surfaceWidth = width
+                surfaceHeight = height
+                applyTunnelRoute()
                 publish()
             }
 
@@ -594,23 +644,53 @@ class PlaybackController(
         }
     }
 
+    /** Fallback for players whose VideoSize listener arrives before the service listener is bound. */
+    private fun syncSourceFromFormat() {
+        val format = exoPlayer.videoFormat ?: return
+        if (format.width <= 0 || format.height <= 0) return
+        sourceWidth = format.width
+        sourceHeight = format.height
+        shaderEffects.onVideoSizeChanged(
+            format.width,
+            format.height,
+            format.pixelWidthHeightRatio,
+        )
+    }
+
     /** Route decided only by UhdPresentationPolicy; GL and tunnel are exclusive over the video. */
-    private fun applyTunnelRoute(width: Int, height: Int) {
+    private fun applyTunnelRoute() {        if (sourceWidth <= 0 || sourceHeight <= 0) {
+            shaderEffects.onSurfaceUnavailable("decoded source size not known; N_D")
+            return
+        }
+        if (surfaceWidth <= 0 || surfaceHeight <= 0) {
+            shaderEffects.onSurfaceUnavailable("surface size not known (waits for surfaceChanged); N_D")
+            Log.i(TAG_TUNNEL, "policy deferred: surface size not known; presented=N_D")
+            return
+        }
         val hdr = currentVideoIsHdr()
-        val input: UhdPolicyInput = TunnelRouting.inputFor(width, height, hdr, tunnelHookEnabled)
+        val input: UhdPolicyInput = TunnelRouting.inputFor(
+            width = sourceWidth,
+            height = sourceHeight,
+            isHdr = hdr,
+            hookEnabled = tunnelHookEnabled,
+            presentedWidth = surfaceWidth,
+            presentedHeight = surfaceHeight,
+            maxTextureSize = maxTextureSize,
+        )
         val decision = UhdPresentationPolicy.decide(input)
         val route = TunnelRouting.fromDecision(decision)
         setTunnelingParameter(route.requestTunneling)
         if (route.disableGlChain) {
             shaderEffects.disableForTunnel(route.reason)
         } else {
-            shaderEffects.refresh()
+            shaderEffects.onUhdRoute(decision, sourceWidth, sourceHeight, hdr)
         }
         Log.i(
             TAG_TUNNEL,
             "policy path=" + decision.path +
                 " hook=" + tunnelHookEnabled +
-                " presented=" + width + "x" + height +
+                " presented=" + surfaceWidth + "x" + surfaceHeight +
+                " source=" + sourceWidth + "x" + sourceHeight +
                 " hdr=" + hdr +
                 " requestTunneling=" + route.requestTunneling +
                 " glDisabled=" + route.disableGlChain +

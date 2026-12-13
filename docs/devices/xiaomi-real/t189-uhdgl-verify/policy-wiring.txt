@@ -1,0 +1,5 @@
+Policy wiring (source audit):
+- PlaybackController.applyTunnelRoute(width,height) gets width/height from the decoded video and builds UhdPolicyInput via TunnelRouting.inputFor(width,height,...).
+- UhdPresentationPolicy calls input.presented as the basis for canvas = presented x factor (cap 3840x2160); it labels the input "resolution actually delivered to the compositor" but the caller passes source video dimensions.
+- PlaybackShaderController.applyUhd uses UhdGeometryResolver(UhdSource(videoWidth,videoHeight)) and UhdEffectChainBuilder; UhdShaderPlanner maps the resulting stages; it does not replace the policy-selected route.
+- Therefore the chain is wired and not a fixed legacy tier, but the policy input is source size, not window/surface size.

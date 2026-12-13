@@ -1,0 +1,35 @@
+{
+  "task": "t193",
+  "result": "PASS",
+  "date": "2026-12-12T23:58:00-05:00",
+  "device": "MiTV-AFMU1 / API34",
+  "maxTextureSize": {
+    "value": 16383,
+    "state": "Measured",
+    "glExtensions": 109,
+    "source": "UHDCAP offscreen EGL ES2",
+    "policyCap": "capWidth=min(3840,limit), capHeight=min(2160,limit)",
+    "xiaomiDecision": "16383 > 3840/2160 -> no cap; 4K canvas allowed by texture limit"
+  },
+  "policyTests": {
+    "2048": "2048x2048 limited=true",
+    "16384": "3840x2160 limited=false"
+  },
+  "surface480": {
+    "cause": "PlayerView RESIZE_MODE_FIT shrinks 1920x1080 surface to 1440x1080",
+    "canvas": "2880x2160",
+    "limited": true,
+    "verdict": "N_D vs 1920 oracle; no falsified 1920; not 4K"
+  },
+  "rss": {
+    "canvas": "3840x2160 ACTIVE",
+    "total_pss_kb": 105105,
+    "total_rss_kb": 174076,
+    "approx_mb": 170
+  },
+  "tests": {"app": "367/0", "build": "SUCCESS"},
+  "no_ui_settings": true,
+  "no_commit": true,
+  "no_4k_claim": true,
+  "evidence": ["REPORT.md", "t192-evidence.txt", "t192-review.txt", "policy-lines.txt", "policy-tests.txt", "claim-scope.txt", "tests-build.txt", "gradle.log", "EVIDENCE-SHA256.txt"]
+}

@@ -1,0 +1,6 @@
+t190 evidence (MiTV-AFMU1):
+- 720p: surface 1920x1080, source 1280x720 -> presented=1920x1080, canvas=3840x2160, canvasLimited=false; UHDGLES ACTIVE uhd-P3-2s effects=5, active=3840x2160, pillarbox=0.
+- 480p: initial surface 1920x1080 -> canvas=3840x2160, limited=false; PlayerView then resized surface to 1440x1080 -> policy presented=1440x1080, canvas=2880x2160, canvasLimited=true; recorded N_D for the 1920x1080 oracle, not 4K.
+- Recalculation on surface change: two UHDTUNNEL policy lines (1920 then 1440) prove onSurfaceSizeChanged re-evaluates.
+- TUNNEL: hook=false, path=GL_CHAIN, requestTunneling=false; TUNNEL stays HOLD.
+- No UI/settings changes.

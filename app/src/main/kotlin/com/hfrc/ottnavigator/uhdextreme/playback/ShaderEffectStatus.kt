@@ -28,4 +28,9 @@ data class ShaderEffectStatus(
     val effects: Int = 0,
     val passthroughPasses: List<String> = emptyList(),
     val reason: String? = null,
+    val canvasWidth: Int = 0,
+    val canvasHeight: Int = 0,
+    val activeWidth: Int = 0,
+    val activeHeight: Int = 0,
+    val pillarboxPx: Int = 0,
 )

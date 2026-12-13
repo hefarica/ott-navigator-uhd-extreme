@@ -1,0 +1,29 @@
+t188 device measurement on MiTV-AFMU1 API34 2026-12-12T23:15:57.4430388-05:00
+method: file:// fixture in app files, launch MainActivity with uhdextreme.test.url, wake/tap mini player to attach surface; am start -W; UHDGLES/UHDTUNNEL
+
+=== 480p (720x480 SAR8:9) ===
+
+=== 720p (1280x720) ===
+=== 720p (1280x720) ===
+--------- beginning of main
+12-12 23:16:11.626  7033  7033 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= reason=no device profile yet
+12-12 23:16:11.632  7033  7033 I UHDTUNNEL: hook=false selectorTunneling=false announcedPassthrough=AC3,E_AC3,PCM_MULTICHANNEL
+12-12 23:16:11.634  7033  7033 I UHDTUNNEL: codec mime=video/avc name=c2.amlogic.avc.decoder tunneled=true
+12-12 23:16:11.635  7033  7033 I UHDTUNNEL: codec mime=video/hevc name=c2.amlogic.hevc.decoder tunneled=true
+12-12 23:16:11.638  7033  7033 I UHDGLES : support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-12 23:16:11.643  7033  7033 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-12 23:16:17.777  7033  7033 I UHDGLES : status=ACTIVE chain=tier-1080p effects=2 passthrough= reason=profile is not coherent (probe failed or facts contradicted): conservative 1080p ceiling, sharpen-only chain (CAS/RCAS, no SR); hold_native only if the GPU probe fails
+12-12 23:16:17.786  7033  7033 I UHDGLES : status=ACTIVE chain=uhd-P3-2s effects=5 passthrough= reason=GL_CHAIN: resolver P3 (2 scale stages), CAS after scale
+12-12 23:16:17.787  7033  7033 I UHDTUNNEL: policy path=GL_CHAIN hook=false presented=1280x720 hdr=false requestTunneling=false glDisabled=false routeCause=- canvas=2560x1440 canvasLimited=true
+
+=== 480p (720x480 SAR8:9) ===
+--------- beginning of main
+12-12 23:16:33.757  7260  7260 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= reason=no device profile yet
+12-12 23:16:33.764  7260  7260 I UHDTUNNEL: hook=false selectorTunneling=false announcedPassthrough=AC3,E_AC3,PCM_MULTICHANNEL
+12-12 23:16:33.766  7260  7260 I UHDTUNNEL: codec mime=video/avc name=c2.amlogic.avc.decoder tunneled=true
+12-12 23:16:33.768  7260  7260 I UHDTUNNEL: codec mime=video/hevc name=c2.amlogic.hevc.decoder tunneled=true
+12-12 23:16:33.770  7260  7260 I UHDGLES : support supported=true reason=ok coherent=false degradations=facts_incoherent,decode_limits_unknown,tunnel_not_proven,hdr_not_proven,audio_passthrough_not_announced,ml_upscaling_disabled ramClass=TWO_GB budgetHeightPx=1080
+12-12 23:16:33.775  7260  7260 I UHDGLES : status=HOLD_NATIVE chain=- effects=0 passthrough= reason=decoded video size not known yet; hold_native until onVideoSizeChanged
+12-12 23:16:39.275  7260  7260 I UHDGLES : status=ACTIVE chain=tier-1080p effects=2 passthrough= reason=profile is not coherent (probe failed or facts contradicted): conservative 1080p ceiling, sharpen-only chain (CAS/RCAS, no SR); hold_native only if the GPU probe fails
+12-12 23:16:39.283  7260  7260 I UHDGLES : status=ACTIVE chain=uhd-P5-3s effects=6 passthrough= reason=GL_CHAIN: resolver P5 (3 scale stages), CAS after scale
+12-12 23:16:39.283  7260  7260 I UHDTUNNEL: policy path=GL_CHAIN hook=false presented=720x480 hdr=false requestTunneling=false glDisabled=false routeCause=- canvas=1440x960 canvasLimited=true

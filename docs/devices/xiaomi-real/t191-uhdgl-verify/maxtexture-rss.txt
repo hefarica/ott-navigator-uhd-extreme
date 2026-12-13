@@ -1,0 +1,2 @@
+maxTextureSize: N_D. The app probes GL_MAX_TEXTURE_SIZE in UhdCapabilityProbe, but this run did not emit the numeric fact; SurfaceFlinger reports GLES ARM Mali-G310 OpenGL ES 3.2 but not the numeric texture limit. No 3840x2160 texture-capacity claim is made.
+RSS (independent playback, 720p fixture): UHDSTATS rssMb 124-128; dumpsys meminfo TOTAL PSS 124,904 KB / TOTAL RSS 188,768 KB. This run did not attach the player surface (UHDGLES HOLD, N_D); t190 is the authoritative active-surface measurement.

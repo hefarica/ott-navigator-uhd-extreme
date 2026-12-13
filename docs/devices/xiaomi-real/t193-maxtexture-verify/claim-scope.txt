@@ -1,0 +1,1 @@
+maxTexture 16383 > 3840/2160 -> no cap; 4K canvas allowed by texture limit; no 4K claim is made and 480p remains N_D. No UI/settings changes by t192/t193; no commit.

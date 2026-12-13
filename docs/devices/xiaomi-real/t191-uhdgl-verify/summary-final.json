@@ -1,0 +1,37 @@
+{
+  "task": "t191",
+  "result": "PASS",
+  "verification_verdict": "WIRING_PASS_480P_N_D_NO_4K_CLAIM",
+  "date": "2026-12-12T23:41:00-05:00",
+  "device": "MiTV-AFMU1 / API34",
+  "source_evidence": "docs/devices/xiaomi-real/t190-surface-policy-20261212.txt",
+  "observations": {
+    "720p": {"surface": "1920x1080", "source": "1280x720", "canvas": "3840x2160", "canvasLimited": false, "uhdgles": "ACTIVE uhd-P3-2s effects=5 active=3840x2160 pillarbox=0"},
+    "480p": {"initial_surface": "1920x1080", "initial_canvas": "3840x2160", "resized_surface": "1440x1080", "resized_canvas": "2880x2160", "canvasLimited": true, "verdict": "N_D vs 1920 oracle; not 4K"},
+    "surface_recalculation": true,
+    "tunnel": "hook=false path=GL_CHAIN requestTunneling=false; HOLD",
+    "ui_settings": "no UI/settings changes"
+  },
+  "maxtexture_rss": {
+    "maxTextureSize": "N_D (GL_MAX_TEXTURE_SIZE number not emitted; no 4K texture capacity claim)",
+    "rssMb_uhdstats": "124-128",
+    "total_pss_kb": 124904,
+    "total_rss_kb": 188768,
+    "independent_surface_attached": false
+  },
+  "tests": {"app": "351/0", "build": "SUCCESS"},
+  "acceptance": {
+    "policy_chain_wired_no_hardcode": "PASS",
+    "480p_720p_multi_stage_cas_after": "PASS (720p effects=5; 480p effects=6; CAS after scale)",
+    "tunnel_hold_no_ui_settings": "PASS",
+    "xiaomi_measurement_or_nd_no_4k_claim": "PASS (720p 4K oracle; 480p N_D; no 4K claim)"
+  },
+  "no_commit": true,
+  "no_visual_4k": true,
+  "limitations": [
+    "480p row is N_D because PlayerView shrinks the surface to 1440x1080; not claimed as 4K.",
+    "maxTextureSize numeric value N_D; no extrapolation.",
+    "Independent RSS run did not attach surface; active geometry uses t190."
+  ],
+  "evidence": ["REPORT.md", "t190-review.txt", "t190-surface-policy.txt", "maxtexture-rss.txt", "720p-surface-rss.txt", "tests-build.txt", "gradle.log", "EVIDENCE-SHA256.txt"]
+}

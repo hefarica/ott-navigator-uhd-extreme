@@ -1,0 +1,25 @@
+line 8: import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresented
+  import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPressure
+  
+  /**
+  * Maps the one authoritative [com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresentationPolicy]
+line 30: /** SPEC-INAPP-4K §3 band from the presented height. */
+  fun bandForHeight(height: Int): SourceBand = when {
+  height <= 480 -> SourceBand.B480
+  height <= 576 -> SourceBand.B576
+  height <= 720 -> SourceBand.B720
+line 47: fun inputFor(
+  width: Int,
+  height: Int,
+  isHdr: Boolean,
+  hookEnabled: Boolean,
+line 54: presented = UhdPresented(width, height),
+  band = bandForHeight(height),
+  color = if (isHdr) ColorClass.HDR else ColorClass.SDR,
+  tunnelSupported = hookEnabled,
+  pressure = pressure,
+line 67: "(presented=" + decision.canvasWidth + "x" + decision.canvasHeight + ")",
+  )
+  UhdPresentationPath.GL_CHAIN -> Route(
+  requestTunneling = false,
+  disableGlChain = false,

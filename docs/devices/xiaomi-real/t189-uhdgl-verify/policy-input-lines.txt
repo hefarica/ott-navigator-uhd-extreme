@@ -1,0 +1,25 @@
+data class UhdPresented(val width: Int, val height: Int) {
+    init {
+        require(width > 0) { "presented width must be positive" }
+        require(height > 0) { "presented height must be positive" }
+    }
+}
+
+/** Everything the policy is allowed to look at. No Android, no clock, no ambient state. */
+data class UhdPolicyInput(
+    val presented: UhdPresented,
+    val band: SourceBand,
+    val color: ColorClass,
+    val tunnelSupported: Boolean,
+    val pressure: UhdPressure = UhdPressure.NONE,
+)
+
+/**
+ * The single decision. [canvasWidth]/[canvasHeight] are the render canvas the consumer must use.
+ * [canvasLimitedCause] is non-null exactly when [canvasLimited] is true; [routeCause] records why
+ * the GL path was chosen when the tunnel was requested and unavailable.
+ */
+data class UhdPolicyDecision(
+    val path: UhdPresentationPath,
+    val canvasWidth: Int,
+    val canvasHeight: Int,

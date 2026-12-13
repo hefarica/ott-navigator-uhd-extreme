@@ -92,6 +92,8 @@ data class UhdPolicyInput(
     val color: ColorClass,
     val tunnelSupported: Boolean,
     val pressure: UhdPressure = UhdPressure.NONE,
+    /** Measured `GL_MAX_TEXTURE_SIZE`; null means not measured, never "unlimited". */
+    val maxTextureSize: Int? = null,
 )
 
 /**
@@ -121,6 +123,9 @@ object UhdPresentationPolicy {
 
     /** Cause recorded when a GL canvas does not reach the 4K ceiling. */
     const val CAUSE_CANVAS_BELOW_4K: String = "CANVAS_BELOW_4K"
+
+    /** Cause recorded when the measured texture limit cannot hold the 4K canvas. */
+    const val CAUSE_MAX_TEXTURE_BELOW_4K: String = "MAX_TEXTURE_SIZE_BELOW_4K"
 
     /** Default GL factor (SPEC-INAPP-4K §2bis). */
     const val DEFAULT_FACTOR: Double = 2.0
@@ -176,15 +181,23 @@ object UhdPresentationPolicy {
         }
 
         val factor = factorFor(input.pressure)
-        val width = canvasAxis(input.presented.width, factor, UHD_CANVAS_WIDTH)
-        val height = canvasAxis(input.presented.height, factor, UHD_CANVAS_HEIGHT)
+        val maxTexture = input.maxTextureSize?.takeIf { it > 0 } ?: UHD_CANVAS_WIDTH
+        val capWidth = minOf(UHD_CANVAS_WIDTH, maxTexture)
+        val capHeight = minOf(UHD_CANVAS_HEIGHT, maxTexture)
+        val width = canvasAxis(input.presented.width, factor, capWidth)
+        val height = canvasAxis(input.presented.height, factor, capHeight)
         val limited = width < UHD_CANVAS_WIDTH || height < UHD_CANVAS_HEIGHT
+        val limitedCause = when {
+            !limited -> null
+            maxTexture < UHD_CANVAS_WIDTH -> CAUSE_MAX_TEXTURE_BELOW_4K
+            else -> CAUSE_CANVAS_BELOW_4K
+        }
         return UhdPolicyDecision(
             path = path,
             canvasWidth = width,
             canvasHeight = height,
             canvasLimited = limited,
-            canvasLimitedCause = if (limited) CAUSE_CANVAS_BELOW_4K else null,
+            canvasLimitedCause = limitedCause,
             routeCause = if (path == UhdPresentationPath.FALLBACK_GL) {
                 CAUSE_TUNNEL_UNAVAILABLE
             } else {
