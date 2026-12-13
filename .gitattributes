@@ -1,2 +1,6 @@
 # Preserve the vendored digest contract on Windows too.
 module/shaders/src/main/assets/shaders/** -text
+
+# Keep test manifests and payloads byte-identical on Windows.
+module/ll/src/test/resources/fixtures/** -text
+module/lua/src/test/resources/lua/scripts/** -text
