@@ -5,6 +5,7 @@ import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresentationPath
 import com.hfrc.ottnavigator.uhdextreme.uhd.policy.UhdPresented
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertThrows
@@ -51,6 +52,8 @@ class UhdReceiptTest {
         state = state,
         debugBuild = false,
         aotState = UhdAotState.SPEED_PROFILE,
+        aotStatusObserved = UhdAotStatusObserved.SPEED_PROFILE,
+        aotEvidenceSha256 = "e".repeat(64),
         profile = profile(),
         presentationPath = path,
         presented = presented,
@@ -83,34 +86,137 @@ class UhdReceiptTest {
     @Test
     fun `legacy receipts without debug build and AOT fields parse as null and PASS becomes N_D`() {
         val json = full().toJson()
+            .replace("\"schema_version\":3", "\"schema_version\":2")
             .replace("\"debug_build\":false,", "")
             .replace("\"aot_state\":\"SPEED_PROFILE\",", "")
-            .replace("\"missing_fields\":[]", "\"missing_fields\":[\"debug_build\",\"aot_state\"]")
+            .replace("\"aot_status_observed\":\"speed-profile\",", "")
+            .replace("\"aot_evidence_sha256\":\"${"e".repeat(64)}\",", "")
+            .replace(
+                "\"missing_fields\":[]",
+                "\"missing_fields\":[\"debug_build\",\"aot_state\",\"aot_status_observed\",\"aot_evidence_sha256\"]",
+            )
 
         val parsed = UhdReceipt.parse(json)
 
         assertNull(parsed.debugBuild)
         assertNull(parsed.aotState)
+        assertNull(parsed.aotStatusObserved)
+        assertNull(parsed.aotEvidenceSha256)
         assertEquals(UhdReceiptState.N_D, parsed.effectiveState)
         assertTrue(parsed.missingFields.contains("debug_build"))
         assertTrue(parsed.missingFields.contains("aot_state"))
+        assertTrue(parsed.missingFields.contains("aot_status_observed"))
+        assertTrue(parsed.missingFields.contains("aot_evidence_sha256"))
         assertTrue(parsed.toJson().contains("\"debug_build\":null"))
         assertTrue(parsed.toJson().contains("\"aot_state\":null"))
     }
 
     @Test
-    fun `debug build true and every AOT state are accepted without changing PASS`() {
-        val debug = full().copy(debugBuild = true, aotState = UhdAotState.VERIFY)
-        assertEquals(UhdReceiptState.PASS, debug.effectiveState)
-        assertTrue(debug.accreditsPresentation)
-
-        for (state in UhdAotState.entries) {
-            val receipt = full().copy(aotState = state)
-            assertEquals("AOT state $state", UhdReceiptState.PASS, receipt.effectiveState)
+    fun `schema 3 requires a non-null debug_build`() {
+        val json = full().toJson().replace("\"debug_build\":false,", "")
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(json)
         }
-        val unavailable = full().copy(aotState = UhdAotState.AOT_UNAVAILABLE)
-        assertEquals(UhdReceiptState.PASS, unavailable.effectiveState)
+        assertThrows(IllegalArgumentException::class.java) {
+            UhdReceipt.parse(full().toJson().replace("\"debug_build\":false", "\"debug_build\":null"))
+        }
+    }
+
+    @Test
+    fun `a declared AOT state must match the observed dexopt status`() {
+        val mismatch = full().copy(aotState = UhdAotState.SPEED)
+        assertEquals(UhdReceiptState.TESTED, mismatch.effectiveState)
+        assertEquals("AOT_STATE_MISMATCH", mismatch.rejectionCause)
+        assertFalse(mismatch.accreditsPresentation)
+
+        val match = full().copy(aotState = UhdAotState.SPEED, aotStatusObserved = UhdAotStatusObserved.SPEED)
+        assertEquals(UhdReceiptState.PASS, match.effectiveState)
+    }
+
+    @Test
+    fun `AOT_UNAVAILABLE is only valid for debug plus observed verify plus a cause`() {
+        val valid = full().copy(
+            debugBuild = true,
+            aotState = UhdAotState.AOT_UNAVAILABLE,
+            aotStatusObserved = UhdAotStatusObserved.VERIFY,
+            aotUnavailableCause = UhdAotUnavailableCause.DEBUGGABLE,
+        )
+        assertEquals(UhdReceiptState.TESTED, valid.effectiveState)
+        assertEquals("DEBUG_BUILD", valid.rejectionCause)
+
+        val release = valid.copy(debugBuild = false)
+        assertEquals(UhdReceiptState.N_D, release.effectiveState)
+        assertEquals("AOT_UNAVAILABLE_INVALID", release.rejectionCause)
+
+        val observedSpeed = valid.copy(aotStatusObserved = UhdAotStatusObserved.SPEED)
+        assertEquals(UhdReceiptState.N_D, observedSpeed.effectiveState)
+
+        val noCause = valid.copy(aotUnavailableCause = null)
+        assertEquals(UhdReceiptState.N_D, noCause.effectiveState)
+        assertTrue(noCause.missingFields.contains("aot_unavailable_cause"))
+    }
+
+    @Test
+    fun `debug builds are capped at TESTED and release builds can PASS`() {
+        val debug = full().copy(debugBuild = true)
+        assertEquals(UhdReceiptState.TESTED, debug.effectiveState)
+        assertEquals("DEBUG_BUILD", debug.rejectionCause)
+        assertFalse(debug.accreditsPresentation)
+
+        val release = full().copy(debugBuild = false)
+        assertEquals(UhdReceiptState.PASS, release.effectiveState)
+        assertTrue(release.accreditsPresentation)
+
+        val homologatedDebug = full(state = UhdReceiptState.HOMOLOGATED).copy(debugBuild = true)
+        assertEquals(UhdReceiptState.TESTED, homologatedDebug.effectiveState)
+    }
+
+    @Test
+    fun `AOT evidence hash is deterministic and required for PASS`() {
+        val hash = UhdAotEvidence.sha256("Package [com.hfrc.ottnavigator.uhdextreme] dexopt:")
+        assertEquals(64, hash.length)
+        assertEquals(hash, UhdAotEvidence.sha256("Package [com.hfrc.ottnavigator.uhdextreme] dexopt:"))
+        assertNotEquals(hash, UhdAotEvidence.sha256("different block"))
+
+        val receipt = full().copy(aotEvidenceSha256 = hash)
+        assertEquals(UhdReceiptState.PASS, receipt.effectiveState)
+    }
+
+    @Test
+    fun `AOT evidence hash and observed status are mandatory for PASS`() {
+        val noEvidence = full().copy(aotEvidenceSha256 = null)
+        assertEquals(UhdReceiptState.N_D, noEvidence.effectiveState)
+        assertTrue(noEvidence.missingFields.contains("aot_evidence_sha256"))
+
+        val noObserved = full().copy(aotStatusObserved = null)
+        assertEquals(UhdReceiptState.N_D, noObserved.effectiveState)
+        assertTrue(noObserved.missingFields.contains("aot_status_observed"))
+
+        assertThrows(IllegalArgumentException::class.java) {
+            full().copy(aotEvidenceSha256 = "not-a-sha")
+        }
+    }
+
+    @Test
+    fun `every AOT state is accepted without changing a release PASS when observed matches`() {
+        for (declared in listOf(UhdAotState.VERIFY, UhdAotState.SPEED_PROFILE, UhdAotState.SPEED)) {
+            val observed = when (declared) {
+                UhdAotState.VERIFY -> UhdAotStatusObserved.VERIFY
+                UhdAotState.SPEED_PROFILE -> UhdAotStatusObserved.SPEED_PROFILE
+                UhdAotState.SPEED -> UhdAotStatusObserved.SPEED
+                else -> error("unreachable")
+            }
+            val receipt = full().copy(debugBuild = false, aotState = declared, aotStatusObserved = observed)
+            assertEquals("AOT $declared", UhdReceiptState.PASS, receipt.effectiveState)
+        }
+        val unavailable = full().copy(
+            debugBuild = true,
+            aotState = UhdAotState.AOT_UNAVAILABLE,
+            aotStatusObserved = UhdAotStatusObserved.VERIFY,
+            aotUnavailableCause = UhdAotUnavailableCause.DEBUGGABLE,
+        )
         assertTrue(unavailable.toJson().contains("\"aot_state\":\"AOT_UNAVAILABLE\""))
+        assertEquals(UhdReceiptState.TESTED, unavailable.effectiveState)
     }
 
     @Test
@@ -128,6 +234,7 @@ class UhdReceiptTest {
     fun `a tested receipt with N-D distance round-trips through the strict parser`() {
         val tested = UhdReceipt(
             state = UhdReceiptState.TESTED,
+            debugBuild = false,
             presented = UhdPresented(1280, 720),
         )
         assertNull(tested.distanceRequiredM)
@@ -158,17 +265,19 @@ class UhdReceiptTest {
     }
 
     @Test
-    fun `schema version 2 and complete PASS serialize with canonical required fields`() {
+    fun `schema version 3 and complete PASS serialize with canonical required fields`() {
         val receipt = full()
         assertEquals(UhdReceiptState.PASS, receipt.effectiveState)
         assertTrue(receipt.accreditsPresentation)
         assertTrue(receipt.missingFields.isEmpty())
 
         val json = receipt.toJson()
-        assertTrue(json.startsWith("{\"schema_version\":2,"))
+        assertTrue(json.startsWith("{\"schema_version\":3,"))
         for (field in listOf(
             "\"debug_build\":false",
             "\"aot_state\":\"SPEED_PROFILE\"",
+            "\"aot_status_observed\":\"speed-profile\"",
+            "\"aot_evidence_sha256\":\"${"e".repeat(64)}\"",
             "\"tunnel_engaged\":false",
             "\"hwc_composition_type\":\"DEVICE\"",
             "\"drops\":3",
@@ -203,7 +312,7 @@ class UhdReceiptTest {
             UhdReceipt.parse(json.dropLast(1) + ",\"bogus\":1}")
         }
         assertThrows(IllegalArgumentException::class.java) {
-            UhdReceipt.parse(json.replace("\"schema_version\":2", "\"schema_version\":1"))
+            UhdReceipt.parse(json.replace("\"schema_version\":3", "\"schema_version\":1"))
         }
         assertThrows(IllegalArgumentException::class.java) {
             UhdReceipt.parse(json.replace("\"state\":\"PASS\"", "\"state\":\"PASS\",\"state\":\"TESTED\""))

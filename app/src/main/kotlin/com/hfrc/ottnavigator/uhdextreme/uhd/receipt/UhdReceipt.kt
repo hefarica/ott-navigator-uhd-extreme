@@ -39,6 +39,33 @@ enum class UhdAotState {
     AOT_UNAVAILABLE,
 }
 
+/** Observed AOT status in a `dumpsys package dexopt` block for one ABI. */
+enum class UhdAotStatusObserved(val wire: String) {
+    VERIFY("verify"),
+    SPEED_PROFILE("speed-profile"),
+    SPEED("speed"),
+    ;
+
+    companion object {
+        fun fromWire(value: String): UhdAotStatusObserved? = entries.firstOrNull { it.wire == value }
+    }
+}
+
+/** Why an AOT_UNAVAILABLE declaration is legitimate despite an observed verify status. */
+enum class UhdAotUnavailableCause {
+    DEBUGGABLE,
+    ROM_FORCED,
+}
+
+/** Stable hash of the exact dexopt evidence block a receipt cites. */
+object UhdAotEvidence {
+    fun sha256(block: String): String {
+        val digest = MessageDigest.getInstance("SHA-256")
+        return digest.digest(block.toByteArray(Charsets.UTF_8))
+            .joinToString("") { "%02x".format(it) }
+    }
+}
+
 data class UhdReceiptProfile(
     val profile: String,
     val model: String,
@@ -76,20 +103,21 @@ data class UhdApkIdentity(
 }
 
 /**
- * UhdReceipt v2: observed facts, not intent.
+ * UhdReceipt v3: observed facts, not intent.
  *
- * Differences from v1:
- * - `schema_version=2` and a strict parser ([parse]) that rejects unknown fields, duplicate keys
- *   and wrong types;
- * - `tunnel_engaged` and `hwc_composition_type` are observed fields; a TUNNEL PASS with a
- *   non-SIDEBAND layer or `tunnel_engaged=false` is downgraded to TESTED/TUNNEL_NOT_ENGAGED;
- * - drops/PTS/cost/distance are nullable; null is absence, never `-1`;
- * - distance_required_m is derived from presented_size (1080 -> 2.0 m, 1440 -> 2.0 m,
- *   2160 -> 2.5 m, below 1080 -> N/D) and distance_measured_m must match it;
- * - PASS/HOMOLOGATED require GL_READBACK reconstruction, artifact dimensions equal to the canvas,
- *   an artifact hash, a canonical chain hash and an identified APK;
- * - HOMOLOGATED requires >= 7200 s, >= 20 zaps and thresholds passed;
- * - BLOCKED requires an owner and a review date.
+ * v3 adds the observed AOT facts on top of v2:
+ * - `aot_status_observed` (verify|speed-profile|speed) read from `dumpsys package dexopt` and the
+ *   SHA-256 of the exact block it came from;
+ * - a declared `aot_state` must match the observed status, or the receipt is TESTED/
+ *   AOT_STATE_MISMATCH;
+ * - AOT_UNAVAILABLE is legal only for a debug build whose observed status is still verify after
+ *   a compile attempt, with cause DEBUGGABLE or ROM_FORCED; otherwise N_D;
+ * - PASS/HOMOLOGATED require `debug_build=false`; debug builds are capped at TESTED;
+ * - `debug_build` is mandatory for schema >= 3; schema 2 receipts remain parseable as legacy.
+ *
+ * v2 rules retained: observed tunnel/HWC, nullable metrics without -1, derived distance,
+ * GL_READBACK artifact identity, canonical chain hash, APK identity, 7200 s/20 zaps for
+ * HOMOLOGATED and owner/review-date for BLOCKED.
  */
 data class UhdReceipt(
     val state: UhdReceiptState = UhdReceiptState.UNTESTED,
@@ -97,6 +125,12 @@ data class UhdReceipt(
     val debugBuild: Boolean? = null,
     /** Observed ART/AOT mode; null = legacy receipt. */
     val aotState: UhdAotState? = null,
+    /** Status read from `dumpsys package dexopt` for this ABI (lowercase wire values). */
+    val aotStatusObserved: UhdAotStatusObserved? = null,
+    /** SHA-256 of the exact dexopt block the observed status came from. */
+    val aotEvidenceSha256: String? = null,
+    /** Only for a legitimate AOT_UNAVAILABLE declaration. */
+    val aotUnavailableCause: UhdAotUnavailableCause? = null,
     val profile: UhdReceiptProfile? = null,
     val presentationPath: UhdPresentationPath? = null,
     val presented: UhdPresented? = null,
@@ -144,6 +178,9 @@ data class UhdReceipt(
         require(artifactWidth == null || artifactWidth > 0) { "artifact width must be positive" }
         require(artifactHeight == null || artifactHeight > 0) { "artifact height must be positive" }
         require(artifactHash == null || artifactHash.isNotBlank()) { "artifact hash must not be blank" }
+        require(aotEvidenceSha256 == null || SHA256.matches(aotEvidenceSha256)) {
+            "aot_evidence_sha256 must be 64 lowercase hex chars"
+        }
         require(chainHash == null || SHA256.matches(chainHash)) {
             "chain_hash must be 64 lowercase hex chars (canonical hash)"
         }
@@ -173,6 +210,29 @@ data class UhdReceipt(
             return kotlin.math.abs(required - measured) > DISTANCE_EPSILON
         }
 
+    /** True when a declared non-AOT_UNAVAILABLE state disagrees with the observed dexopt status. */
+    private val aotStatusMismatch: Boolean
+        get() {
+            val declared = aotState ?: return false
+            val observed = aotStatusObserved ?: return false
+            if (declared == UhdAotState.AOT_UNAVAILABLE) return false
+            return !declared.matches(observed)
+        }
+
+    /** AOT_UNAVAILABLE is only legal for a debug build whose observed status is still verify. */
+    private val aotUnavailableInvalid: Boolean
+        get() = aotState == UhdAotState.AOT_UNAVAILABLE &&
+            !(debugBuild == true &&
+                aotStatusObserved == UhdAotStatusObserved.VERIFY &&
+                aotUnavailableCause != null)
+
+    private fun UhdAotState.matches(observed: UhdAotStatusObserved): Boolean = when (this) {
+        UhdAotState.VERIFY -> observed == UhdAotStatusObserved.VERIFY
+        UhdAotState.SPEED_PROFILE -> observed == UhdAotStatusObserved.SPEED_PROFILE
+        UhdAotState.SPEED -> observed == UhdAotStatusObserved.SPEED
+        UhdAotState.AOT_UNAVAILABLE -> false
+    }
+
     /** The tunnel PASS rule: SIDEBAND layer and tunnel_engaged != false. */
     private val tunnelPassRejected: Boolean
         get() = (state == UhdReceiptState.PASS || state == UhdReceiptState.HOMOLOGATED) &&
@@ -184,6 +244,13 @@ data class UhdReceipt(
         if (state != UhdReceiptState.PASS && state != UhdReceiptState.HOMOLOGATED) return@buildList
         if (debugBuild == null) add("debug_build")
         if (aotState == null) add("aot_state")
+        if (aotStatusObserved == null) add("aot_status_observed")
+        if (aotEvidenceSha256.isNullOrBlank()) add("aot_evidence_sha256")
+        if (aotState == UhdAotState.AOT_UNAVAILABLE) {
+            if (debugBuild != true) add("debug_build")
+            if (aotStatusObserved != UhdAotStatusObserved.VERIFY) add("aot_status_observed")
+            if (aotUnavailableCause == null) add("aot_unavailable_cause")
+        }
         if (profile == null) add("profile")
         if (presentationPath == null) add("presentation_path")
         if (presented == null) add("presented_size")
@@ -219,8 +286,13 @@ data class UhdReceipt(
             UhdReceiptState.UNTESTED -> UhdReceiptState.UNTESTED
             UhdReceiptState.TESTED -> UhdReceiptState.TESTED
             UhdReceiptState.PASS, UhdReceiptState.HOMOLOGATED -> when {
-                tunnelPassRejected -> UhdReceiptState.TESTED
+                aotUnavailableInvalid -> UhdReceiptState.N_D
+                aotStatusMismatch -> UhdReceiptState.TESTED
+                // Missing evidence is N_D even for a debug build; the debug ceiling only applies
+                // once the receipt is otherwise complete.
                 missingFields.isNotEmpty() -> UhdReceiptState.N_D
+                debugBuild == true -> UhdReceiptState.TESTED
+                tunnelPassRejected -> UhdReceiptState.TESTED
                 else -> state
             }
             UhdReceiptState.N_D -> UhdReceiptState.N_D
@@ -231,8 +303,11 @@ data class UhdReceipt(
     val rejectionCause: String? by lazy {
         when {
             state != UhdReceiptState.PASS && state != UhdReceiptState.HOMOLOGATED -> null
-            tunnelPassRejected -> "TUNNEL_NOT_ENGAGED"
+            aotUnavailableInvalid -> "AOT_UNAVAILABLE_INVALID"
+            aotStatusMismatch -> "AOT_STATE_MISMATCH"
             missingFields.isNotEmpty() -> "INCOMPLETE: " + missingFields.joinToString(",")
+            debugBuild == true -> "DEBUG_BUILD"
+            tunnelPassRejected -> "TUNNEL_NOT_ENGAGED"
             else -> null
         }
     }
@@ -244,12 +319,15 @@ data class UhdReceipt(
     /** Stable canonical JSON: schema_version first, then a fixed key order, sorted nested maps. */
     fun toJson(): String = buildString(2048) {
         append('{')
-        appendField("schema_version", "2", first = true)
+        appendField("schema_version", "3", first = true)
         appendField("state", quoted(effectiveState.name))
         appendField("requested_state", quoted(state.name))
         appendField("rejection_cause", stringOrNull(rejectionCause))
         appendField("debug_build", boolean(debugBuild))
         appendField("aot_state", quoted(aotState?.name))
+        appendField("aot_status_observed", quoted(aotStatusObserved?.wire))
+        appendField("aot_evidence_sha256", stringOrNull(aotEvidenceSha256))
+        appendField("aot_unavailable_cause", quoted(aotUnavailableCause?.name))
         appendField("profile", quoted(profile?.profile))
         appendField("model", quoted(profile?.model))
         appendField("version", quoted(profile?.version))
@@ -335,7 +413,7 @@ data class UhdReceipt(
     }
 
     companion object {
-        const val SCHEMA_VERSION: Int = 2
+        const val SCHEMA_VERSION: Int = 3
         private const val DISTANCE_EPSILON = 1.0e-6
         private val SHA256 = Regex("[0-9a-f]{64}")
         private val VOLATILE_CHAIN_KEYS = setOf(
@@ -354,7 +432,8 @@ data class UhdReceipt(
             val fields = obj.fields
             val allowed = setOf(
                 "schema_version", "state", "requested_state", "rejection_cause",
-                "debug_build", "aot_state",
+                "debug_build", "aot_state", "aot_status_observed", "aot_evidence_sha256",
+                "aot_unavailable_cause",
                 "profile", "model", "version", "params", "presentation_path",
                 "presented_size", "canvas", "canvas_limited", "canvas_limited_cause",
                 "active_region", "tunnel_engaged", "hwc_composition_type", "pts_us", "drops",
@@ -369,7 +448,14 @@ data class UhdReceipt(
             require(unknown.isEmpty()) { "unknown receipt field(s): " + unknown.sorted().joinToString(",") }
 
             val schema = int(fields, "schema_version")
-            require(schema == SCHEMA_VERSION) { "schema_version must be $SCHEMA_VERSION, got $schema" }
+            require(schema in 2..SCHEMA_VERSION) {
+                "schema_version must be 2 (legacy) or $SCHEMA_VERSION, got $schema"
+            }
+            if (schema >= 3) {
+                require(fields.containsKey("debug_build") && fields["debug_build"] !is JsonValue.Null) {
+                    "schema_version=$schema requires a non-null debug_build"
+                }
+            }
             // `requested_state` preserves the declared run when `state` is the computed effective
             // value (e.g. a PASS downgraded to TESTED/TUNNEL_NOT_ENGAGED). Without it the receipt
             // would lose the reason it was reviewed.
@@ -386,6 +472,9 @@ data class UhdReceipt(
                 state = declared,
                 debugBuild = boolOrNull(fields, "debug_build"),
                 aotState = aotState(fields),
+                aotStatusObserved = aotObserved(fields),
+                aotEvidenceSha256 = stringOrNull(fields, "aot_evidence_sha256"),
+                aotUnavailableCause = aotUnavailableCause(fields),
                 profile = profile,
                 presentationPath = presentationPath(fields),
                 presented = size(fields, "presented_size"),
@@ -422,20 +511,24 @@ data class UhdReceipt(
                     "distance_required_m does not match presented_size"
                 }
             }
-            fields["missing_fields"]?.let { raw ->
-                val list = stringArray(raw, "missing_fields")
-                require(list == receipt.missingFields) {
-                    "missing_fields does not match computed evidence"
+            // Legacy (<3) receipts predate these computed fields; accept their historical
+            // missing_fields/effective_state instead of rejecting the artifact.
+            if (schema >= 3) {
+                fields["missing_fields"]?.let { raw ->
+                    val list = stringArray(raw, "missing_fields")
+                    require(list == receipt.missingFields) {
+                        "missing_fields does not match computed evidence"
+                    }
                 }
-            }
-            fields["effective_state"]?.let { raw ->
-                val claimed = when (raw) {
-                    is JsonValue.Str -> UhdReceiptState.entries.firstOrNull { it.name == raw.value }
-                        ?: throw IllegalArgumentException("unknown effective_state")
-                    else -> throw IllegalArgumentException("effective_state must be a string")
-                }
-                require(claimed == receipt.effectiveState) {
-                    "effective_state does not match computed state"
+                fields["effective_state"]?.let { raw ->
+                    val claimed = when (raw) {
+                        is JsonValue.Str -> UhdReceiptState.entries.firstOrNull { it.name == raw.value }
+                            ?: throw IllegalArgumentException("unknown effective_state")
+                        else -> throw IllegalArgumentException("effective_state must be a string")
+                    }
+                    require(claimed == receipt.effectiveState) {
+                        "effective_state does not match computed state"
+                    }
                 }
             }
             return receipt
@@ -538,6 +631,18 @@ data class UhdReceipt(
             val value = stringOrNull(fields, "aot_state") ?: return null
             return UhdAotState.entries.firstOrNull { it.name == value }
                 ?: throw IllegalArgumentException("unknown aot_state " + value)
+        }
+
+        private fun aotObserved(fields: Map<String, JsonValue>): UhdAotStatusObserved? {
+            val value = stringOrNull(fields, "aot_status_observed") ?: return null
+            return UhdAotStatusObserved.fromWire(value)
+                ?: throw IllegalArgumentException("unknown aot_status_observed " + value)
+        }
+
+        private fun aotUnavailableCause(fields: Map<String, JsonValue>): UhdAotUnavailableCause? {
+            val value = stringOrNull(fields, "aot_unavailable_cause") ?: return null
+            return UhdAotUnavailableCause.entries.firstOrNull { it.name == value }
+                ?: throw IllegalArgumentException("unknown aot_unavailable_cause " + value)
         }
 
         private fun profile(fields: Map<String, JsonValue>): UhdReceiptProfile? {
