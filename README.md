@@ -88,7 +88,7 @@ switch with encrypted credentials, lists/EPG/catch-up). See
 |---|---|---|
 | Gradle wrapper | 8.11.1 | `gradle/wrapper/gradle-wrapper.properties` (AUDIT §2) |
 | AGP / Kotlin | 8.9.2 / 2.1.20 | root `build.gradle.kts` (AUDIT §2) |
-| compileSdk / targetSdk / minSdk | 36 / 36 / 21 | `app/build.gradle.kts` (verified this session) |
+| compileSdk / targetSdk / minSdk | 36 / 36 / 23 | `app/build.gradle.kts` (verified this session) |
 | build-tools | 36.0.0 | t43 `aapt2` badging |
 | JDK | 17 | CI-free local builds (BUILD.md) |
 

@@ -26,8 +26,9 @@ android {
 
     defaultConfig {
         applicationId = "com.hfrc.ottnavigator.uhdextreme"
-        // Law: the app runs on generic Android API 21 .. 36 (the two sticks are API 28 / 30).
-        minSdk = 21
+        // Product floor: API 23. The old 21 floor forced dead branches in
+        // EncryptedSharedPreferences and Media3; no target stick/box is below 23.
+        minSdk = 23
         targetSdk = 36
         versionCode = 1
         versionName = rootProject.version.toString()
