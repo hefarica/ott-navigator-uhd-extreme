@@ -1,0 +1,157 @@
+{
+  "ev_id": "CRISTAL-XIAOMI-4441-20261213-01",
+  "scope": "Piloto en canal en directo. Registro de observaciones, ajeno a los recibos de homologación de SPEC-INAPP-4K.",
+  "time_zone": "America/Bogota",
+  "date": "2026-12-13",
+  "build": {
+    "base_commit": "bd3bfa2ad7eeb401c662cfe946d632aa9a704f66",
+    "source_commit": "61ccc127ba29a813f4521780bc7059e77d94ccd5",
+    "git_tree_app": "37a6fd8afac577a43b004262786053b971b78b24",
+    "git_tree_shaders": "3152f389b684186fbee8373d160a2cd76d0adb71",
+    "variant": "baseDebug",
+    "apk_sha256": "C696140F63B3C116DAF94F43954DAFDA42ADE7119DCF1002696AD8FE180DA0BE",
+    "installed_copy_verified": true,
+    "media3": "1.8.1",
+    "device_model": "MiTV-AFMU1",
+    "android_api": 34
+  },
+  "android_local": {
+    "command": "powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\\scripts\\gradle_locked.ps1 -Tasks ':core:mechanics:test :core:compat:test :core:player:test :core:modules:test :core:net:testDebugUnitTest :qoe:api:test :qoe:otel:testDebugUnitTest :qoe:conviva:testDebugUnitTest :qoe:conviva:testReleaseUnitTest :module:shaders:testDebugUnitTest :module:ll:testDebugUnitTest :module:vvc:testDebugUnitTest :module:lua:testDebugUnitTest :app:testBaseDebugUnitTest :app:assembleBaseDebug' -ExtraArguments '--offline'",
+    "duration_s": 24,
+    "exit_code": 0,
+    "gradle_tasks": 262,
+    "executed": 14,
+    "up_to_date": 248,
+    "tests": 1081,
+    "passed": 1055,
+    "skipped": 26,
+    "failed": 0,
+    "skipped_suite": "MechanicsGoldenTest",
+    "server_tested": false
+  },
+  "lab_boot": {
+    "profiles": 12,
+    "scalar_fields": 307
+  },
+  "tune": {
+    "catalog_name": "SKY SPORTS MAIN EVENTS 4K",
+    "catalog_number": 4441,
+    "transport": "MPEG_TS",
+    "request": "10:47:23.056",
+    "retry_count": 1,
+    "first_error_code": 1004,
+    "retry_request": "10:47:38.734",
+    "first_frame": "10:47:44.197",
+    "request_to_frame_wall_ms": 21141,
+    "successful_retry_app_timer_ms": 5485,
+    "first_frame_reserve_ms": 1787,
+    "meets_10s_target": false
+  },
+  "audio": {
+    "declared_type_decimal": 135,
+    "declared_codec": "E-AC-3",
+    "pid": 257,
+    "observed": "AAC/ADTS",
+    "consistent_headers_required": 4,
+    "offset_bytes": 325,
+    "inspected_bytes": 1456,
+    "normalized_first_four_pes_us": [
+      -17886788700,
+      -17886788700,
+      -17886788700,
+      -17886788700
+    ],
+    "rebased_us": 60000,
+    "hz": 48000,
+    "channels": 2,
+    "pcm": true,
+    "output_state": "started",
+    "muted_state": "none",
+    "trim_test_ms": [
+      0,
+      50,
+      0
+    ],
+    "last_confirmed_ms": 0,
+    "trim_return_local": "10:48:29.659",
+    "user_observation_before_update": "El sonido volvió pero no coincidía con la imagen",
+    "audible_minus_visible_ms": null,
+    "lip_sync_verified": false
+  },
+  "video": {
+    "source_format": "video/hevc",
+    "source_px": [
+      3840,
+      2160
+    ],
+    "surface_px": [
+      3840,
+      2160
+    ],
+    "route": "NATIVE_DIRECT",
+    "surfaceflinger": [
+      {
+        "samples": 127,
+        "interval_s": 2.520000012,
+        "calculated_fps": 50
+      },
+      {
+        "samples": 126,
+        "interval_s": 2.499999953,
+        "calculated_fps": 50
+      }
+    ],
+    "source_detail_verified": false,
+    "hdr_verified": false,
+    "upscale_claimed": false
+  },
+  "before_screen_fix": {
+    "screen_off_timeout_ms": 600000,
+    "local": "10:45:00.156",
+    "surface_px": [
+      0,
+      0
+    ],
+    "status": "Dreaming",
+    "video_frame": 28806,
+    "audio_frame": 27105,
+    "local_later": "10:45:19.060",
+    "later_video_frame": 28806,
+    "later_audio_frame": 27996
+  },
+  "observations": {
+    "utc": "2026-12-13T15:58:37.3232389Z",
+    "count": 563,
+    "valid": 563,
+    "noAdvance": 0,
+    "tMs": 653484,
+    "frames": 32644,
+    "audioFrames": 30645,
+    "maxDecoderDrops": 30,
+    "decoderDropsAt60": 28,
+    "stateSamples": 563,
+    "nonPlayingAfterPlaying": 0,
+    "lastReserveMs": 23216,
+    "minReserveMs": 7365,
+    "maxReserveMs": 24014,
+    "awake": true,
+    "holdScreen": true,
+    "firstTime": "10:47:44.568",
+    "lastTime": "10:58:37.746"
+  },
+  "methods": [
+    "Tiempos locales de registro de la app y reloj interno del intento exitoso. El intervalo total incluye el reintento.",
+    "UHDPROGRESS con posición positiva. valid requiere dimensiones UHD de la fuente, superficie UHD, NATIVE_DIRECT, acción OK y AAC con PCM activo. noAdvance cuenta pares que no avanzan en posición, vídeo o audio.",
+    "UHDSTATS desde la primera muestra PLAYING, excluyendo el tiempo de preparación. Es un muestreo y puede omitir cortes menores que su intervalo.",
+    "Contador acumulado de pérdidas del decodificador. La frecuencia de presentación se estima en una ventana de SurfaceFlinger con (N-1)/duración.",
+    "Comprobación de pantalla despierta y ventana que la mantiene activa al cierre, después de más de 600 s desde el último ajuste del mando."
+  ],
+  "pending": [
+    "Sincronía perceptual y deriva en la salida acústica",
+    "Arranque, campaña de red y veinte cambios de canal",
+    "Estabilidad durante 7200 s",
+    "Recibos I-13 a I-15, HDR y contraste de detalle",
+    "Fire TV y onn. 4K"
+  ],
+  "certified_devices": 0
+}

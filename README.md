@@ -1,3 +1,32 @@
+# OTT Navigator UHD Extreme · Cristal
+
+**Corte del 13 de diciembre de 2026** · Android TV · Kotlin, Compose y Media3 1.8.1 · Rama de integración `ui/cristal-rea`
+
+UHD Extreme busca que una señal IPTV se pueda ver de principio a fin en un reproductor compacto conectado a un televisor 4K. El reto práctico es decidir cuándo dedicar recursos a mejorar el detalle y cuándo reservarlos para que avancen el sonido y la imagen.
+
+**Hito en el Xiaomi MiTV-AFMU1.** En Sky Sports Main Events 4K, canal 4441 del catálogo de prueba, recuperamos una pista AAC identificada por el transporte como Dolby. Con la nueva APK se observaron vídeo HEVC de 3840 × 2160, presentación a 50 fps en una ventana corta y salida PCM estéreo a 48 kHz. La apertura requirió un reintento. La sincronía labial sigue pendiente de verificación en el televisor.
+
+| Para qué | Documento |
+|---|---|
+| Saber qué incluye esta APK y qué queda abierto | [SSOT de la APK](docs/SSOT-APK.md) |
+| Compilar, actualizar, ajustar el audio y volver a la versión anterior | [SOP de operación y pruebas](docs/SOP-APK.md) |
+| Entender las decisiones de diseño, los resultados y el futuro del proyecto | [White Paper](docs/WHITE-PAPER-UHD.md) |
+| Contrastar los números del canal con las observaciones | [Registro técnico del 4441](docs/evidence/sky-4441-2026-12-13.json) |
+
+### En el televisor
+
+1. Con la cuenta configurada, abre **Directo**. Usa izquierda y derecha para navegar entre grupos, canales y programación. El número de canal depende de tu lista.
+2. Pulsa **OK** para abrir el panel de reproducción. **A/V** ajusta el sonido en canales con PCM. Si se oye antes, pulsa derecha. Si llega después, pulsa izquierda. **OK** guarda y **Atrás** cancela.
+3. En **LAB** empieza en Automático. Usa Estabilidad para proteger la reserva o Detalle cuando el dispositivo tenga margen. La app funciona sin claves de un modelo de lenguaje ni de Telegram.
+
+Esta rama contiene una compilación de prueba. La homologación sigue abierta en los tres equipos objetivo. Los requisitos vigentes se encuentran en [SPEC-INAPP-4K](SPEC-INAPP-4K.md) y [ADR-0001](docs/adr/ADR-0001-SUCCESSION.md).
+
+---
+
+## Referencia técnica anterior a Cristal
+
+Se conserva a continuación la documentación previa para reproducir los ensayos históricos. Para interpretar resultados de esta rama, consulta primero el SSOT del corte.
+
 # OTT Navigator UHD Extreme — Android port
 
 Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Android app
