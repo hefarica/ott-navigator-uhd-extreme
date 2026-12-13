@@ -1,5 +1,7 @@
 # Cuándo mejorar la imagen y cuándo dejarla pasar
 
+**Piloto 39 en Xiaomi.** La base de retorno sigue siendo la 31. Ver [recuperación y pruebas en TNT 4K](CONTINUIDAD-EN-DIRECTO.md) y [huella y tiempos de la 39](evidence/directo-39.json). La medición del corte controlado y la del corte espontáneo corresponden a condiciones distintas.
+
 **White Paper · OTT Navigator UHD Extreme · Diciembre de 2026**
 Ingeniería de reproducción IPTV en un dispositivo compacto conectado a un televisor 4K
 
