@@ -9,8 +9,17 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
     private var inRebuffer = false
     private var high = 0L
     private var pumping = true
-    private val floor = minOf(panicMs, maxMs / 2)
-    private val resume = maxMs - minOf(2500, maxMs / 8)
+    private var target = maxMs
+    private var startMs = 550L
+    private var resumeMs = 1800L
+    private val floor get() = minOf(panicMs, target / 2)
+    private val resume get() = target - minOf(2500, target / 8)
+    @Synchronized fun configure(start: Int, resume: Int, goal: Int) {
+        target = goal.coerceIn(3000,maxMs)
+        startMs = start.toLong().coerceIn(300L,target.toLong()/2)
+        resumeMs = resume.toLong().coerceIn(startMs,target.toLong()-500)
+    }
+
     @Synchronized fun reset() {
         phase = Phase.START
         high = 0L
@@ -25,11 +34,11 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
             phase = Phase.RECOVER
             pumping = true
         }
-        val threshold = if (!rebuffer) 550L else if (rebuffers == 1) 1800L else 3200L
+        val threshold = if (!rebuffer) startMs else if (rebuffers == 1) resumeMs else minOf(target.toLong()-500,maxOf(3200L,resumeMs+800))
         return ms >= threshold || (allocated >= cap && ms > 0L)
     }
     @Synchronized fun load(ms: Long, allocated: Int): Boolean {
-        if (ms >= maxMs || allocated >= cap) {
+        if (ms >= target || allocated >= cap) {
             high = ms
             pumping = false
             phase = Phase.CRUISE
@@ -37,7 +46,7 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
         }
         if (ms < floor || high - ms >= 2000L) {
             pumping = true
-            phase = if (high > 0L || inRebuffer) Phase.RECOVER else if (ms < 550L) Phase.START else Phase.FILL
+            phase = if (high > 0L || inRebuffer) Phase.RECOVER else if (ms < startMs) Phase.START else Phase.FILL
         } else if (ms <= resume) {
             pumping = true
             if (phase != Phase.RECOVER) phase = Phase.FILL

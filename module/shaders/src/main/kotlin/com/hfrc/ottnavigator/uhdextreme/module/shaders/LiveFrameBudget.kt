@@ -9,6 +9,14 @@ class LiveFrameBudget(
     fps: Float = 30f,
     private val changed: (Level, String) -> Unit = { _, _ -> },
 ) {
+    @Volatile var spatialDnr = 0f
+        private set
+    @Volatile var sharpness = 0.23f
+        private set
+    @Synchronized fun tune(noise: Float, detail: Float) {
+        spatialDnr = noise.coerceIn(0f, 0.18f)
+        sharpness = detail.coerceIn(0f, 0.35f)
+    }
     enum class Level { FIT, MOBILE, DETAIL }
     @Volatile var level = Level.MOBILE
         private set

@@ -1500,6 +1500,7 @@ private fun SettingsPanel(
         SettingsRow("Estilo visual", MdiIcons.image),
         SettingsRow("Ajustes de listas", MdiIcons.list),
         SettingsRow("Reproductor", MdiIcons.play),
+        SettingsRow("Laboratorio UHD", MdiIcons.settings),
         SettingsRow("Controles", MdiIcons.gamepad),
         SettingsRow("Tele-guía EPG", MdiIcons.guide),
         SettingsRow("Biblioteca multimedia", MdiIcons.library),
@@ -1554,6 +1555,7 @@ private fun SettingsPanel(
                                 "Proveedor" -> onOpen(HomePanel.PROVIDER, rowRequester)
                                 "Datos del proveedor" -> onOpen(HomePanel.PROVIDER_DATA, rowRequester)
                                 "Reproductor" -> onOpen(HomePanel.REPRODUCTOR, rowRequester)
+                                "Laboratorio UHD" -> LabActivity.open(context)
                                 "General" -> onOpen(HomePanel.GENERAL, rowRequester)
                                 "Controles" -> onOpen(HomePanel.CONTROLES, rowRequester)
                                 "Tele-guía EPG" -> onOpen(HomePanel.GUIDE, rowRequester)

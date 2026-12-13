@@ -75,6 +75,63 @@ private class GpuTimer {
     }
 }
 
+/**
+ * A small copy of the preceding output is used solely to veto spatial filtering.
+ * No previous pixel is mixed into the displayed frame. No CPU transfer or wait.
+ */
+private class MotionMap {
+    private val gl3 = G.glGetString(G.GL_VERSION).orEmpty().contains("OpenGL ES 3")
+    private val original = IntArray(1)
+    private val texture = IntArray(1)
+    private val fbo = IntArray(1)
+    private var valid = false
+    private var usable = gl3
+    private var previousUs = -1L
+    init {
+        if (gl3) {
+            G.glGetIntegerv(G.GL_FRAMEBUFFER_BINDING,original,0)
+            G.glGenTextures(1,texture,0)
+            G.glBindTexture(G.GL_TEXTURE_2D,texture[0])
+            G.glTexParameteri(G.GL_TEXTURE_2D,G.GL_TEXTURE_MIN_FILTER,G.GL_LINEAR)
+            G.glTexParameteri(G.GL_TEXTURE_2D,G.GL_TEXTURE_MAG_FILTER,G.GL_LINEAR)
+            G.glTexParameteri(G.GL_TEXTURE_2D,G.GL_TEXTURE_WRAP_S,G.GL_CLAMP_TO_EDGE)
+            G.glTexParameteri(G.GL_TEXTURE_2D,G.GL_TEXTURE_WRAP_T,G.GL_CLAMP_TO_EDGE)
+            G.glTexImage2D(G.GL_TEXTURE_2D,0,G.GL_RGBA,160,90,0,G.GL_RGBA,G.GL_UNSIGNED_BYTE,null)
+            G.glGenFramebuffers(1,fbo,0)
+            G.glBindFramebuffer(G.GL_FRAMEBUFFER,fbo[0])
+            G.glFramebufferTexture2D(G.GL_FRAMEBUFFER,G.GL_COLOR_ATTACHMENT0,G.GL_TEXTURE_2D,texture[0],0)
+            usable = G.glCheckFramebufferStatus(G.GL_FRAMEBUFFER) == G.GL_FRAMEBUFFER_COMPLETE
+            G.glBindFramebuffer(G.GL_FRAMEBUFFER,original[0])
+            G.glBindTexture(G.GL_TEXTURE_2D,0)
+            if (G.glGetError() != G.GL_NO_ERROR) usable = false
+        }
+    }
+    fun bind(program: GlProgram, input: Int, ptsUs: Long, amount: Float) {
+        program.setSamplerTexIdUniform("uPrev",if (usable) texture[0] else input,1)
+        val trusted = valid && ptsUs - previousUs in 1L..100_000L
+        program.setFloatUniform("uDnr",if (trusted && usable) amount else 0f)
+        previousUs = ptsUs
+        valid = usable && amount > 0f
+    }
+    fun store(size: Size) {
+        if (!valid) return
+        G.glGetIntegerv(G.GL_FRAMEBUFFER_BINDING,original,0)
+        G3.glBindFramebuffer(G3.GL_DRAW_FRAMEBUFFER,fbo[0])
+        G3.glBlitFramebuffer(0,0,size.width,size.height,0,0,160,90,G.GL_COLOR_BUFFER_BIT,G.GL_LINEAR)
+        G3.glBindFramebuffer(G3.GL_DRAW_FRAMEBUFFER,original[0])
+        if (G.glGetError() != G.GL_NO_ERROR) {
+            usable = false
+            valid = false
+            Log.w("UHDDNR","motion map unavailable, spatial filter disabled")
+        }
+    }
+    fun active() = usable && valid
+    fun release() {
+        if (fbo[0] != 0) G.glDeleteFramebuffers(1,fbo,0)
+        if (texture[0] != 0) G.glDeleteTextures(1,texture,0)
+    }
+}
+
 private class EasuProgram(
     private val target: Size,
     private val budget: LiveFrameBudget,
@@ -82,6 +139,7 @@ private class EasuProgram(
 ) : BaseGlShaderProgram(false, 2) {
     private val program = GlProgram(VERTEX, FRAGMENT)
     private val timer = GpuTimer()
+    private val motion = MotionMap()
     private var lastPts = Long.MIN_VALUE
     init {
         program.setBufferAttribute("aPosition", floatArrayOf(-1f,-1f, 1f,-1f, -1f,1f, 1f,1f),2)
@@ -100,23 +158,29 @@ private class EasuProgram(
         }
         program.use()
         program.setSamplerTexIdUniform("uTex",inputTexId,0)
-        program.setFloatUniform("uLevel",budget.level.ordinal.toFloat())
+        val mode = budget.level
+        program.setFloatUniform("uLevel",mode.ordinal.toFloat())
+        program.setFloatUniform("uSharp",(strength + budget.sharpness - 0.23f).coerceIn(0f,0.35f))
+        motion.bind(program,inputTexId,presentationTimeUs,
+            if (mode == LiveFrameBudget.Level.FIT) 0f else budget.spatialDnr)
         program.bindAttributesAndUniforms()
         timer.begin(budget)
         try {
             G.glDrawArrays(G.GL_TRIANGLE_STRIP,0,4)
+            GlUtil.checkGlError()
+            motion.store(target)
         } finally {
             timer.end()
         }
         GlUtil.checkGlError()
         if (lastPts == Long.MIN_VALUE || presentationTimeUs < lastPts || presentationTimeUs - lastPts >= 2_000_000L) {
             Log.i("UHDEASU","ptsUs=" + presentationTimeUs + " level=" + budget.level +
-                " gpuNs=" + (budget.lastCostNs ?: "N_D") + " limitNs=" + budget.limitNs + " target=" + target)
+                " dnr=" + motion.active() + " gpuNs=" + (budget.lastCostNs ?: "N_D") + " limitNs=" + budget.limitNs + " target=" + target)
             lastPts = presentationTimeUs
         }
     }
     override fun release() {
-        try { timer.release(); program.delete() } finally { super.release() }
+        try { motion.release(); timer.release(); program.delete() } finally { super.release() }
     }
     companion object {
         private const val VERTEX = """
@@ -131,6 +195,8 @@ private class EasuProgram(
             precision highp float;
             varying highp vec2 uv;
             uniform sampler2D uTex;
+            uniform sampler2D uPrev;
+            uniform float uDnr;
             uniform vec2 uStep;
             uniform float uLevel;
             uniform float uSharp;
@@ -178,6 +244,14 @@ private class EasuProgram(
                 }
                 // One soft, range-limited contrast-adaptive luma enhancement. No grain injection.
                 float amount=uSharp*smoothstep(0.014,0.085,hi-lo)*(1.0-0.6*edge);
+                if (uDnr > 0.0) {
+                    float prev = y(texture2D(uPrev,uv).rgb);
+                    float moving = smoothstep(0.009,0.058,abs(c-prev));
+                    float flatRegion = 1.0 - smoothstep(0.02,0.095,hi-lo);
+                    float amountDnr = uDnr * (1.0-moving) * flatRegion;
+                    restored = mix(restored,mean,amountDnr);
+                    amount *= 1.0 - amountDnr;
+                }
                 float outY=clamp(restored+amount*(restored-mean),lo,hi);
                 gl_FragColor=vec4(clamp(center+vec3(outY-c),0.0,1.0),1.0);
             }

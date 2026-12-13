@@ -53,6 +53,8 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.OttNavigatorUhdExtreme">
 
+        <activity android:name=".ui.LabActivity" android:exported="false"
+            android:theme="@android:style/Theme.Material.Dialog.NoActionBar" />
         <activity
             android:name=".MainActivity"
             android:banner="@drawable/tv_banner"

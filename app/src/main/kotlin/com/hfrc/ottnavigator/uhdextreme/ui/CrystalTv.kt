@@ -152,6 +152,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         navigate: (CrystalPanel) -> Unit, push: (CrystalPanel) -> Unit, back: () -> Unit) {
     val input = state.ingest
     val snapshot = state.playback
+    val activity = androidx.compose.ui.platform.LocalContext.current
     var now by remember { mutableStateOf(System.currentTimeMillis() / 1000) }
     LaunchedEffect(Unit) { while (true) { delay(10000); now = System.currentTimeMillis() / 1000 } }
     val focus = remember { FocusRequester() }
@@ -264,6 +265,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
                 2 -> actions.cycleQuality()
                 3 -> zap(1)
                 4 -> tv.playing?.let { tv.favourite(it.streamId) }
+                5 -> LabActivity.open(activity)
                 else -> navigate(CrystalPanel.HOME)
             }
             tv.pane == Pane.RAIL -> open(side[tv.rail])
@@ -331,7 +333,7 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
             home && vertical -> tv.home = range(tv.home,delta,menu.size)
             home && horizontal -> if (snapshot.active) push(CrystalPanel.PLAYER) else open(tv.home)
             player && vertical -> zap(-delta)
-            player && horizontal -> { interaction++; action = range(action,delta,6) }
+            player && horizontal -> { interaction++; action = range(action,delta,7) }
             browser && horizontal -> {
                 tv.pane = Pane.values()[range(tv.pane.ordinal,delta,Pane.values().size)]
             }
@@ -544,9 +546,9 @@ private fun PlayerHud(tv: CrystalState, state: AppUiState, show: Boolean, focus:
                 Spacer(Modifier.height(8.dp))
                 Row(horizontalArrangement=Arrangement.spacedBy(6.dp)) {
                     listOf("Canales",if (snapshot.playerState.name == "PAUSED") "Reanudar" else "Pausa",
-                        "Calidad", "Siguiente", if(channel?.streamId in tv.favourites) "★ Guardado" else "☆ Favorito","Inicio")
+                        "Calidad", "Siguiente", if(channel?.streamId in tv.favourites) "★ Guardado" else "☆ Favorito","LAB","Inicio")
                         .forEachIndexed { i,title ->
-                            Ink(title,15,Modifier.marked(focus==i) { select(i) }.padding(horizontal=14.dp,vertical=7.dp),strong=true)
+                            Ink(title,15,Modifier.marked(focus==i) { select(i) }.padding(horizontal=11.dp,vertical=7.dp),strong=true)
                         }
                 }
             }

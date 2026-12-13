@@ -41,6 +41,18 @@ class LiveStartupTest {
         b.reset()
         assertTrue(b.ready(550,false,1000))
     }
+    @Test fun p4UsesCalibratedBufferWhileRespectingTheBudget() {
+        val b = LiveReserve(30000,15000,10000)
+        b.configure(1500,3000,30000)
+        assertFalse(b.ready(1499,false,100))
+        assertTrue(b.ready(1500,false,100))
+        assertFalse(b.ready(2999,true,100))
+        assertTrue(b.ready(3000,true,100))
+        assertFalse(b.load(30000,9000))
+        assertTrue(b.load(27600,9000))
+        assertFalse(b.load(13000,10000))
+    }
+
     @Test fun cadencePreservesResolutionAndAvoidsUnsupportedModes() {
         val modes = listOf(24f,25f,50f,59.94f,60f)
         assertEquals(50f,bestRate(50f,59.94f,modes))

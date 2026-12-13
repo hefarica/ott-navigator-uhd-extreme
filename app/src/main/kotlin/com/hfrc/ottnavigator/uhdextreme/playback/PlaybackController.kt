@@ -211,7 +211,7 @@ class PlaybackController(
         false
     }
 
-    private val trackSelector = DefaultTrackSelector(
+    private fun newTrackSelector() = DefaultTrackSelector(
         context,
         AdaptiveTrackSelection.Factory(
             AbrCalibration.MIN_DURATION_FOR_QUALITY_INCREASE_MS,
@@ -231,14 +231,48 @@ class PlaybackController(
      */
     private val switchQueue = SerialSwitchQueue { runnable -> mainHandler.post(runnable) }
 
-    private val loadPolicy = buildLoadControl()
+    private var trackSelector = newTrackSelector()
+    private var loadPolicy = buildLoadControl()
+    private var hintUhd = false
+    @Volatile private var nativeOnly = false
+    private var resetGraph = false
+    private var previousMedia = false
+    private var validatedRoute = false
+    private var routePending = false
+
+    /** Labels only seed the first decoder choice. The selected Format decides the route. */
+    fun hintSource(title: String?) {
+        hintUhd = NativeLiveRouting.hint(title)
+    }
     val prioritiseVideo: Boolean
         get() = active && liveStream && (!renderedFirstFrame || bufferMs() < 15_000L)
     val cadenceFps: Float
         get() = if (renderedFirstFrame && liveStream) shaderEffects.liveBudget.measuredFps else 0f
+    private var lastRule: LabRule? = null
+    private var lastAdvice: Advice? = null
+    private var lastStable = false
+    private fun updateLab(height: Int) {
+        if (!liveStream) return
+        val rule = LabStore.policy?.select(height,LabStore.forcedProfile) ?: return
+        val advice = PlaybackCoach.advice
+        val stable = advice == Advice.STABLE || PlaybackCoach.risk > (if (lastStable) 0.10 else 0.22)
+        if (lastRule == rule && lastAdvice == advice && lastStable == stable) return
+        LabStore.current = rule.id
+        lastRule = rule
+        lastAdvice = advice
+        lastStable = stable
+        val start = if (stable) maxOf(2000,rule.startMs) else rule.startMs
+        loadPolicy.reserve.configure(start,rule.resumeMs,rule.targetMs)
+        shaderEffects.liveBudget.tune(if (stable) 0f else rule.denoise,
+            when { stable -> 0.16f; advice == Advice.DETAIL -> 0.29f; else -> 0.23f })
+        Log.i("UHDLAB","profile=" + rule.id + " startMs=" + start + " resumeMs=" + rule.resumeMs +
+            " targetMs=" + minOf(rule.targetMs,loadPolicy.reserve.maxMs) + " stable=" + stable +
+            " advice=" + advice.name + " requestedHeight=" + rule.requestedHeight)
+    }
     private var lastFill = ""
     private var requestMs = 0L
-    val exoPlayer: ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
+    private var lastCoachTick = -1000L
+    private fun newPlayer(): ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
         .setBandwidthMeter(abrPlan.meter)
         .setTrackSelector(trackSelector)
         .setLoadControl(loadPolicy)
@@ -246,12 +280,32 @@ class PlaybackController(
         .setHandleAudioBecomingNoisy(true)
         .build()
 
+    private val boundPlayer = androidx.compose.runtime.mutableStateOf(newPlayer())
+    val exoPlayer: ExoPlayer get() = boundPlayer.value
+
+    private fun switchOutput(native: Boolean) {
+        // Media3 1.8.1 retains the video graph even after setVideoEffects(emptyList()).
+        // Release the old codec and HTTP body before preparing the other output mode.
+        if (previousMedia) {
+            exoPlayer.release()
+            trackSelector = newTrackSelector()
+            loadPolicy = buildLoadControl()
+            boundPlayer.value = newPlayer()
+            bindPlayer()
+            applyPreset(governor.rung)
+        }
+        nativeOnly = native
+        resetGraph = false
+        shaderEffects.beginSource(liveStream && Build.MODEL == "MiTV-AFMU1")
+        Log.i("UHDOUTPUT","mode=" + if(native) "NATIVE_DIRECT" else "ADAPTIVE_GL")
+    }
+
     /**
      * The GPU shader chain on the real player. `setVideoEffects` is fed only from the
      * main-thread callbacks below (profile/video-size); every refusal is a hold_native.
      */
     private val shaderEffects = PlaybackShaderController(
-        sink = VideoEffectsSink { effects -> exoPlayer.setVideoEffects(effects) },
+        sink = VideoEffectsSink { effects -> if (!nativeOnly) exoPlayer.setVideoEffects(effects) },
         supportProvider = { GlesSupportCheck.from(context) },
         log = { line -> Log.i(TAG_GLES, line) },
     )
@@ -328,6 +382,33 @@ class PlaybackController(
                 Log.i("UHDCAP", "maxTextureSize=N_D probeFailure=" + t.javaClass.simpleName)
             }
         }.apply { name = "uhd-capability-probe" }.start()
+        bindPlayer()
+        bindLiveThermal()
+        applyPreset(governor.rung)
+        logTunnelFacts()
+        val gles = GlesSupportCheck.from(context)
+        Log.i(
+            TAG_GLES,
+            "support supported=" + gles.supported +
+                " reason=" + (gles.reason ?: "ok") +
+                " coherent=" + profile.coherent +
+                " degradations=" + profile.degradationCodes.joinToString(",") +
+                " ramClass=" + profile.ramClass +
+                " budgetHeightPx=" + profile.budget.maxHeight,
+        )
+        shaderEffects.setProfile(profile)
+        publish()
+    }
+
+    // ------------------------------------------------------------------ public controls
+
+    val isActive: Boolean
+        get() = active
+
+    private fun bindPlayer() {
+        exoPlayer.setVideoFrameMetadataListener { pts, _, _, _ ->
+            if (nativeOnly) shaderEffects.liveBudget.frame(pts)
+        }
         exoPlayer.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_ENDED) handleLiveEnded()
@@ -404,27 +485,7 @@ class PlaybackController(
             exoPlayer.addListener(qoeListener)
             exoPlayer.addAnalyticsListener(qoeListener)
         }
-        bindLiveThermal()
-        applyPreset(governor.rung)
-        logTunnelFacts()
-        val gles = GlesSupportCheck.from(context)
-        Log.i(
-            TAG_GLES,
-            "support supported=" + gles.supported +
-                " reason=" + (gles.reason ?: "ok") +
-                " coherent=" + profile.coherent +
-                " degradations=" + profile.degradationCodes.joinToString(",") +
-                " ramClass=" + profile.ramClass +
-                " budgetHeightPx=" + profile.budget.maxHeight,
-        )
-        shaderEffects.setProfile(profile)
-        publish()
     }
-
-    // ------------------------------------------------------------------ public controls
-
-    val isActive: Boolean
-        get() = active
 
     fun isTestMode(): Boolean = testMode
 
@@ -590,6 +651,8 @@ class PlaybackController(
         playbackGeneration++
         val request = playbackGeneration
         if (!reason.startsWith("retry_") && !reason.startsWith("live_")) {
+            validatedRoute = false
+            routePending = false
             liveProgress.reset()
             retryCount = 0
         }
@@ -614,22 +677,28 @@ class PlaybackController(
             // The shared connection permit still serializes old and new HTTP bodies.
             val wasLive = liveStream
             liveStream = !testMode && url.contains("/live/")
-            val keepGraph = wasLive && liveStream && !tunnelHookEnabled &&
+            val wantDirect = liveStream && !tunnelHookEnabled && Build.MODEL == "MiTV-AFMU1" && hintUhd
+            val switching = resetGraph || wantDirect != nativeOnly
+            if (switching) switchOutput(wantDirect)
+            val keepGraph = !switching && wasLive && liveStream && !tunnelHookEnabled &&
                 Build.MODEL == "MiTV-AFMU1" && exoPlayer.playbackState != Player.STATE_IDLE
             startupAt = SystemClock.elapsedRealtime()
             requestMs = startupAt
             lastFill = ""
             loadPolicy.select(liveStream && format == StreamFormat.MPEG_TS)
+            lastRule = null
+            updateLab(sourceHeight.takeIf { it > 0 } ?: 720)
             streamRate = Float.NaN
             sourceWidth = 0
             sourceHeight = 0
             if (!keepGraph) {
                 shaderEffects.beginSource(liveStream && Build.MODEL == "MiTV-AFMU1")
-                if (!tunnelHookEnabled) exoPlayer.setVideoEffects(emptyList())
+                if (!nativeOnly && !tunnelHookEnabled) exoPlayer.setVideoEffects(emptyList())
             }
             // Avoid using the previous channel's videoFormat until the new tracks arrive.
             waitingForTracks = true
             startupLogged = false
+            previousMedia = true
             exoPlayer.setMediaSource(buildMediaSource(url, format))
             exoPlayer.prepare()
             exoPlayer.play()
@@ -721,17 +790,36 @@ class PlaybackController(
         if (waitingForTracks) return
         val format = exoPlayer.videoFormat ?: return
         if (format.width <= 0 || format.height <= 0) return
+        if (liveStream && !tunnelHookEnabled && Build.MODEL == "MiTV-AFMU1" && !validatedRoute && !routePending) {
+            val direct = NativeLiveRouting.direct(format.height, currentVideoIsHdr())
+            validatedRoute = true
+            if (direct != nativeOnly) {
+                val generation = playbackGeneration
+                routePending = true
+                mainHandler.post {
+                    if (generation == playbackGeneration && active && !released) {
+                        hintUhd = direct
+                        routePending = false
+                        currentUrl?.let { startPlayback(it,currentFormat,"live_route") }
+                    }
+                }
+                return
+            }
+        }
+        if (routePending) return
         if (liveStream && streamRate != format.frameRate) {
             streamRate = format.frameRate
             shaderEffects.liveBudget.newStream(streamRate)
         }
         sourceWidth = format.width
         sourceHeight = format.height
+        updateLab(format.height)
         shaderEffects.updateInput(format.width, format.height, format.pixelWidthHeightRatio)
     }
 
     /** Route decided only by UhdPresentationPolicy; GL and tunnel are exclusive over the video. */
     private fun applyTunnelRoute() {
+        if (nativeOnly || routePending) return
         if (sourceWidth <= 0 || sourceHeight <= 0) {
             return
         }
@@ -780,6 +868,7 @@ class PlaybackController(
             for (group in exoPlayer.currentTracks.groups) {
                 if (group.type != C.TRACK_TYPE_VIDEO) continue
                 for (index in 0 until group.length) {
+                    if (!group.isTrackSelected(index)) continue
                     val color = group.getTrackFormat(index).colorInfo ?: continue
                     if (color.colorTransfer == C.COLOR_TRANSFER_ST2084 ||
                         color.colorTransfer == C.COLOR_TRANSFER_HLG
@@ -865,6 +954,10 @@ class PlaybackController(
             errorMessage = "player error " + error.errorCode
             publish()
             return
+        }
+        // A failed GL frame queue must not be re-used for subsequent live retries.
+        if (liveStream && generateSequence<Throwable>(error) { it.cause }.take(10).any { it is NoSuchElementException }) {
+            resetGraph = true
         }
         val httpStatus = httpStatusOf(error)
         if (LiveRecoveryPolicy.shouldReloadLive(
@@ -956,7 +1049,7 @@ class PlaybackController(
         val action = liveProgress.sample(SystemClock.elapsedRealtime(), eligible, pos, frames)
         Log.i("UHDPROGRESS", "positionMs=$pos frames=$frames source=" +
             "${format?.width}x${format?.height} surface=${surfaceWidth}x$surfaceHeight " +
-            "route=${shaderEffects.status().mode} action=$action")
+            "route=" + (if (nativeOnly) "NATIVE_DIRECT" else shaderEffects.status().mode.name) + " action=$action")
         when (action) {
             LiveProgress.Action.OK -> Unit
             LiveProgress.Action.REOPEN -> startPlayback(url, currentFormat, "live_stall")
@@ -972,6 +1065,13 @@ class PlaybackController(
         if (!active) return
         qoe?.onBufferLevel(bufferMs())
         if (liveStream) {
+            val now = SystemClock.elapsedRealtime()
+            if (exoPlayer.playWhenReady && now-lastCoachTick >= 950L) {
+                lastCoachTick = now
+                PlaybackCoach.sample(bufferMs(),droppedFrameCount,exoPlayer.isPlaying,thermal.name,
+                    abrPlan.meter.bitrateEstimate,now-requestMs)
+                if (sourceHeight > 0) updateLab(sourceHeight)
+            }
             val fill = loadPolicy.reserve.phase.name
             if (lastFill != fill) {
                 lastFill = fill

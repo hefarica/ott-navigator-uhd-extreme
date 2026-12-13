@@ -55,6 +55,7 @@ class IngestionPlayerEngine(
         // and any chain requested through the player API before the source is opened.
         controller.updateShaderProfile(profile)
         controller.setShaderChain(pendingChain)
+        controller.hintSource(media.meta.title)
         controller.playUrl(media.url, media.format)
     }
 
