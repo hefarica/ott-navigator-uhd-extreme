@@ -13,6 +13,7 @@ internal class LiveLoadControl(plan: LoadControlPlan) : DefaultLoadControl(
 ) {
     val reserve = LiveReserve(plan.maxBufferMs,plan.bufferForPlaybackMs,plan.targetBufferBytes)
     @Volatile private var live = false
+    fun confirmHls() { live = true }
     fun select(enabled: Boolean, returning: Boolean = false) {
         live = enabled
         reserve.reset(returning)

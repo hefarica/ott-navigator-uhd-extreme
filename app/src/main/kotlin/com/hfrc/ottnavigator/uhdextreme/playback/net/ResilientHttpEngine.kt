@@ -35,6 +35,8 @@ class ResilientHttpEngine(
     private val connectTimeoutMs: Int = XtreamClient.DEFAULT_CONNECT_TIMEOUT_MS,
     private val readTimeoutMs: Int = XtreamClient.DEFAULT_READ_TIMEOUT_MS,
     private val userAgent: String = DEFAULT_USER_AGENT,
+    private val openFromZero: Boolean = false,
+    private val reportRange: ((Int,Boolean,Boolean) -> Unit)? = null,
     /**
      * Configured headers for external playlists (Authorization, Referer, Cookie...). Read on
      * every attempt so a token refresh applies to the retry and to every subsequent segment.
@@ -50,6 +52,7 @@ class ResilientHttpEngine(
     }
 
     fun open(url: String, position: Long, requestedLength: Long): ResilientHttpConnection {
+        var ask = HttpRange.request(position,requestedLength,openFromZero)
         var currentUrl = url
         var retries = 0
         var redirects = 0
@@ -72,7 +75,7 @@ class ResilientHttpEngine(
             try {
                 connection = opener.open(
                     url = currentUrl,
-                    headers = requestHeaders(position, requestedLength),
+                    headers = requestHeaders(ask),
                     connectTimeoutMs = connectTimeoutMs,
                     readTimeoutMs = readTimeoutMs,
                 )
@@ -102,6 +105,22 @@ class ResilientHttpEngine(
                     redirects++
                     continue
                 }
+                val validPartial = status == 206 && ask != null && HttpRange.matches(
+                    connection.responseHeaders,position,requestedLength,connection.contentLength)
+                reportRange?.invoke(status,ask != null,validPartial)
+                // Optional Range on a fresh TS. The only fallback starts at byte zero.
+                // Close the old body before acquiring the sole permit a second time.
+                if (openFromZero && ask != null && position == 0L && requestedLength < 0 &&
+                    (status == 416 || status == 400 || status == 406 || status == 501 ||
+                        status == 206 && !validPartial)) {
+                    try { connection.close() } catch (_: IOException) { }
+                    connection = null
+                    releaseSlot()
+                    ask = null
+                    currentUrl = url
+                    continue
+                }
+                if (status == 206 && !validPartial) throw IOException("Invalid partial media response")
                 if (status in 200..299) {
                     val skip = if (status == 200) position.coerceAtLeast(0L) else 0L
                     val length = wireLength(connection, requestedLength, skip)
@@ -174,11 +193,15 @@ class ResilientHttpEngine(
                     continue
                 }
                 throw ResilientHttpException(failure, e)
+            } catch (e: Exception) {
+                try { connection?.close() } catch (_: Exception) { }
+                releaseSlot()
+                throw IOException("Media transport failed",e)
             }
         }
     }
 
-    private fun requestHeaders(position: Long, requestedLength: Long): Map<String, String> {
+    private fun requestHeaders(range: String?): Map<String, String> {
         val configured = try {
             headersProvider()
         } catch (t: Throwable) {
@@ -191,14 +214,16 @@ class ResilientHttpEngine(
         // TCP connection and makes slot release deterministic.
         headers["Connection"] = "close"
         for ((name, value) in configured) {
-            if (name.equals("Range", ignoreCase = true) || name.equals("Connection", ignoreCase = true)) {
-                continue
-            }
+            if (CONTROLLED.any { it.equals(name,true) }) continue
+            if (name.equals("User-Agent",true) || name.equals("Accept",true)) continue
             headers[name] = value
         }
-        if (position > 0 || requestedLength >= 0) {
-            val end = if (requestedLength >= 0) (position + requestedLength - 1).toString() else ""
-            headers["Range"] = "bytes=" + position + "-" + end
+        if (range != null) {
+            headers["Range"] = range
+            headers["Accept-Encoding"] = "identity"
+        } else if (openFromZero) headers["Accept-Encoding"] = "identity"
+        else configured.entries.firstOrNull { it.key.equals("Accept-Encoding",true) }?.let {
+            headers["Accept-Encoding"] = it.value
         }
         return headers
     }
@@ -248,6 +273,8 @@ class ResilientHttpEngine(
         /** Bounded 302 chain for Xtream → CDN redirects; a loop is a hard failure. */
         private const val MAX_REDIRECTS: Int = 5
 
+        private val CONTROLLED = listOf("Range","Content-Range","Accept-Ranges","If-Range",
+            "Connection","Content-Length","Transfer-Encoding","Accept-Encoding","Host","Keep-Alive")
         private const val CANCEL_POLL_MS: Long = 50L
     }
 }
@@ -277,6 +304,10 @@ class ResilientHttpConnection internal constructor(
         skipToPosition()
         return connection.inputStream.read(buffer, offset, length)
     }
+
+    internal fun availableBytes(): Int = try {
+        if (closed || skipRemaining > 0L) 0 else connection.inputStream.available().coerceAtLeast(0)
+    } catch (_: IOException) { 0 }
 
     private fun skipToPosition() {
         if (skipRemaining <= 0L) return

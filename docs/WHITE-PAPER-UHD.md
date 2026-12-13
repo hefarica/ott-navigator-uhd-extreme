@@ -1,5 +1,7 @@
 # Cuándo mejorar la imagen y cuándo dejarla pasar
 
+**Continuidad del directo · 13 dic 2026.** La 45 incorpora una ventana de lectura móvil y se instaló como piloto en el Xiaomi. La continuidad sin microcortes sigue pendiente de certificación. La 31 se conserva como respaldo. Ver el [plan preventivo](PLAN-PREVENTIVO.md), los [perfiles LAB](MAPA-BUFER.md), el [registro de las pruebas](evidence/reserva-45.json) y el [simulador para abrir localmente](Reserva-en-directo.html).
+
 **Piloto 39 en Xiaomi.** La base de retorno sigue siendo la 31. Ver [recuperación y pruebas en TNT 4K](CONTINUIDAD-EN-DIRECTO.md) y [huella y tiempos de la 39](evidence/directo-39.json). La medición del corte controlado y la del corte espontáneo corresponden a condiciones distintas.
 
 **White Paper · OTT Navigator UHD Extreme · Diciembre de 2026**

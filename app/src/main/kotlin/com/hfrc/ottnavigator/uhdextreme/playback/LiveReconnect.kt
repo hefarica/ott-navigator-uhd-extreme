@@ -51,6 +51,29 @@ internal object LiveReconnect {
         2 -> 15_000L
         else -> 30_000L
     }
+    // Bound idle time after completion, never overlap an outstanding media request.
+    fun idle(backoff: Long, attempt: Int, reserve: Long, b: BufferPolicy?): Long {
+        val floor = b?.minMs ?: 15000
+        val fast = b?.fastRetries ?: 3
+        return minOf(backoff,when {
+            attempt <= fast && reserve < floor -> 500L
+            else -> 1000L
+        })
+    }
+
+    // Only the Android "407 while not using proxy" transport anomaly. A real
+    // HTTP challenge is DENIED. Allow one quick retry, then cool down normally.
+    fun cooldown(consecutive: Int, reserve: Long, b: BufferPolicy?): Long {
+        if (consecutive > 1 || b == null) return 1000L
+        val slack = reserve - b.resumeMs - b.stallMs
+        return minOf(1000L,maxOf(350L,slack/3))
+    }
+
+    // The prewarm trigger is early. A socket timeout shorter than one profile
+    // segment can turn a bursty, healthy provider into a reconnect loop.
+    fun readWindow(b: BufferPolicy?): Int = if (b == null) 4500
+        else (b.segmentMs + b.stallMs).coerceIn(4500,6500)
+
     fun shouldPrime(ts: Boolean, playing: Boolean, reserveMs: Long) = ts && playing && reserveMs > 800
     fun waitForReturn(offline: Boolean, deadline: Long, now: Long): Long = when {
         offline -> 1250L

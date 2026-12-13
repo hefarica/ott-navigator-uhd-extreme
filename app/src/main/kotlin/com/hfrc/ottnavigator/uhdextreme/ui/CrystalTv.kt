@@ -134,6 +134,8 @@ private fun VideoSurface(state: AppUiState) {
         factory = { context -> PlayerView(context).apply {
             useController = false
             setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+            // Keep the previous surface content through a same-channel Media3 reset.
+            setKeepContentOnPlayerReset(true)
             isFocusable = false
             descendantFocusability = android.view.ViewGroup.FOCUS_BLOCK_DESCENDANTS
             UhdPlayerViewConfig.apply(this)
@@ -198,7 +200,12 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         else tv.listings[channel?.streamId].orEmpty()
     val slot = range(tv.slot,0,guide.size)
     val event = guide.getOrNull(slot)
-    var osd by remember { mutableStateOf(true) }
+    // Only a new selection opens the automatic panel. A recovery must not reopen
+    // it on either transition of renderedFirstFrame. The remote has its own timer.
+    val returning = snapshot.rejoiningLive
+    var autoOsd by remember(panel,tv.tuned) { mutableStateOf(!returning) }
+    var manualOsd by remember(panel,tv.tuned) { mutableStateOf(false) }
+    val osd = manualOsd || (autoOsd && !returning)
     var action by remember { mutableStateOf(0) }
     var trim by remember(tv.tuned) { mutableStateOf<Int?>(null) }
     var originalTrim by remember(tv.tuned) { mutableStateOf(0) }
@@ -207,14 +214,26 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         AppGraph.controller?.adjustAudio(if (save) adjusted else originalTrim,save)
         trim = null
         action = 0
-        osd = false
+        autoOsd = false
+        manualOsd = false
     }
-    var interaction by remember { mutableStateOf(0) }
+    var interaction by remember(panel,tv.tuned) { mutableStateOf(0) }
     var digits by remember { mutableStateOf("") }
     var hint by remember { mutableStateOf("") }
-    LaunchedEffect(panel, tv.tuned, interaction, snapshot.renderedFirstFrame) {
-        osd = true
-        if (player && snapshot.renderedFirstFrame) { delay(4000); osd = false }
+    LaunchedEffect(panel, tv.tuned, returning, snapshot.renderedFirstFrame) {
+        if (returning) autoOsd = false
+        else if (player && autoOsd && snapshot.renderedFirstFrame) {
+            delay(4000)
+            autoOsd = false
+        }
+    }
+    LaunchedEffect(panel, tv.tuned, interaction) {
+        if (player && interaction > 0) {
+            autoOsd = false
+            manualOsd = true
+            delay(4000)
+            manualOsd = false
+        }
     }
     LaunchedEffect(hint) { if (hint.isNotBlank()) { delay(2500); hint = "" } }
     LaunchedEffect(panel) { withFrameNanos { }; focus.requestFocus() }
@@ -395,6 +414,8 @@ internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState,
         }.focusable().semantics { testTagsAsResourceId = true }) {
         if (!player && !snapshot.active) WallpaperBackdrop(Modifier.fillMaxSize())
         if (player || snapshot.active) VideoSurface(state)
+        // Do not show the previous channel while tuning a different one.
+        if ((player || snapshot.active) && snapshot.showInitialMessage) Box(Modifier.fillMaxSize().background(Color.Black))
         if (snapshot.active && !player) Box(Modifier.fillMaxSize().background(Color(0x58000A14)))
         when {
             home -> TvHome(tv,now,::open)
@@ -567,7 +588,7 @@ private fun PlayerHud(tv: CrystalState, state: AppUiState, show: Boolean, focus:
     val snapshot = state.playback
     val channel = tv.playing
     Box(Modifier.fillMaxSize()) {
-        if (!snapshot.renderedFirstFrame || snapshot.error != null) {
+        if (snapshot.showInitialMessage || snapshot.error != null) {
             Column(Modifier.align(Alignment.Center).background(Color(0x65102135)).padding(22.dp),
                 horizontalAlignment = Alignment.CenterHorizontally) {
                 Ink(channel?.name ?: "Emisión en directo",23,strong=true)
@@ -575,8 +596,6 @@ private fun PlayerHud(tv: CrystalState, state: AppUiState, show: Boolean, focus:
                     snapshot.error == "El acceso al directo requiere revisión." -> snapshot.error.orEmpty()
                     snapshot.error != null -> "No avanza la señal. Aceptar para reintentar."
                     snapshot.playerState.name == "PAUSED" -> "En pausa"
-                    snapshot.lastSwitch.startsWith("live_return ") ->
-                        "Reconectando al directo · Intento " + snapshot.lastSwitch.substringAfter(' ')
                     snapshot.playerState.name == "PLAYING" -> "Esperando imagen…"
                     else -> "Conectando…"
                 },16,tint=ice)

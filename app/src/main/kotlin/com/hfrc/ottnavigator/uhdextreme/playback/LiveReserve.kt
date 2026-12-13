@@ -2,7 +2,7 @@ package com.hfrc.ottnavigator.uhdextreme.playback
 
 /** Pacing policy for one progressive live body. Never opens a parallel prefetch. */
 internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val cap: Int) {
-    enum class Phase { START, FILL, CRUISE, RECOVER }
+    enum class Phase { START, FILL, CRUISE, RECOVER, MEMORY }
     @Volatile var phase = Phase.START
         private set
     private var rebuffers = 0
@@ -10,7 +10,20 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
     private var high = 0L
     private var pumping = true
     private var returning = false
-    private var target = maxMs
+    @Volatile var target = maxMs
+        private set
+    @Volatile var usedBytes = 0
+        private set
+    @Volatile var byteLimit = cap
+        private set
+    private var gapMs = 2000
+    @Synchronized fun protect(goal: Int, maxBytes: Int, urgent: Boolean, stallMs: Int) {
+        val next = goal.coerceIn(3000,maxMs)
+        if (next > target && phase != Phase.MEMORY) pumping = true
+        target = next
+        byteLimit = minOf(maxBytes,cap)
+        gapMs = if (urgent) 250 else stallMs.coerceIn(350,1000)
+    }
     private var startMs = 550L
     private var resumeMs = 1800L
     private val floor get() = minOf(panicMs, target / 2)
@@ -25,6 +38,9 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
         returning = reconnecting
         phase = Phase.START
         high = 0L
+        usedBytes = 0
+        byteLimit = cap
+        gapMs = 2000
         inRebuffer = false
         rebuffers = 0
         pumping = true
@@ -39,18 +55,19 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
         // Refill normally immediately after the first playable body. Do not make a
         // reconnect pay the full profile startup or post-rebuffer threshold.
         val threshold = if (returning) minOf(startMs,350L) else if (!rebuffer) startMs else if (rebuffers == 1) resumeMs else minOf(target.toLong()-500,maxOf(3200L,resumeMs+800))
-        val ready = ms >= threshold || (allocated >= cap && ms > 0L)
+        val ready = ms >= threshold || (allocated >= byteLimit && ms > 0L)
         if (ready) returning = false
         return ready
     }
     @Synchronized fun load(ms: Long, allocated: Int): Boolean {
-        if (ms >= target || allocated >= cap) {
+        usedBytes = allocated
+        if (ms >= target || allocated >= byteLimit) {
             high = ms
             pumping = false
-            phase = Phase.CRUISE
+            phase = if (ms >= target) Phase.CRUISE else Phase.MEMORY
             return false
         }
-        if (ms < floor || high - ms >= 2000L) {
+        if (phase == Phase.MEMORY || ms < floor || high - ms >= gapMs || ms <= target - gapMs && !pumping) {
             pumping = true
             phase = if (high > 0L || inRebuffer) Phase.RECOVER else if (ms < startMs) Phase.START else Phase.FILL
         } else if (ms <= resume) {

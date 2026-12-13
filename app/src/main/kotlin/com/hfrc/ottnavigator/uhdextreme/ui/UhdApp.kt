@@ -209,7 +209,7 @@ private fun PlayerScreen(state: AppUiState, actions: UiActions) {
                     modifier = Modifier.fillMaxSize(),
                 )
             }
-            if (!snapshot.renderedFirstFrame) {
+            if (snapshot.showInitialMessage) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()

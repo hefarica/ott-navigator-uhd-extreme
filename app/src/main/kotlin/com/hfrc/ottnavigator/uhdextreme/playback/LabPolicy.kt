@@ -5,6 +5,8 @@ import org.json.JSONObject
 internal data class LabRule(
     val id: String, val height: Int, val targetMs: Int, val startMs: Int,
     val resumeMs: Int, val denoise: Float, val requestedHeight: Int,
+    val buffer: BufferPolicy = BufferPolicy(targetMs,startMs,resumeMs),
+    val headers: Map<String,String> = emptyMap(),
 )
 
 internal data class LabPolicy(val version: String, val rules: Map<String,LabRule>, val values: Int) {
@@ -51,7 +53,12 @@ internal data class LabPolicy(val version: String, val rules: Map<String,LabRule
                 val b = p.getJSONObject("buffer_policy")
                 val policy = b.getJSONObject("policy")
                 val output = p.getJSONObject("output_scale")
-                val target = b.getJSONObject("effective").getInt("target_s")
+                val effective = b.getJSONObject("effective")
+                val target = when {
+                    effective.has("target_s") -> effective.getInt("target_s")
+                    effective.has("target_ms") -> effective.getInt("target_ms") / 1000
+                    else -> p.getJSONObject("settings").getInt("bufferEffectiveSec")
+                }
                 val cap = policy.getInt("cap_s")
                 val start = policy.getInt("startup_ms")
                 val resume = policy.getInt("resume_ms")
@@ -63,8 +70,9 @@ internal data class LabPolicy(val version: String, val rules: Map<String,LabRule
                     ?.optJSONArray("params")?.optString(0).orEmpty()
                 val strength = Regex("(?:luma_spatial|nlmeans=s)=([0-9.]+)").find(params)
                     ?.groupValues?.get(1)?.toFloatOrNull() ?: 0f
-                LabRule(id, sourceHeight, minOf(target,cap)*1000, start, resume,
-                    (strength * 0.05f).coerceIn(0f,0.18f), canvas)
+                val buffer = BufferPolicy.parse(p,minOf(target,cap)*1000,start,resume)
+                LabRule(id, sourceHeight, buffer.targetMs, buffer.startupMs, buffer.resumeMs,
+                    (strength * 0.05f).coerceIn(0f,0.18f), canvas, buffer, LiveHeaders.read(p))
             }
             // Walk unknown metadata too. Never interpret strings as commands, HTTP headers or URLs.
             fun leaves(v: Any?,depth: Int): Int {

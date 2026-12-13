@@ -68,6 +68,8 @@ class ResilientDataSource(
         return read
     }
 
+    internal fun availableBytes(): Int = connection?.availableBytes() ?: 0
+
     override fun getUri(): Uri? = connection?.url?.let { Uri.parse(it) } ?: dataSpec?.uri
 
     override fun getResponseHeaders(): Map<String, List<String>> =

@@ -2230,6 +2230,7 @@ private fun PlayerLayer(
                 PlayerView(context).apply {
                     useController = false
                     setShowBuffering(PlayerView.SHOW_BUFFERING_NEVER)
+                    setKeepContentOnPlayerReset(true)
                     UhdPlayerViewConfig.apply(this)
                     layoutParams = ViewGroup.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT,
@@ -2261,7 +2262,7 @@ private fun PlayerLayer(
             },
             modifier = Modifier.fillMaxSize(),
         )
-        if (!snapshot.renderedFirstFrame) {
+        if (snapshot.showInitialMessage) {
             Column(
                 modifier = Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.72f)),
                 verticalArrangement = Arrangement.Center,

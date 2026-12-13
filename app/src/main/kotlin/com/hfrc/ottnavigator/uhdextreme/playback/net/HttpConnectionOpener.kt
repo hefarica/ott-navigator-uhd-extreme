@@ -33,7 +33,9 @@ interface HttpConnectionOpener {
 }
 
 /** Production implementation on top of [HttpURLConnection] (works on Android and on the JVM). */
-class UrlConnectionHttpOpener : HttpConnectionOpener {
+class UrlConnectionHttpOpener(
+    private val prepared: ((String) -> HttpURLConnection?)? = null
+) : HttpConnectionOpener {
 
     override fun open(
         url: String,
@@ -41,43 +43,48 @@ class UrlConnectionHttpOpener : HttpConnectionOpener {
         connectTimeoutMs: Int,
         readTimeoutMs: Int,
     ): HttpConnection {
-        val connection = URL(url).openConnection() as? HttpURLConnection
+        val connection = prepared?.invoke(url) ?: (URL(url).openConnection() as? HttpURLConnection)
             ?: throw IOException("the URL did not open an HTTP connection")
-        connection.requestMethod = "GET"
-        connection.connectTimeout = connectTimeoutMs
-        connection.readTimeout = readTimeoutMs
-        // Redirects are followed by ResilientHttpEngine itself so the same User-Agent/Accept/
-        // custom headers and the single-connection permit are preserved across the 302 chain.
-        connection.instanceFollowRedirects = false
-        connection.useCaches = false
-        for ((name, value) in headers) connection.setRequestProperty(name, value)
-        connection.connect()
-        val status = connection.responseCode
-        val stream = if (status in 200..299) {
-            connection.inputStream
-        } else {
-            connection.errorStream ?: ByteArrayInputStream(ByteArray(0))
-        }
-        val contentLength = connection.getHeaderField("Content-Length")?.toLongOrNull() ?: -1L
-        val contentRangeStart = parseContentRangeStart(connection.getHeaderField("Content-Range"))
-        val responseHeaders: Map<String, List<String>> = connection.headerFields
-            .filterKeys { it != null }
-            .mapValues { it.value ?: emptyList() }
-        return object : HttpConnection {
-            override val requestUrl: String = url
-            override val statusCode: Int = status
-            override val contentLength: Long = contentLength
-            override val contentRangeStart: Long? = contentRangeStart
-            override val responseHeaders: Map<String, List<String>> = responseHeaders
-            override val inputStream: InputStream = stream
+        try {
+            connection.requestMethod = "GET"
+            connection.connectTimeout = connectTimeoutMs
+            connection.readTimeout = readTimeoutMs
+            // Redirects are followed by ResilientHttpEngine itself so the same User-Agent/Accept/
+            // custom headers and the single-connection permit are preserved across the 302 chain.
+            connection.instanceFollowRedirects = false
+            connection.useCaches = false
+            for ((name, value) in headers) connection.setRequestProperty(name, value)
+            connection.connect()
+            val status = connection.responseCode
+            val stream = if (status in 200..299) {
+                connection.inputStream
+            } else {
+                connection.errorStream ?: ByteArrayInputStream(ByteArray(0))
+            }
+            val contentLength = connection.getHeaderField("Content-Length")?.toLongOrNull() ?: -1L
+            val contentRangeStart = parseContentRangeStart(connection.getHeaderField("Content-Range"))
+            val responseHeaders: Map<String, List<String>> = connection.headerFields
+                .filterKeys { it != null }
+                .mapValues { it.value ?: emptyList() }
+            return object : HttpConnection {
+                override val requestUrl: String = url
+                override val statusCode: Int = status
+                override val contentLength: Long = contentLength
+                override val contentRangeStart: Long? = contentRangeStart
+                override val responseHeaders: Map<String, List<String>> = responseHeaders
+                override val inputStream: InputStream = stream
 
-            override fun close() {
-                try {
-                    stream.close()
-                } finally {
-                    connection.disconnect()
+                override fun close() {
+                    try {
+                        stream.close()
+                    } finally {
+                        connection.disconnect()
+                    }
                 }
             }
+        } catch (e: Exception) {
+            try { connection.disconnect() } catch (_: Exception) { }
+            throw e
         }
     }
 

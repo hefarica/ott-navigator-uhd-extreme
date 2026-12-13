@@ -141,6 +141,18 @@ class PlaybackController(
     private var serviceFailures = 0
     private var warmTimeout: Runnable? = null
     private val returning = LiveReturn()
+    private val forecast = LiveForecast()
+    private val prewarm = LivePrewarm()
+    private var traffic = LiveTraffic()
+    private var lastMeterAt = -1L
+    private var lastReportAt = -1L
+    private var previousLost = 0L
+    private var pacing = false
+    @Volatile private var urgent = true
+    @Volatile private var liveHeaders: Map<String,String> = LiveHeaders.build(null,true,3000)
+    private var overlapFloor = Long.MAX_VALUE
+    private var overlapAt = -1L
+    private val waitNetwork = RecoveryNetwork(context)
     @Volatile private var edgeClock: LiveEdgeClock? = null
     private var lastSenderUs: Long? = null
     private var lastPlaylistPoint: PlaylistPoint? = null
@@ -215,14 +227,23 @@ class PlaybackController(
 
     // Live requests share the same connection slot. Never use a cached playlist or
     // resend the file byte position of a previous linear transport.
-    private fun liveEngine() = newLiveEngine(1)
-    private fun newLiveEngine(retries: Int) = ResilientHttpEngine(
+    private fun liveEngine() = newLiveEngine(1,false)
+    private fun newLiveEngine(retries: Int, linear: Boolean = true) = ResilientHttpEngine(
+            opener = com.hfrc.ottnavigator.uhdextreme.playback.net.UrlConnectionHttpOpener { address ->
+                if (!linear) null else prewarm.take(address)?.also {
+                    Log.i("UHDRESERVE","prewarm=consumed activeHttp=" + connectionLimiter.active)
+                }
+            },
+            openFromZero = linear,
+            reportRange = { status,requested,verified ->
+                if (linear || requested) Log.i("UHDRESERVE","http=$status range=$requested partial=$verified")
+            },
             policy = HttpRetryPolicy(maxRetries = retries, baseDelayMs = 180L),
             hooks = resilienceHooks, limiter = connectionLimiter,
-            connectTimeoutMs = 3_500, readTimeoutMs = 4_500,
+            connectTimeoutMs = 3_500, readTimeoutMs = if (linear) LiveReconnect.readWindow(lastRule?.buffer) else 4500,
             headersProvider = {
-                externalHeaders().filterKeys { !it.equals("Cache-Control",true) && !it.equals("Pragma",true) } +
-                    mapOf("Cache-Control" to "no-cache, no-store", "Pragma" to "no-cache")
+                val lab = liveHeaders
+                externalHeaders().filterKeys { name -> lab.keys.none { it.equals(name,true) } } + lab
             },
         )
     private val freshLiveHttp = DefaultDataSource.Factory(context, ResilientDataSource.Factory(::liveEngine))
@@ -230,15 +251,20 @@ class PlaybackController(
     private fun linearLive(): DataSource.Factory {
         val expected = playbackGeneration
         val slot = nextSlot
+        val meter = traffic
         // A single policy owns each live reconnect. Do not multiply its attempts at the HTTP layer.
         val retries = if (returning.recovering) 0 else 1
         return DataSource.Factory {
             val transport = ResilientDataSource { newLiveEngine(retries) }.apply { liveSlot = slot }
-            LiveBody(transport,cutProbe::take) { kind ->
+            val ahead = LiveReadAhead(meter,transport::availableBytes) { b,offset,length ->
+                transport.read(b,offset,length)
+            }
+            LiveBody(transport,cutProbe::take,ahead) { kind ->
                 val detected = SystemClock.elapsedRealtime()
                 mainHandler.post {
                     if (expected == playbackGeneration && active && !released) {
-                        Log.i("UHDLIVE","bodyCut=$kind notifyMs=" + (SystemClock.elapsedRealtime()-detected) +
+                        Log.i("UHDLIVE","bodyCut=$kind quietMs=" +
+                            (if (meter.lastByte < 0) -1L else detected-meter.lastByte) + " notifyMs=" + (SystemClock.elapsedRealtime()-detected) +
                             " activeHttp=" + connectionLimiter.active)
                         requestLiveReturn(kind,canWarm = true)
                     }
@@ -304,10 +330,11 @@ class PlaybackController(
         hintUhd = NativeLiveRouting.hint(title)
     }
     val prioritiseVideo: Boolean
-        get() = active && liveStream && (!renderedFirstFrame || bufferMs() < 15_000L)
+        get() = active && liveStream && exoPlayer.playWhenReady && errorMessage == null &&
+            (!renderedFirstFrame || returnPending || urgent || bufferMs() < (lastRule?.buffer?.minMs ?: 15000))
     val cadenceFps: Float
         get() = if (renderedFirstFrame && liveStream) shaderEffects.liveBudget.measuredFps else 0f
-    private var lastRule: LabRule? = null
+    @Volatile private var lastRule: LabRule? = null
     private var lastAdvice: Advice? = null
     private var lastStable = false
     private fun updateLab(height: Int) {
@@ -322,11 +349,61 @@ class PlaybackController(
         lastStable = stable
         val start = if (stable) maxOf(2000,rule.startMs) else rule.startMs
         loadPolicy.reserve.configure(start,rule.resumeMs,rule.targetMs)
+        loadPolicy.reserve.protect(rule.targetMs,rule.buffer.maxBytes,urgent,rule.buffer.stallMs)
+        liveHeaders = LiveHeaders.build(rule,urgent,loadPolicy.reserve.target)
         shaderEffects.liveBudget.tune(if (stable) 0f else rule.denoise,
             when { stable -> 0.16f; advice == Advice.DETAIL -> 0.29f; else -> 0.23f })
         Log.i("UHDLAB","profile=" + rule.id + " startMs=" + start + " resumeMs=" + rule.resumeMs +
             " targetMs=" + minOf(rule.targetMs,loadPolicy.reserve.maxMs) + " stable=" + stable +
             " advice=" + advice.name + " requestedHeight=" + rule.requestedHeight)
+    }
+    private fun reservePace(enabled: Boolean) {
+        if (enabled == pacing) return
+        val params = exoPlayer.playbackParameters
+        // Respect manual speed and passthrough; never retime video independently of audio.
+        if (enabled && (params.speed != 1f || params.pitch != 1f)) return
+        if (!enabled && params.speed != 0.985f) { pacing = false; return }
+        runCatching {
+            exoPlayer.setPlaybackSpeed(if (enabled) 0.985f else 1f)
+            pacing = enabled
+        }
+    }
+
+    private fun sampleReserve(now: Long) {
+        val rule = lastRule ?: return
+        if (now-lastMeterAt < 350L || errorMessage != null || !exoPlayer.playWhenReady) return
+        lastMeterAt = now
+        val segmented = currentFormat == StreamFormat.HLS
+        val reserve = loadPolicy.reserve
+        val level = bufferMs()
+        val running = exoPlayer.isPlaying && renderedFirstFrame
+        val recovering = returning.recovering || returnPending
+        val lost = droppedFrameCount
+        val holdingMemory = reserve.phase == LiveReserve.Phase.MEMORY
+        val sample = forecast.sample(rule.id,rule.buffer,now,traffic.total,traffic.lastByte,
+            exoPlayer.currentPosition,level,exoPlayer.isLoading && !holdingMemory,running,recovering,
+            !nativeOnly && shaderEffects.status().mode != ShaderMode.HOLD_NATIVE,
+            lost > previousLost,reserve.maxMs,segmented)
+        previousLost = lost
+        val changed = urgent != sample.urgent || reserve.target != sample.goal
+        urgent = sample.urgent
+        reserve.protect(sample.goal,rule.buffer.maxBytes,urgent,rule.buffer.stallMs)
+        traffic.reads = sample.reads
+        if (changed) liveHeaders = LiveHeaders.build(rule,urgent,sample.goal)
+        if (!segmented && running && !recovering && rule.buffer.prediction &&
+            (sample.prepare || level < sample.caution || now-requestMs < 5500L)) {
+            currentUrl?.let { prewarm.request(it,now) }
+        }
+        reservePace(sample.paced && !holdingMemory && !tunnelHookEnabled && sync.pcmActive &&
+            currentFormat == StreamFormat.MPEG_TS && !recovering && running)
+        if (now - lastReportAt >= 5000L || sample.prepare && now-lastReportAt >= 1500L) {
+            lastReportAt = now
+            Log.i("UHDRESERVE","profile=" + rule.id + " reserveMs=$level goalMs=" + sample.goal +
+                " warnMs=" + sample.caution + " loading=" + exoPlayer.isLoading + " urgent=$urgent" +
+                " reads=" + traffic.reads + " extra=" + traffic.extraReads + " kbps=" + sample.kbps +
+                " quietMs=" + sample.silent + " bytes=" + reserve.usedBytes + " cap=" + reserve.byteLimit +
+                " speed=" + exoPlayer.playbackParameters.speed + " phase=" + reserve.phase)
+        }
     }
     private var lastFill = ""
     private var requestMs = 0L
@@ -397,13 +474,17 @@ class PlaybackController(
         override fun run() {
             if (released || !active || !liveStream || errorMessage != null) return
             val now = SystemClock.elapsedRealtime()
+            sampleReserve(now)
             val visible = exoPlayer.videoFormat == null || (surfaceWidth > 0 && surfaceHeight > 0)
             val rebuffering = !returnPending && hasPlayed && renderedFirstFrame && visible &&
                 exoPlayer.playWhenReady && !exoPlayer.isPlayingAd &&
                 exoPlayer.playbackSuppressionReason == Player.PLAYBACK_SUPPRESSION_REASON_NONE &&
                 exoPlayer.playbackState == Player.STATE_BUFFERING
             val level = if (rebuffering) bufferMs() else 0L
-            if (underflow.expired(now,rebuffering && level < 250) ||
+            // A short low-water sample must not cancel a healthy refill.
+            val receiving = exoPlayer.isLoading && traffic.lastByte >= 0 &&
+                now - traffic.lastByte in 0L..750L
+            if (underflow.expired(now,rebuffering && level < 250 && !receiving) ||
                 partial.expired(now,rebuffering,if (rebuffering) exoPlayer.currentPosition else 0L,level)) {
                 requestLiveReturn("empty")
                 return
@@ -516,6 +597,11 @@ class PlaybackController(
             override fun onTimelineChanged(timeline: Timeline, reason: Int) {
                 if (!testMode && currentFormat == StreamFormat.HLS && !timeline.isEmpty &&
                     exoPlayer.isCurrentMediaItemLive && !currentUrl.orEmpty().contains("timeshift",true)) {
+                    if (!knownHlsLive) {
+                        loadPolicy.confirmHls()
+                        liveStream = true
+                        updateLab(sourceHeight.takeIf { it > 0 } ?: 720)
+                    }
                     knownHlsLive = true
                     liveStream = true
                     mainHandler.removeCallbacks(edgeRunnable)
@@ -523,6 +609,11 @@ class PlaybackController(
                 }
             }
             override fun onPlayWhenReadyChanged(playWhenReady: Boolean, reason: Int) {
+                if (!playWhenReady) {
+                    prewarm.cancel()
+                    waitNetwork.clear()
+                    reservePace(false)
+                }
                 if (!playWhenReady && returnPending && active && !released) {
                     invalidateReturn()
                     pausedCut = true
@@ -597,6 +688,8 @@ class PlaybackController(
                 if (liveStream && !returnPending && !renderedFirstFrame) {
                     serviceFailures = 0
                     returning.firstFrame(SystemClock.elapsedRealtime())?.let { duration ->
+                        waitNetwork.clear()
+                        lastRule?.let { forecast.recovered(it.id,duration) }
                         val clock = edgeClock
                         Log.i("UHDLIVE","recoveredMs=$duration attempts=" + returning.attempts +
                             " discardedBytes=" + (clock?.discardedBytes ?: 0L) + " skipped=" + (clock?.skipped ?: 0) +
@@ -760,6 +853,7 @@ class PlaybackController(
         qoe?.onPlaybackStopped("release")
         released = true
         resetEdge()
+        prewarm.release()
         handoffWorker.shutdown()
         runCatching { unbindThermal?.invoke() }
         unbindThermal = null
@@ -820,6 +914,16 @@ class PlaybackController(
             // Replace the playlist once. Repeated stop, clear and empty FX transitions
             // also flush the running video graph, even on a simple live-to-live switch.
             // The shared connection permit still serializes old and new HTTP bodies.
+            reservePace(false)
+            if (!returning.recovering) prewarm.cancel()
+            forecast.reset()
+            lastMeterAt = -1L
+            lastReportAt = -1L
+            previousLost = droppedFrameCount
+            overlapFloor = Long.MAX_VALUE
+            overlapAt = -1L
+            traffic = LiveTraffic().apply { reads = 6 }
+            urgent = true
             val wasLive = liveStream
             liveStream = !testMode && !url.contains("timeshift",true) &&
                 (url.contains("/live/") || (knownHlsLive && format == StreamFormat.HLS))
@@ -836,9 +940,10 @@ class PlaybackController(
             requestMs = startupAt
             decoderLoss = -1
             lastFill = ""
-            loadPolicy.select(liveStream && format == StreamFormat.MPEG_TS, returning.recovering)
+            loadPolicy.select(liveStream && (format == StreamFormat.MPEG_TS ||
+                format == StreamFormat.HLS && knownHlsLive),returning.recovering)
             lastRule = null
-            updateLab(sourceHeight.takeIf { it > 0 } ?: 720)
+            updateLab(if (hintUhd) 2160 else if (returning.recovering && sourceHeight > 0) sourceHeight else 720)
             streamRate = Float.NaN
             sourceWidth = 0
             sourceHeight = 0
@@ -853,12 +958,14 @@ class PlaybackController(
             exoPlayer.setMediaSource(buildMediaSource(url, format),true)
             exoPlayer.prepare()
             exoPlayer.play()
+            waitNetwork.clear()
             lastSwitch = "requested " + reason
             Log.i(
                 TAG_SWITCH,
                 "switch result=requested reason=" + reason + " format=" + format.name,
             )
         } catch (t: Throwable) {
+            waitNetwork.clear()
             errorMessage = "start failed: " + t.javaClass.simpleName
             lastSwitch = "failed " + reason
             Log.w(TAG_SWITCH, "switch result=failed reason=" + reason + " detail=" + t.javaClass.simpleName)
@@ -1241,6 +1348,8 @@ class PlaybackController(
     }
 
     private fun refuseLive() {
+        prewarm.cancel()
+        waitNetwork.clear()
         invalidateReturn()
         mainHandler.removeCallbacks(edgeRunnable)
         errorMessage = "El acceso al directo requiere revisión."
@@ -1249,6 +1358,9 @@ class PlaybackController(
     }
 
     private fun resetEdge() {
+        prewarm.cancel()
+        waitNetwork.clear()
+        reservePace(false)
         invalidateReturn()
         serviceWaitUntil = 0L
         serviceFailures = 0
@@ -1283,9 +1395,14 @@ class PlaybackController(
             return true
         }
         val now = SystemClock.elapsedRealtime()
+        waitNetwork.hold()
+        urgent = true
+        traffic.reads = 12
+        reservePace(false)
+        liveHeaders = LiveHeaders.build(lastRule,true,loadPolicy.reserve.target)
         if (reason == "service") {
             serviceFailures = minOf(serviceFailures + 1,3)
-            serviceWaitUntil = now + LiveReconnect.serviceWait(serviceFailures)
+            serviceWaitUntil = now + LiveReconnect.cooldown(serviceFailures,bufferMs(),lastRule?.buffer)
         }
         // Only selected live, recoverable events reach this path. Permanent access and
         // decoder errors retain their own separate limits in handlePlayerError.
@@ -1295,7 +1412,9 @@ class PlaybackController(
         val ticket = ++returnEpoch
         returnPending = true
         mainHandler.removeCallbacks(edgeRunnable)
-        val due = maxOf(now+delay,serviceWaitUntil)
+        val bounded = LiveReconnect.idle(delay,returning.attempts,bufferMs(),lastRule?.buffer)
+        val due = maxOf(now+bounded,serviceWaitUntil)
+        publish()
         Log.i("UHDLIVE","cut=$reason attempt=" + returning.attempts + " delayMs=" + (due-now) + " clock=" + (edgeClock?.submittedUs != null) +
             " reserveMs=" + bufferMs() + " activeHttp=" + connectionLimiter.active)
         val retry = object : Runnable {
@@ -1316,7 +1435,7 @@ class PlaybackController(
                 val wait = LiveReconnect.waitForReturn(offline,if (wasOffline) serviceWaitUntil else due,current)
                 if (offline && !wasOffline) Log.i("UHDLIVE","waitingForNetwork=true")
                 wasOffline = wasOffline || offline
-                if (wait > 0) { mainHandler.postDelayed(this,wait); return }
+                if (wait > 0) { mainHandler.postDelayed(this,if (offline) minOf(500L,wait) else wait); return }
                 pendingRetry = null
                 if (canWarm && LiveReconnect.shouldPrime(currentFormat == StreamFormat.MPEG_TS,
                         exoPlayer.isPlaying,bufferMs()) && url.startsWith("http",true)) {
@@ -1330,12 +1449,22 @@ class PlaybackController(
     }
 
     private fun warmReturn(url: String, expected: Long, ticket: Long) {
-        val limit = if (sourceHeight >= 2160) 1024 * 1024 else 384 * 1024
+        val clock = edgeClock
+        val candidate = if (clock?.submittedUs != null)
+            LiveCandidate(exoPlayer.audioFormat != null) else null
+        val limit = if (candidate != null) (if (sourceHeight >= 2160) 12 else 6) * 1024 * 1024
+            else if (sourceHeight >= 2160) 1024 * 1024 else 384 * 1024
         val start = SystemClock.elapsedRealtime()
         // Bounded even if an opener never returns. Cancellation never releases the HTTP
         // permit early. A late result is closed by the generation check below.
-        val expiry = Runnable {
-            if (ticket == returnEpoch && expected == playbackGeneration && active && !released && returnPending) {
+        val expiry = object : Runnable {
+            override fun run() {
+                if (ticket != returnEpoch || expected != playbackGeneration || !active || released || !returnPending) return
+                if (SystemClock.elapsedRealtime() - start < 60_000L &&
+                    candidate?.progressing(clock?.submittedUs) == true) {
+                    mainHandler.postDelayed(this,2500L)
+                    return
+                }
                 invalidateReturn()
                 requestLiveReturn("warm")
             }
@@ -1345,7 +1474,11 @@ class PlaybackController(
         preparing = handoffWorker.submit {
             var fault = LiveFault.NETWORK
             val body = try {
-                LiveHandoff.prepare(newLiveEngine(0),url,limit)
+                if (candidate == null) LiveHandoff.prepare(newLiveEngine(0),url,limit)
+                else LiveHandoff.prepare(newLiveEngine(0),url,limit,
+                    mayRoll = { candidate.mayRoll(clock?.submittedUs) }) { input ->
+                    LiveCandidateReader.inspect(input,candidate) { clock?.submittedUs }
+                }
             } catch (failure: Exception) {
                 fault = LiveReconnect.classify(failure,(failure as? ResilientHttpException)?.failure?.statusCode,0)
                 null
@@ -1363,8 +1496,14 @@ class PlaybackController(
                 warmTimeout = null
                 preparing = null
                 Log.i("UHDLIVE","warmMs=" + (SystemClock.elapsedRealtime()-start) +
-                    " prefixBytes=" + (body?.size ?: 0) + " activeHttp=" + connectionLimiter.active)
-                if (body != null) {
+                    " prefixBytes=" + (body?.size ?: 0) + " rolledBytes=" + (body?.rolled ?: 0) + " activeHttp=" + connectionLimiter.active)
+                if (body != null && candidate != null && !candidate.ready(clock?.submittedUs)) {
+                    // The hardware renderer crossed the proposed splice point.
+                    handoffWorker.execute { body.close() }
+                    returnPending = false
+                    requestLiveReturn("stale",canWarm=true)
+                } else if (body != null) {
+                    Log.i("UHDLIVE","candidateVerified=" + (candidate != null) + " reserveMs=" + bufferMs())
                     installReturn(url,expected,body)
                 } else {
                     // Never replace a queued, playable source with an unsuccessful prefetch.
@@ -1425,10 +1564,14 @@ class PlaybackController(
                 })
         }
         if (exoPlayer.playWhenReady && exoPlayer.playbackState == Player.STATE_BUFFERING &&
-            !renderedFirstFrame && startupAt >= 0 && SystemClock.elapsedRealtime() - startupAt > 25000L) {
+            !renderedFirstFrame && startupAt >= 0 && SystemClock.elapsedRealtime()-startupAt >
+                (if (returning.recovering) 12_000L else 25_000L)) {
             val left = edgeClock?.overlapRemainingUs ?: -1L
-            if (left > 0 && SystemClock.elapsedRealtime() - startupAt < 90_000L) return
-            if (bufferMs() == 0L && (waitingForTracks || hasPlayed || returning.recovering)) {
+            val now = SystemClock.elapsedRealtime()
+            if (left > 0 && left < overlapFloor) { overlapFloor = left; overlapAt = now }
+            if (left > 0 && now-overlapAt < 5_000L && now-startupAt < 90_000L) return
+            if (hasPlayed || returning.recovering || (waitingForTracks && bufferMs() == 0L)) {
+                if (!waitingForTracks && bufferMs() >= 1000L) resetGraph = true
                 requestLiveReturn("no_input")
                 return
             }
@@ -1491,6 +1634,7 @@ class PlaybackController(
         qoe?.onBufferLevel(bufferMs())
         if (liveStream) {
             val now = SystemClock.elapsedRealtime()
+            if (returnPending || returning.recovering) sampleReserve(now)
             if (exoPlayer.playWhenReady && now-lastCoachTick >= 950L) {
                 lastCoachTick = now
                 PlaybackCoach.sample(bufferMs(),droppedFrameCount,exoPlayer.isPlaying,thermal.name,
@@ -1612,7 +1756,7 @@ class PlaybackController(
                 bufferMs = bufferMs(),
                 thermal = thermal,
                 statsLine = lastStatsLine,
-                lastSwitch = if (active && liveStream && returning.recovering && !exoPlayer.isPlaying)
+                lastSwitch = if (active && liveStream && returning.recovering)
                     "live_return " + returning.attempts else lastSwitch,
                 digits = directEntry.text,
                 videoFormat = exoPlayer.videoFormat?.takeIf { renderedFirstFrame }?.let { "${it.width}×${it.height} · ${it.sampleMimeType}" +
