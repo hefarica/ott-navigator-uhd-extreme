@@ -1918,6 +1918,9 @@ private fun InfoPanel(
 @Composable
 private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayout, onHome: () -> Unit) {
     val snapshot = state.playback
+    // Re-read the service hand-off so a controller that appears after the first composition
+    // actually reaches the PlayerView (otherwise audio can play with no video surface).
+    val serviceConnected = state.serviceConnected
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         AndroidView(
             factory = { context ->
@@ -1931,7 +1934,10 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
                     )
                 }
             },
-            update = { view -> view.player = AppGraph.controller?.exoPlayer },
+            update = { view ->
+                val player = if (serviceConnected) AppGraph.controller?.exoPlayer else null
+                if (view.player !== player) view.player = player
+            },
             modifier = Modifier.fillMaxSize(),
         )
         if (!snapshot.renderedFirstFrame) {
