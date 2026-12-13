@@ -4,6 +4,15 @@
 
 Este procedimiento sirve para actualizar sin perder una cuenta, recuperar un directo y decidir si una versión puede avanzar a homologación. El operador del mando y el responsable de registrar las medidas deben coordinarse. Una sola persona opera el dispositivo durante cada prueba.
 
+## Recuperar la copia 31 en el Xiaomi
+
+1. Verificar la etiqueta `xiaomi-retorno-31-20261213` con `git rev-parse "xiaomi-retorno-31-20261213^{commit}"`. Debe corresponder a `85e7b04299c8f61d496e3edd59a48af9059bd537`.
+2. Localizar `OTT-UHD-Cristal-31-Retorno-Xiaomi.apk` en Descargas. Verificar con `Get-FileHash -Algorithm SHA256 $apk` la huella del [SSOT](SSOT-APK.md) y comparar ambos certificados. Conservar el original separado de la salida de Gradle. Una reconstrucción posterior difirió en cinco clases de interfaz.
+3. Reservar el equipo y la conexión, comprobar la selección actual y seguir la actualización de la sección 3. Si la huella ya coincide, omitir la instalación. Mantener los datos, la cuenta y el perfil.
+4. Comprobar en orden la autenticación, la lectura del directorio, el índice y la emisión seleccionada. Registrar primer cuadro, progreso de vídeo y audio, descartes y reserva antes de cambiar de canal. [Ver medición de retorno](evidence/live-edge-31-2026-12-13.json).
+5. En una prueba de recuperación, separar el momento del corte, la preparación de la nueva lectura, el último cuadro presentado y el primero nuevo. Registrar `firstDeltaUs` y `clockReset` cuando estén disponibles. Un reinicio de reloj deja la repetición sin verificar.
+6. Mantener los ensayos de guía y Lua en sus ramas. Antes de integrar, repetir la misma sucesión de canales con y sin actualización de metadatos y comparar resultados en condiciones equivalentes.
+
 ## 1. Preparación
 
 1. Identificar el equipo por modelo, versión Android, firmware, ABI, modo HDMI y tipo de salida de audio. Registrar si se escucha por TV, barra, receptor o Bluetooth. Mantener la misma salida durante toda comparación.
@@ -27,7 +36,7 @@ if ($LASTEXITCODE -ne 0) { throw 'Falló la validación de Android' }
 Get-ChildItem .\app\build\outputs\apk\base\debug -Filter *.apk | Get-FileHash -Algorithm SHA256
 ```
 
-Comprobar los XML de cada tarea en `build/test-results`. Contar una vez cada combinación de módulo y variante. El piloto terminó en 24 s con caché de Gradle, 262 tareas, 14 ejecutadas y 248 al día. Hubo 1.055 pruebas aprobadas, 26 omitidas previamente en `MechanicsGoldenTest` y cero fallos. Se comprobó la igualdad binaria de 62 archivos de ensayo con sus objetos Git tras corregir la conversión de finales de línea. Ante un fallo de huella, verificar `git ls-files --eol` y `git hash-object --no-filters` antes de modificar archivos. Conservar las sumas de verificación de referencia.
+Comprobar los XML de cada tarea en `build/test-results`. Contar una vez cada combinación de módulo y variante. La validación del retorno 31 terminó con 1.067 aprobadas, 26 omitidas y cero fallos en dos ejecuciones de 35 y 156 segundos. El piloto anterior, versión 29, terminó en 24 s con caché de Gradle, 262 tareas, 14 ejecutadas y 248 al día. Hubo 1.055 pruebas aprobadas, 26 omitidas previamente en `MechanicsGoldenTest` y cero fallos. Se comprobó la igualdad binaria de 62 archivos de ensayo con sus objetos Git tras corregir la conversión de finales de línea. Ante un fallo de huella, verificar `git ls-files --eol` y `git hash-object --no-filters` antes de modificar archivos. Conservar las sumas de verificación de referencia.
 
 El conjunto cubre Android local. La comprobación independiente del servidor y el resultado de un flujo remoto de CI deben figurar por separado. El flujo `ci.yml` en este corte se activa con una solicitud de integración o con envíos a `master` y `fix/playback`.
 

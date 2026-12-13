@@ -4,7 +4,7 @@
 
 UHD Extreme busca que una señal IPTV se pueda ver de principio a fin en un reproductor compacto conectado a un televisor 4K. El reto práctico es decidir cuándo dedicar recursos a mejorar el detalle y cuándo reservarlos para que avancen el sonido y la imagen.
 
-**Hito en el Xiaomi MiTV-AFMU1.** En Sky Sports Main Events 4K, canal 4441 del catálogo de prueba, recuperamos una pista AAC identificada por el transporte como Dolby. Con la nueva APK se observaron vídeo HEVC de 3840 × 2160, presentación a 50 fps en una ventana corta y salida PCM estéreo a 48 kHz. La apertura requirió un reintento. La sincronía labial sigue pendiente de verificación en el televisor.
+**Hito en el Xiaomi MiTV-AFMU1.** En Sky Sports Main Events 4K, canal 4441 del catálogo de prueba, recuperamos una pista AAC identificada por el transporte como Dolby. En el piloto anterior de la versión 29 se observaron vídeo HEVC de 3840 × 2160, presentación a 50 fps en una ventana corta y salida PCM estéreo a 48 kHz. La apertura requirió un reintento. La sincronía labial sigue pendiente de verificación en el televisor.
 
 | Para qué | Documento |
 |---|---|
@@ -28,6 +28,10 @@ Esta rama contiene una compilación de prueba. La homologación sigue abierta en
 Se conserva a continuación la documentación previa para reproducir los ensayos históricos. Para interpretar resultados de esta rama, consulta primero el SSOT del corte.
 
 # OTT Navigator UHD Extreme — Android port
+
+**Punto de retorno de Xiaomi 31** · [Código etiquetado](https://github.com/hefarica/ott-navigator-uhd-extreme/tree/xiaomi-retorno-31-20261213) · [Huella de la copia instalada](docs/SSOT-APK.md) · [Cómo restaurarla](docs/SOP-APK.md) · [Mediciones del directo](docs/evidence/live-edge-31-2026-12-13.json)
+
+El 13 de diciembre se recuperó la reproducción en el Xiaomi con Cristal 31. La señal observada fue 720p sobre superficie UHD, con salida PCM y descartes de vídeo pendientes de optimizar. Las ramas `respaldo/continuidad-33-20261213` y `respaldo/guia-36-20261213` conservan las pruebas posteriores.
 
 Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Android app
 (`:app`) with a probe-driven compatibility layer, Media3 playback and the Xtream/M3U/XMLTV

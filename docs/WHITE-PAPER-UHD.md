@@ -7,9 +7,17 @@ Ingeniería de reproducción IPTV en un dispositivo compacto conectado a un tele
 
 En el canal Sky Sports Main Events 4K había datos de red suficientes para recibir vídeo, pero el reproductor se quedaba sin avanzar. Tras recuperar la imagen apareció otro problema. Faltaba el sonido. El usuario confirmó después que había vuelto y señaló un desfase. Fueron tres observaciones distintas de la misma emisión.
 
-La contribución del piloto consiste en identificar la pista que impedía arrancar, recuperar el AAC del propio transporte y mantener una salida de vídeo UHD en el Xiaomi. La corrección vive en el lector común de MPEG-TS. No contiene números de canal, nombres de ligas ni una lista de proveedores. En la versión instalada se midieron 50 cuadros por segundo en una ventana de 2,52 s, salida de audio estéreo a 48 kHz y una reserva de más de 20 s en régimen estable. Todavía falta validar el instante audible respecto a la acción visible.
+La contribución del piloto consiste en identificar la pista que impedía arrancar, recuperar el AAC del propio transporte y mantener una salida de vídeo UHD en el Xiaomi. La corrección vive en el lector común de MPEG-TS. No contiene números de canal, nombres de ligas ni una lista de proveedores. En el piloto 29 se midieron 50 cuadros por segundo en una ventana de 2,52 s, salida de audio estéreo a 48 kHz y una reserva de más de 20 s en régimen estable. Todavía falta validar el instante audible respecto a la acción visible.
 
 El objetivo del proyecto es conservar la mejor representación que pueda sostener el conjunto formado por la señal, el reproductor, la salida HDMI y el televisor. En una transmisión deportiva, mantener el movimiento y el sonido del balón puede aportar más que aplicar una segunda pasada de nitidez que obligue a perder cuadros.
+
+## Qué cambió al volver a la versión 31
+
+En la [prueba de retorno](evidence/live-edge-31-2026-12-13.json), el directorio de 26.568 canales apareció en 4,032 s, incluidos 2,620 s de autenticación. En una apertura previa la autenticación había tardado 24,610 s. El catálogo local seguía esperando esa operación. Conviene medir las dos etapas y ensayar una vista local de solo lectura mientras se confirma la sesión. Las versiones se probaron en momentos distintos. La variación impide atribuir el fallo a una sola modificación.
+
+La reserva tiene dos usos. Sostiene la imagen ante una caída y da tiempo a preparar la lectura siguiente una vez cerrada la anterior. En un corte controlado, preparar 66.475 bytes llevó 1,610 s. Al cambiar aún quedaban 17,692 s de reserva. El primer cuadro nuevo llegó 3,295 s después del corte. Ese intervalo incluye la reproducción de cuadros ya recibidos. Para conocer la interrupción visible hace falta medir entre presentaciones en pantalla.
+
+La imagen mejorada también tiene un coste. En Ziggo Sport 1 HD, con 720p de entrada y superficie UHD, el contador de descartes pasó de 100 a 537 mientras el audio seguía avanzando. La reserva rozaba los 24 s al final. Conviene comparar en el mismo equipo y sobre el mismo fragmento la salida directa y la filtrada, registrar los tiempos entre cuadros y reducir el trabajo gráfico si aumentan las pérdidas. La cantidad de datos almacenados por sí sola no demuestra fluidez.
 
 ## 1. Qué enseñó el canal 4441
 

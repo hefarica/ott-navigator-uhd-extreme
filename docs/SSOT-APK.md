@@ -10,18 +10,22 @@ Esta ficha identifica el ejecutable instalado, su código y la evidencia disponi
 |---|---|
 | Producto y ámbito | `com.hfrc.ottnavigator.uhdextreme` · variante `baseDebug` · laboratorio local |
 | Rama de producto incorporada | `fix/playback` en `bd3bfa2ad7eeb401c662cfe946d632aa9a704f66` |
-| Código instalado | `61ccc127ba29a813f4521780bc7059e77d94ccd5` |
-| Árbol Git de `app` | `37a6fd8afac577a43b004262786053b971b78b24` |
+| Punto de retorno | `xiaomi-retorno-31-20261213` · `85e7b04299c8f61d496e3edd59a48af9059bd537` |
+| Árbol Git de `app` | `06557ea0fc10abf43bcf6b18917ffef428b495b4` |
 | Árbol Git de `module/shaders` | `3152f389b684186fbee8373d160a2cd76d0adb71` |
-| SHA-256 del archivo instalado | `C696140F63B3C116DAF94F43954DAFDA42ADE7119DCF1002696AD8FE180DA0BE` |
+| SHA-256 del archivo instalado | `E8BA1AA8B986FE7D8BCAC88D8255546DA7599F25E82FBB9463D80D4E94AAC949` |
 | Plataforma observada | Xiaomi MiTV-AFMU1, Android 14, salida conectada a TV UHD |
 | Referencia de interacción | OTT Navigator 1.7.6.1, compilación 26111201 observada en el mismo equipo |
-| Pruebas Android locales | 14 tareas de prueba y ensamblado de `baseDebug`. 1.081 casos registrados, 1.055 aprobados, 26 omitidos por `MechanicsGoldenTest` y cero fallos |
-| Evidencia cuantitativa | [Registro del canal 4441](evidence/sky-4441-2026-12-13.json) · [Cómo reproducir las pruebas](SOP-APK.md) |
+| Pruebas Android locales | 14 tareas de prueba y ensamblado de `baseDebug`. 1.093 casos registrados, 1.067 aprobados, 26 omitidos por `MechanicsGoldenTest` y cero fallos |
+| Evidencia cuantitativa | [Retorno 31](evidence/live-edge-31-2026-12-13.json) · [Registro anterior del canal 4441](evidence/sky-4441-2026-12-13.json) · [Cómo reproducir las pruebas](SOP-APK.md) |
 
 Una nueva compilación debe recibir su propia huella. La firma de prueba, el APK, los datos del proveedor y las claves del usuario permanecen fuera del repositorio. Una revisión posterior exclusivamente documental puede apuntar al mismo árbol ejecutable.
 
-**Ventana de 10 min 53 s en el 4441.** Se registraron 32.644 cuadros de vídeo y 30 pérdidas del decodificador, 28 de ellas durante el primer minuto. Las 563 muestras de progreso mostraron avance de audio y vídeo. Se observó una reserva final de 23,216 s y la pantalla permanecía activa más de 600 s después de la última pulsación. La medición a intervalos no descarta microcortes entre muestras.
+**Retorno a Cristal 31, 13 de diciembre de 2026.** El Xiaomi abrió 26.568 canales guardados en 4,032 s. En Ziggo Sport 1 HD el primer cuadro tardó 5,913 s. Con la ruta de imagen activa avanzaron el vídeo y la salida PCM. A los 43,5 s de posición, el contador del decodificador registraba 537 cuadros descartados. La medición posterior de reserva dio 23,938 s. La entrada era 1280 × 720 y la superficie 3840 × 2160. La fluidez y la sincronía siguen en evaluación.
+
+La copia de retorno se identifica por sus 13.602.997 bytes y por el SHA-256 de la tabla. La recompilación difirió en `classes4.dex`, que contiene código de interfaz. Coincidieron las otras 433 entradas comparadas, excluidas las firmas. Se conservó el binario original. Los trabajos posteriores viven en `respaldo/continuidad-33-20261213` y `respaldo/guia-36-20261213`. La 32 fue un ensayo del módulo Lua.
+
+**Referencia histórica de la versión 29. Ventana de 10 min 53 s en el 4441.** Se registraron 32.644 cuadros de vídeo y 30 pérdidas del decodificador, 28 de ellas durante el primer minuto. Las 563 muestras de progreso mostraron avance de audio y vídeo. Se observó una reserva final de 23,216 s y la pantalla permanecía activa más de 600 s después de la última pulsación. La medición a intervalos no descarta microcortes entre muestras.
 
 ## Mapa de responsabilidades
 
@@ -33,11 +37,13 @@ Los enlaces de código parten de [la aplicación](../app/src/main/kotlin/com/hfr
 | Directorio | `ingest/CatalogSnapshot.kt`, `ingest/IngestController.kt`, `ingest/IngestSettingsStore.kt` | Copia cifrada, primera página de 96 entradas e índice completo fuera del hilo de interfaz. En una apertura se midieron 0,87 s y 5,09 s respectivamente para un total de 26.568 entradas. La URL de reproducción la genera el cliente actual. |
 | Guía, imágenes y biblioteca | `ui/CrystalTv.kt` | Consulta EPG tras 420 ms de foco, hasta 75 guías en memoria, favoritos e historial. Dos descargas de logotipos simultáneas como máximo y caché en memoria. El archivo depende del proveedor. Quedan pendientes cobertura total de EPG, VOD y previsualización en movimiento. |
 | Conexión y reserva | `playback/net/ResilientDataSource.kt`, `DualEwmaBandwidthMeter.kt`, `playback/LiveLoadControl.kt`, `LiveReserve.kt` | Una emisión a la vez. Arranque, llenado, crucero y recuperación en MPEG-TS en directo. El resto conserva el plan de carga base. Una señal de bitrate único limita la adaptación disponible. |
-| Avance | `playback/LiveProgress.kt`, `PlaybackController.kt` | El control comprueba avance de posición y cuadros cuando corresponde. Tras 8 s sin progreso permite dos reaperturas, con recuperación del presupuesto tras 60 s sanos. Los errores de apertura se tratan por separado. |
+| Avance | `playback/LiveProgress.kt`, `PlaybackController.kt` | El control comprueba avance de posición y cuadros cuando corresponde. El controlador configura 1,6 s para detectar falta de progreso y comprueba aparte la reserva inferior a 250 ms durante 400 ms de espera tras arrancar. El relevo en directo comparte un límite de intentos y recupera ese presupuesto tras 15 s de reproducción continua. Los errores de apertura se tratan por separado. |
 | Transporte y audio | [LiveTsReaders.kt](../app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/LiveTsReaders.kt), [ChannelAudioSync.kt](../app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/ChannelAudioSync.kt) | Busca secuencias ADTS coherentes en pistas declaradas Dolby y mantiene el reloj AAC. Ajuste manual PCM de −12 a +12 s por canal. La fase respecto a los labios requiere contraste audiovisual. |
 | Superficie y cadencia | `ui/MatchCadence.kt`, `ui/CrystalTv.kt` | Prefiere un múltiplo compatible a igual resolución si hay cadencia fiable. El Xiaomi cambió de 59,94 a 50 Hz en una prueba de 720p50. La vista visible solicita mantener la pantalla activa al reproducir o llenar el búfer. |
 | Imagen | `playback/PlaybackShaderController.kt`, `NativeLiveRouting.kt`, `EasuEffect.kt`, `LiveFrameBudget.kt` | Escalado direccional inspirado en EASU, reducción espacial de ruido y nitidez acotada. FIT, MOBILE y DETAIL indican carga de filtrado. En el 4441 se midió la ruta directa y no se atribuye ningún filtro GPU a esa muestra. |
 | Laboratorio y asistencia | `ui/LabActivity.kt`, `playback/LabPolicy.kt`, `LabStore.kt`, `PlaybackCoach.kt` | Importación, validación, persistencia y selección local. El asistente opcional y Telegram tienen controles limitados. No se probaron servicios externos con credenciales reales. |
+
+En un cierre de lectura MPEG-TS, `LiveBody` libera la conexión y `LiveHandoff` prepara el siguiente cuerpo mientras queda vídeo disponible. `LiveEdgeClock` compara las marcas de tiempo del emisor con el último cuadro enviado. Un cambio de reloj impide confirmar que la transición evitó repetir contenido.
 
 ## Contrato del LAB
 
