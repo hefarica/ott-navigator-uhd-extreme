@@ -134,24 +134,32 @@ class UhdReceiptTest {
     }
 
     @Test
-    fun `AOT_UNAVAILABLE is only valid for debug plus observed verify plus a cause`() {
-        val valid = full().copy(
-            debugBuild = true,
+    fun `AOT_UNAVAILABLE is valid for a release build with observed verify and a cause`() {
+        val releaseValid = full().copy(
+            debugBuild = false,
             aotState = UhdAotState.AOT_UNAVAILABLE,
             aotStatusObserved = UhdAotStatusObserved.VERIFY,
+            aotUnavailableCause = UhdAotUnavailableCause.ROM_FORCED,
+        )
+        assertEquals(UhdReceiptState.PASS, releaseValid.effectiveState)
+        assertTrue(releaseValid.accreditsPresentation)
+        assertNull(releaseValid.rejectionCause)
+
+        val debuggableRelease = releaseValid.copy(aotUnavailableCause = UhdAotUnavailableCause.DEBUGGABLE)
+        assertEquals(UhdReceiptState.PASS, debuggableRelease.effectiveState)
+
+        val debugValid = releaseValid.copy(
+            debugBuild = true,
             aotUnavailableCause = UhdAotUnavailableCause.DEBUGGABLE,
         )
-        assertEquals(UhdReceiptState.TESTED, valid.effectiveState)
-        assertEquals("DEBUG_BUILD", valid.rejectionCause)
+        assertEquals(UhdReceiptState.TESTED, debugValid.effectiveState)
+        assertEquals("DEBUG_BUILD", debugValid.rejectionCause)
 
-        val release = valid.copy(debugBuild = false)
-        assertEquals(UhdReceiptState.N_D, release.effectiveState)
-        assertEquals("AOT_UNAVAILABLE_INVALID", release.rejectionCause)
-
-        val observedSpeed = valid.copy(aotStatusObserved = UhdAotStatusObserved.SPEED)
+        val observedSpeed = releaseValid.copy(aotStatusObserved = UhdAotStatusObserved.SPEED)
         assertEquals(UhdReceiptState.N_D, observedSpeed.effectiveState)
+        assertEquals("AOT_UNAVAILABLE_INVALID", observedSpeed.rejectionCause)
 
-        val noCause = valid.copy(aotUnavailableCause = null)
+        val noCause = releaseValid.copy(aotUnavailableCause = null)
         assertEquals(UhdReceiptState.N_D, noCause.effectiveState)
         assertTrue(noCause.missingFields.contains("aot_unavailable_cause"))
     }
@@ -210,13 +218,14 @@ class UhdReceiptTest {
             assertEquals("AOT $declared", UhdReceiptState.PASS, receipt.effectiveState)
         }
         val unavailable = full().copy(
-            debugBuild = true,
+            debugBuild = false,
             aotState = UhdAotState.AOT_UNAVAILABLE,
             aotStatusObserved = UhdAotStatusObserved.VERIFY,
-            aotUnavailableCause = UhdAotUnavailableCause.DEBUGGABLE,
+            aotUnavailableCause = UhdAotUnavailableCause.ROM_FORCED,
         )
         assertTrue(unavailable.toJson().contains("\"aot_state\":\"AOT_UNAVAILABLE\""))
-        assertEquals(UhdReceiptState.TESTED, unavailable.effectiveState)
+        assertEquals(UhdReceiptState.PASS, unavailable.effectiveState)
+        assertTrue(unavailable.accreditsPresentation)
     }
 
     @Test

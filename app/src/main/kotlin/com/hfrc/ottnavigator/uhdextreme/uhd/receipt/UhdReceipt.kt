@@ -110,8 +110,8 @@ data class UhdApkIdentity(
  *   SHA-256 of the exact block it came from;
  * - a declared `aot_state` must match the observed status, or the receipt is TESTED/
  *   AOT_STATE_MISMATCH;
- * - AOT_UNAVAILABLE is legal only for a debug build whose observed status is still verify after
- *   a compile attempt, with cause DEBUGGABLE or ROM_FORCED; otherwise N_D;
+ * - AOT_UNAVAILABLE is legal for any build whose observed status is still verify after a compile
+ *   attempt, with cause DEBUGGABLE or ROM_FORCED; otherwise N_D;
  * - PASS/HOMOLOGATED require `debug_build=false`; debug builds are capped at TESTED;
  * - `debug_build` is mandatory for schema >= 3; schema 2 receipts remain parseable as legacy.
  *
@@ -219,11 +219,10 @@ data class UhdReceipt(
             return !declared.matches(observed)
         }
 
-    /** AOT_UNAVAILABLE is only legal for a debug build whose observed status is still verify. */
+    /** AOT_UNAVAILABLE requires an observed verify status and an explicit cause (any build). */
     private val aotUnavailableInvalid: Boolean
         get() = aotState == UhdAotState.AOT_UNAVAILABLE &&
-            !(debugBuild == true &&
-                aotStatusObserved == UhdAotStatusObserved.VERIFY &&
+            !(aotStatusObserved == UhdAotStatusObserved.VERIFY &&
                 aotUnavailableCause != null)
 
     private fun UhdAotState.matches(observed: UhdAotStatusObserved): Boolean = when (this) {
@@ -247,7 +246,6 @@ data class UhdReceipt(
         if (aotStatusObserved == null) add("aot_status_observed")
         if (aotEvidenceSha256.isNullOrBlank()) add("aot_evidence_sha256")
         if (aotState == UhdAotState.AOT_UNAVAILABLE) {
-            if (debugBuild != true) add("debug_build")
             if (aotStatusObserved != UhdAotStatusObserved.VERIFY) add("aot_status_observed")
             if (aotUnavailableCause == null) add("aot_unavailable_cause")
         }
