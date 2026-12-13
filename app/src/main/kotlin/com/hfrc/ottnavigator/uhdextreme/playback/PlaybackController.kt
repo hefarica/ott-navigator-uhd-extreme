@@ -271,6 +271,7 @@ class PlaybackController(
     }
     private var lastFill = ""
     private var requestMs = 0L
+    private var audioProbe = LiveAudioProbe()
     private var decoderLoss = -1
     private var lastCoachTick = -1000L
     private fun newPlayer(): ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough))
@@ -655,6 +656,7 @@ class PlaybackController(
             validatedRoute = false
             routePending = false
             liveProgress.reset()
+            audioProbe = LiveAudioProbe()
             retryCount = 0
         }
         currentUrl = url
@@ -725,7 +727,7 @@ class PlaybackController(
                 .setAllowChunklessPreparation(true)
                 .createMediaSource(item)
             StreamFormat.MPEG_TS -> (if (liveStream) {
-                ProgressiveMediaSource.Factory(dataSourceFactory, LiveTsExtractors())
+                ProgressiveMediaSource.Factory(dataSourceFactory, LiveTsExtractors(audioProbe))
             } else ProgressiveMediaSource.Factory(dataSourceFactory))
                 .setContinueLoadingCheckIntervalBytes(if (liveStream) 64 * 1024 else 1024 * 1024)
                 .createMediaSource(item)
@@ -963,6 +965,10 @@ class PlaybackController(
         if (liveStream && generateSequence<Throwable>(error) { it.cause }.take(10).any { it is NoSuchElementException }) {
             resetGraph = true
         }
+        if (liveStream && currentFormat == StreamFormat.MPEG_TS &&
+            audioProbe.isolate(error.errorCode in setOf(1004,4005) && exoPlayer.currentPosition < 1000L)) {
+            Log.w("UHDTS","isolate during startup " + audioProbe.stats())
+        }
         val httpStatus = httpStatusOf(error)
         if (LiveRecoveryPolicy.shouldReloadLive(
                 format = currentFormat,
@@ -1019,6 +1025,13 @@ class PlaybackController(
     private fun monitorProgress() {
         val url = currentUrl ?: return
         if (!active || !liveStream || errorMessage != null) return
+        if (currentFormat == StreamFormat.MPEG_TS && exoPlayer.playWhenReady &&
+            exoPlayer.playbackState == Player.STATE_BUFFERING && SystemClock.elapsedRealtime()-requestMs > 6_000L &&
+            exoPlayer.currentPosition < 1000L && bufferMs() < 500 && audioProbe.isolate(true)) {
+            Log.w("UHDTS","isolate audio at startup " + audioProbe.stats())
+            startPlayback(url,currentFormat,"live_audio")
+            return
+        }
         if (!startupLogged && startupAt >= 0 && !renderedFirstFrame &&
             SystemClock.elapsedRealtime() - startupAt > 8_000L) {
             startupLogged = true
@@ -1055,10 +1068,23 @@ class PlaybackController(
             shaderEffects.liveBudget.dropped(dropped - decoderLoss)
         }
         decoderLoss = dropped
+        if (eligible && !nativeOnly && Build.MODEL == "MiTV-AFMU1" && !tunnelHookEnabled &&
+            !routePending && pos in 1000L..8000L && format != null && format.height == 1080 &&
+            shaderEffects.liveBudget.measuredFps >= 47f && dropped >= 12) {
+            // A struggling 50/60 Hz FHD graph is more costly than the hardware scaler.
+            // Change once during startup. Always reassess at the next user selection.
+            hintUhd = true
+            validatedRoute = true
+            Log.w("UHDTS","native fallback for 1080p sports after drops=" + dropped)
+            startPlayback(url,currentFormat,"live_fps")
+            return
+        }
         val action = liveProgress.sample(SystemClock.elapsedRealtime(), eligible, pos, frames)
         Log.i("UHDPROGRESS", "positionMs=$pos frames=$frames decoderDrops=$dropped source=" +
             "${format?.width}x${format?.height} surface=${surfaceWidth}x$surfaceHeight " +
-            "route=" + (if (nativeOnly) "NATIVE_DIRECT" else shaderEffects.status().mode.name) + " action=$action")
+            "route=" + (if (nativeOnly) "NATIVE_DIRECT" else shaderEffects.status().mode.name) + " action=$action" +
+            " audio=" + (exoPlayer.audioFormat?.sampleMimeType ?: "none") +
+            " audioFrames=" + (exoPlayer.audioDecoderCounters?.renderedOutputBufferCount ?: -1))
         when (action) {
             LiveProgress.Action.OK -> Unit
             LiveProgress.Action.REOPEN -> startPlayback(url, currentFormat, "live_stall")
@@ -1195,7 +1221,8 @@ class PlaybackController(
                 statsLine = lastStatsLine,
                 lastSwitch = lastSwitch,
                 digits = directEntry.text,
-                videoFormat = exoPlayer.videoFormat?.takeIf { renderedFirstFrame }?.let { "${it.width}×${it.height} · ${it.sampleMimeType}" },
+                videoFormat = exoPlayer.videoFormat?.takeIf { renderedFirstFrame }?.let { "${it.width}×${it.height} · ${it.sampleMimeType}" +
+                    if (audioProbe.excluded.isNotEmpty() && exoPlayer.audioFormat == null) " · Sin audio válido" else "" },
                 error = errorMessage,
             ),
         )

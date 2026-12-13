@@ -8,6 +8,26 @@ import org.junit.Assert.*
 import org.junit.Test
 
 class SyncAudioReaderTest {
+    @Test fun isolateOnlyBrokenPidWhenStartupCannotAdvance() {
+        val p = LiveAudioProbe()
+        repeat(180) { p.packet(257); p.packet(258) }
+        repeat(20) { p.sample(258) }
+        p.bad(257)
+        assertFalse(p.isolate(false))
+        assertTrue(p.isolate(true))
+        assertEquals(setOf(257),p.excluded)
+        assertFalse(p.isolate(true))
+        assertTrue(LiveAudioProbe().excluded.isEmpty())
+    }
+    @Test fun healthyOrBrieflyDelayedAudioRemainsEligible() {
+        val p = LiveAudioProbe()
+        repeat(10) { p.packet(19) }
+        p.bad(20)
+        repeat(200) { p.packet(20); p.sample(20) }
+        assertFalse(p.isolate(true))
+        assertTrue(p.excluded.isEmpty())
+    }
+
     private class Fake(val source: String) : TsPayloadReader {
         var resets = 0
         var good = 0
