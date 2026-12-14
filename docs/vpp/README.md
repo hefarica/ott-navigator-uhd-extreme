@@ -1,5 +1,7 @@
 # Crystal 4K y el canal de referencia
 
+**Para la interfaz original del Xiaomi usa la [variante Cristal 45 LAB-BRAIN 9.5.6](../../scripts/vpp/cristal/README.md).** Los controles de imagen y el laboratorio MP4 descritos abajo pertenecen al prototipo de Gradle.
+
 La [medición del canal modelo](referencia-4k.json) comenzó el 13 de diciembre de 2026 a las 22:11:48 en Colombia. Se observó la reproducción existente del Xiaomi MiTV-AFMU1. El título no figuraba en la telemetría utilizada. Esta línea base precede a la instalación del cambio. Se conserva fuera del registro de aprobaciones.
 
 ## Qué se midió
