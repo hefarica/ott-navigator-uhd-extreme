@@ -42,7 +42,10 @@ def receipt(report):
         rates = [s["fps"] for s in samples if s["origin"] in ("FORMAT", "PTS") and s["fps"] > 0]
         effective = unique(rates) if samples else report.get("sourceFps")
         ms = sorted(t / 1e6 for t in intervals)
-        timed = [s for s in samples if s["targetReleaseNs"] > 0 and s["metadataNs"] > 0]
+        # A log sample can describe an earlier frame. Assign targets by their own clock.
+        timed = sorted((s for s in report.get("samples", [])
+                        if left <= s["targetReleaseNs"] < right and s["metadataNs"] > 0),
+                       key=lambda s: s["targetReleaseNs"])
         item = dict(ventana=i, startNs=left, endNs=right,
             signal=dict(size=unique(w["source"]), fpsDeclared=declared, fpsEffective=effective,
                         fpsReceipt=report.get("sourceFps"), validSamples=len(rates),
@@ -53,13 +56,13 @@ def receipt(report):
             hwcSamples=len(layer), states=w["states"],
             stages=dict(tDecodeUs=None, tFilterInUs=None, tGpuEndUs=None, tReleaseNs=None,
                         targetReleaseSamples=len(timed), firstTargetNs=timed[0]["targetReleaseNs"] if timed else None,
-                        firstPresentNs=left, lastPresentNs=right),
+                        tPresentNs=left, firstPresentNs=left, lastPresentNs=right),
             gpuNs=None, budgetMs=0.8*period/1e6 if period else None, overBudgetFrames=None,
             intervals=dict(count=len(intervals), hz=w["hz"], p50=statistics.median(ms),
                            p95=ms[math.ceil(0.95*len(ms))-1], p99=ms[math.ceil(0.99*len(ms))-1],
                            maximum=max(ms), over1p5=sum(t > 1.5*period for t in intervals) if period else None,
                            burstsGe3=sum(t >= 3*period for t in intervals) if period else None),
-            drops=dict(source="decoderDrops", validPairs=len(drops), fullCoverage=coverage,
+            drops=dict(source="decoderDrops", perInterval=ds, validPairs=len(drops), fullCoverage=coverage,
                        deltaMax=max(drops,default=None), overTwo=sum(t > 2 for t in drops) if drops else None,
                        cause=None), av=dict(offsetMs=None, drift=None), buffer=w["bufferMs"],
             thermal=dict(status=unique(w["thermal"]),headroom=None),
@@ -77,6 +80,11 @@ def f1_complete(data):
     check(trace.get("exit") == 0 and trace.get("packetHeader") is True and
           trace.get("containsMetadata") is True and trace.get("bytes",0) > 0, "no app trace")
     check(len(data["windows"]) == 3, "missing F1 window")
+    clock = trace.get("clock") or {}
+    check(clock.get("spanNs", 0) >= data["windows"][-1]["endNs"] - data["windows"][0]["startNs"]
+          and 0 <= clock.get("maxAlignmentErrorNs", -1) <= 1_000_000
+          and len(clock.get("windows", [])) == 3
+          and all(w.get("markers", 0) > 0 for w in clock["windows"]), "missing clock alignment")
     for row in data["windows"]:
         check(row["states"] == ["PLAYING"] and row["hwcSamples"] > 0 and row["composition"]
               and row["signal"]["codec"] and row["display"]["applied"]

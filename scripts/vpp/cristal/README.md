@@ -128,3 +128,35 @@ python3 -B scripts/vpp/cristal/receipt.py docs/vpp/cristal-f1-base.json
 La captura de reference.py es solo de lectura. Para completar un recibo se exige corroborar por separado misma selección, UID y sesiones, muestras de UHDAFR y traza de Perfetto en las ventanas de la candidata. No se publican UID, nombre, historial de canales, dirección del equipo ni traza privada. [Medición inicial](../../../docs/vpp/cristal-f1-base.json) y [recibo de fase](../../../docs/vpp/cristal-f1-recibo.json). Los máximos y porcentajes se calculan en intervalos de presentación. Los pares de contadores válidos tienen duración menor de 2.500 ms, la misma fuente y contadores no decrecientes. Al agregar, deduplicar por ambos extremos del par.
 
 F1 exige tres ventanas enlazadas y justificación explícita de todo dato no disponible. La aprobación de fluidez requiere además tiempos reales de GPU y liberación. F2 exige observar DEVICE en la capa de vídeo de la ruta directa y un máximo de dos descartes por intervalo con cobertura continua. F3 evalúa temporización. F4 evalúa presupuesto gráfico. F5 exige refuerzo VPP en los tres tramos. Solo entonces F6 puede cambiar el refresco. Siguen audio, calidad visual y estabilidad prolongada.
+
+Para medir F1 manualmente sobre el canal ya abierto, se puede usar el siguiente lector. Verificar antes la cuenta de ensayo, el identificador del paquete, la huella de la candidata y que solo exista una sesión del proveedor. El lector ejecuta una serie de sondeos desde el equipo para que el intervalo entre llamadas de red no vacíe el historial de SurfaceFlinger. La comparación del primer elemento de recientes se hace exclusivamente en memoria. Esa comprobación solo establece continuidad de la selección. La traza local puede contener datos de aplicaciones y debe mantenerse privada.
+
+```sh
+python3 -B scripts/vpp/cristal/capture-f1.py --serial "$SERIAL" --out "$PRIVATE_CAPTURE"
+python3 -B scripts/vpp/cristal/receipt.py "$PRIVATE_CAPTURE/F1.json"
+```
+
+El formato de configuración de Perfetto se probó en Android 14. Si una captura queda sin tiempos compartidos entre sondeos o se interrumpe la sesión, descartar la toma completa. No combinar ventanas de distintos intentos. Una APK de retorno es una copia del programa. La reinstalación no sustituye la copia de datos privados, preferencias e historial del usuario.
+
+### F1 del 14 de diciembre de 2026
+
+[Medición de diagnóstico](../../../docs/vpp/cristal-f1-medicion.json). El objetivo fue medir la cadencia sin cambiar el menú, el modo de pantalla ni el tratamiento visual. La app volvió al respaldo `a6d71b18` con la misma selección y vídeo visible. La instrumentación cumplió la toma de datos. La fluidez sigue sin aprobarse.
+
+| Ventana de 10 s | Marcas de vídeo en Perfetto | Intervalos de presentación | Más de 30 ms | P95 | Máximo | Mayor delta de descartes |
+|---|---:|---:|---:|---:|---:|---:|
+| 1 | 450 | 443 | 26 | 40 ms | 120 ms | 9 |
+| 2 | 458 | 453 | 25 | 40 ms | 100 ms | 9 |
+| 3 | 459 | 456 | 25 | 40 ms | 100 ms | 7 |
+
+La entrada fue AVC 1280 × 720. Se observaron 50 Hz en el modo 45 y composición CLIENT. De 26 lecturas, diez estimaron 50 fps por PTS y dieciséis siguieron en espera. Se contaron 25 objetivos de entrega en las ventanas. La primera lectura se refería a un objetivo 55 ms anterior al comienzo. En 25 de los 27 pares de contador distintos hubo más de dos descartes. La referencia previa y F1 son emisiones en momentos distintos con diferencias de configuración y carga. La causa del retraso sigue abierta. F2 debe aislar la composición antes de intervenir en la temporización.
+
+El archivo de Perfetto permanece privado. El lector de Android 14 `traceclock.py` compara las instantáneas de BOOTTIME y MONOTONIC y corrobora los tiempos de metadatos con la marca E1. La traza cubrió las tres ventanas, con una diferencia máxima de 43.959 ns entre marcas y avisos de la aplicación. La marca indica un aviso del reproductor. La composición se observó por sondeo, la presentación se midió por la capa y los tiempos reales de GPU y liberación permanecen sin dato.
+
+Para verificar la huella y la firma de la copia conservada y volver a calcular las ventanas sin abrir el reproductor se usan los siguientes comandos.
+
+```sh
+sha256sum "$SIGNED"
+"$ANDROID_HOME/build-tools/$BUILD_TOOLS/apksigner" verify --verbose --print-certs "$SIGNED"
+python3 -B scripts/vpp/cristal/receipt.py docs/vpp/cristal-f1-medicion.json
+python3 -B scripts/vpp/cristal/test-receipt.py
+```

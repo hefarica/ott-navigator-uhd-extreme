@@ -4,6 +4,7 @@ from pathlib import Path
 import unittest
 
 import receipt
+import traceclock
 
 
 class ReceiptTests(unittest.TestCase):
@@ -24,6 +25,29 @@ class ReceiptTests(unittest.TestCase):
         for test in (receipt.f1_complete, receipt.direct_complete):
             with self.assertRaises(ValueError):
                 test(r)
+
+    def test_xiaomi_instrumentation_is_not_fluency(self):
+        d = json.loads((Path(__file__).resolve().parents[3] /
+                        "docs/vpp/cristal-f1-medicion.json").read_bytes())
+        result = receipt.receipt(d)
+        self.assertTrue(receipt.f1_complete(result))
+        rows = result["windows"]
+        self.assertEqual([w["intervals"]["over1p5"] for w in rows], [26, 25, 25])
+        self.assertEqual([w["stages"]["targetReleaseSamples"] for w in rows], [8, 9, 8])
+        self.assertEqual([w["signal"]["validSamples"] for w in rows], [3, 4, 3])
+        self.assertTrue(all(w["stages"]["tReleaseNs"] is None and w["gpuNs"] is None
+                            and w["composition"] == "CLIENT" for w in rows))
+        self.assertFalse(result["fluencyCertified"])
+        with self.assertRaises(ValueError):
+            receipt.direct_complete(result)
+        result["trace"]["clock"]["windows"][1]["markers"] = 0
+        with self.assertRaises(ValueError):
+            receipt.f1_complete(result)
+
+    def test_truncated_trace_rejected(self):
+        for block in (b"\x0a\x02X", b"\x80", b"\x0f"):
+            with self.assertRaises(ValueError):
+                list(traceclock.fields(block))
 
     def test_bad_window_or_wrong_account(self):
         self.report["sameRecent"] = False

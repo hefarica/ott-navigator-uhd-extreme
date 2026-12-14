@@ -1,6 +1,6 @@
 {
   "phase": "F1",
-  "assessment": "Pendiente",
+  "assessment": "Cumple",
   "signed": [
     {
       "id": "F1",
@@ -9,7 +9,7 @@
       "size": 12384671,
       "status": "Retirada",
       "dex": 17,
-      "result": "El primer arranque quedó en el menú. Se restauró a6d71b18. El perfil cambió en el segundo intento previo a la instalación.",
+      "result": "Se registraron tres tramos con la política original. Prueba de diagnóstico. Sin aprobación de fluidez.",
       "payload": "de22cc21e550ff44532577539648880a62f7dc0d4c4dd31b5b590544593b29dc"
     }
   ],
@@ -56,6 +56,7 @@
             "tReleaseNs": null,
             "targetReleaseSamples": 0,
             "firstTargetNs": null,
+            "tPresentNs": 76364426523469,
             "firstPresentNs": 76364426523469,
             "lastPresentNs": 76374426523629
           },
@@ -74,6 +75,98 @@
           },
           "drops": {
             "source": "decoderDrops",
+            "perInterval": [
+              {
+                "startNs": 76363460000000,
+                "endNs": 76364594000000,
+                "durationMs": 1134.0,
+                "source": "1280x720",
+                "decoderDrops": 1,
+                "frames": 56,
+                "positionMs": 1139
+              },
+              {
+                "startNs": 76364594000000,
+                "endNs": 76365713000000,
+                "durationMs": 1119.0,
+                "source": "1280x720",
+                "decoderDrops": 6,
+                "frames": 56,
+                "positionMs": 1119
+              },
+              {
+                "startNs": 76365713000000,
+                "endNs": 76366857000000,
+                "durationMs": 1144.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1133
+              },
+              {
+                "startNs": 76366857000000,
+                "endNs": 76368019000000,
+                "durationMs": 1162.0,
+                "source": "1280x720",
+                "decoderDrops": 1,
+                "frames": 57,
+                "positionMs": 1166
+              },
+              {
+                "startNs": 76368019000000,
+                "endNs": 76369175000000,
+                "durationMs": 1156.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 59,
+                "positionMs": 1160
+              },
+              {
+                "startNs": 76369175000000,
+                "endNs": 76370336000000,
+                "durationMs": 1161.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1164
+              },
+              {
+                "startNs": 76370336000000,
+                "endNs": 76371515000000,
+                "durationMs": 1179.0,
+                "source": "1280x720",
+                "decoderDrops": 3,
+                "frames": 58,
+                "positionMs": 1173
+              },
+              {
+                "startNs": 76371515000000,
+                "endNs": 76372679000000,
+                "durationMs": 1164.0,
+                "source": "1280x720",
+                "decoderDrops": 3,
+                "frames": 58,
+                "positionMs": 1163
+              },
+              {
+                "startNs": 76372679000000,
+                "endNs": 76373811000000,
+                "durationMs": 1132.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1137
+              },
+              {
+                "startNs": 76373811000000,
+                "endNs": 76374953000000,
+                "durationMs": 1142.0,
+                "source": "1280x720",
+                "decoderDrops": 0,
+                "frames": 56,
+                "positionMs": 1135
+              }
+            ],
             "validPairs": 10,
             "fullCoverage": true,
             "deltaMax": 6,
@@ -139,6 +232,7 @@
             "tReleaseNs": null,
             "targetReleaseSamples": 0,
             "firstTargetNs": null,
+            "tPresentNs": 76374426523629,
             "firstPresentNs": 76374426523629,
             "lastPresentNs": 76384426523870
           },
@@ -157,6 +251,98 @@
           },
           "drops": {
             "source": "decoderDrops",
+            "perInterval": [
+              {
+                "startNs": 76373811000000,
+                "endNs": 76374953000000,
+                "durationMs": 1142.0,
+                "source": "1280x720",
+                "decoderDrops": 0,
+                "frames": 56,
+                "positionMs": 1135
+              },
+              {
+                "startNs": 76374953000000,
+                "endNs": 76376084000000,
+                "durationMs": 1131.0,
+                "source": "1280x720",
+                "decoderDrops": 1,
+                "frames": 57,
+                "positionMs": 1133
+              },
+              {
+                "startNs": 76376084000000,
+                "endNs": 76377243000000,
+                "durationMs": 1159.0,
+                "source": "1280x720",
+                "decoderDrops": 3,
+                "frames": 58,
+                "positionMs": 1160
+              },
+              {
+                "startNs": 76377243000000,
+                "endNs": 76378403000000,
+                "durationMs": 1160.0,
+                "source": "1280x720",
+                "decoderDrops": 3,
+                "frames": 57,
+                "positionMs": 1156
+              },
+              {
+                "startNs": 76378403000000,
+                "endNs": 76379581000000,
+                "durationMs": 1178.0,
+                "source": "1280x720",
+                "decoderDrops": 8,
+                "frames": 59,
+                "positionMs": 1184
+              },
+              {
+                "startNs": 76379581000000,
+                "endNs": 76380721000000,
+                "durationMs": 1140.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1133
+              },
+              {
+                "startNs": 76380721000000,
+                "endNs": 76381872000000,
+                "durationMs": 1151.0,
+                "source": "1280x720",
+                "decoderDrops": 1,
+                "frames": 58,
+                "positionMs": 1160
+              },
+              {
+                "startNs": 76381872000000,
+                "endNs": 76383023000000,
+                "durationMs": 1151.0,
+                "source": "1280x720",
+                "decoderDrops": 1,
+                "frames": 56,
+                "positionMs": 1147
+              },
+              {
+                "startNs": 76383023000000,
+                "endNs": 76384194000000,
+                "durationMs": 1171.0,
+                "source": "1280x720",
+                "decoderDrops": 5,
+                "frames": 59,
+                "positionMs": 1166
+              },
+              {
+                "startNs": 76384194000000,
+                "endNs": 76385340000000,
+                "durationMs": 1146.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1154
+              }
+            ],
             "validPairs": 10,
             "fullCoverage": true,
             "deltaMax": 8,
@@ -222,6 +408,7 @@
             "tReleaseNs": null,
             "targetReleaseSamples": 0,
             "firstTargetNs": null,
+            "tPresentNs": 76384426523870,
             "firstPresentNs": 76384426523870,
             "lastPresentNs": 76394426523525
           },
@@ -240,6 +427,89 @@
           },
           "drops": {
             "source": "decoderDrops",
+            "perInterval": [
+              {
+                "startNs": 76384194000000,
+                "endNs": 76385340000000,
+                "durationMs": 1146.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1154
+              },
+              {
+                "startNs": 76385340000000,
+                "endNs": 76386474000000,
+                "durationMs": 1134.0,
+                "source": "1280x720",
+                "decoderDrops": 0,
+                "frames": 56,
+                "positionMs": 1134
+              },
+              {
+                "startNs": 76386474000000,
+                "endNs": 76387621000000,
+                "durationMs": 1147.0,
+                "source": "1280x720",
+                "decoderDrops": 1,
+                "frames": 57,
+                "positionMs": 1141
+              },
+              {
+                "startNs": 76387621000000,
+                "endNs": 76388754000000,
+                "durationMs": 1133.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 57,
+                "positionMs": 1135
+              },
+              {
+                "startNs": 76388754000000,
+                "endNs": 76389896000000,
+                "durationMs": 1142.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 57,
+                "positionMs": 1140
+              },
+              {
+                "startNs": 76389896000000,
+                "endNs": 76391050000000,
+                "durationMs": 1154.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1162
+              },
+              {
+                "startNs": 76391050000000,
+                "endNs": 76392200000000,
+                "durationMs": 1150.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 57,
+                "positionMs": 1149
+              },
+              {
+                "startNs": 76392200000000,
+                "endNs": 76393340000000,
+                "durationMs": 1140.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 57,
+                "positionMs": 1142
+              },
+              {
+                "startNs": 76393340000000,
+                "endNs": 76394475000000,
+                "durationMs": 1135.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 57,
+                "positionMs": 1133
+              }
+            ],
             "validPairs": 9,
             "fullCoverage": true,
             "deltaMax": 4,
@@ -275,6 +545,563 @@
       "opticalQuality": null,
       "fluencyCertified": false,
       "unavailable": "null means unavailable. Media3 targetReleaseNs is a target, not actual release."
+    },
+    {
+      "apkSha256": "c078bde043c56db59e73414846bce89fb9dc626b1cd5f962aff00cd14b3a03ee",
+      "sessionId": "F1",
+      "startUtc": "2026-12-14T05:23:14+00:00",
+      "uidUnchanged": true,
+      "sameLastSelection": true,
+      "trace": {
+        "exit": 0,
+        "bytes": 2617472,
+        "sha256": "10f7f9deec601d1f36205272d90e115d857056b062bd74caba0fea86a50f7d3e",
+        "containsMetadata": true,
+        "packetHeader": true,
+        "clock": {
+          "windows": [
+            {
+              "markers": 450,
+              "maxGapNs": 130828209
+            },
+            {
+              "markers": 458,
+              "maxGapNs": 113234875
+            },
+            {
+              "markers": 459,
+              "maxGapNs": 112355834
+            }
+          ],
+          "spanNs": 41695116186,
+          "offsetVariationNs": 41,
+          "maxAlignmentErrorNs": 43959
+        }
+      },
+      "windows": [
+        {
+          "ventana": 1,
+          "startNs": 78080997326940,
+          "endNs": 78090997326850,
+          "signal": {
+            "size": "1280x720",
+            "fpsDeclared": null,
+            "fpsEffective": 50.0,
+            "fpsReceipt": 50.0,
+            "validSamples": 3,
+            "codec": "video/avc",
+            "hdr": null
+          },
+          "display": {
+            "modeId": 45,
+            "refreshHz": 50.0,
+            "applied": true,
+            "layerHz": 50.0,
+            "samples": 9
+          },
+          "surface": "3840x2160",
+          "route": "ACTIVE",
+          "composition": "CLIENT",
+          "hwcSamples": 15,
+          "states": [
+            "PLAYING"
+          ],
+          "stages": {
+            "tDecodeUs": null,
+            "tFilterInUs": null,
+            "tGpuEndUs": null,
+            "tReleaseNs": null,
+            "targetReleaseSamples": 8,
+            "firstTargetNs": 78082102326000,
+            "tPresentNs": 78080997326940,
+            "firstPresentNs": 78080997326940,
+            "lastPresentNs": 78090997326850
+          },
+          "gpuNs": null,
+          "budgetMs": 16.0,
+          "overBudgetFrames": null,
+          "intervals": {
+            "count": 443,
+            "hz": 44.3,
+            "p50": 20.000004,
+            "p95": 39.99996,
+            "p99": 99.999971,
+            "maximum": 120.000272,
+            "over1p5": 26,
+            "burstsGe3": 10
+          },
+          "drops": {
+            "source": "decoderDrops",
+            "perInterval": [
+              {
+                "startNs": 78080861000000,
+                "endNs": 78082013000000,
+                "durationMs": 1152.0,
+                "source": "1280x720",
+                "decoderDrops": 8,
+                "frames": 58,
+                "positionMs": 1160
+              },
+              {
+                "startNs": 78082013000000,
+                "endNs": 78083157000000,
+                "durationMs": 1144.0,
+                "source": "1280x720",
+                "decoderDrops": 3,
+                "frames": 58,
+                "positionMs": 1140
+              },
+              {
+                "startNs": 78083157000000,
+                "endNs": 78084354000000,
+                "durationMs": 1197.0,
+                "source": "1280x720",
+                "decoderDrops": 9,
+                "frames": 59,
+                "positionMs": 1197
+              },
+              {
+                "startNs": 78084354000000,
+                "endNs": 78085500000000,
+                "durationMs": 1146.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 57,
+                "positionMs": 1144
+              },
+              {
+                "startNs": 78085500000000,
+                "endNs": 78086647000000,
+                "durationMs": 1147.0,
+                "source": "1280x720",
+                "decoderDrops": 6,
+                "frames": 58,
+                "positionMs": 1151
+              },
+              {
+                "startNs": 78086647000000,
+                "endNs": 78087787000000,
+                "durationMs": 1140.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 57,
+                "positionMs": 1132
+              },
+              {
+                "startNs": 78087787000000,
+                "endNs": 78088935000000,
+                "durationMs": 1148.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 57,
+                "positionMs": 1156
+              },
+              {
+                "startNs": 78088935000000,
+                "endNs": 78090084000000,
+                "durationMs": 1149.0,
+                "source": "1280x720",
+                "decoderDrops": 6,
+                "frames": 58,
+                "positionMs": 1143
+              },
+              {
+                "startNs": 78090084000000,
+                "endNs": 78091248000000,
+                "durationMs": 1164.0,
+                "source": "1280x720",
+                "decoderDrops": 9,
+                "frames": 59,
+                "positionMs": 1168
+              }
+            ],
+            "validPairs": 9,
+            "fullCoverage": true,
+            "deltaMax": 9,
+            "overTwo": 9,
+            "cause": null
+          },
+          "av": {
+            "offsetMs": null,
+            "drift": null
+          },
+          "buffer": {
+            "min": 23122,
+            "p50": 23579,
+            "p95": 24022,
+            "max": 24022
+          },
+          "thermal": {
+            "status": "NONE",
+            "headroom": null
+          },
+          "vpp": {
+            "sourceFps": null,
+            "drawsWithGain": null,
+            "trialState": "NOT_INCLUDED"
+          },
+          "fallback": {
+            "cause": null,
+            "fromPass": null,
+            "toPass": null
+          }
+        },
+        {
+          "ventana": 2,
+          "startNs": 78090997326850,
+          "endNs": 78100997326971,
+          "signal": {
+            "size": "1280x720",
+            "fpsDeclared": null,
+            "fpsEffective": 50.0,
+            "fpsReceipt": 50.0,
+            "validSamples": 4,
+            "codec": "video/avc",
+            "hdr": null
+          },
+          "display": {
+            "modeId": 45,
+            "refreshHz": 50.0,
+            "applied": true,
+            "layerHz": 50.0,
+            "samples": 9
+          },
+          "surface": "3840x2160",
+          "route": "ACTIVE",
+          "composition": "CLIENT",
+          "hwcSamples": 14,
+          "states": [
+            "PLAYING"
+          ],
+          "stages": {
+            "tDecodeUs": null,
+            "tFilterInUs": null,
+            "tGpuEndUs": null,
+            "tReleaseNs": null,
+            "targetReleaseSamples": 9,
+            "firstTargetNs": 78091362326000,
+            "tPresentNs": 78090997326850,
+            "firstPresentNs": 78090997326850,
+            "lastPresentNs": 78100997326971
+          },
+          "gpuNs": null,
+          "budgetMs": 16.0,
+          "overBudgetFrames": null,
+          "intervals": {
+            "count": 453,
+            "hz": 45.3,
+            "p50": 20.000005,
+            "p95": 39.999887,
+            "p99": 79.999977,
+            "maximum": 100.000125,
+            "over1p5": 25,
+            "burstsGe3": 9
+          },
+          "drops": {
+            "source": "decoderDrops",
+            "perInterval": [
+              {
+                "startNs": 78090084000000,
+                "endNs": 78091248000000,
+                "durationMs": 1164.0,
+                "source": "1280x720",
+                "decoderDrops": 9,
+                "frames": 59,
+                "positionMs": 1168
+              },
+              {
+                "startNs": 78091248000000,
+                "endNs": 78092433000000,
+                "durationMs": 1185.0,
+                "source": "1280x720",
+                "decoderDrops": 6,
+                "frames": 58,
+                "positionMs": 1181
+              },
+              {
+                "startNs": 78092433000000,
+                "endNs": 78093576000000,
+                "durationMs": 1143.0,
+                "source": "1280x720",
+                "decoderDrops": 5,
+                "frames": 57,
+                "positionMs": 1142
+              },
+              {
+                "startNs": 78093576000000,
+                "endNs": 78094745000000,
+                "durationMs": 1169.0,
+                "source": "1280x720",
+                "decoderDrops": 9,
+                "frames": 58,
+                "positionMs": 1166
+              },
+              {
+                "startNs": 78094745000000,
+                "endNs": 78095900000000,
+                "durationMs": 1155.0,
+                "source": "1280x720",
+                "decoderDrops": 6,
+                "frames": 59,
+                "positionMs": 1164
+              },
+              {
+                "startNs": 78095900000000,
+                "endNs": 78097038000000,
+                "durationMs": 1138.0,
+                "source": "1280x720",
+                "decoderDrops": 3,
+                "frames": 56,
+                "positionMs": 1139
+              },
+              {
+                "startNs": 78097038000000,
+                "endNs": 78098170000000,
+                "durationMs": 1132.0,
+                "source": "1280x720",
+                "decoderDrops": 5,
+                "frames": 58,
+                "positionMs": 1127
+              },
+              {
+                "startNs": 78098170000000,
+                "endNs": 78099332000000,
+                "durationMs": 1162.0,
+                "source": "1280x720",
+                "decoderDrops": 3,
+                "frames": 57,
+                "positionMs": 1165
+              },
+              {
+                "startNs": 78099332000000,
+                "endNs": 78100487000000,
+                "durationMs": 1155.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 59,
+                "positionMs": 1159
+              },
+              {
+                "startNs": 78100487000000,
+                "endNs": 78101645000000,
+                "durationMs": 1158.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1147
+              }
+            ],
+            "validPairs": 10,
+            "fullCoverage": true,
+            "deltaMax": 9,
+            "overTwo": 9,
+            "cause": null
+          },
+          "av": {
+            "offsetMs": null,
+            "drift": null
+          },
+          "buffer": {
+            "min": 22999,
+            "p50": 23584,
+            "p95": 24063,
+            "max": 24063
+          },
+          "thermal": {
+            "status": "NONE",
+            "headroom": null
+          },
+          "vpp": {
+            "sourceFps": null,
+            "drawsWithGain": null,
+            "trialState": "NOT_INCLUDED"
+          },
+          "fallback": {
+            "cause": null,
+            "fromPass": null,
+            "toPass": null
+          }
+        },
+        {
+          "ventana": 3,
+          "startNs": 78100997326971,
+          "endNs": 78110997326947,
+          "signal": {
+            "size": "1280x720",
+            "fpsDeclared": null,
+            "fpsEffective": 50.0,
+            "fpsReceipt": 50.0,
+            "validSamples": 3,
+            "codec": "video/avc",
+            "hdr": null
+          },
+          "display": {
+            "modeId": 45,
+            "refreshHz": 50.0,
+            "applied": true,
+            "layerHz": 50.0,
+            "samples": 8
+          },
+          "surface": "3840x2160",
+          "route": "ACTIVE",
+          "composition": "CLIENT",
+          "hwcSamples": 14,
+          "states": [
+            "PLAYING"
+          ],
+          "stages": {
+            "tDecodeUs": null,
+            "tFilterInUs": null,
+            "tGpuEndUs": null,
+            "tReleaseNs": null,
+            "targetReleaseSamples": 8,
+            "firstTargetNs": 78101762326000,
+            "tPresentNs": 78100997326971,
+            "firstPresentNs": 78100997326971,
+            "lastPresentNs": 78110997326947
+          },
+          "gpuNs": null,
+          "budgetMs": 16.0,
+          "overBudgetFrames": null,
+          "intervals": {
+            "count": 456,
+            "hz": 45.6,
+            "p50": 20.000004,
+            "p95": 39.999935,
+            "p99": 80.000008,
+            "maximum": 99.999977,
+            "over1p5": 25,
+            "burstsGe3": 8
+          },
+          "drops": {
+            "source": "decoderDrops",
+            "perInterval": [
+              {
+                "startNs": 78100487000000,
+                "endNs": 78101645000000,
+                "durationMs": 1158.0,
+                "source": "1280x720",
+                "decoderDrops": 2,
+                "frames": 58,
+                "positionMs": 1147
+              },
+              {
+                "startNs": 78101645000000,
+                "endNs": 78102804000000,
+                "durationMs": 1159.0,
+                "source": "1280x720",
+                "decoderDrops": 6,
+                "frames": 57,
+                "positionMs": 1165
+              },
+              {
+                "startNs": 78102804000000,
+                "endNs": 78103979000000,
+                "durationMs": 1175.0,
+                "source": "1280x720",
+                "decoderDrops": 7,
+                "frames": 58,
+                "positionMs": 1170
+              },
+              {
+                "startNs": 78103979000000,
+                "endNs": 78105144000000,
+                "durationMs": 1165.0,
+                "source": "1280x720",
+                "decoderDrops": 7,
+                "frames": 60,
+                "positionMs": 1168
+              },
+              {
+                "startNs": 78105144000000,
+                "endNs": 78106299000000,
+                "durationMs": 1155.0,
+                "source": "1280x720",
+                "decoderDrops": 1,
+                "frames": 57,
+                "positionMs": 1162
+              },
+              {
+                "startNs": 78106299000000,
+                "endNs": 78107457000000,
+                "durationMs": 1158.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 57,
+                "positionMs": 1158
+              },
+              {
+                "startNs": 78107457000000,
+                "endNs": 78108617000000,
+                "durationMs": 1160.0,
+                "source": "1280x720",
+                "decoderDrops": 5,
+                "frames": 58,
+                "positionMs": 1157
+              },
+              {
+                "startNs": 78108617000000,
+                "endNs": 78109762000000,
+                "durationMs": 1145.0,
+                "source": "1280x720",
+                "decoderDrops": 4,
+                "frames": 59,
+                "positionMs": 1143
+              },
+              {
+                "startNs": 78109762000000,
+                "endNs": 78110917000000,
+                "durationMs": 1155.0,
+                "source": "1280x720",
+                "decoderDrops": 5,
+                "frames": 56,
+                "positionMs": 1151
+              },
+              {
+                "startNs": 78110917000000,
+                "endNs": 78112067000000,
+                "durationMs": 1150.0,
+                "source": "1280x720",
+                "decoderDrops": 6,
+                "frames": 58,
+                "positionMs": 1154
+              }
+            ],
+            "validPairs": 10,
+            "fullCoverage": true,
+            "deltaMax": 7,
+            "overTwo": 8,
+            "cause": null
+          },
+          "av": {
+            "offsetMs": null,
+            "drift": null
+          },
+          "buffer": {
+            "min": 23261,
+            "p50": 23786.5,
+            "p95": 23933,
+            "max": 23933
+          },
+          "thermal": {
+            "status": "NONE",
+            "headroom": null
+          },
+          "vpp": {
+            "sourceFps": null,
+            "drawsWithGain": null,
+            "trialState": "NOT_INCLUDED"
+          },
+          "fallback": {
+            "cause": null,
+            "fromPass": null,
+            "toPass": null
+          }
+        }
+      ],
+      "opticalQuality": null,
+      "fluencyCertified": false,
+      "unavailable": "null means unavailable. Media3 targetReleaseNs is a target, not actual release."
     }
   ],
   "stages": [
@@ -287,13 +1114,13 @@
     [
       "E1",
       "Decodificación",
-      "Base con 27 pares distintos de tiempo. En 10 se superaron dos descartes. Máximo de 8.",
+      "Base y F1 con 27 pares únicos cada una. Más de dos descartes en 10 pares de base y 25 de F1. Máximos de 8 y 9, respectivamente.",
       "Deltas de decoderDrops de la misma fuente en menos de 2,5 s. tDecodeUs sin registrar. El contador no determina el origen del retraso."
     ],
     [
       "E2",
       "Cadencia de origen",
-      "Referencia de 50 fps de UHDREFRESH. Las tasas de capa y de presentación se miden aparte.",
+      "UHDREFRESH indicó 50 fps. La sonda confirmó 10 de 26 por PTS. Las otras 16 siguieron en espera. Modo 45 a 50 Hz.",
       "En F1 el cálculo independiente es de observación. La llamada del selector usa el valor anterior."
     ],
     [
@@ -311,26 +1138,116 @@
     [
       "E5",
       "Liberación",
-      "El tiempo efectivo de liberación no se midió.",
+      "26 lecturas y 25 objetivos dentro de los tramos (8, 9 y 8). El primero precede al inicio en 55 ms. Liberación efectiva sin medir.",
       "El tiempo objetivo de Media3 y el instante del aviso al reproductor no prueban cuándo se liberó el búfer."
     ],
     [
       "E6",
       "Composición",
-      "Base CLIENT en las tres ventanas. Superficie 3840 × 2160.",
+      "Referencia y F1 en CLIENT, 3840 × 2160.",
       "Sondeo de SurfaceFlinger. Los modos anunciados se registran en Modos. Se desconoce la causa de la elección del compositor."
     ],
     [
       "E7",
       "Presentación",
-      "Base con 46 intervalos superiores a 30 ms. De ellos, 15 duraron al menos tres periodos.",
-      "Marcas de presentación de la capa en 30 s. El conteo de intervalos se separa de los descartes por par."
+      "La base registró 46 intervalos superiores a 30 ms. F1 registró 76. Son escenas diferentes del mismo canal.",
+      "Marcas de la capa de vídeo. F1 observa el comportamiento. La diferencia no prueba que el diagnóstico mejore o empeore el movimiento."
     ],
     [
       "E8",
       "Resultado",
-      "El diagnóstico no certifica la salida óptica, la fluidez ni la sincronía audiovisual.",
-      "La 9.5.6 a6d71b18 es la copia de retorno. F1 no incorpora el refuerzo de imagen. F6 queda aplazada."
+      "F1 no activa VPP. El ensayo no certifica la salida óptica, la fluidez ni la sincronía audiovisual.",
+      "Perfetto registró 450, 458 y 459 marcas de metadatos en cada tramo. Diferencia máxima de 44 µs al cotejar los relojes. Marcas de vídeo, no cuadros presentados."
     ]
-  ]
+  ],
+  "events": [
+    [
+      "13 dic 23:54:37",
+      "Referencia de movimiento",
+      "a6d71b18",
+      "Tres tramos completos de 10 s antes de la instalación. 720p AVC, 50 fps y CLIENT.",
+      "46 intervalos por encima de 30 ms de 1.424 registrados. Mínimo de búfer de 24.793 ms."
+    ],
+    [
+      "13 dic 23:55:52",
+      "Primer arranque de F1",
+      "c078bde0",
+      "La APK se instaló con el mismo UID. La pantalla quedó en el menú. Se activó el retorno automático.",
+      "No se obtuvieron ventanas con la candidata. Se conserva la copia de diagnóstico."
+    ],
+    [
+      "13 dic 23:57:03",
+      "Retorno verificado",
+      "a6d71b18",
+      "Se comprobó la huella completa y el mismo UID por separado. La app se abrió en el menú.",
+      "Se recuperó la misma selección en Vistos recientemente y se verificó vídeo antes del nuevo intento."
+    ],
+    [
+      "14 dic 00:00:50",
+      "Segunda toma de base",
+      "a6d71b18",
+      "Se volvió a iniciar la captura. Desaparecieron los tiempos de presentación. F1 no se reinstaló.",
+      "Se descartó esa captura incompleta. No se combina con la de las 23:54."
+    ],
+    [
+      "14 dic 00:01:24",
+      "Desinstalación observada",
+      "a6d71b18",
+      "ActivityManager registró deletePackageX para el usuario 0. A las 00:01:25 se notificó la retirada completa.",
+      "El registro no identifica al responsable. No hubo un cambio de usuario. El perfil de TV 10 conservaba el paquete sin historial."
+    ],
+    [
+      "14 dic 00:09",
+      "Recuperación de la aplicación",
+      "a6d71b18",
+      "El paquete del perfil de TV se volvió a habilitar en el usuario 0. Se verificaron la huella y el UID.",
+      "El menú abrió. No se recuperaron las preferencias anteriores ni el canal. El catálogo de TV mostró cero canales."
+    ],
+    [
+      "14 dic 00:16",
+      "Reproducción recuperada",
+      "a6d71b18",
+      "Se utilizó el archivo del propietario en el formulario de la aplicación. Se cargó la guía y se seleccionó el mismo canal.",
+      "PLAYING y superficie de vídeo confirmados. El archivo del proveedor se excluye de las entregas."
+    ],
+    [
+      "14 dic 00:19:38",
+      "Primera toma con vídeo",
+      "c078bde0",
+      "Hubo reproducción. No se logró sincronizar una traza completa y falló el primer formato de Perfetto.",
+      "Se rechazó esa captura. La app original quedó restaurada a las 00:21 y volvió a reproducir la misma selección."
+    ],
+    [
+      "14 dic 00:23:14",
+      "Toma F1",
+      "c078bde0",
+      "Se abrió la misma selección de canal y se conservaron los ajustes de refresco del reproductor.",
+      "Diagnóstico de una emisión en directo. Las escenas cambian. La comparación no prueba una mejora visual."
+    ],
+    [
+      "14 dic 00:24:41",
+      "Retorno tras la prueba",
+      "a6d71b18",
+      "Se confirmó el SHA-256 completo de la copia original y se mantuvo el UID.",
+      "Vídeo y selección del canal recuperados."
+    ]
+  ],
+  "return": {
+    "utc": "2026-12-14T05:24:41.256716+00:00",
+    "sha256": "a6d71b184e3d5e003e24694ca433730e550ac0791ca7650a1342a9363dc986d0",
+    "sameUid": true,
+    "sameSelection": true,
+    "visible": true
+  },
+  "decision": {
+    "apk": "Revertida",
+    "phase": "F1 cumple el registro de diagnóstico",
+    "fluency": "Sin aprobar",
+    "next": "F2 pendiente. F6 aplazada."
+  },
+  "limits": {
+    "identity": "Se comprueba la igualdad del UID sin publicar su valor.",
+    "trace": "La marca de aplicación es E1. Las demás etapas se documentan por registro, por observación de la capa o por ausencia justificada.",
+    "risk": "La instrumentación puede añadir carga. La emisión, las preferencias y la escena variaron entre tomas."
+  }
 }

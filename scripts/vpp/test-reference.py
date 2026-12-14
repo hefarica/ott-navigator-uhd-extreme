@@ -56,7 +56,7 @@ class ReferenceTest(unittest.TestCase):
             self.assertEqual(w["codec"], ["video/hevc"])
         self.assertIsNone(model["opticalQuality"])
 
-    def synthetic(self, gap=False, reset=False, vpp=None, refresh="", detail=False):
+    def synthetic(self, gap=False, reset=False, vpp=None, refresh="", detail=False, batched=False):
         step = 100 if not gap else 200
         latest = 0
         def shell(cmd):
@@ -91,10 +91,21 @@ class ReferenceTest(unittest.TestCase):
                 drops = 1 if reset else 2
                 return f"99.5 I UHDPROGRESS: decoderDrops=2\n110.5 I UHDPROGRESS: decoderDrops={drops}\n"
             raise AssertionError(cmd)
+        def snapshots(layer):
+            self.assertTrue(layer.endswith("#123"))
+            for _ in range(38):
+                yield shell("--latency").splitlines(), shell("grep")
         with patch.object(reference.time, "sleep"):
             if vpp is not None:
-                return reference.bound_measurement(shell, 3, detail=detail)
+                return reference.bound_measurement(shell, 3, detail=detail, batch=snapshots if batched else None)
             return reference.measure(shell, 2)["windows"]
+
+    def test_identical_batched_history(self):
+        a = self.synthetic(vpp="", detail=True)
+        b = self.synthetic(vpp="", detail=True, batched=True)
+        self.assertEqual(a["windows"], b["windows"])
+        self.assertEqual(a["observations"], b["observations"])
+        self.assertFalse(self.synthetic(vpp="", gap=True, detail=True, batched=True)["overlapping"])
 
     def test_detailed_intervals_and_shared_progress_boundaries(self):
         plain = self.synthetic(vpp="")["windows"][0]

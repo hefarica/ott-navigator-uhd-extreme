@@ -29,13 +29,13 @@ def refresh_record(shell, pid):
     return (rows, float(rates[0]) if len(rates) == 1 and 0 < float(rates[0]) <= 240 else None)
 
 
-def bound_measurement(shell, windows, detail=False):
+def bound_measurement(shell, windows, detail=False, batch=None):
     previous = installed_hash(shell)
     pid = shell("pidof " + PACKAGE).strip()
     if not pid.isdecimal():
         raise ValueError("single active process required")
     record, rate = refresh_record(shell, pid)
-    result = measure(shell, windows, detail=detail)
+    result = measure(shell, windows, detail=detail, batch=batch) if batch else measure(shell, windows, detail=detail)
     if installed_hash(shell) != previous or shell("pidof " + PACKAGE).strip() != pid:
         raise ValueError("APK or PID changed")
     bridge_rate = result.get("sourceFps")
@@ -132,7 +132,7 @@ def progress_deltas(progress, start, end):
     return pairs or None
 
 
-def measure(shell, windows, detail=False):
+def measure(shell, windows, detail=False, batch=None):
     started = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     pid = shell("pidof " + PACKAGE).strip()
     if not pid.isdecimal():
@@ -145,8 +145,15 @@ def measure(shell, windows, detail=False):
     t0 = time.monotonic()
     anchor = None
     continuous = True
-    while time.monotonic() - t0 < windows * 10 + 10:
-        lines = shell("dumpsys SurfaceFlinger --latency '" + layer + "'").splitlines()
+    history = iter(batch(layer)) if batch is not None else None
+    while history is not None or time.monotonic() - t0 < windows * 10 + 10:
+        if history is not None:
+            pair = next(history, None)
+            if pair is None:
+                raise ValueError("short surface capture")
+            lines, hwc = pair
+        else:
+            lines = shell("dumpsys SurfaceFlinger --latency '" + layer + "'").splitlines()
         points = {int(row[1]) for line in lines if len(row := line.split()) == 3
                   and row[1].isdigit() and 0 < int(row[1]) < 2**63-1}
         if not points:
@@ -157,7 +164,8 @@ def measure(shell, windows, detail=False):
         frames.update(points)
         if anchor is None:
             anchor = max(points)
-        hwc = shell("dumpsys SurfaceFlinger | grep -A1 -E '[(]BLAST[)]#" + tag + "([^0-9]|$)'")
+        if history is None:
+            hwc = shell("dumpsys SurfaceFlinger | grep -A1 -E '[(]BLAST[)]#" + tag + "([^0-9]|$)'")
         rows = [s for s in hwc.splitlines() if re.search(r"\|\s*(CLIENT|DEVICE|SIDEBAND)\s*\|", s)]
         row = rows[0] if len(rows) == 1 else ""
         fields = [x.strip() for x in row.split("|")]
@@ -168,7 +176,8 @@ def measure(shell, windows, detail=False):
         # Detailed captures also need the next progress sample after the last boundary.
         if max(points) - anchor >= windows * 10**10 + (2_500_000_000 if detail else 300_000_000):
             break
-        time.sleep(.8)
+        if history is None:
+            time.sleep(.8)
     if shell("pidof " + PACKAGE).strip() != pid or layer not in shell("dumpsys SurfaceFlinger --list").splitlines():
         raise ValueError("layer or process changed")
     raw = shell("logcat -d -v monotonic --pid=" + pid + " -s UHDPROGRESS:I UHDSTATS:I | tail -240")
