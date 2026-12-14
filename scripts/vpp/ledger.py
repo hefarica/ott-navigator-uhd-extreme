@@ -195,6 +195,11 @@ def evaluate(data):
                 require(t["mode"] == ("DIRECT" if kind == "native" else profile["mode"]), "mode mismatch")
                 require(t["returnUnconfirmed"] is False and t["stopReason"] is None, "unstable trial")
                 require((number(t["effects"], "effects", True) > 0) == (t["mode"] == "GL"), "effect count")
+                require(t.get("videoSlot") == ("EDGE" if t["mode"] == "GL" else "DIRECT"), "renderer mismatch")
+                if t["mode"] == "GL":
+                    require(number(t["filterDraws"], "GL draws", True) > 0, "unconfirmed shader")
+                else:
+                    require(t.get("filterDraws") is None, "unexpected shader")
                 if t["mode"] == "MQF":
                     require(t["mqf"] == "AVAILABLE" and t["frameworkActive"] is True
                             and t["codecState"] == "CONFIGURED", "unconfirmed MQF")

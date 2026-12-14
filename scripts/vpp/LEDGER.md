@@ -26,7 +26,7 @@ Usa un objeto JSON con `pairs`, un arreglo de al menos dos pares independientes.
 
 | Campos de cada corrida | Medida |
 |---|---|
-| `telemetry` | Objeto UHDVPP representativo de la ventana estable. Comprueba en toda la serie `playing`, `mode`, `effects`, `source_size`, `presented_size`, `presentation_path`, `mime`, `color`, `overlay`, `thermal` y `refreshHz`. Cada `runId` debe ser distinto. Comprueba `sourceFps`, temperatura 0 o 1, `returnUnconfirmed=false` y `stopReason=null`. Nativo usa DIRECT sin efectos. Candidato usa GL con efectos o MQF sin efectos GL, con `mqf=AVAILABLE`, `frameworkActive=true` y `codecState=CONFIGURED` |
+| `telemetry` | Objeto UHDVPP representativo de la ventana estable. Comprueba en toda la serie `playing`, `mode`, `effects`, `source_size`, `presented_size`, `presentation_path`, `mime`, `color`, `overlay`, `thermal` y `refreshHz`. Cada `runId` debe ser distinto. Comprueba `sourceFps`, temperatura 0 o 1, `returnUnconfirmed=false` y `stopReason=null`. Nativo usa DIRECT sin efectos. DIRECT y MQF requieren `videoSlot=DIRECT` sin actividad del filtro. El candidato usa GL con efectos, `videoSlot=EDGE` y `filterDraws` positivo o MQF sin efectos GL, con `mqf=AVAILABLE`, `frameworkActive=true` y `codecState=CONFIGURED` |
 | `session`, `device`, `firmware`, `panel`, `decoder`, `captureDevice` | Alias técnicos del contexto común |
 | `authorized`, `captureKind` | Material autorizado con captura óptica `PANEL_CAPTURE` o señal `HDMI_CAPTURE`. HDMI evalúa la salida previa al procesamiento del panel |
 | `apkSha256`, `clipSha256`, `protocolSha256` | Hashes de la APK, el clip y el protocolo compartido de captura, medición y calibración. Usa 64 dígitos hexadecimales en minúsculas en todas las huellas |

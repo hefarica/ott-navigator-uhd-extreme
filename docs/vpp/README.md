@@ -30,6 +30,12 @@ El medidor compara los cuadros renderizados con los esperados a la frecuencia de
 
 La app retira el tratamiento ante descartes, dos muestras lentas consecutivas, déficit superior a dos cuadros por ventana, rebuffering tras el primer cuadro, error, cambio incompatible o pérdida de contadores tras estabilizarse. Mantiene la retirada en los reintentos del canal. El siguiente canal vuelve a evaluarse. Esta protección reduce el riesgo de degradación. El origen de red, la compresión y la resolución nativa siguen limitando el resultado.
 
+### Cómo se comprueba la intervención
+
+[Media3 1.8.1](https://github.com/androidx/media/blob/1.8.1/libraries/exoplayer/src/main/java/androidx/media3/exoplayer/video/MediaCodecVideoRenderer.java) decide al habilitar el renderizador si crea el grafo de vídeo. Una lista de efectos enviada más tarde puede quedar sin ejecutar. La app mantiene un reproductor y una fuente. El selector asigna vídeo a un solo renderizador entre la política habitual (AUTO), la salida sin grafo de efectos (DIRECT) y el filtro preparado antes de habilitarlo (EDGE). Un cambio puede requerir que el decodificador vuelva a arrancar. Las pruebas de laboratorio descartan esa transición.
+
+El campo `videoSlot` identifica el renderizador habilitado. `filterDraws` contabiliza llamadas de dibujo que pasaron la comprobación de error GL desde el muestreo anterior. Si el filtro sigue sin actividad a los cinco segundos de reproducción, se solicita la retirada. Los datos de ejecución y de presentación se conservan por separado.
+
 ## Pruebas y evidencia
 
 **Abrir MP4 local** sustituye la reproducción al confirmar el archivo. Usa un clip SDR autorizado, con una pista de vídeo, buscable y sin DRM. El control GL y la prueba de perfil MQF se habilitan tras observar reproducción estable sin efectos. Cada ensayo se limita a 30 s con comprobaciones en el muestreo periódico. El retorno MQF recrea el códec sin perfil y requiere observación del framework. Un retorno sin confirmar impide otra prueba en ese clip.

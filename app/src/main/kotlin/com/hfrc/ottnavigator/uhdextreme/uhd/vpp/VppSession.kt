@@ -249,7 +249,7 @@ internal class VppSession(
     }
 
     /** Returns a reason to abort a trial. Never calls back into player mutation from a listener. */
-    fun tick(effects: Int?, estimateBps: Long, rssMb: Number?, rung: Int): String? {
+    fun tick(effects: Int?, estimateBps: Long, rssMb: Number?, rung: Int, filterFrames: Long?, slot: VideoSlot?): String? {
         if (!measuring) return null
         val counters = player.videoDecoderCounters
         if (decoder !== counters) {
@@ -265,7 +265,7 @@ internal class VppSession(
         val now = SystemClock.elapsedRealtime()
         val codec = bridge.state
         val active = frameworkActive
-        if (baselineRequired && codec == "DEFAULT_CODEC" && active == false && player.isPlaying &&
+        if (baselineRequired && slot == VideoSlot.DIRECT && codec == "DEFAULT_CODEC" && active == false && player.isPlaying &&
             effects == 0 && sample.videoFps != null && sample.videoFps > 0
         ) {
             baselineRequired = false
@@ -277,7 +277,7 @@ internal class VppSession(
         if (lab && decision.mode == VppMode.DIRECT) {
             val target = format?.frameRate?.takeIf { it.isFinite() && it > 0f }
             measuredBaseline = format?.takeIf {
-                !baselineRequired && player.isPlaying && effects == 0 && signal == Signal.SDR &&
+                !baselineRequired && slot == VideoSlot.DIRECT && player.isPlaying && effects == 0 && signal == Signal.SDR &&
                     sample.durationMs >= 750 && sample.videoDropped == 0 && target != null &&
                     (sample.videoFps ?: 0.0) >= target * 0.96 && surface == UhdPresented(3840, 2160) &&
                     heat != null && heat <= PowerManager.THERMAL_STATUS_LIGHT
@@ -297,6 +297,7 @@ internal class VppSession(
             when {
                 bypass != null -> bypass
                 effects == null || effects == 0 -> "GL_UNAVAILABLE"
+                monitor.missingDraws(now, filterFrames) -> "GL_UNCONFIRMED"
                 current != null && current.frameDeficit > 2.0 -> "CHANNEL_CADENCE"
                 else -> monitor.stopReason(now, true, null, sample, format?.frameRate)
             }
@@ -305,6 +306,7 @@ internal class VppSession(
             val inputs = environment(format, heat)
             when {
                 decision.mode == VppMode.GL && (effects == null || effects == 0) -> "GL_NOT_SUBMITTED"
+                it.missingDraws(now, filterFrames) -> "GL_UNCONFIRMED"
                 decision.mode == VppMode.MQF && codec !in listOf("ARMED", "CONFIGURED") -> "CODEC_REFUSED"
                 decision.mode == VppMode.MQF && effects != 0 -> "GL_CONFLICT"
                 it.awaitingFormat(now, format == null) -> null
@@ -338,6 +340,8 @@ internal class VppSession(
             .fact("referenceUhdDecoderFps", reference?.fps).fact("windowDecoderFps", current?.fps)
             .fact("windowDrops", current?.drops).fact("windowSourceRateRatio", current?.rate)
             .fact("filterRequested", if (edgeFilter && effects != null && effects > 0) EdgeAwareDenoise.MODEL else null)
+            .fact("filterDraws", filterFrames)
+            .fact("videoSlot", slot?.name)
             .fact("effects", effects).fact("overlay", overlay)
             .fact("durationMs", sample.durationMs).fact("uiFrames", sample.uiFrames)
             .fact("uiP95Ms", sample.uiP95Ms).fact("uiMissed", sample.uiMissed)

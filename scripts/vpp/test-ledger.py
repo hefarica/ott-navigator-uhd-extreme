@@ -19,7 +19,7 @@ def fixture(fps=50):
             rendererDrops=0, freezes=0, audioOk=True, startPtsUs=0,
             capturePtsUs=round(100 * 1e6 / fps), maskSha256=digest(index), lumaStd8=30,
             frames=[[round(i * 1e6 / fps), round(i * 1e9 / fps)] for i in range(math.ceil(10 * fps))],
-            telemetry=dict(runId=run_id, mode="MQF" if candidate else "DIRECT", effects=0,
+            telemetry=dict(runId=run_id, videoSlot="DIRECT", mode="MQF" if candidate else "DIRECT", effects=0,
                            playing=True, lab=True, profileIdSha256=digest("id") if candidate else None,
                            mime="video/hevc", source_size="1920x1080", color="SDR",
                            presented_size="3840x2160", presentation_path="FALLBACK_GL",
@@ -68,7 +68,7 @@ class LedgerTest(unittest.TestCase):
 
     def test_mqf_requires_active_and_configured(self):
         for key, value in (("lab", False), ("profileIdSha256", digest("other")), ("frameworkActive", None), ("frameworkActive", False),
-                           ("codecState", "FAILED"), ("effects", 1), ("color", "DV"),
+                           ("codecState", "FAILED"), ("videoSlot", "EDGE"), ("effects", 1), ("color", "DV"),
                            ("returnUnconfirmed", True), ("stopReason", "DECODER_DROPS"),
                            ("thermal", "3"), ("sourceFps", 24), ("mqf", "NO_SERVICE")):
             data = fixture()
@@ -76,8 +76,12 @@ class LedgerTest(unittest.TestCase):
             self.assertEqual("N_D", evaluate(data)["state"], key)
         data = fixture()
         for pair in data["pairs"]:
-            pair["candidate"]["telemetry"].update(mode="GL", frameworkActive=None, codecState="NONE", effects=3)
+            pair["candidate"]["telemetry"].update(mode="GL", frameworkActive=None, codecState="NONE",
+                                                  effects=3, filterDraws=50, videoSlot="EDGE")
         self.assertEqual("ELIGIBLE", evaluate(data)["state"])
+        for draws in [None, 0, -1, True]:
+            data["pairs"][0]["candidate"]["telemetry"]["filterDraws"] = draws
+            self.assertEqual("N_D", evaluate(data)["state"])
 
     def test_quality_limits(self):
         for key, value in (("hwc", "CLIENT"), ("rendererDrops", 1), ("freezes", 1),

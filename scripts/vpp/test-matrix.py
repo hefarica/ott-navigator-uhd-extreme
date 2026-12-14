@@ -18,6 +18,8 @@ def fixture(trial=1, client=(0, 1, 2, 5)):
                 "mode": mode, "overlay": False, "thermal": "0", "lab": True,
                 "sourceFps": 25.0, "returnUnconfirmed": False,
                 "effects": 4-k if mode == "GL" else 0,
+                "filterDraws": 25 if mode == "GL" else None,
+                "videoSlot": "EDGE" if mode == "GL" else "DIRECT",
                 "presentation_path": "FALLBACK_GL", "presented_size": "3840x2160",
                 "source_size": size, "refreshHz": 50.0, "color": "SDR",
                 "mime": "video/avc", "durationMs": 1000, "videoRendered": 25 - k,
@@ -33,6 +35,14 @@ def fixture(trial=1, client=(0, 1, 2, 5)):
 
 
 class MatrixTests(unittest.TestCase):
+    def test_reject_unobserved_shader_or_aborted_sample(self):
+        for index, key, value in [(0, "filterDraws", 0), (0, "filterDraws", None), (1, "filterDraws", 1),
+                                  (0, "stopReason", "GL_UNCONFIRMED"), (0, "videoSlot", "AUTO")]:
+            rows = fixture()
+            rows[index]["telemetry"][key] = value
+            with self.assertRaises(ValueError):
+                analyze(rows)
+
     def test_bound_android_export_with_receipts(self):
         rows = fixture()
         records = [{"keys": {"sharpness": "UNSUPPORTED"}}]

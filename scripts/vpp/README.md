@@ -9,6 +9,8 @@ El ensayo cruza resolución de **fuente** y efectos enviados a Media3. La superf
 | 3 | 3840×2160 | GL | ≥1 |
 | 4 | 3840×2160 | DIRECT | 0 |
 
+La ruta DIRECT exige `videoSlot=DIRECT`, sin llamadas al filtro. La ruta GL exige `videoSlot=EDGE` y `filterDraws` entero positivo en la muestra. Una llamada GL completada sin error solo acredita ejecución del shader. La composición y la imagen visible se miden aparte.
+
 ## Protocolo
 
 1. Codifica el mismo segmento de un máster local en ambas resoluciones. Conserva códec, perfil, color, fps, cadencia de fotogramas clave y configuración de calidad. Comprueba que se usa el mismo decodificador. Mantén fijo el modo de pantalla. Usa la misma APK y el mismo dispositivo.

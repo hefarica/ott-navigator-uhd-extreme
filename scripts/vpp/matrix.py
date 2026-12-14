@@ -70,6 +70,12 @@ def window(row, traces):
     check(mode in ("DIRECT", "GL") and type(t.get("overlay")) is bool, "lab axes")
     effects = number(t, "effects", integer=True, required=True)
     check((mode == "GL") == (effects > 0), "effects not submitted as requested")
+    check(t.get("stopReason") is None, "interrupted measurement")
+    check(t.get("videoSlot") == ("EDGE" if mode == "GL" else "DIRECT"), "renderer mismatch")
+    if mode == "GL":
+        check(number(t, "filterDraws", integer=True, required=True) > 0, "unconfirmed shader")
+    else:
+        check(t.get("filterDraws") is None, "unexpected shader")
     check(t.get("presentation_path") in ("GL_CHAIN", "FALLBACK_GL"), "tunnel or missing path")
     check(t.get("color") == "SDR" and t.get("thermal") in ("0", "1"), "ineligible color or thermal status")
     source_fps = number(t, "sourceFps", required=True)

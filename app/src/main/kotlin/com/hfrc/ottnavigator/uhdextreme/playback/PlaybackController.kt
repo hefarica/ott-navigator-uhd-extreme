@@ -11,6 +11,12 @@ import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.Signal
 import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.VppCodecBridge
 import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.VppMode
 import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.VppSession
+import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.VppVideoRenderer
+import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.VppVideoRoute
+import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.VideoSlot
+import androidx.media3.exoplayer.Renderer
+import androidx.media3.exoplayer.mediacodec.MediaCodecSelector
+import androidx.media3.exoplayer.video.VideoRendererEventListener
 import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.vppSignal
 import android.media.MediaCodecInfo
 import android.media.MediaCodecList
@@ -198,7 +204,7 @@ class PlaybackController(
         false
     }
 
-    private val trackSelector = DefaultTrackSelector(
+    private val trackSelector = object : DefaultTrackSelector(
         context,
         AdaptiveTrackSelection.Factory(
             AbrCalibration.MIN_DURATION_FOR_QUALITY_INCREASE_MS,
@@ -206,9 +212,10 @@ class PlaybackController(
             AdaptiveTrackSelection.DEFAULT_MIN_DURATION_TO_RETAIN_AFTER_DISCARD_MS,
             AbrCalibration.BANDWIDTH_FRACTION,
         ),
-    ).apply {
-        if (tunnelHookEnabled) {
-            setParameters(buildUponParameters().setTunnelingEnabled(true).build())
+    ) {
+        fun remapVideo() = invalidate()
+        init {
+            if (tunnelHookEnabled) setParameters(buildUponParameters().setTunnelingEnabled(true).build())
         }
     }
 
@@ -219,7 +226,9 @@ class PlaybackController(
     private val switchQueue = SerialSwitchQueue { runnable -> mainHandler.post(runnable) }
 
     private val profileBridge = VppCodecBridge()
-    val exoPlayer: ExoPlayer = ExoPlayer.Builder(context, ProbeRenderersFactory(context, announcedPassthrough, profileBridge))
+    private val videoRoute = VppVideoRoute { trackSelector.remapVideo() }
+    val exoPlayer: ExoPlayer = ExoPlayer.Builder(context,
+        ProbeRenderersFactory(context, announcedPassthrough, profileBridge, videoRoute))
         .setBandwidthMeter(abrPlan.meter)
         .setTrackSelector(trackSelector)
         .setLoadControl(buildLoadControl())
@@ -314,7 +323,7 @@ class PlaybackController(
         exoPlayer.addListener(object : Player.Listener {
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_BUFFERING && renderedFirstFrame &&
-                    vpp.crystal && shaderEffects.submittedEffects != 0
+                    vpp.crystal && shaderEffects.filterStarted
                 ) {
                     vpp.holdCurrentChannel("REBUFFER")
                     shaderEffects.useNative("REBUFFER")
@@ -334,12 +343,22 @@ class PlaybackController(
             }
 
             override fun onTracksChanged(tracks: Tracks) {
+                if (videoRoute.edgeRequested && exoPlayer.videoFormat == null) return
                 syncSourceFromFormat()
                 applyTunnelRoute()
                 publish()
             }
 
             override fun onVideoSizeChanged(videoSize: VideoSize) {
+                // The departing renderer posts UNKNOWN while the new one starts.
+                if (videoRoute.edgeRequested && (videoSize.width <= 0 || videoSize.height <= 0)) return
+                if (videoRoute.edgeRequested) {
+                    // GL output can already be UHD. Plan from the decoder input only.
+                    syncSourceFromFormat()
+                    applyTunnelRoute()
+                    publish()
+                    return
+                }
                 sourceWidth = videoSize.width
                 sourceHeight = videoSize.height
                 // The SR passes need the decoded video size; the policy also needs the real
@@ -446,6 +465,7 @@ class PlaybackController(
         if (!active || released) return
         val restart = vpp.select(mode, id, shaderEffects.submittedEffects)
         applyTunnelRoute()
+        selectBaseRenderer()
         if (restart) restartLocalCodec()
         publish()
     }
@@ -454,8 +474,16 @@ class PlaybackController(
         if (!vpp.trial) return
         val changedCodec = vpp.restore(cause)
         applyTunnelRoute()
+        selectBaseRenderer()
         if (restart || changedCodec) restartLocalCodec()
         publish()
+    }
+
+    /** Serialize the base selection with video effects on the playback looper. */
+    private fun selectBaseRenderer() {
+        if (vpp.edgeFilter && (shaderEffects.submittedEffects ?: 0) > 0) return
+        val slot = if (vpp.direct || vpp.crystal || vpp.lab) VideoSlot.DIRECT else VideoSlot.AUTO
+        exoPlayer.createMessage { _, _ -> videoRoute.switch(slot) }.send()
     }
 
     /** stop/prepare the SAME local item. No second player, provider request or persistent profile. */
@@ -655,6 +683,7 @@ class PlaybackController(
             vpp.begin(reason == "vpp_local", reconnect = reason.startsWith("retry_") ||
                 reason.startsWith("live_ended_retry_") || reason == "live_reload_404")
             shaderEffects.onSurfaceUnavailable("source changed; awaiting format")
+            selectBaseRenderer()
             exoPlayer.setMediaSource(buildMediaSource(url, format))
             exoPlayer.prepare()
             exoPlayer.play()
@@ -969,7 +998,8 @@ class PlaybackController(
     private fun emitStats() {
         if (!active) return
         val rss = AndroidStats.rssMb(context)
-        val stopReason = vpp.tick(shaderEffects.submittedEffects, abrPlan.meter.bitrateEstimate, rss, governor.rung)
+        val stopReason = vpp.tick(shaderEffects.submittedEffects, abrPlan.meter.bitrateEstimate, rss,
+            governor.rung, shaderEffects.filterFrames(), videoRoute.enabled)
         if (stopReason != null) {
             if (vpp.crystal) {
                 vpp.holdCurrentChannel(stopReason)
@@ -1135,7 +1165,22 @@ private class ProbeRenderersFactory(
     context: Context,
     private val announcedPassthrough: Set<AudioEncoding>,
     private val bridge: VppCodecBridge,
+    private val route: VppVideoRoute,
 ) : DefaultRenderersFactory(context) {
+
+    override fun buildVideoRenderers(
+        context: Context, extensionRendererMode: Int, mediaCodecSelector: MediaCodecSelector,
+        enableDecoderFallback: Boolean, eventHandler: Handler, eventListener: VideoRendererEventListener,
+        allowedVideoJoiningTimeMs: Long, out: ArrayList<Renderer>,
+    ) {
+        // Stock Media3 renderer configuration, including the same codec factory and audio policy.
+        for (role in VideoSlot.values()) {
+            val slot = ArrayList<Renderer>()
+            super.buildVideoRenderers(context, extensionRendererMode, mediaCodecSelector, enableDecoderFallback,
+                eventHandler, eventListener, allowedVideoJoiningTimeMs, slot)
+            slot.forEach { out.add(VppVideoRenderer(it, role, route)) }
+        }
+    }
 
     override fun getCodecAdapterFactory(): MediaCodecAdapter.Factory =
         bridge.wrap(super.getCodecAdapterFactory())

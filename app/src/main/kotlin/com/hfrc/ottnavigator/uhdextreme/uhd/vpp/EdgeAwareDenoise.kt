@@ -10,9 +10,15 @@ import androidx.media3.effect.BaseGlShaderProgram
 import androidx.media3.effect.GlEffect
 import androidx.media3.effect.GlShaderProgram
 import androidx.media3.effect.PassthroughShaderProgram
+import java.util.concurrent.atomic.AtomicLong
 
 /** One spatial pass at source size for eligible clear SDR video. No history across seeks. */
 internal class EdgeAwareDenoise : GlEffect {
+    private val draws = AtomicLong()
+    fun takeDraws(): Long = draws.getAndSet(0)
+    @Volatile var started = false
+        private set
+
     override fun toGlShaderProgram(context: Context, useHdr: Boolean): GlShaderProgram {
         // A stream can change after admission. Never run the BT.709 kernel on an HDR texture.
         if (useHdr) return PassthroughShaderProgram()
@@ -23,7 +29,7 @@ internal class EdgeAwareDenoise : GlEffect {
         }
     }
 
-    private class Program : BaseGlShaderProgram(false, 1) {
+    private inner class Program : BaseGlShaderProgram(false, 1) {
         private val shader = GlProgram(VERTEX, FRAGMENT).apply {
             setBufferAttribute("aPosition", GlUtil.getNormalizedCoordinateBounds(), 4)
         }
@@ -40,6 +46,8 @@ internal class EdgeAwareDenoise : GlEffect {
                 shader.bindAttributesAndUniforms()
                 GLES20.glDrawArrays(GLES20.GL_TRIANGLE_STRIP, 0, 4)
                 GlUtil.checkGlError()
+                draws.incrementAndGet()
+                started = true
             } catch (error: GlUtil.GlException) {
                 throw VideoFrameProcessingException.from(error, presentationTimeUs)
             }

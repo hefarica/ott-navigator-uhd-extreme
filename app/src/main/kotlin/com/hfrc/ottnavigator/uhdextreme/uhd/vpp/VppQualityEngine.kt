@@ -66,7 +66,10 @@ internal class TrialGuard(private val mode: VppMode, private val startedMs: Long
     private var slowWindows = 0
 
     fun awaitingFormat(nowMs: Long, absent: Boolean) =
-        mode == VppMode.MQF && absent && nowMs - startedMs in 0L until 5_000L
+        mode in listOf(VppMode.MQF, VppMode.GL) && absent && nowMs - startedMs in 0L until 5_000L
+
+    fun missingDraws(nowMs: Long, draws: Long?): Boolean =
+        mode != VppMode.MQF && nowMs - startedMs >= 5_000L && (draws == null || draws <= 0)
 
     fun stopReason(
         nowMs: Long,

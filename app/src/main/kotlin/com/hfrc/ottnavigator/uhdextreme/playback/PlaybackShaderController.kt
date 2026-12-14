@@ -67,6 +67,9 @@ class PlaybackShaderController(
     private var suppression: String? = null
     var submittedEffects: Int? = 0
         private set
+    private var filter: EdgeAwareDenoise? = null
+    internal fun filterFrames(): Long? = filter?.takeDraws()
+    internal val filterStarted get() = filter?.started == true
     private var current: ShaderEffectStatus = ShaderEffectStatus(ShaderMode.CLEARED)
 
     init {
@@ -148,6 +151,10 @@ class PlaybackShaderController(
         hdr: Boolean,
         edgeFilter: Boolean = false,
     ) {
+        if (edgeFilter && (decision.canvasLimited || decision.canvasWidth < 3840 || decision.canvasHeight < 2160)) {
+            useNative("UHD_CANVAS_UNAVAILABLE")
+            return
+        }
         if (width > 0 && height > 0) {
             videoWidth = width
             videoHeight = height
@@ -251,6 +258,10 @@ class PlaybackShaderController(
             hold("UhdEffectChain failed: " + t.javaClass.simpleName)
             return
         }
+        if (edgeAware && filter != null && current.activeWidth == geometry.activeRegion.width &&
+            current.activeHeight == geometry.activeRegion.height && installedWidth == videoWidth &&
+            installedHeight == videoHeight
+        ) return
         val plan = try {
             UhdShaderPlanner.plan(
                 // Crystal protects contours before scaling. Do not stack three sharpen
@@ -408,13 +419,19 @@ class PlaybackShaderController(
         update(ShaderEffectStatus(ShaderMode.HOLD_NATIVE, reason = reason))
     }
 
+    private var installedWidth = 0
+    private var installedHeight = 0
     private fun applyEffects(effects: List<androidx.media3.common.Effect>): Boolean =
         try {
             sink.apply(effects)
             submittedEffects = effects.size
+            filter = effects.firstOrNull() as? EdgeAwareDenoise
+            installedWidth = videoWidth
+            installedHeight = videoHeight
             true
         } catch (t: RuntimeException) {
             submittedEffects = null
+            filter = null
             log("sink failure=" + t.javaClass.simpleName + " message=" + (t.message ?: "-"))
             false
         }
