@@ -23,6 +23,8 @@ public final class Link {
         if("Ljava/lang/Object;".equals(owner))
             return r instanceof MethodReference && Set.of("hashCode()I","equals(Ljava/lang/Object;)Z","toString()Ljava/lang/String;")
                 .contains(r.toString().split("->",2)[1]);
+        // Kotlin flavor-mangled app methods cannot come from Closeable or another platform type.
+        if(d==null && r instanceof MethodReference m && m.getName().contains("$app_"))return false;
         if(d==null)return owner.startsWith("Landroid/")||owner.startsWith("Ljava/")||owner.startsWith("Ljavax/");
         if(r instanceof MethodReference m){
             for(Method f:d.getMethods()) if(f.getName().equals(m.getName()) &&

@@ -319,6 +319,9 @@ class ResilientHttpConnection internal constructor(
         return connection.inputStream.read(buffer, offset, length).also { if (TomaNet.enabled) TomaNet.received(it) }
     }
 
+    // The signed Cristal reader calls this exact Kotlin internal JVM name.
+    // Keep it independent of the chosen Gradle flavor and build type.
+    @JvmName("availableBytes\$app_baseDebug")
     internal fun availableBytes(): Int = try {
         if (closed || skipRemaining > 0L) 0 else connection.inputStream.available().coerceAtLeast(0)
     } catch (_: IOException) { 0 }

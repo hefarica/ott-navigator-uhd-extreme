@@ -40,7 +40,16 @@ Tras ejecutar el banco aislado y exportar su Excel y sus recibos, comprobar esta
 python -B scripts/cristal957/check_delivery.py --previous $prior --work $part --report "$merge\result.json" --apk "$merge\signed.apk" --workbook $balance --receipts $receipts
 ```
 
-## Evidencia de la candidata
+## Corrección 90508 y prueba de reproducción
+
+La 90507 se cerraba al leer el primer flujo. El lector incluido en la copia invoca `ResilientHttpConnection.availableBytes$app_baseDebug()I`. El tipo de compilación había cambiado el sufijo del método. La 90508 conserva el nombre que espera el lector. La corrección no modifica los perfiles, el menú, las credenciales ni el modo de pantalla.
+
+* El verificador de referencias ya rechaza un método Kotlin específico de la aplicación que solo parezca resolverse a través de una interfaz externa. `python -B scripts/cristal957/reader_abi.py RUTA_APK` comprueba las referencias de los DEX del archivo ensamblado y del instalador firmado.
+* El binario anterior falla esa prueba. La corrección resuelve los 16 métodos de módulo. Pasaron 471 pruebas de aplicación, 81 de red y 50 de filtros. ReaderLoopback verificó la lectura de 464.736 bytes de TS sintético a través del transporte de la compilación completa.
+* La firma v2 se conservó. La huella SHA-256 del instalador 90508 es `0e317d7208c81abdbc1dba234d37c561bbff17bf1aefb5003c28c5abf4c27332`. La actualización corresponde únicamente al paquete 9.5.7. La 9.5.6 sigue independiente.
+* El cruce de entrega coteja nueve ventanas del Xiaomi con la hoja Sesiones y conserva las dos pasadas del emulador en el apartado histórico de la 90507. Las ventanas de presentación no cubren toda la sesión. El registro de estados detectó tres pausas tras el arranque. Con salida a 60 Hz y señal de 50 FPS, la cadencia tampoco es uniforme. **Homologación pendiente.** El recibo privado y los datos de acceso se mantienen fuera de Git.
+
+## Histórico de 90507 · retirada tras el cierre
 
 * SHA-256 del instalador firmado con v2, `0b0aaacf2be148855342619bd31558057014046e5ee5e582c8d0c0e377f81edc`.
 * 470 pruebas de aplicación, 81 de red y 50 de filtros sin fallos ni omisiones. Se resolvieron 36.481 referencias estáticas. La instrumentación aislada API 33 x86_64 resolvió 48 identificadores y observó P4 → AUTO → P5 en una señal local de 180 líneas.

@@ -30,7 +30,7 @@ android {
         // EncryptedSharedPreferences and Media3; no target stick/box is below 23.
         minSdk = 23
         targetSdk = 36
-        versionCode = 90507
+        versionCode = 90508
         versionName = "9.5.7"
     }
 
