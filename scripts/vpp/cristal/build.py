@@ -10,6 +10,7 @@ import zipfile
 
 import shader
 import verify
+import control
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
@@ -47,7 +48,7 @@ def bridge(out, sdk, tools, jars):
     classes.mkdir()
     cp = os.pathsep.join(map(str, [android, KOTLIN, *deps]))
     run("javac", "--release", "8", "-proc:none", "-encoding", "UTF-8", "-classpath", cp,
-        "-d", classes, HERE / "ChannelBridge.java")
+        "-d", classes, HERE / "ChannelBridge.java", HERE / "SourceCadence.java")
     bundle = out / "vpp.jar"
     with zipfile.ZipFile(bundle, "w") as jar:
         for path in sorted(classes.rglob("*.class")):
@@ -94,7 +95,8 @@ def package(previous, out, tools):
     print(json.dumps(dict(result, unsigned=str(aligned))))
 
 
-def build(previous, out, sdk):
+def build(previous, out, sdk, workbook, backup):
+    control.require_stage(workbook, previous, backup, "Preparar")
     if hashlib.sha256(previous.read_bytes()).hexdigest() != verify.BASE_SHA256:
         raise ValueError("Expected the exact 9.5.6 backup")
     out.mkdir(mode=0o700, parents=True, exist_ok=True)
@@ -117,7 +119,8 @@ def build(previous, out, sdk):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for key in ("previous", "out", "sdk"):
+    for key in ("previous", "out", "sdk", "workbook", "backup"):
         parser.add_argument("--" + key, type=Path, required=True)
     args = parser.parse_args()
-    build(args.previous.resolve(), args.out.resolve(), args.sdk.resolve())
+    build(args.previous.resolve(), args.out.resolve(), args.sdk.resolve(),
+          args.workbook.resolve(), args.backup.resolve())

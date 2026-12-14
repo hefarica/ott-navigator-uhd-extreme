@@ -9,6 +9,25 @@ ROOT = Path(__file__).resolve().parents[2]
 
 
 class ReferenceTest(unittest.TestCase):
+    def test_exact_binary_and_declared_rate(self):
+        def shell(cmd):
+            if cmd.startswith("pm path"):
+                return "package:/data/app/example/base.apk"
+            if cmd.startswith("sha256sum"):
+                return "a"*64 + "  /data/app/example/base.apk"
+            if cmd.startswith("pidof"):
+                return "4711"
+            return "sourceFps=50.0 requestHz=50 beforeHz=59.94"
+        with patch.object(reference, "measure", return_value={}):
+            self.assertEqual(reference.bound_measurement(shell, 3),
+                             dict(apkSha256="a"*64, sourceFps=50))
+            with patch.object(reference, "installed_hash", side_effect=["a"*64, "b"*64]):
+                with self.assertRaises(ValueError):
+                    reference.bound_measurement(shell, 3)
+        self.assertIsNone(reference.refresh_record(lambda _: "sourceFps=25 sourceFps=50", "3")[1])
+        with self.assertRaises(ValueError):
+            reference.installed_hash(lambda _: "package:/data/app/x/base.apk\npackage:/data/app/y/split.apk")
+
     def test_reference_and_app_agree(self):
         model = json.loads((ROOT / "docs/vpp/referencia-4k.json").read_bytes())
         code = (ROOT / "app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/uhd/vpp/CrystalPolicy.kt").read_text()
@@ -37,11 +56,15 @@ class ReferenceTest(unittest.TestCase):
             self.assertEqual(w["codec"], ["video/hevc"])
         self.assertIsNone(model["opticalQuality"])
 
-    def synthetic(self, gap=False, reset=False):
+    def synthetic(self, gap=False, reset=False, vpp=None, refresh=""):
         step = 100 if not gap else 200
         latest = 0
         def shell(cmd):
             nonlocal latest
+            if cmd.startswith("pm path"):
+                return "package:/data/app/example/base.apk"
+            if cmd.startswith("sha256sum"):
+                return "a"*64 + "  /data/app/example/base.apk"
             if cmd.startswith("pidof"):
                 return "123"
             if "--list" in cmd:
@@ -52,12 +75,88 @@ class ReferenceTest(unittest.TestCase):
                 return "\n".join(f"0 {10**11 + i*10**7} 0" for i in range(end-126, end+1))
             if "grep" in cmd:
                 return "| name | DEVICE | 0 | 0 0 3840 2160 | 0 0 3840 2160 | 100.0 |"
+            if "UHDREFRESH:I" in cmd:
+                return refresh
+            if "UHDVPP:I" in cmd:
+                self.assertIn("-v monotonic --pid=123 -s UHDVPP:I", cmd)
+                return vpp
+            if "logcat" in cmd and vpp is not None:
+                rows = []
+                for t in range(99, 132):
+                    rows.append(f"{t}.0 123 124 I UHDPROGRESS: decoderDrops=0 source=1280x720 surface=3840x2160 route=ACTIVE")
+                    rows.append(f'{t}.0 123 124 I UHDSTATS: {{"codecMime":"video/avc","playerState":"PLAYING","thermalStatus":"NONE"}}')
+                return "\n".join(rows)
             if "logcat" in cmd:
                 drops = 1 if reset else 2
                 return f"99.5 I UHDPROGRESS: decoderDrops=2\n110.5 I UHDPROGRESS: decoderDrops={drops}\n"
             raise AssertionError(cmd)
         with patch.object(reference.time, "sleep"):
+            if vpp is not None:
+                return reference.bound_measurement(shell, 3)
             return reference.measure(shell, 2)["windows"]
+
+    def bridge(self, change=None, skip=(), missing=None):
+        # Other runs, including a row exactly on the end boundary, cannot supply evidence.
+        rows = ["99.999999 123 124 I UHDVPP: {}", "130.000 123 124 I UHDVPP: {}",
+                "104.100 456 457 I UHDVPP: {}", "103.100 123 124 I UHDVPP: capabilities=N_D"]
+        for i in range(30):
+            if i in skip:
+                continue
+            row = dict(run=7, sequence=100+i, color="SDR", sourceFps=50.0, rateOrigin="PTS",
+                       mime="video/avc", source_size="1280x720", presented_size="3840x2160",
+                       drawsWithGain=2 if i % 2 == 0 else 0, bindFailures=0, extra="DO_NOT_COPY")
+            if change:
+                row.update(change(i))
+            if missing and i == 15:
+                del row[missing]
+            rows.append(f"{100+i}.000 123 124 I UHDVPP  : " + json.dumps(row))
+        return "\n".join(rows)
+
+    def test_bridge_uses_pid_and_three_real_windows_only(self):
+        report = self.synthetic(vpp=self.bridge())
+        self.assertEqual(report["sourceFps"], 50)
+        self.assertIs(report["hdr"], False)
+        self.assertEqual([w["run"] for w in report["windows"]], [7, 7, 7])
+        self.assertEqual(report["vpp"], dict(run=7, rateOrigin="PTS", firstSequence=100,
+                         lastSequence=129, samples=30, samplesWithGain=15, windowSamplesWithGain=[5, 5, 5],
+                         drawsWithGain=30, bindFailures=0))
+        self.assertNotIn("DO_NOT_COPY", json.dumps(report))
+
+    def test_legacy_or_mismatched_rate(self):
+        old = self.synthetic(vpp="", refresh="sourceFps=25")
+        self.assertIsNone(old["vpp"])
+        self.assertIsNone(old["hdr"])
+        self.assertEqual(old["sourceFps"], 25)
+        self.assertIsNone(self.synthetic(vpp=self.bridge(), refresh="sourceFps=25")["sourceFps"])
+        formatted = self.bridge(lambda i: dict(rateOrigin="FORMAT", color="HDR"))
+        report = self.synthetic(vpp=formatted, refresh="sourceFps=50")
+        self.assertIs(report["hdr"], True)
+        self.assertEqual(report["vpp"]["rateOrigin"], "FORMAT")
+
+    def test_bridge_gaps_bad_rows_or_different_runs_are_unknown(self):
+        for patch_row in (dict(run=8), dict(sequence=121), dict(source_size="1920x1080"),
+                          dict(presented_size="1280x720"), dict(mime="video/hevc"),
+                          dict(color="UNKNOWN"), dict(color="DV"), dict(sourceFps=25),
+                          dict(rateOrigin="FORMAT"), dict(bindFailures=False), dict(drawsWithGain=-1)):
+            with self.subTest(change=patch_row):
+                raw = self.bridge(lambda i: patch_row if i == 19 else {})
+                self.assertIsNone(self.synthetic(vpp=raw)["vpp"])
+        for key in ("run", "sequence", "color", "sourceFps", "rateOrigin", "source_size",
+                    "presented_size", "mime", "drawsWithGain", "bindFailures"):
+            with self.subTest(missing=key):
+                self.assertIsNone(self.synthetic(vpp=self.bridge(missing=key))["vpp"])
+        for raw in (self.bridge(skip=(15,)), self.bridge(skip=(0, 1)), self.bridge(skip=(29,)),
+                    self.bridge().replace("115.000", "115.600"),
+                    self.bridge() + "\n129.500 123 124 W UHDVPP: sample=N_D"):
+            with self.subTest():
+                self.assertIsNone(self.synthetic(vpp=raw)["vpp"])
+
+    def test_gain_is_recorded_per_window_and_failures_are_summed(self):
+        raw = self.bridge(lambda i: dict(drawsWithGain=int(not 10 <= i < 20), bindFailures=i % 2))
+        vpp = self.synthetic(vpp=raw)["vpp"]
+        self.assertEqual(vpp["windowSamplesWithGain"], [10, 0, 10])
+        self.assertEqual(vpp["samplesWithGain"], 20)
+        self.assertEqual(vpp["bindFailures"], 15)
 
     def test_overlapping_reads_are_deduplicated(self):
         a, b = self.synthetic()

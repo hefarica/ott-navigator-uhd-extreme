@@ -79,7 +79,14 @@ public final class Integrate {
                            : Set.of("<init>", "drawFrame").contains(name)) {
                 MutableMethodImplementation body = new MutableMethodImplementation(m.getImplementation());
                 if (controller) hookPlayer(body, name);
-                else hookShader(body, name);
+                else {
+                    if (name.equals("drawFrame")) {
+                        require(m.getParameterTypes().toString().equals("[I, J]") &&
+                            m.getReturnType().equals("V") && body.getRegisterCount() == 17 &&
+                            !AccessFlags.STATIC.isSet(m.getAccessFlags()), "unexpected drawFrame(IJ)V");
+                    }
+                    hookShader(body, name);
+                }
                 m = new ImmutableMethod(c.getType(), name, m.getParameters(), m.getReturnType(),
                     m.getAccessFlags(), m.getAnnotations(), m.getHiddenApiRestrictions(), body);
             }
@@ -123,7 +130,7 @@ public final class Integrate {
     static void hookShader(MutableMethodImplementation body, String name) {
         var code = body.getInstructions();
         int uniform = -1, draw = -1;
-        boolean spatial = false, drawing = false;
+        boolean level = false, drawing = false;
         for (int i = 0; i < code.size(); i++) {
             var instruction = code.get(i);
             if (!(instruction instanceof ReferenceInstruction ref)) continue;
@@ -134,13 +141,15 @@ public final class Integrate {
                     body.replaceInstruction(i, new BuilderInstruction21c(Opcode.CONST_STRING, reg,
                         new ImmutableStringReference(next)));
                 }
-                if (str.getString().equals("uSpatial")) spatial = true;
+                if (str.getString().equals("uLevel")) level = true;
             }
             if (!(ref.getReference() instanceof MethodReference m)) continue;
-            if (spatial && m.getDefiningClass().equals(GL) && m.getName().equals("setFloatUniform")) {
-                require(((FiveRegisterInstruction)instruction).getRegisterC() == 0, "GL receiver");
+            if (level && m.getDefiningClass().equals(GL) && m.getName().equals("setFloatUniform")) {
+                var args = (FiveRegisterInstruction)instruction;
+                require(args.getRegisterC() == 0 && args.getRegisterE() == 1 && uniform == -1,
+                    "unexpected GL program or level register");
                 uniform = i;
-                spatial = false;
+                level = false;
             }
             if (m.getName().equals("glDrawArrays")) drawing = true;
             if (drawing && m.getName().equals("checkGlError")) {
@@ -151,7 +160,10 @@ public final class Integrate {
         if (name.equals("drawFrame")) {
             require(uniform >= 0 && draw > uniform && patched.add(name), "GL call order");
             body.addInstruction(draw + 1, call("drawn"));
-            body.addInstruction(uniform + 1, call("bind", GL));
+            body.addInstruction(uniform + 1, call("bind", GL, "F"));
+            // Read the incoming presentationTimeUs before the method reuses its registers.
+            body.addInstruction(0, new BuilderInstruction3rc(Opcode.INVOKE_STATIC_RANGE, 15, 2,
+                new ImmutableMethodReference(BRIDGE, "presentationTime", List.of("J"), "V")));
         }
     }
 }

@@ -63,8 +63,8 @@ public final class Audit {
             if (!Arrays.equals(a,b)) throw new AssertionError("Other logic changed: " + name);
             System.out.println(name + " normalized unchanged code OK");
         }
-        if (resets != 4 || !hooks.equals(Set.of("sample", "reset", "bind", "drawn")))
+        if (resets != 4 || !hooks.equals(Set.of("sample", "reset", "presentationTime", "bind", "drawn")))
             throw new AssertionError("Missing integration " + hooks);
-        System.out.println("All four VPP hooks found");
+        System.out.println("All five VPP hooks found");
     }
 }

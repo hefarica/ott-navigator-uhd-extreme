@@ -1,0 +1,235 @@
+{
+  "trialId": "VPP-01",
+  "change": "Recuperar la cadencia desde los tiempos del vídeo para activar y medir el refuerzo VPP cuando faltan los fps declarados.",
+  "rules": [
+    [
+      "P01",
+      "Preparar",
+      "Identificar la instalada",
+      "Comprobar el paquete y el SHA-256 completo en el Xiaomi antes de trabajar."
+    ],
+    [
+      "P02",
+      "Preparar",
+      "Respaldo recuperable",
+      "Guardar otra copia de solo lectura con huella idéntica y conservarla fuera de la compilación."
+    ],
+    [
+      "P03",
+      "Preparar",
+      "Un cambio por prueba",
+      "Partir de la copia original. Registrar el objetivo y aislar la prueba de otras modificaciones."
+    ],
+    [
+      "P04",
+      "Preparar",
+      "Medir antes de intervenir",
+      "Conservar tres ventanas de diez segundos, señal y ruta. Identificar la base aunque esté fallando."
+    ],
+    [
+      "P05",
+      "Preparar",
+      "Conservar el inventario",
+      "Vincular los controles a sus archivos, clases y pruebas. Registrar por separado presencia y ejecución."
+    ],
+    [
+      "E01",
+      "Ensayar",
+      "Interfaz idéntica",
+      "Conservar todos los recursos, manifiesto, catálogo, actividades, navegación, laboratorio y menús de la base."
+    ],
+    [
+      "E02",
+      "Ensayar",
+      "Cambios delimitados",
+      "Auditar los métodos permitidos y exigir las mismas clases protegidas. Admitir solo el código VPP revisado."
+    ],
+    [
+      "E03",
+      "Ensayar",
+      "Firma y paquete",
+      "Validar firma v2, certificado, identificador y huella completa de la candidata firmada frente al respaldo."
+    ],
+    [
+      "E04",
+      "Ensayar",
+      "Cadencia sin dato declarado",
+      "Probar tiempos de presentación estables, tasa fraccionaria, huecos, cambio de canal y pérdida de datos."
+    ],
+    [
+      "E05",
+      "Ensayar",
+      "Filtro en ejecución controlada",
+      "Demostrar ganancia en modo compatible y equivalencia con ganancia cero. Proteger bordes y color."
+    ],
+    [
+      "E06",
+      "Ensayar",
+      "Copias de la prueba",
+      "Conservar la candidata firmada y el respaldo en Descargas y entregar el archivo con huella en el chat."
+    ],
+    [
+      "E07",
+      "Ensayar",
+      "Equipo disponible",
+      "Identificar de nuevo la instalada. Evitar una segunda sesión del proveedor. No desinstalar ni borrar datos."
+    ],
+    [
+      "A01",
+      "Aprobar",
+      "Prueba reproducible",
+      "Medir antes y después sobre el mismo contenido SDR, resolución, códec y tasa. Identificar la APK en el informe."
+    ],
+    [
+      "A02",
+      "Aprobar",
+      "VPP activo",
+      "Exigir dibujos con ganancia en las tres ventanas de la misma ejecución, sin fallos al vincular el filtro."
+    ],
+    [
+      "A03",
+      "Aprobar",
+      "Fluidez a 50 fps",
+      "Exigir cero intervalos mayores de 30 ms y cero descartes en tres ventanas de diez segundos a 50 Hz."
+    ],
+    [
+      "A04",
+      "Aprobar",
+      "Continuidad y audio",
+      "Confirmar avance de audio y vídeo sin recarga, reinicio, corte ni deriva audiovisual. Revisar búfer y temperatura."
+    ],
+    [
+      "A05",
+      "Aprobar",
+      "Imagen y geometría",
+      "Medir ruido, detalle, halos, recorte, crominancia y bandas con patrón o captura de salida válida. Conservar proporción."
+    ],
+    [
+      "A06",
+      "Aprobar",
+      "Protección de señal",
+      "Probar UHD, HDR, HLG, Dolby Vision y contenido protegido. No aplicar refuerzo SDR ni escribir en amvecm."
+    ],
+    [
+      "A07",
+      "Aprobar",
+      "Funciones previas",
+      "Ejecutar las pruebas del inventario aplicables al Xiaomi y conservar resultados por ID. Justificar cada exclusión."
+    ],
+    [
+      "A08",
+      "Aprobar",
+      "Recuperación",
+      "Conservar respaldo y credenciales. Si falla, volver al archivo de partida y verificar huella, UID y arranque."
+    ],
+    [
+      "A09",
+      "Aprobar",
+      "Estabilidad extendida",
+      "Para homologar, medir al menos 7.200 s y 20 cambios autorizados sin regresión. Documentar incidencias y versión."
+    ]
+  ],
+  "inventory": {
+    "Motores": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "rows": 21,
+      "sha256": "c020f08439bac0645fd203acbb6df9f3c8141e3c017f037a691d816174f4da4c"
+    },
+    "Prueba": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "rows": 9,
+      "sha256": "468b76ff63a7b0b8554141919df5db67156ed59f613d5fa57f7ced39555bb48a"
+    },
+    "Funciones": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "rows": 102,
+      "sha256": "4d3859d433e6c65cddf13b8e14ac1c5db6461072041f4faf066276bae1c6c5dc"
+    },
+    "Catalogo": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I"
+      ],
+      "rows": 265,
+      "sha256": "590082d8ea2a9addfa22f8132ef07ebfe02bd29f7a286155889120aad65672a7"
+    },
+    "Perfiles": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P",
+        "Q"
+      ],
+      "rows": 36,
+      "sha256": "d0d8478b2981bdda14aebd66305b250a889296ec03e2125e2041c8885b77064c"
+    },
+    "Clases": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "rows": 1371,
+      "sha256": "e4e77c47ee999dffd732a1566b7d103f269d7f7e6cfa168ab4fa68d815912149"
+    },
+    "Bibliotecas": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "rows": 18,
+      "sha256": "b3cc8e419b0d4107a42bc9c689fd80d807ae6ab7e945f65c84616eda106b3bf7"
+    }
+  },
+  "candidatePayloadSha256": "afdf8fdccc948b62211ffe42d1be3e20d67d39f2153cd330c98e4967d30b6bd0"
+}

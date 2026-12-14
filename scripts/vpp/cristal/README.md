@@ -13,7 +13,46 @@ El punto de partida es la copia local de la APK 9.5.6 aportada por el propietari
 | Archivos protegidos | 432 entradas idénticas, incluidos manifiesto, recursos, fuentes, iconos, catálogo, ajustes y los demás DEX. Se excluyen las firmas de la comparación de contenido |
 | Código cambiado | En `classes2.dex` se modifica EasuProgram. En `classes13.dex` se modifica PlaybackController. Audit.java normaliza y compara los demás métodos y campos |
 | Código añadido | `classes17.dex` contiene únicamente las clases VPP. La verificación rechaza clases de otros paquetes o definiciones duplicadas |
-| Candidata verificada en el Xiaomi el 13 de diciembre de 2026 | SHA-256 `5f2686dcf57339375ca7f1d589fdba8a83e2031be379655877cf40aaa0707add`. La instalación conservó el UID y la firma. Esta huella corresponde a ese archivo firmado concreto |
+| Versión rechazada y retirada el 13 de diciembre de 2026 | SHA-256 `5f2686dcf57339375ca7f1d589fdba8a83e2031be379655877cf40aaa0707add`. La instalación conservó el UID y la firma. Esta huella corresponde a ese archivo firmado concreto |
+
+## Decisión del 13 de diciembre de 2026
+
+La versión VPP 5f2686dc se retiró. Se restauró la 9.5.6 a6d71b18 con el mismo UID y volvió a reproducir. El propietario confirmó el menú y reportó problemas de imagen o movimiento. Es la referencia de interfaz y recuperación, sin aprobación de calidad.
+
+| Sesión en Colombia | Señal | Capa | Intervalos | Mayores de 30 ms | Máximo | Menor búfer |
+|---|---|---|---:|---:|---:|---:|
+| Modelo 22:11:48 | HEVC HLG 2160p | DEVICE | 1500 | 0 | 20,574 ms | 12,749 s |
+| [Rechazada 23:04:42](../../../docs/vpp/cristal-vpp-rechazada.json) | AVC 1080p | CLIENT | 1167 | 163 | 140,000 ms | 23,162 s |
+| [Restaurada 23:10:30](../../../docs/vpp/cristal-restaurada.json) | AVC 720p | CLIENT | 1286 | 108 | 140,000 ms | 21,473 s |
+
+Son sesiones diferentes. El comparador rechaza atribuir una diferencia a la APK al cambiar la señal. El compositor, las llamadas de dibujo y los contadores del decodificador miden fenómenos distintos. Los registros anteriores a VPP-01 carecen de vinculación automática del hash. La identificación procede de la verificación separada de instalación. No se suman incrementos de descartes con extremos solapados.
+
+En la rechazada, UHDVPP indicó `SOURCE_FPS_N_D` y cero dibujos con ganancia. El adaptador solo leía `Format.frameRate`. En la restaurada, la lectura independiente a las 23:15:03 indicó P4, GL_CHAIN, FIT −7, spatial 0, dnr false y petición de 50 Hz. Esos datos no se trasladan entre sesiones.
+
+### Prueba aislada VPP-01
+
+La copia firmada de prueba es `f3a90b1e28fadce63940544c0e6cc7c9e41c845357fd69b0e1da5aceb8962b02`. Conserva 432 entradas, 483 clases de interfaz y actividad y las rutas de salida anteriores. Añade 30 clases VPP sobre la restaurada. Frente a la retirada se incorpora SourceCadence. No se fuerza la salida directa.
+
+El único objetivo es recuperar y verificar la activación del refuerzo cuando faltan fps declarados. Se leen los PTS de entrada de drawFrame. Se requieren al menos tres segundos compatibles con una sola frecuencia antes de aceptar la estimación. Si todos los cuadros alternos faltan desde el primer PTS, la estimación por sí sola es ambigua. Los descartes del decodificador, la cadencia de capa y la señal declarada se revisan por separado. Los descartes impiden calentar el filtro y tras el primer intento bloquean otra intervención incluso cuando se pierde simultáneamente la estimación. En FIT de copia se introduce ganancia cero. El modo FIT −7 sí admite intervención. Se registran el origen de la tasa, la secuencia y los fallos de vinculación.
+
+Con FIT −7 y spatial 0, una franja sintética de 3840 × 16 cambió en 4.813 píxeles al usar 0,6 y en 5.971 al usar 0,8. Las zonas de control se conservaron. Estos resultados de Mesa no acreditan la imagen en un Xiaomi.
+
+## Control de versiones
+
+El archivo privado `Control-Cristal-Xiaomi.xlsx` se conserva con las APK y una copia de solo lectura del respaldo. Su contrato en `control.json` protege las 21 reglas, los identificadores, la modificación única y las huellas de los inventarios. El validador usa los datos originales de la hoja, sin fiarse de resultados de fórmulas guardadas. Para otra prueba se crea una copia del Excel, se conservan los registros anteriores y se revisan el contrato y el nuevo contenido en el repositorio. No aceptar una APK general de Gradle con el mismo nombre y firma. No publicar APK, datos de acceso ni claves.
+
+1. Ejecutar `Preparar` antes de construir. El comando de compilación lo exige. Usar el original extraído y una copia protegida independiente.
+2. Antes de instalar en el equipo de ensayo, validar E01 a E07, incluido el estado del dispositivo, y ejecutar `Ensayar` con el archivo firmado. Solo con este resultado y la autorización aplicable se puede sustituir la APK de ensayo conservando los datos. No interrumpir una edición en el laboratorio.
+3. Conservar la misma señal para comparar. Medir el vídeo con la superficie visible y guardar un informe nuevo vinculado a la candidata. Para esta prueba de 50 fps se exige evidencia positiva en los tres tramos, sin descartes, huecos de muestras ni pausas mayores de 30 ms. No se extrapola el umbral a señales de otra cadencia.
+4. Registrar las comprobaciones de imagen y continuidad en el Excel. Ejecutar `Aprobar` solo con evidencia de la APK firmada. Las evidencias manuales requieren revisión independiente. El programa verifica su presencia, sin certificar por sí mismo la imagen. Si hay regresión, restaurar el respaldo verificado con la misma firma sin borrar datos y comprobar huella y UID.
+
+```sh
+python3 -B scripts/vpp/cristal/control.py Preparar --workbook "$BOOK" --previous "$BASE" --backup "$BACKUP"
+python3 -B scripts/vpp/cristal/control.py Ensayar --workbook "$BOOK" --previous "$BASE" --backup "$BACKUP" --candidate "$SIGNED"
+python3 -B scripts/vpp/reference.py --serial "$SERIAL" --windows 3 > "$REPORT"
+python3 -B scripts/vpp/compare-live.py "$BEFORE" "$REPORT"
+python3 -B scripts/vpp/cristal/control.py Aprobar --workbook "$BOOK" --previous "$BASE" --backup "$BACKUP" --candidate "$SIGNED" --report "$REPORT"
+```
 
 ## Funcionamiento
 
@@ -29,7 +68,7 @@ Requiere Java 17, Python 3.10 o superior, SDK Android 36 con build-tools 36.0.0,
 
 ```sh
 python3 -B scripts/vpp/cristal/test-verify.py
-python3 -B scripts/vpp/cristal/build.py --previous "$BASE" --out "$OUT" --sdk "$ANDROID_HOME"
+python3 -B scripts/vpp/cristal/build.py --previous "$BASE" --backup "$BACKUP" --workbook "$BOOK" --out "$OUT" --sdk "$ANDROID_HOME"
 python3 -B scripts/vpp/cristal/test-shader.py "$OUT/fragment.glsl" "$OUT/candidate.glsl"
 ```
 

@@ -26,6 +26,8 @@ public final class ChannelBridge {
     private static final String TAG = "UHDVPP";
     private static final AtomicLong draws = new AtomicLong();
     private static final AtomicLong weighted = new AtomicLong();
+    private static final AtomicLong bindFailures = new AtomicLong();
+    private static final SourceCadence pts = new SourceCadence();
     private static final ChannelReference reference = new ChannelReference();
     private static volatile long validUntil;
     private static volatile float gain;
@@ -38,15 +40,23 @@ public final class ChannelBridge {
     private static int good;
     private static String stream;
     private static int run;
+    private static long sequence;
 
-    public static void bind(GlProgram program) {
-        float amount = SystemClock.elapsedRealtime() < validUntil ? gain : 0f;
+    public static void presentationTime(long ptsUs) {
+        pts.add(ptsUs);
+    }
+
+    public static void bind(GlProgram program, float level) {
+        // The FIT copy branch exits before either uModel correction.
+        boolean processes = level < -1.5f || level >= 0.5f;
+        float amount = processes && SystemClock.elapsedRealtime() < validUntil ? gain : 0f;
         bound = false;
         try {
             program.setFloatUniform("uModel", amount);
             bound = amount > 0;
         } catch (RuntimeException | LinkageError problem) {
             validUntil = 0;
+            bindFailures.incrementAndGet();
         }
     }
 
@@ -62,6 +72,7 @@ public final class ChannelBridge {
         guard = null;
         decoder = null;
         stream = null;
+        pts.reset();
         reference.reset(false);
         if (clock != null) clock.stop();
     }
@@ -72,6 +83,7 @@ public final class ChannelBridge {
             suspend();
             draws.set(0);
             weighted.set(0);
+            bindFailures.set(0);
             hold = null;
             ++run;
         } catch (RuntimeException | LinkageError ignored) {
@@ -127,6 +139,8 @@ public final class ChannelBridge {
                 stream = key;
                 draws.set(0);
                 weighted.set(0);
+                bindFailures.set(0);
+                ++run;
                 clock.start();
             }
             long now = SystemClock.elapsedRealtime();
@@ -135,7 +149,8 @@ public final class ChannelBridge {
             long painted = draws.getAndSet(0);
             long requested = weighted.getAndSet(0);
             boolean surfaceUhd = width == 3840 && height == 2160;
-            Float rate = f.frameRate > 0 && Float.isFinite(f.frameRate) ? f.frameRate : null;
+            long failed = bindFailures.getAndSet(0);
+            Float rate = pts.resolve(f.frameRate);
             reference.add(size, rate, s, direct && surfaceUhd && transfer == C.COLOR_TRANSFER_HLG);
             ChannelReference.Window window = reference.getLatest();
             Integer heat = null;
@@ -147,11 +162,21 @@ public final class ChannelBridge {
             String cause = CrystalPolicy.INSTANCE.bypass(signal, f.width, f.height, f.drmInitData != null,
                 direct || painted == 0 ? null : UhdPresentationPath.GL_CHAIN, heat, surfaceUhd);
             if (direct) cause = "NATIVE_DIRECT";
+            if (failed != 0) hold = "UNIFORM_FAILED";
+            // A dropped frame can invalidate the PTS estimate in this same sample.
+            // Latch the failure before handling missing timing or bypass conditions.
+            if (hold == null && guard != null && s.getVideoDropped() != null && s.getVideoDropped() > 0) {
+                hold = "DECODER_DROPS";
+            }
             if (cause == null && rate == null) cause = "SOURCE_FPS_N_D";
             if (cause == null && hold == null) {
-                if (guard == null) guard = new TrialGuard(VppMode.CRYSTAL, now);
-                hold = guard.stopReason(now, true, null, s, rate);
-                if (window != null && window.getFrameDeficit() > 2.0) hold = "CHANNEL_CADENCE";
+                // Drops before any intervention block warm-up, but are not a failed treatment.
+                if (guard != null) hold = guard.stopReason(now, true, null, s, rate);
+                else if (s.getVideoDropped() != null && s.getVideoDropped() > 0) cause = "BASELINE_DROPS";
+                if (window != null && window.getFrameDeficit() > 2.0) {
+                    if (guard != null) hold = "CHANNEL_CADENCE";
+                    else cause = "BASELINE_CADENCE";
+                }
                 if (player.getTotalBufferedDuration() < 2500L) cause = "BUFFER_LOW";
             }
             if (hold != null) cause = hold;
@@ -161,11 +186,16 @@ public final class ChannelBridge {
             good = steady ? Math.min(3, good + 1) : 0;
             // Expire on a stalled player loop. Do not carry a command into a channel change.
             gain = good >= 3 ? (f.height <= 576 ? 1f : f.height <= 720 ? 0.8f : 0.6f) : 0f;
+            if (gain > 0 && guard == null) guard = new TrialGuard(VppMode.CRYSTAL, now);
             validUntil = gain > 0 ? now + 1500 : 0;
             JSONObject j = new JSONObject();
             j.put("modelId", ChannelReference.MODEL_ID).put("run", run).put("lab", false);
+            j.put("sequence", ++sequence);
             j.put("source_size", size).put("presented_size", width + "x" + height);
             j.put("sourceFps", rate).put("color", signal.name()).put("transfer", transfer).put("mime", f.sampleMimeType);
+            j.put("rateOrigin", rate == null ? "N_D" :
+                Float.isFinite(f.frameRate) && f.frameRate == rate ? "FORMAT" : "PTS");
+            j.put("bindFailures", failed);
             j.put("thermal", heat).put("bufferMs", player.getTotalBufferedDuration());
             j.put("durationMs", s.getDurationMs()).put("videoFps", s.getVideoFps());
             j.put("videoDropped", s.getVideoDropped()).put("uiP95Ms", s.getUiP95Ms()).put("uiMissed", s.getUiMissed());

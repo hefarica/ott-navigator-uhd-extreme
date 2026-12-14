@@ -11,11 +11,107 @@ import time
 PACKAGE = "com.hfrc.ottnavigator.uhdextreme"
 
 
+def installed_hash(shell):
+    paths = shell("pm path " + PACKAGE).splitlines()
+    if len(paths) != 1 or not re.fullmatch(r"package:/data/app/[A-Za-z0-9._=/+~-]+/base\.apk", paths[0]):
+        raise ValueError("single APK required")
+    raw = shell("sha256sum " + paths[0][len("package:"):]).split()
+    if not raw or not re.fullmatch("[0-9a-f]{64}", raw[0]):
+        raise ValueError("APK digest unavailable")
+    return raw[0]
+
+
+def refresh_record(shell, pid):
+    # Use the app's own input rate declaration. The HWC layer rate is a separate measure.
+    # Multiple refresh records are ambiguous across tuning events in the same process.
+    rows = shell("logcat -d -v monotonic --pid=" + pid + " -s UHDREFRESH:I | tail -10")
+    rates = re.findall(r"\bsourceFps=(\d+(?:\.\d+)?)\b", rows)
+    return (rows, float(rates[0]) if len(rates) == 1 and 0 < float(rates[0]) <= 240 else None)
+
+
+def bound_measurement(shell, windows):
+    previous = installed_hash(shell)
+    pid = shell("pidof " + PACKAGE).strip()
+    if not pid.isdecimal():
+        raise ValueError("single active process required")
+    record, rate = refresh_record(shell, pid)
+    result = measure(shell, windows)
+    if installed_hash(shell) != previous or shell("pidof " + PACKAGE).strip() != pid:
+        raise ValueError("APK or PID changed")
+    bridge_rate = result.get("sourceFps")
+    if record != refresh_record(shell, pid)[0] or (
+            rate is not None and bridge_rate is not None and rate != bridge_rate):
+        # A retune or conflicting declarations cannot establish this trial's input rate.
+        rate = None
+    elif bridge_rate is not None:
+        rate = bridge_rate
+    result.update(apkSha256=previous, sourceFps=rate)
+    return result
+
+
 def summary(values):
     if not values:
         return None
     v = sorted(values)
     return dict(min=v[0], p50=statistics.median(v), p95=v[math.ceil(.95 * len(v))-1], max=v[-1])
+
+
+def vpp_evidence(raw, pid, windows):
+    """Bind only this process's contiguous bridge samples to the measured frame boundaries."""
+    if len(windows) != 3 or any("startNs" not in w or "endNs" not in w for w in windows):
+        return None
+    edges = [w["startNs"] for w in windows] + [windows[-1]["endNs"]]
+    if any(w["endNs"] != edges[i+1] or edges[i] >= edges[i+1] for i, w in enumerate(windows)):
+        return None
+    previous, first, last, identity = edges[0], None, None, None
+    gained, draws, failures, counts = [0, 0, 0], 0, 0, [0, 0, 0]
+    for line in raw.splitlines():
+        m = re.fullmatch(r"\s*(\d+)\.(\d{1,9})\s+(?:(\d+)\s+\d+\s+)?[A-Z]\s+UHDVPP\s*:\s*(.*)", line)
+        if not m or m[3] not in (None, pid):
+            continue
+        stamp = int(m[1])*10**9 + int(m[2].ljust(9, "0"))
+        if not edges[0] <= stamp < edges[-1] or m[4] == "capabilities=N_D":
+            continue
+        try:
+            row = json.loads(m[4])
+        except (ValueError, RecursionError):
+            return None
+        if not isinstance(row, dict):
+            return None
+        if set(row) == {"mqf", "keys", "profiles", "amvecm"}:
+            continue  # Separate capability probe, never playback evidence.
+        if any(type(row.get(k)) is not int or row[k] < 0 for k in
+               ("sequence", "run", "drawsWithGain", "bindFailures")):
+            return None
+        seq = row["sequence"]
+        if not seq or stamp - previous > 1_500_000_000 or (
+                last is not None and (seq != last+1 or stamp <= previous)):
+            return None
+        rate, origin, color = row.get("sourceFps"), row.get("rateOrigin"), row.get("color")
+        if (type(rate) not in (int, float) or not 0 < rate <= 240 or
+                origin not in ("FORMAT", "PTS") or color not in ("SDR", "HDR", "DV")):
+            return None
+        current = (row["run"], rate, origin, color)
+        if identity is not None and identity != current:
+            return None
+        i = next(i for i in range(3) if stamp < edges[i+1])
+        if any(windows[i].get(k) != [row.get(field)] for k, field in
+               (("source", "source_size"), ("surface", "presented_size"), ("codec", "mime"))):
+            return None
+        identity, previous, last = current, stamp, seq
+        if first is None:
+            first = seq
+        counts[i] += 1
+        gained[i] += int(row["drawsWithGain"] > 0)
+        draws += row["drawsWithGain"]
+        failures += row["bindFailures"]
+    if not all(counts) or edges[-1] - previous > 1_500_000_000:
+        return None
+    run, rate, origin, color = identity
+    return dict(sourceFps=rate, hdr=color != "SDR", vpp=dict(
+        run=run, rateOrigin=origin, firstSequence=first, lastSequence=last, samples=sum(counts),
+        samplesWithGain=sum(gained), windowSamplesWithGain=gained, drawsWithGain=draws,
+        bindFailures=failures))
 
 
 def measure(shell, windows):
@@ -70,7 +166,7 @@ def measure(shell, windows):
                 continue
         else:
             progress.append((stamp, dict(re.findall(r"(\w+)=([\w./-]+)", m[3]))))
-    result = dict(utc=started, overlapping=continuous, observations=samples, windows=[],
+    result = dict(utc=started, overlapping=continuous, observations=samples, windows=[], hdr=None, vpp=None,
                   method="SurfaceFlinger actualPresentTime, not unique content PTS")
     for i in range(windows):
         begin = anchor + i * 10**10
@@ -102,6 +198,13 @@ def measure(shell, windows):
             rssMb=summary([s["rssMb"] for s in stat if type(s.get("rssMb")) is int]),
             **{k: sorted({s[k] for s in prog if k in s}) for k in
                ("source", "surface", "route", "action", "audio", "pcm", "trimMs")}))
+    if windows == 3:
+        raw = shell("logcat -d -v monotonic --pid=" + pid + " -s UHDVPP:I | tail -240")
+        evidence = vpp_evidence(raw, pid, result["windows"])
+        if evidence:
+            result.update(evidence)
+            for w in result["windows"]:
+                w["run"] = result["vpp"]["run"]
     return result
 
 
@@ -119,7 +222,7 @@ def main():
         return run.stdout.decode("utf-8", "replace")
 
     try:
-        print(json.dumps(measure(shell, args.windows), allow_nan=False))
+        print(json.dumps(bound_measurement(shell, args.windows), allow_nan=False))
     except (ValueError, OSError, subprocess.SubprocessError):
         print(json.dumps({"state": "N_D", "reason": "no stable measurement"}))
         return 1

@@ -87,6 +87,16 @@ def verify(old, new):
                 start = row * width * 4
                 protected = slice(start, start + 4 * 2878)
                 mesa.require(before[protected] == on[protected], f"Edge, color or flat field changed at {at}")
+            if spatial == 0 and level == -7:
+                for gain in (.6, .8):
+                    applied = draw(candidate, level, spatial, gain)
+                    changed = sum(a != b for a, b in zip(before[::4], applied[::4]))
+                    mesa.require(changed > 0, "No measurable VPP correction at FIT -7")
+                    for y in range(height):
+                        start = 4 * width * y
+                        area = slice(start, start + 4 * 2878)
+                        mesa.require(before[area] == applied[area], "Protected patch changed")
+                    print(f"{at} gain={gain} changed pixels={changed}")
             if spatial == .2 and level in (-4, 1):
                 errors = [0, 0]
                 for y in range(1, height - 1):
