@@ -44,4 +44,5 @@ data class IngestPlaybackRequest(
     val url: String,
     val format: StreamFormat,
     val label: String,
+    val advertisedFps: Double? = null,
 )

@@ -327,6 +327,7 @@ class IngestController(
             ?: return null
         return IngestPlaybackRequest(
             url = active.livePlaybackUrl(stream, "ts"),
+            advertisedFps = stream.advertisedFps,
             format = StreamFormat.MPEG_TS,
             label = "live · " + stream.name,
         )

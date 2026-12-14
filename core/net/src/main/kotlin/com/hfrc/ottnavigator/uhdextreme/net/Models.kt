@@ -146,6 +146,8 @@ data class XtreamLiveStream(
     val categoryIds: List<String> = emptyList(),
     /** Real panels observed in G3 add an integer `is_adult`; the fixture does not. */
     val isAdult: Int = 0,
+    /** Optional catalog hint; not a decoder rate or a display-mode command. */
+    val advertisedFps: Double? = null,
 ) {
     val hasCatchUp: Boolean get() = tvArchive == 1 && tvArchiveDuration > 0
 
@@ -157,8 +159,39 @@ data class XtreamLiveStream(
             "tv_archive_duration",
         )
 
-        /** Fields observed on the real panel in G3 that the synthetic fixture does not have. */
-        val OPTIONAL_FIELDS: Set<String> = setOf("category_ids", "is_adult")
+        private val fpsKeys = listOf("fps", "frame_rate", "framerate", "frameRate", "avg_frame_rate", "r_frame_rate")
+        private val containers = listOf("video", "video_info", "stream_info", "info", "metadata")
+        val OPTIONAL_FIELDS: Set<String> = setOf("category_ids", "is_adult") + fpsKeys + containers
+        private val ratePattern = Regex("[0-9]{1,7}([.,][0-9]{1,8})?(/[0-9]{1,7})?")
+
+        internal fun fpsHint(obj: JsonValue.Obj): Double? {
+            val known = mutableListOf<Double>()
+            fun collect(row: JsonValue.Obj, depth: Int) {
+                fpsKeys.mapNotNullTo(known) { parseFrameRateHint(row.fields[it]) }
+                if (depth < 2) containers.forEach { key ->
+                    (row.fields[key] as? JsonValue.Obj)?.let { collect(it, depth + 1) }
+                }
+            }
+            collect(obj, 0)
+            val rate = known.firstOrNull() ?: return null
+            return rate.takeIf { known.all { v -> kotlin.math.abs(v - rate) < 0.005 } }
+        }
+
+        internal fun parseFrameRateHint(value: JsonValue?): Double? {
+            val token = when (value) {
+                is JsonValue.Num -> value.raw
+                is JsonValue.Str -> value.value.trim()
+                else -> return null
+            }
+            if (token.length > 32 || !ratePattern.matches(token)) return null
+            val terms = token.replace(',', '.').split('/')
+            val fps = when (terms.size) {
+                1 -> terms[0].toDoubleOrNull()
+                2 -> (terms[0].toDoubleOrNull() ?: return null) / (terms[1].toDoubleOrNull() ?: return null)
+                else -> null
+            }
+            return fps?.takeIf { it.isFinite() && it in 10.0..240.0 }
+        }
 
         fun parse(value: JsonValue, path: String): XtreamLiveStream {
             val obj = value as? JsonValue.Obj ?: throw IngestException.wrongType(path, "an object")
@@ -196,6 +229,7 @@ data class XtreamLiveStream(
                 tvArchiveDuration = obj.intOrNumericString(path, "tv_archive_duration"),
                 categoryIds = categoryIds,
                 isAdult = isAdult,
+                advertisedFps = fpsHint(obj),
             )
         }
     }

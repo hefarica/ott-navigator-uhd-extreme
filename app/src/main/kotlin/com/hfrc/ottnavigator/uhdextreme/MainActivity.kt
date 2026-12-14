@@ -427,7 +427,7 @@ class MainActivity : ComponentActivity() {
                 MediaSpec(
                     url = request.url,
                     format = request.format,
-                    meta = ContentMeta(title = request.label, live = true),
+                    meta = ContentMeta(title = request.label, live = true, advertisedFps = request.advertisedFps),
                 ),
                 profile,
             )

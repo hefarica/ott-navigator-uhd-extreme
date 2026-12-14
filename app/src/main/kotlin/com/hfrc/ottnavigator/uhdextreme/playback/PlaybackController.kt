@@ -148,6 +148,9 @@ class PlaybackController(
     private var endedRetries = 0
     private var playingSinceMs = 0L
     private var sourceEpoch = 0L
+    private val cadence = AdaptiveCadence()
+    private var providerFps: Double? = null
+    private var cadenceDrops = -1L
     private var currentUrl: String? = null
     private var currentFormat: StreamFormat = StreamFormat.UNKNOWN
     private var currentChannel: TestChannel? = null
@@ -229,6 +232,7 @@ class PlaybackController(
     private val videoRoute = VppVideoRoute { trackSelector.remapVideo() }
     val exoPlayer: ExoPlayer = ExoPlayer.Builder(context,
         ProbeRenderersFactory(context, announcedPassthrough, profileBridge, videoRoute))
+        .setVideoChangeFrameRateStrategy(C.VIDEO_CHANGE_FRAME_RATE_STRATEGY_ONLY_IF_SEAMLESS)
         .setBandwidthMeter(abrPlan.meter)
         .setTrackSelector(trackSelector)
         .setLoadControl(buildLoadControl())
@@ -320,7 +324,14 @@ class PlaybackController(
                 Log.i("UHDCAP", "maxTextureSize=N_D probeFailure=" + t.javaClass.simpleName)
             }
         }.apply { name = "uhd-capability-probe" }.start()
+        exoPlayer.setVideoFrameMetadataListener { ptsUs, _, format, _ ->
+            cadence.onFrame(ptsUs, SystemClock.elapsedRealtime(), format)
+        }
         exoPlayer.addListener(object : Player.Listener {
+            override fun onPositionDiscontinuity(oldPosition: Player.PositionInfo, newPosition: Player.PositionInfo, reason: Int) {
+                cadence.reset()
+            }
+
             override fun onPlaybackStateChanged(playbackState: Int) {
                 if (playbackState == Player.STATE_BUFFERING && renderedFirstFrame &&
                     vpp.crystal && shaderEffects.filterStarted
@@ -333,6 +344,7 @@ class PlaybackController(
             }
 
             override fun onIsPlayingChanged(isPlaying: Boolean) {
+                if (!isPlaying) cadence.reset()
                 vpp.playing(isPlaying)
                 if (isPlaying) {
                     playingSinceMs = SystemClock.elapsedRealtime()
@@ -514,14 +526,16 @@ class PlaybackController(
     }
 
     /** Play one URL (launch extra or DEBUG_COMMAND). The format is inferred when not supplied. */
-    fun playUrl(url: String, format: StreamFormat?) {
+    fun playUrl(url: String, format: StreamFormat?) = playUrl(url, format, null)
+
+    fun playUrl(url: String, format: StreamFormat?, advertisedFps: Double?) {
         currentChannel = null
         liveReloads = 0
         val effective = format ?: TestHooks.formatFromUrl(url) ?: StreamFormat.UNKNOWN
         // The raw URL goes to the observer, which redacts credentials before emission; the QoE
         // event carries the asset name, never the URL.
         qoe?.onChannelSelected(url, true, effective.name, "none")
-        startPlayback(url, effective, "url")
+        startPlayback(url, effective, "url", advertisedFps)
     }
 
     fun togglePlayPause() {
@@ -608,6 +622,8 @@ class PlaybackController(
     }
 
     fun stop() {
+        providerFps = null
+        cadence.reset()
         qoe?.onPlaybackStopped("stop")
         active = false
         sourceEpoch++
@@ -652,7 +668,11 @@ class PlaybackController(
         startPlayback(channel.url, channel.format, reason + " channel=" + channel.number)
     }
 
-    private fun startPlayback(url: String, format: StreamFormat, reason: String) {
+    private fun startPlayback(url: String, format: StreamFormat, reason: String, hint: Double? = null) {
+        val retry = reason.startsWith("retry_") || reason.startsWith("live_ended_retry_") || reason == "live_reload_404"
+        if (!retry || url != currentUrl) providerFps = hint?.takeIf { it.isFinite() && it in 10.0..240.0 }
+        cadenceDrops = -1L
+        cadence.reset()
         val epoch = ++sourceEpoch
         currentUrl = url
         currentFormat = format
@@ -997,6 +1017,20 @@ class PlaybackController(
 
     private fun emitStats() {
         if (!active) return
+        if (renderedFirstFrame && exoPlayer.isPlaying) {
+            val track = exoPlayer.videoFormat?.frameRate?.toDouble()?.takeIf { it in 10.0..240.0 }
+            val stable = cadenceDrops == droppedFrameCount
+            cadenceDrops = droppedFrameCount
+            if (!stable) cadence.reset()
+            val observed = cadence.observed(SystemClock.elapsedRealtime())
+            val manager = context.getSystemService(Context.DISPLAY_SERVICE) as? android.hardware.display.DisplayManager
+            val panel = manager?.getDisplay(android.view.Display.DEFAULT_DISPLAY)
+            val hz = if (android.os.Build.VERSION.SDK_INT >= 23) panel?.mode?.refreshRate else panel?.refreshRate
+            val multiple = AdaptiveCadence.nearMultiple(track, hz?.toDouble())
+            Log.i("UHDCADENCE", "provider_fps=${providerFps ?: "N_D"} track_fps=${track ?: "N_D"} " +
+                "pts_observed_fps=${observed ?: "N_D"} panel_hz=${hz ?: "N_D"} " +
+                "panel_multiple_of_track=${multiple ?: "N_D"}")
+        }
         val rss = AndroidStats.rssMb(context)
         val stopReason = vpp.tick(shaderEffects.submittedEffects, abrPlan.meter.bitrateEstimate, rss,
             governor.rung, shaderEffects.filterFrames(), videoRoute.enabled)

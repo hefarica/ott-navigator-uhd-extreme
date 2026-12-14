@@ -36,6 +36,8 @@ data class ContentMeta(
     val startPositionMs: Long? = null,
     val audioLanguage: String? = null,
     val subtitleLanguage: String? = null,
+    /** Provider metadata for diagnostics only. */
+    val advertisedFps: Double? = null,
 )
 
 /**

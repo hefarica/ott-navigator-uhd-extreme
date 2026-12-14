@@ -55,7 +55,7 @@ class IngestionPlayerEngine(
         // and any chain requested through the player API before the source is opened.
         controller.updateShaderProfile(profile)
         controller.setShaderChain(pendingChain)
-        controller.playUrl(media.url, media.format)
+        controller.playUrl(media.url, media.format, media.meta.advertisedFps)
     }
 
     override fun play() {
