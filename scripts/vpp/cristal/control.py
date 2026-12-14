@@ -215,6 +215,25 @@ def validate(sheets, contract, stage):
     return trial
 
 
+def require_afr(workbook, stage):
+    """Instrument first. The F1 workbook never authorizes activation of the F6 selector."""
+    contract = json.loads((HERE / "control.json").read_bytes())
+    sheets = read_workbook(workbook, {"ControlAFR", "Fases"})
+    check(stage in ("Preparar", "Ensayar"), "release requires all nine phase receipts")
+    for key, sheet in sheets.items():
+        spec = contract["inventory"][key]
+        rows = grid(sheet, spec["columns"], spec["rows"])
+        raw = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()
+        check(hashlib.sha256(raw).hexdigest() == spec["sha256"], "altered phase " + key)
+    guard = sheets["ControlAFR"]
+    check(sheets["Fases"]["F12"] == "Aplazado", "F6 cannot be active in F1")
+    check(sheets["Fases"]["F7"] == "En preparación", "F1 is already closed")
+    for row in range(7, 10 if stage == "Preparar" else 12):
+        check(guard["F"+str(row)] == "Cumple" and evidence(guard.get("G"+str(row))),
+              "unmet phase rule R0" + str(row - 6))
+    return "F1"
+
+
 def check_report(report, sha, modified, now):
     stamp = dt.datetime.fromisoformat(report["utc"].replace("Z", "+00:00"))
     check(stamp.utcoffset() == dt.timedelta(0) and modified <= stamp.timestamp() <= now,

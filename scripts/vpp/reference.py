@@ -29,13 +29,13 @@ def refresh_record(shell, pid):
     return (rows, float(rates[0]) if len(rates) == 1 and 0 < float(rates[0]) <= 240 else None)
 
 
-def bound_measurement(shell, windows):
+def bound_measurement(shell, windows, detail=False):
     previous = installed_hash(shell)
     pid = shell("pidof " + PACKAGE).strip()
     if not pid.isdecimal():
         raise ValueError("single active process required")
     record, rate = refresh_record(shell, pid)
-    result = measure(shell, windows)
+    result = measure(shell, windows, detail=detail)
     if installed_hash(shell) != previous or shell("pidof " + PACKAGE).strip() != pid:
         raise ValueError("APK or PID changed")
     bridge_rate = result.get("sourceFps")
@@ -114,7 +114,25 @@ def vpp_evidence(raw, pid, windows):
         bindFailures=failures))
 
 
-def measure(shell, windows):
+def progress_deltas(progress, start, end):
+    """Keep whole pairs overlapping [start,end). Deduplicate shared pairs by their two timestamps."""
+    pairs = []
+    for (a, left), (b, right) in zip(progress, progress[1:]):
+        if a >= end or b <= start:
+            continue
+        source = left.get("source", "")
+        same = source == right.get("source") and re.fullmatch(r"[1-9]\d*x[1-9]\d*", source)
+        valid = same and 0 < b-a < 2_500_000_000
+        pair = dict(startNs=a, endNs=b, durationMs=(b-a)/1e6, source=source if same else None)
+        for key in ("decoderDrops", "frames", "positionMs"):
+            x, y = left.get(key, ""), right.get(key, "")
+            pair[key] = (int(y)-int(x) if valid and x.isdecimal() and y.isdecimal()
+                         and int(y) >= int(x) else None)
+        pairs.append(pair)
+    return pairs or None
+
+
+def measure(shell, windows, detail=False):
     started = datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds")
     pid = shell("pidof " + PACKAGE).strip()
     if not pid.isdecimal():
@@ -147,7 +165,8 @@ def measure(shell, windows):
                             dst=fields[4].split() if len(fields) >= 7 else None,
                             src=fields[5].split() if len(fields) >= 7 else None,
                             hz=fields[6].split()[0] if len(fields) >= 7 and fields[6] else None))
-        if max(points) - anchor >= windows * 10**10 + 300_000_000:
+        # Detailed captures also need the next progress sample after the last boundary.
+        if max(points) - anchor >= windows * 10**10 + (2_500_000_000 if detail else 300_000_000):
             break
         time.sleep(.8)
     if shell("pidof " + PACKAGE).strip() != pid or layer not in shell("dumpsys SurfaceFlinger --list").splitlines():
@@ -158,7 +177,8 @@ def measure(shell, windows):
         m = re.match(r"\s*(\d+\.\d+)\s+.*? (UHDPROGRESS|UHDSTATS):\s*(.*)", line)
         if not m:
             continue
-        stamp = round(float(m[1])*1e9)
+        seconds, fraction = m[1].split(".")
+        stamp = int(seconds)*10**9 + int(fraction[:9].ljust(9, "0"))
         if m[2] == "UHDSTATS":
             try:
                 stats.append((stamp, json.loads(m[3])))
@@ -198,6 +218,11 @@ def measure(shell, windows):
             rssMb=summary([s["rssMb"] for s in stat if type(s.get("rssMb")) is int]),
             **{k: sorted({s[k] for s in prog if k in s}) for k in
                ("source", "surface", "route", "action", "audio", "pcm", "trimMs")}))
+        if detail:
+            w = result["windows"][-1]
+            w["intervalsNs"] = [b-a for a, b in zip(pts, pts[1:])]
+            w["intervalMs"]["p99"] = sorted(diffs)[(99*len(diffs)-1)//100]
+            w["progressDeltas"] = progress_deltas(progress, pts[0], pts[-1])
     if windows == 3:
         raw = shell("logcat -d -v monotonic --pid=" + pid + " -s UHDVPP:I | tail -240")
         evidence = vpp_evidence(raw, pid, result["windows"])
@@ -213,6 +238,7 @@ def main():
     parser.add_argument("--adb", default="adb")
     parser.add_argument("--serial", required=True)
     parser.add_argument("--windows", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--detail", action="store_true", help="Include raw interval ns, P99 and progress deltas")
     args = parser.parse_args()
 
     def shell(command):
@@ -222,7 +248,7 @@ def main():
         return run.stdout.decode("utf-8", "replace")
 
     try:
-        print(json.dumps(bound_measurement(shell, args.windows), allow_nan=False))
+        print(json.dumps(bound_measurement(shell, args.windows, detail=args.detail), allow_nan=False))
     except (ValueError, OSError, subprocess.SubprocessError):
         print(json.dumps({"state": "N_D", "reason": "no stable measurement"}))
         return 1

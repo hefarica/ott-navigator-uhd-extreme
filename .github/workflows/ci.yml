@@ -69,11 +69,14 @@ jobs:
           python3 -B scripts/vpp/test-compare-live.py
           python3 -B scripts/vpp/cristal/test-verify.py
           python3 -B scripts/vpp/cristal/test-control.py
+          python3 -B scripts/vpp/cristal/test-afr.py
+          python3 -B scripts/vpp/cristal/test-receipt.py
       - name: Check missing and discontinuous source frame rates
         run: |
           cd scripts/vpp/cristal
-          javac --release 8 -d "$RUNNER_TEMP/cadence" SourceCadence.java tests/SourceCadenceTest.java
+          javac --release 8 -d "$RUNNER_TEMP/cadence" SourceCadence.java AfrPolicy.java tests/SourceCadenceTest.java tests/AfrPolicyTest.java
           java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.uhd.vpp.SourceCadenceTest
+          java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.uhd.vpp.AfrPolicyTest
       - name: Render production GLSL on a synthetic UHD strip
         run: |
           if ! python3 -c "import ctypes as c; c.CDLL('libEGL.so.1'); c.CDLL('libGLESv2.so.2'); c.CDLL('libEGL_mesa.so.0')" || ! dpkg -s libgl1-mesa-dri >/dev/null 2>&1; then

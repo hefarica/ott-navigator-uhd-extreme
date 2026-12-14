@@ -56,7 +56,7 @@ class ReferenceTest(unittest.TestCase):
             self.assertEqual(w["codec"], ["video/hevc"])
         self.assertIsNone(model["opticalQuality"])
 
-    def synthetic(self, gap=False, reset=False, vpp=None, refresh=""):
+    def synthetic(self, gap=False, reset=False, vpp=None, refresh="", detail=False):
         step = 100 if not gap else 200
         latest = 0
         def shell(cmd):
@@ -83,7 +83,8 @@ class ReferenceTest(unittest.TestCase):
             if "logcat" in cmd and vpp is not None:
                 rows = []
                 for t in range(99, 132):
-                    rows.append(f"{t}.0 123 124 I UHDPROGRESS: decoderDrops=0 source=1280x720 surface=3840x2160 route=ACTIVE")
+                    rows.append(f"{t}.000000001 123 124 I UHDPROGRESS: decoderDrops=0 source=1280x720 "
+                                f"surface=3840x2160 route=ACTIVE frames={t*50} positionMs={t*1000}")
                     rows.append(f'{t}.0 123 124 I UHDSTATS: {{"codecMime":"video/avc","playerState":"PLAYING","thermalStatus":"NONE"}}')
                 return "\n".join(rows)
             if "logcat" in cmd:
@@ -92,8 +93,42 @@ class ReferenceTest(unittest.TestCase):
             raise AssertionError(cmd)
         with patch.object(reference.time, "sleep"):
             if vpp is not None:
-                return reference.bound_measurement(shell, 3)
+                return reference.bound_measurement(shell, 3, detail=detail)
             return reference.measure(shell, 2)["windows"]
+
+    def test_detailed_intervals_and_shared_progress_boundaries(self):
+        plain = self.synthetic(vpp="")["windows"][0]
+        self.assertNotIn("intervalsNs", plain)
+        self.assertNotIn("p99", plain["intervalMs"])
+        self.assertNotIn("progressDeltas", plain)
+        report = self.synthetic(vpp="", detail=True)
+        self.assertIsNone(report["sourceFps"])
+        a, b, c = report["windows"]
+        for w in (a, b, c):
+            self.assertEqual(w["intervalsNs"], [10_000_000]*1000)
+            self.assertEqual(sum(w["intervalsNs"]), w["endNs"]-w["startNs"])
+            self.assertEqual(w["intervalMs"]["p99"], 10)
+            self.assertEqual(len(w["progressDeltas"]), 11)
+        self.assertEqual(a["progressDeltas"][-1], b["progressDeltas"][0])
+        self.assertEqual(b["progressDeltas"][-1], c["progressDeltas"][0])
+        self.assertEqual(a["progressDeltas"][0], dict(startNs=99_000_000_001, endNs=100_000_000_001,
+                         durationMs=1000, source="1280x720", frames=50, positionMs=1000, decoderDrops=0))
+
+    def test_progress_requires_comparable_counters(self):
+        row = dict(source="1920x1080", frames="100", positionMs="9000", decoderDrops="3")
+        second = dict(row, frames="150", positionMs="10000", decoderDrops="5", droppedFrames="91")
+        def pair(ms, value):
+            return reference.progress_deltas([(0, row), (ms*10**6, value)], 0, 3*10**9)[0]
+        self.assertEqual(pair(2499, second)["decoderDrops"], 2)
+        for ms, value in ((2500, second), (1000, dict(second, source="1280x720")),
+                          (1000, dict(second, decoderDrops="1")), (1000, dict(second, decoderDrops="N_D"))):
+            with self.subTest(ms=ms, row=value):
+                self.assertIsNone(pair(ms, value)["decoderDrops"])
+        del second["decoderDrops"]
+        self.assertIsNone(pair(1000, second)["decoderDrops"])
+        self.assertEqual(pair(1000, second)["frames"], 50)
+        self.assertIsNone(reference.progress_deltas([(0, row), (10, second)], 10, 30))
+        self.assertIsNone(reference.progress_deltas([], 10, 30))
 
     def bridge(self, change=None, skip=(), missing=None):
         # Other runs, including a row exactly on the end boundary, cannot supply evidence.

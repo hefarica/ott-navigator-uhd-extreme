@@ -93,3 +93,38 @@ python3 -B scripts/vpp/cristal/verify.py "$BASE" "$SIGNED"
 ```
 
 Si cambia la interfaz, el paquete, la firma o la base, se descarta el candidato. Para la recuperación se conserva la APK original exacta. La instalación sobre la misma aplicación debe mantener los datos. Tras actualizar, comprueba la huella instalada, el UID y el arranque cuando el dispositivo esté libre. Comprueba UHDVPP, UHDPROGRESS y UHDRESERVE en una reproducción autorizada antes de declarar mejoras de imagen.
+
+## Diagnóstico F1 y orden del ensayo de refresco
+
+La medición de F1 se construye desde la base a6d71b18. El selector de refresco se reserva para F6. El control rechaza la construcción activa y exige el plan F1 a F9 registrado en el libro. El cambio de cuenta, la pérdida del vídeo o un tramo incompleto invalidan la toma. Una retirada se verifica por la huella del paquete y la identidad Android en el mismo perfil. Una prueba de diagnóstico no sustituye la versión instalada permanentemente.
+
+### Originales contrastados
+
+| Producto | Evidencia y alcance |
+|---|---|
+| OTT Navigator 1.7.3.3, build 25110201 | Huella idéntica del paquete instalado y la copia local. El DEX incluye afr2, afrr, afrmd, modos compatibles y preferencia de modo. Sin reproducción de una segunda sesión ni lectura de las opciones privadas de OTT. |
+| OTT Navigator 1.7.6.1, build 26110708 | El [catálogo extraído](../../../docs/KEYS_1761.tsv) y el [historial del fabricante](https://faq.ott-nav.com/changelog) identifican afr-twins. La [guía de refresco](https://faq.ott-nav.com/playback/frame-rate) distingue frecuencia exacta, múltiplos y modos fijos. El ajuste automático se activa por elección del usuario en OTT. |
+| Cristal 9.5.6 | MatchCadence ya exige dos lecturas próximas, mantiene resolución, evalúa múltiplos y recupera la preferencia previa al salir. La versión de partida consulta LiveFrameBudget. F1 observa la tasa declarada, los PTS y el modo físico de forma independiente. |
+
+El Xiaomi anunció a 3840 × 2160 los modos 23,976, 24, 25, 29,97, 30, 50, 59,94 y 60 Hz. Los identificadores son locales. Una frecuencia múltiplo de los fps puede permitir intervalos regulares. No acredita que cada cuadro llegara. Se registran por separado la solicitud, el modo físico observado, el compositor, los intervalos de capa y los descartes de decodificación. En los registros de observación de F1, issued es la propuesta descartada, no una solicitud a Android. La [documentación de Android](https://developer.android.com/media/optimize/performance/frame-rate) explica el carácter consultivo de la preferencia. El [aviso de Media3](https://developer.android.com/reference/androidx/media3/exoplayer/video/VideoFrameMetadataListener) proporciona el tiempo objetivo de presentación. No mide la ejecución real de la liberación ni el final de GPU.
+
+### Cambios de la copia F1
+
+| Clase y archivo | Alcance de la modificación |
+|---|---|
+| PlaybackController en classes13.dex | bindPlayer$lambda$34 observa presentación y tiempo objetivo. getCadenceFps conserva el registro v0 con el resultado original. emitStats observa contadores y modo. applyPlayback, bindPlayer, stop y release reinician el observador. |
+| AfrBridge, AfrPolicy y SourceCadence en classes17.dex | Tres clases para diagnóstico. La predicción se descarta en F1. No se añade el filtro VPP, ni se reemplaza la superficie, el reproductor o la política térmica. |
+| 483 clases de interfaz y actividad, 433 entradas protegidas | Se conservan AndroidManifest, recursos, ajustes, laboratorio, shaders y clases de interfaz. La auditoría normaliza y comprueba todo el DEX modificado salvo las siete firmas indicadas. |
+
+El libro de preparación debe ser el correspondiente a la fase abierta. La versión archivada con la prueba cerrada impide repetirla como una prueba nueva. El siguiente ejemplo genera una copia local sin instalarla. Después de la firma, el parámetro PAYLOAD se toma del resultado de la compilación.
+
+```sh
+python3 -B scripts/vpp/cristal/build-afr.py --previous "$BASE" --workbook "$BOOK" --backup "$BACKUP" --out "$OUT" --sdk "$ANDROID_HOME" --trace
+python3 -B scripts/vpp/cristal/build-afr.py --previous "$BASE" --verify "$SIGNED" --sdk "$ANDROID_HOME" --payload-sha256 "$PAYLOAD"
+python3 -B scripts/vpp/reference.py --serial "$SERIAL" --windows 3 --detail > "$RAW"
+python3 -B scripts/vpp/cristal/receipt.py docs/vpp/cristal-f1-base.json
+```
+
+La captura de reference.py es solo de lectura. Para completar un recibo se exige corroborar por separado misma selección, UID y sesiones, muestras de UHDAFR y traza de Perfetto en las ventanas de la candidata. No se publican UID, nombre, historial de canales, dirección del equipo ni traza privada. [Medición inicial](../../../docs/vpp/cristal-f1-base.json) y [recibo de fase](../../../docs/vpp/cristal-f1-recibo.json). Los máximos y porcentajes se calculan en intervalos de presentación. Los pares de contadores válidos tienen duración menor de 2.500 ms, la misma fuente y contadores no decrecientes. Al agregar, deduplicar por ambos extremos del par.
+
+F1 exige tres ventanas enlazadas y justificación explícita de todo dato no disponible. La aprobación de fluidez requiere además tiempos reales de GPU y liberación. F2 exige observar DEVICE en la capa de vídeo de la ruta directa y un máximo de dos descartes por intervalo con cobertura continua. F3 evalúa temporización. F4 evalúa presupuesto gráfico. F5 exige refuerzo VPP en los tres tramos. Solo entonces F6 puede cambiar el refresco. Siguen audio, calidad visual y estabilidad prolongada.

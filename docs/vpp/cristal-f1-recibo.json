@@ -1,0 +1,336 @@
+{
+  "phase": "F1",
+  "assessment": "Pendiente",
+  "signed": [
+    {
+      "id": "F1",
+      "hash": "c078bde043c56db59e73414846bce89fb9dc626b1cd5f962aff00cd14b3a03ee",
+      "file": "Cristal-9.5.6-F1-MEDICION-c078bde0.apk",
+      "size": 12384671,
+      "status": "Retirada",
+      "dex": 17,
+      "result": "El primer arranque quedó en el menú. Se restauró a6d71b18. El perfil cambió en el segundo intento previo a la instalación.",
+      "payload": "de22cc21e550ff44532577539648880a62f7dc0d4c4dd31b5b590544593b29dc"
+    }
+  ],
+  "captures": [
+    {
+      "apkSha256": "a6d71b184e3d5e003e24694ca433730e550ac0791ca7650a1342a9363dc986d0",
+      "sessionId": "Base",
+      "startUtc": "2026-12-14T04:54:37+00:00",
+      "uidUnchanged": true,
+      "sameLastSelection": true,
+      "trace": null,
+      "windows": [
+        {
+          "ventana": 1,
+          "startNs": 76364426523469,
+          "endNs": 76374426523629,
+          "signal": {
+            "size": "1280x720",
+            "fpsDeclared": null,
+            "fpsEffective": 50.0,
+            "fpsReceipt": 50.0,
+            "validSamples": 0,
+            "codec": "video/avc",
+            "hdr": null
+          },
+          "display": {
+            "modeId": null,
+            "refreshHz": null,
+            "applied": null,
+            "layerHz": 50.0,
+            "samples": 0
+          },
+          "surface": "3840x2160",
+          "route": "ACTIVE",
+          "composition": "CLIENT",
+          "hwcSamples": 10,
+          "states": [
+            "PLAYING"
+          ],
+          "stages": {
+            "tDecodeUs": null,
+            "tFilterInUs": null,
+            "tGpuEndUs": null,
+            "tReleaseNs": null,
+            "targetReleaseSamples": 0,
+            "firstTargetNs": null,
+            "firstPresentNs": 76364426523469,
+            "lastPresentNs": 76374426523629
+          },
+          "gpuNs": null,
+          "budgetMs": 16.0,
+          "overBudgetFrames": null,
+          "intervals": {
+            "count": 474,
+            "hz": 47.4,
+            "p50": 20.0000025,
+            "p95": 20.000261,
+            "p99": 60.000041,
+            "maximum": 100.000093,
+            "over1p5": 14,
+            "burstsGe3": 6
+          },
+          "drops": {
+            "source": "decoderDrops",
+            "validPairs": 10,
+            "fullCoverage": true,
+            "deltaMax": 6,
+            "overTwo": 4,
+            "cause": null
+          },
+          "av": {
+            "offsetMs": null,
+            "drift": null
+          },
+          "buffer": {
+            "min": 24849,
+            "p50": 25432,
+            "p95": 25950,
+            "max": 25950
+          },
+          "thermal": {
+            "status": "NONE",
+            "headroom": null
+          },
+          "vpp": {
+            "sourceFps": null,
+            "drawsWithGain": null,
+            "trialState": "NOT_INCLUDED"
+          },
+          "fallback": {
+            "cause": null,
+            "fromPass": null,
+            "toPass": null
+          }
+        },
+        {
+          "ventana": 2,
+          "startNs": 76374426523629,
+          "endNs": 76384426523870,
+          "signal": {
+            "size": "1280x720",
+            "fpsDeclared": null,
+            "fpsEffective": 50.0,
+            "fpsReceipt": 50.0,
+            "validSamples": 0,
+            "codec": "video/avc",
+            "hdr": null
+          },
+          "display": {
+            "modeId": null,
+            "refreshHz": null,
+            "applied": null,
+            "layerHz": 50.0,
+            "samples": 0
+          },
+          "surface": "3840x2160",
+          "route": "ACTIVE",
+          "composition": "CLIENT",
+          "hwcSamples": 9,
+          "states": [
+            "PLAYING"
+          ],
+          "stages": {
+            "tDecodeUs": null,
+            "tFilterInUs": null,
+            "tGpuEndUs": null,
+            "tReleaseNs": null,
+            "targetReleaseSamples": 0,
+            "firstTargetNs": null,
+            "firstPresentNs": 76374426523629,
+            "lastPresentNs": 76384426523870
+          },
+          "gpuNs": null,
+          "budgetMs": 16.0,
+          "overBudgetFrames": null,
+          "intervals": {
+            "count": 469,
+            "hz": 46.9,
+            "p50": 20.000001,
+            "p95": 20.000374,
+            "p99": 60.000283,
+            "maximum": 80.000111,
+            "over1p5": 20,
+            "burstsGe3": 7
+          },
+          "drops": {
+            "source": "decoderDrops",
+            "validPairs": 10,
+            "fullCoverage": true,
+            "deltaMax": 8,
+            "overTwo": 4,
+            "cause": null
+          },
+          "av": {
+            "offsetMs": null,
+            "drift": null
+          },
+          "buffer": {
+            "min": 24793,
+            "p50": 25261,
+            "p95": 25518,
+            "max": 25518
+          },
+          "thermal": {
+            "status": "NONE",
+            "headroom": null
+          },
+          "vpp": {
+            "sourceFps": null,
+            "drawsWithGain": null,
+            "trialState": "NOT_INCLUDED"
+          },
+          "fallback": {
+            "cause": null,
+            "fromPass": null,
+            "toPass": null
+          }
+        },
+        {
+          "ventana": 3,
+          "startNs": 76384426523870,
+          "endNs": 76394426523525,
+          "signal": {
+            "size": "1280x720",
+            "fpsDeclared": null,
+            "fpsEffective": 50.0,
+            "fpsReceipt": 50.0,
+            "validSamples": 0,
+            "codec": "video/avc",
+            "hdr": null
+          },
+          "display": {
+            "modeId": null,
+            "refreshHz": null,
+            "applied": null,
+            "layerHz": 50.0,
+            "samples": 0
+          },
+          "surface": "3840x2160",
+          "route": "ACTIVE",
+          "composition": "CLIENT",
+          "hwcSamples": 8,
+          "states": [
+            "PLAYING"
+          ],
+          "stages": {
+            "tDecodeUs": null,
+            "tFilterInUs": null,
+            "tGpuEndUs": null,
+            "tReleaseNs": null,
+            "targetReleaseSamples": 0,
+            "firstTargetNs": null,
+            "firstPresentNs": 76384426523870,
+            "lastPresentNs": 76394426523525
+          },
+          "gpuNs": null,
+          "budgetMs": 16.0,
+          "overBudgetFrames": null,
+          "intervals": {
+            "count": 481,
+            "hz": 48.1,
+            "p50": 20.000001,
+            "p95": 20.000261,
+            "p99": 59.999971,
+            "maximum": 100.000072,
+            "over1p5": 12,
+            "burstsGe3": 2
+          },
+          "drops": {
+            "source": "decoderDrops",
+            "validPairs": 9,
+            "fullCoverage": true,
+            "deltaMax": 4,
+            "overTwo": 2,
+            "cause": null
+          },
+          "av": {
+            "offsetMs": null,
+            "drift": null
+          },
+          "buffer": {
+            "min": 24898,
+            "p50": 25260.5,
+            "p95": 25675,
+            "max": 25675
+          },
+          "thermal": {
+            "status": "NONE",
+            "headroom": null
+          },
+          "vpp": {
+            "sourceFps": null,
+            "drawsWithGain": null,
+            "trialState": "NOT_INCLUDED"
+          },
+          "fallback": {
+            "cause": null,
+            "fromPass": null,
+            "toPass": null
+          }
+        }
+      ],
+      "opticalQuality": null,
+      "fluencyCertified": false,
+      "unavailable": "null means unavailable. Media3 targetReleaseNs is a target, not actual release."
+    }
+  ],
+  "stages": [
+    [
+      "E0",
+      "Señal",
+      "Base AVC de 1280 × 720. Lectura de entrada de 50 fps.",
+      "Selección de canal comprobada por igualdad. Es contenido en directo y las escenas cambian."
+    ],
+    [
+      "E1",
+      "Decodificación",
+      "Base con 27 pares distintos de tiempo. En 10 se superaron dos descartes. Máximo de 8.",
+      "Deltas de decoderDrops de la misma fuente en menos de 2,5 s. tDecodeUs sin registrar. El contador no determina el origen del retraso."
+    ],
+    [
+      "E2",
+      "Cadencia de origen",
+      "Referencia de 50 fps de UHDREFRESH. Las tasas de capa y de presentación se miden aparte.",
+      "En F1 el cálculo independiente es de observación. La llamada del selector usa el valor anterior."
+    ],
+    [
+      "E3",
+      "Presupuesto",
+      "16 ms de presupuesto para un periodo de 20 ms. Estado térmico normal en la base.",
+      "Presupuesto calculado al 80 %. Sin tiempo GPU ni pronóstico térmico disponible."
+    ],
+    [
+      "E4",
+      "Cadena gráfica",
+      "Base GL_CHAIN, FIT −7, spatial 0 y DNR apagado.",
+      "UHDEASU devolvió gpuNs sin dato. No hay marca de final de GPU ni inicio correlacionado del filtro."
+    ],
+    [
+      "E5",
+      "Liberación",
+      "El tiempo efectivo de liberación no se midió.",
+      "El tiempo objetivo de Media3 y el instante del aviso al reproductor no prueban cuándo se liberó el búfer."
+    ],
+    [
+      "E6",
+      "Composición",
+      "Base CLIENT en las tres ventanas. Superficie 3840 × 2160.",
+      "Sondeo de SurfaceFlinger. Los modos anunciados se registran en Modos. Se desconoce la causa de la elección del compositor."
+    ],
+    [
+      "E7",
+      "Presentación",
+      "Base con 46 intervalos superiores a 30 ms. De ellos, 15 duraron al menos tres periodos.",
+      "Marcas de presentación de la capa en 30 s. El conteo de intervalos se separa de los descartes por par."
+    ],
+    [
+      "E8",
+      "Resultado",
+      "El diagnóstico no certifica la salida óptica, la fluidez ni la sincronía audiovisual.",
+      "La 9.5.6 a6d71b18 es la copia de retorno. F1 no incorpora el refuerzo de imagen. F6 queda aplazada."
+    ]
+  ]
+}

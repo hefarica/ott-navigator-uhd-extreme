@@ -130,6 +130,47 @@
     ]
   ],
   "inventory": {
+    "ControlAFR": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "rows": 9,
+      "sha256": "2ddeb951a117e9a524147a53d65e2ccee088460677e58be2f972139078eed818"
+    },
+    "Fases": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "rows": 9,
+      "sha256": "749595f8e61a560d3a03b519c9bd9538de9290d1207a949bd2ab6476988ea349"
+    },
+    "OriginalOTT": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "rows": 7,
+      "sha256": "31d3d13f7b6f23d959cf330b5a22ac32440e94741c68e73ff4df6c1b2c81d635"
+    },
+    "Modos": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "rows": 8,
+      "sha256": "542f5817f40d9d5f2817fcdb3b1b93fb7a3f89137a0ccf6fc4d9e10c3dcebb09"
+    },
     "Criterios": {
       "columns": [
         "B",
