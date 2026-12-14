@@ -15,6 +15,16 @@ class PlaybackVisibilityTest {
         }
     }
 
+    @Test fun keepSameChannelVisibleUntilTheReplacementRenders() {
+        val s = PlaybackSnapshot(active = true, lastSwitch = "requested live_edge")
+        assertTrue(s.rejoiningLive)
+        assertFalse(s.showInitialMessage)
+        assertFalse(s.copy(renderedFirstFrame = true).rejoiningLive)
+        assertTrue(s.copy(lastSwitch = "requested url").showInitialMessage)
+        assertTrue(s.copy(error = "access").showInitialMessage)
+        assertFalse(s.copy(active = false).rejoiningLive)
+    }
+
     @Test fun accessFailureAndNewSelectionAreNotSilentRetries() {
         val denied = PlaybackSnapshot(active = true, renderedFirstFrame = false,
             lastSwitch = "live_return 2", error = "El acceso al directo requiere revisión.")

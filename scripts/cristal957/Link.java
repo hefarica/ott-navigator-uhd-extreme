@@ -61,7 +61,8 @@ public final class Link {
                 String t=d.getType();
                 require(app(t)&&!t.contains("/R$"),"unexpected library or generated resource "+t);
                 String owner=t.substring(ROOT.length(),t.indexOf('$')==-1 ? t.length()-1 : t.indexOf('$'));
-                if(!t.equals(CONTROL) && !Set.of("playback/LabStore","playback/LiveReadAhead","playback/net/ResilientHttpEngine",
+                if(!t.equals(CONTROL) && !Set.of("playback/LiveReserve","ui/PlaybackVisibilityKt",
+                    "playback/LabStore","playback/LiveReadAhead","playback/net/ResilientHttpEngine",
                     "playback/net/ResilientHttpConnection","playback/net/UrlConnectionHttpOpener","net/UrlConnectionHttpTransport",
                     "playback/net/SingleConnectionLimiter").contains(owner))require(engines.put(t,d)==null,"duplicate "+t);
             }

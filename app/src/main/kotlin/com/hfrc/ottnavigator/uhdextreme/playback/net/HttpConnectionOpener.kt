@@ -45,20 +45,34 @@ class UrlConnectionHttpOpener(
         headers: Map<String, String>,
         connectTimeoutMs: Int,
         readTimeoutMs: Int,
+    ): HttpConnection = open(url, headers, connectTimeoutMs, readTimeoutMs, 0)
+
+    fun open(
+        url: String, headers: Map<String,String>, connectTimeoutMs: Int,
+        readTimeoutMs: Int, quietMs: Int,
     ): HttpConnection {
         val connection = prepared?.invoke(url) ?: (URL(url).openConnection() as? HttpURLConnection)
             ?: throw IOException("the URL did not open an HTTP connection")
+        val watch = if (quietMs in 1 until readTimeoutMs) {
+            LiveReadWatch(quietMs) { connection.disconnect() }
+        } else null
         try {
             connection.requestMethod = "GET"
             connection.connectTimeout = connectTimeoutMs
-            connection.readTimeout = readTimeoutMs
+            // Some HTTP stacks serialize disconnect() behind a blocking read.
+            // In the serial live TS path enforce the same freshness deadline
+            // on the socket itself, within the H3 transport ceiling.
+            connection.readTimeout = if (watch != null) quietMs else readTimeoutMs
             // Redirects are followed by ResilientHttpEngine itself so the same User-Agent/Accept/
             // custom headers and the single-connection permit are preserved across the 302 chain.
             connection.instanceFollowRedirects = false
             connection.useCaches = false
             for ((name, value) in headers) connection.setRequestProperty(name, value)
             connection.connect()
+            watch?.begin()
+            // Never turn an explicit denial or a TLS error into a transient retry.
             val status = connection.responseCode
+            if (status in 400..499) watch?.close() else watch?.finish()
             val stream = if (status in 200..299) {
                 if (TomaNet.enabled && headers["Accept-Encoding"] != "identity")
                     TomaNet.decode(connection.inputStream,connection.contentEncoding) else connection.inputStream
@@ -79,10 +93,11 @@ class UrlConnectionHttpOpener(
                 override val contentLength: Long = contentLength
                 override val contentRangeStart: Long? = contentRangeStart
                 override val responseHeaders: Map<String, List<String>> = responseHeaders
-                override val inputStream: InputStream = stream
+                override val inputStream: InputStream = watch?.observe(stream) ?: stream
 
                 override fun close() {
                     if (!closing.compareAndSet(false,true)) return
+                    watch?.close()
                     if (measured) TomaNet.closed()
                     try {
                         stream.close()
@@ -92,6 +107,7 @@ class UrlConnectionHttpOpener(
                 }
             }
         } catch (e: Exception) {
+            watch?.close()
             try { connection.disconnect() } catch (_: Exception) { }
             throw e
         }

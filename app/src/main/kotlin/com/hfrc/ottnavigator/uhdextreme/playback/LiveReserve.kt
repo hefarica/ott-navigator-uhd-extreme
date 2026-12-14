@@ -36,6 +36,9 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
 
     @Synchronized fun reset(reconnecting: Boolean = false) {
         returning = reconnecting
+        lastReturnBufferMs = -1
+        lastReturnMinimumMs = -1
+        lastReturnAtCap = false
         phase = Phase.START
         high = 0L
         usedBytes = 0
@@ -52,13 +55,35 @@ internal class LiveReserve(val maxMs: Int, private val panicMs: Int, private val
             phase = Phase.RECOVER
             pumping = true
         }
-        // Refill normally immediately after the first playable body. Do not make a
-        // reconnect pay the full profile startup or post-rebuffer threshold.
-        val threshold = if (returning) minOf(startMs,350L) else if (!rebuffer) startMs else if (rebuffers == 1) resumeMs else minOf(target.toLong()-500,maxOf(3200L,resumeMs+800))
-        val ready = ms >= threshold || (allocated >= byteLimit && ms > 0L)
-        if (ready) returning = false
+        // A replacement source is a new MediaPeriod. Media3 can therefore send
+        // rebuffer=false even when the viewer has already experienced a cut.
+        val threshold = when {
+            rebuffer && rebuffers > 1 -> minOf(target.toLong()-500,maxOf(3200L,resumeMs+800))
+            returning || rebuffer -> resumeMs
+            else -> startMs
+        }
+        // Normal playback uses the active LAB threshold. At the allocation cap
+        // loading must stop. Allow draining there only, or both sides can deadlock.
+        val memoryBound = allocated >= byteLimit && ms > 0L && ms < threshold &&
+            (!returning || phase == Phase.MEMORY)
+        val ready = ms >= threshold || memoryBound
+        if (ready) {
+            if (returning) {
+                lastReturnMinimumMs = threshold
+                lastReturnBufferMs = ms
+                lastReturnAtCap = memoryBound
+            }
+            returning = false
+        }
         return ready
     }
+    var lastReturnMinimumMs: Long = -1
+        private set
+    var lastReturnBufferMs: Long = -1
+        private set
+    var lastReturnAtCap: Boolean = false
+        private set
+
     @Synchronized fun load(ms: Long, allocated: Int): Boolean {
         usedBytes = allocated
         if (ms >= target || allocated >= byteLimit) {

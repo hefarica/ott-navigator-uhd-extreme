@@ -80,12 +80,15 @@ class LiveEdgeTest {
         assertFalse(r.expired(1000,false))
     }
 
-    @Test fun fastStartupIsOnlyForTheFirstResumeAndPreservesTarget() {
+    @Test fun reconnectRespectsProfileResumeEvenWhenMedia3ReportsAnInitialStart() {
         val r = LiveReserve(24000,3000,500000)
         r.configure(1500,3000,24000)
         r.reset(true)
         assertFalse(r.ready(349,false,0))
-        assertTrue(r.ready(350,false,0))
+        assertFalse(r.ready(350,false,0))
+        assertFalse(r.ready(465,false,0))
+        assertFalse(r.ready(2999,false,0))
+        assertTrue(r.ready(3000,false,0))
         assertFalse(r.ready(350,true,0))
         assertTrue(r.load(18000,0))
         assertFalse(r.load(24000,0))

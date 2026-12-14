@@ -19,6 +19,21 @@ class SingleConnectionLimiter(maxConnections: Int) {
     private val semaphore = Semaphore(permits, true)
     private val activeCounter = AtomicInteger(0)
 
+    // Limit only the first attempts after a live cut. Persistently slow paths
+    // still get the original budget. A redirect belongs to the same attempt.
+    private var consecutiveReturns = 0
+    @Synchronized fun liveConnectBudget(configuredMs: Int, recovery: Boolean): Int {
+        if (!recovery) consecutiveReturns = 0
+        if (!recovery || configuredMs <= 0) return configuredMs
+        consecutiveReturns = minOf(consecutiveReturns + 1, 3)
+        return when (consecutiveReturns) {
+            1 -> minOf(configuredMs, 1500)
+            2 -> minOf(configuredMs, 2250)
+            else -> configuredMs
+        }
+    }
+    @Synchronized fun liveConnected() { consecutiveReturns = 0 }
+
     /** Live connections right now. */
     val active: Int
         get() = activeCounter.get()

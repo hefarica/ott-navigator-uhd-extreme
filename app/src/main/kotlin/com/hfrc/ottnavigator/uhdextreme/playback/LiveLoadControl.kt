@@ -25,10 +25,19 @@ internal class LiveLoadControl private constructor(
         live = enabled
         reserve.reset(returning)
     }
-    override fun shouldStartPlayback(parameters: LoadControl.Parameters): Boolean =
-        if (live) reserve.ready(parameters.bufferedDurationUs / 1000,
-            parameters.rebuffering, pool.totalBytesAllocated)
-        else super.shouldStartPlayback(parameters)
+    override fun shouldStartPlayback(parameters: LoadControl.Parameters): Boolean {
+        if (!live) return super.shouldStartPlayback(parameters)
+        val buffered = parameters.bufferedDurationUs / 1000
+        return synchronized(reserve) {
+            val fresh = reserve.lastReturnBufferMs < 0
+            val play = reserve.ready(buffered, parameters.rebuffering, pool.totalBytesAllocated)
+            if (fresh && reserve.lastReturnBufferMs >= 0) {
+                android.util.Log.i("UHDLIVE", "returnReadyMs=" + reserve.lastReturnBufferMs +
+                    " minimumMs=" + reserve.lastReturnMinimumMs + " memoryCap=" + reserve.lastReturnAtCap)
+            }
+            play
+        }
+    }
     override fun shouldContinueLoading(parameters: LoadControl.Parameters): Boolean {
         if (!live) return super.shouldContinueLoading(parameters)
         val buffered = parameters.bufferedDurationUs / 1000

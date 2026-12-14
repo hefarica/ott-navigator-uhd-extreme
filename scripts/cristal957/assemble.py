@@ -23,7 +23,7 @@ def assemble(work,release,out,dna):
     tools=sdk/"build-tools/36.0.0"
     ext=".exe" if os.name=="nt" else ""
     info=subprocess.check_output([tools/("aapt2"+ext),"dump","badging",release]).decode("utf8")
-    for s in ("name='"+APP+"'","versionCode='90508'","versionName='9.5.7'","Cristal 9.5.7",
+    for s in ("name='"+APP+"'","versionCode='90509'","versionName='9.5.7'","Cristal 9.5.7",
               "leanback-launchable-activity", "armeabi-v7a","arm64-v8a","x86_64"):
         check_conf(s in info,s)
     check_conf("application-debuggable" not in info and "uses-split" not in info,"release required")
@@ -74,7 +74,7 @@ def assemble(work,release,out,dna):
                    "source definition drift "+str(sorted(missing)[:4]))
         record.update(omittedDebugClasses=len(receiver),regeneratedHelpers=len(generated))
     verify_transport(aligned)
-    record.update(applicationId=APP, versionName="9.5.7",versionCode=90508,media3="1.11.1",
+    record.update(applicationId=APP, versionName="9.5.7",versionCode=90509,media3="1.11.1",
                   unsignedSha256=hashlib.sha256(aligned.read_bytes()).hexdigest(),deviceTested=False,
                   finalPayload=control.payload_digest(aligned),classes=len(classes),appClasses=len(names))
     (out/"result.json").write_text(json.dumps(record,indent=2),encoding="utf8")

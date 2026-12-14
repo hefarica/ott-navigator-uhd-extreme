@@ -65,6 +65,12 @@ class ResilientHttpEngine(
             if(dna) TomaNet.retry(kind)
             sleepBackoff(retry,if(dna && kind==Resource.MEDIA && TomaNet.healthy) 500L else 4000L, dna)
         }
+        val linear = openFromZero && kind == Resource.MEDIA
+        val recovering = linear && policy.maxRetries == 0
+        if (dna && recovering) TomaNet.retry(Resource.MEDIA)
+        val connectMs = if (linear) limiter?.liveConnectBudget(connectTimeoutMs, recovering)
+            ?: connectTimeoutMs else connectTimeoutMs
+        val readMs = if (dna) kind.timeout else readTimeoutMs
         var currentUrl = url
         var retries = 0
         var redirects = 0
@@ -85,12 +91,12 @@ class ResilientHttpEngine(
                 }
             }
             try {
-                connection = opener.open(
-                    url = currentUrl,
-                    headers = if(dna) TomaNet.headers(kind,requestHeaders(null),ask) else requestHeaders(ask),
-                    connectTimeoutMs = connectTimeoutMs,
-                    readTimeoutMs = if(dna) kind.timeout else readTimeoutMs,
-                )
+                val headers = if(dna) TomaNet.headers(kind,requestHeaders(null),ask) else requestHeaders(ask)
+                // H3 is the ceiling. Linear TS also has a tighter freshness
+                // deadline, exclusively while waiting for input.
+                connection = if (linear && opener is UrlConnectionHttpOpener) {
+                    opener.open(currentUrl, headers, connectMs, readMs, readTimeoutMs)
+                } else opener.open(currentUrl, headers, connectMs, readMs)
                 val status = connection.statusCode
                 if(dna) TomaNet.status(status)
                 if (status in 300..399) {
@@ -137,6 +143,7 @@ class ResilientHttpEngine(
                 if (status in 200..299) {
                     val skip = if (status == 200) position.coerceAtLeast(0L) else 0L
                     val length = wireLength(connection, requestedLength, skip)
+                    if (linear) limiter?.liveConnected()
                     return ResilientHttpConnection(
                         connection = connection,
                         url = currentUrl,
