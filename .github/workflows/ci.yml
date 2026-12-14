@@ -85,6 +85,7 @@ jobs:
       - name: Test Cristal recovery, automatic cadence and load control
         run: |
           cd scripts/vpp/cristal/continuity
+          python3 -B test-ledger.py
           javac --release 8 -cp "$RUNNER_TEMP/cadence" -d "$RUNNER_TEMP/cadence" Continuity.java ContinuityTest.java Rates.java Pressure.java SignalWindow.java RateTest.java
           java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.playback.ContinuityTest
           java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.uhd.vpp.RateTest

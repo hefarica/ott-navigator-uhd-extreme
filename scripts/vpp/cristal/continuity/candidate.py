@@ -2,6 +2,7 @@
 from pathlib import Path
 import argparse
 import copy
+import hashlib
 import json
 import os
 import sys
@@ -13,6 +14,7 @@ import profiles
 import control
 import verify
 import arrays
+import ledger
 from build import run, artifact
 from verify import check
 
@@ -150,16 +152,21 @@ def main():
     control.require_stage(a.workbook,a.previous,a.backup,"Preparar")
     arrays.check_book(arrays.parse(arrays.CONFIG.read_bytes()),a.workbook)
     patches,record=profiles.project(a.previous)
+    sheets=control.read_workbook(a.workbook,ledger.SHEETS)
+    ledger.validate_plan(sheets,record["profiles"],a.previous.stat().st_size,CERT)
     if a.signed:
         check(a.stage in ("C1","F6"),"F2 and F4 remain lab builds")
         tool=a.sdk/"build-tools/36.0.0"/("apksigner.bat" if os.name=="nt" else "apksigner")
         check(control.signer(tool,a.previous)==control.signer(tool,a.signed)==CERT,"unexpected signer")
         check(control.payload_digest(a.signed)==control.payload_digest(a.out/"aligned.apk"),"signed payload mismatch")
         target=a.signed
+        ledger.validate_signed(sheets,a.stage,target.stat().st_size,hashlib.sha256(target.read_bytes()).hexdigest())
     else:
         target=build(a.previous,a.out,a.sdk,a.stage,patches)
     result=inspect(a.previous,target,patches,a.stage)
-    result.update(stage=a.stage,deviceTested=False,signed=bool(a.signed))
+    result.update(stage=a.stage,deviceTested=False,signed=bool(a.signed),
+                  workbookSha256=hashlib.sha256(a.workbook.read_bytes()).hexdigest(),
+                  apkSha256=hashlib.sha256(target.read_bytes()).hexdigest())
     (a.out/"report.json").write_text(json.dumps(dict(**result,**record),indent=2),encoding="utf-8")
     print(json.dumps(result))
 

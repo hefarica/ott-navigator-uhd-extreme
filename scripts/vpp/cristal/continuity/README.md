@@ -23,6 +23,8 @@ El resultado es aligned.apk sin firmar. El constructor no instala, no cambia la 
 
 ## Cadencia
 
+El control de compilación compara las 36 filas de LABcandidato con los tres JSON derivados del respaldo, los cuatro indicadores de FPSauto y la identidad de la base. La comprobación firmada exige además que el tamaño y el SHA-256 estén registrados en la fila de la variante de Continuidad. Una nueva firma exige una nueva copia del libro con la huella correspondiente. El informe vincula el APK y el Excel por SHA-256.
+
 Media3 1.8.1 administra la solicitud sobre la superficie con ONLY_IF_SEAMLESS, su estrategia predeterminada. No se modifica la velocidad de reproducción ni se fuerza una resolución o frecuencia. La solicitud depende de Android, la superficie visible y los modos del televisor. En la ruta GL el decodificador puede entregar a una superficie intermedia. Verificar por separado la salida física.
 
 UHDCADENCE separa los FPS opcionales del proveedor, formato de pista, cadencia observada al entregar al renderizador y Hz de Android. Los campos de catálogo son orientativos. Las muestras de PTS exigen al menos un segundo estable. Al cambiar de pista o fuente, ante descartes o huecos se vuelve a medir. Un valor N_D indica falta de evidencia. No extraer una tasa del nombre del canal. No registrar credenciales ni direcciones.
