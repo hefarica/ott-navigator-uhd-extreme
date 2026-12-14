@@ -197,6 +197,14 @@ class LabActivity : Activity() {
             listOf(key,url,bot,model,chat).forEach { it.text.clear() }
             task { PlaybackCoach.save(CoachOptions()); "Conexiones externas desactivadas" }
         }
+        note("APE local    /    Control de reproducción",18f)
+        val local = note(ApeLocal.summary())
+        val localActions = row()
+        button(localActions,"Ver diagnóstico local") {
+            local.text = ApeLocal.summary()
+            show(LabStore.notice)
+        }
+        note("APE funciona en el equipo. El asistente y Telegram conservan sus propios ajustes.")
     }
     @Deprecated("Document picker on API 21+")
     override fun onActivityResult(code: Int, result: Int, data: Intent?) {

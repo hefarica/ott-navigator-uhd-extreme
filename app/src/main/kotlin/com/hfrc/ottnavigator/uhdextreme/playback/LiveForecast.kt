@@ -79,7 +79,7 @@ internal class LiveForecast {
             (level <= caution || eta <= horizon || quiet >= b.stallMs*2L)
         if (returning || danger || level < caution || dropped) panic = true
         else if (pct >= b.recoveryPct) panic = false
-        val urgent = returning || (panic && level < goal) || !playing
+        val urgent = returning || ((panic || ApeLocal.replenish(now)) && level < goal) || !playing
         val reads = when {
             !b.continuous || segmented -> 1
             returning -> 12

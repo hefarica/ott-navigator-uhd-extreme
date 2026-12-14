@@ -40,6 +40,23 @@ Tras ejecutar el banco aislado y exportar su Excel y sus recibos, comprobar esta
 python -B scripts/cristal957/check_delivery.py --previous $prior --work $part --report "$merge\result.json" --apk "$merge\signed.apk" --workbook $balance --receipts $receipts
 ```
 
+## 90511 · Decisiones en el dispositivo
+
+La recepción del canal sigue utilizando el proveedor configurado. El análisis de APE funciona sin un servicio de APE. Telegram, las órdenes del titular del chat, las notificaciones y el modelo remoto opcional mantienen su código y preferencias. La aplicación no necesita activarlos para analizar una reproducción.
+
+Se integran los componentes Kotlin y datos de [APE unified-700](https://github.com/hefarica/APE-ARA-Crystal-UHD/tree/b37ac0c205dffef1bd66dfd45528c254be41de37/devices/unified-700) del mismo proyecto. Las clases Json, QualityMaster y QualitySpine y los casos de referencia se conservan. PlaybackGuard mide cada entrada en espera desde su comienzo, separa pausas y admite una directiva local limitada. No se importa el cliente del servidor. El catálogo de APE se valida por su huella interna y se coteja contra el del banco. Los 84 pasos del catálogo describen parámetros de diseño.
+
+| Módulo | Origen | Aplicación |
+| --- | --- | --- |
+| LabStore, ApeLocal | quality-master.json | Validación local y análisis fuera de la hebra del reproductor. Se mantiene LAB si falla el catálogo. |
+| ApePolicy, PlaybackGuard | Reloj monotónico, posición, cuadros, estado, reserva y perfil | La pausa voluntaria no genera recuperación. Cada decisión caduca a los 2,5 segundos y se invalida al cambiar de canal. |
+| QualitySpine, LiveForecast | buffer.by_profile.floor_ms y objetivo LAB | El mínimo queda limitado al objetivo de LAB. RAISE_BUFFER prioriza lecturas sin cambiar resolución, pista, proveedor o credenciales. |
+| LiveProgress | Vídeo detenido y contador de progreso | Se habilita la comprobación a partir de cuatro segundos con una decisión reciente. Se conserva el controlador único de reapertura y su límite. Sin decisión se conserva su plazo habitual. |
+| TomaRuntime | ape_state, ape_local, ape_age_ms, ape_video_frozen, ape_advice_digest | El recibo registra una decisión. La confirmación de retorno depende de cuadros posteriores y de la reserva. |
+| LabActivity | Diagnóstico local | Se añade al final de Laboratorio UHD, después del asistente opcional y de Telegram. |
+
+El análisis usa las muestras de reproducción publicadas por el reproductor tras el primer cuadro. La protección de apertura y la supervisión de lectura de red permanecen independientes. El banco compara doce casos de referencia con los resultados generados en Python. La APK incluye el motor Kotlin y el catálogo de ejecución. Las pruebas con el proveedor y la visualización en el Xiaomi siguen pendientes. No usar las ventanas de 90508 como evidencia de estas compilaciones.
+
 ## Candidatas 90509 y 90510
 
 Cada código conserva la identidad de la rama 9.5.7. Los resultados de Xiaomi de 90508 quedan como referencia histórica. No instalarlas sucesivamente para hacer la prueba. Usar únicamente la candidata elegida y comprobar firma, versión y respaldo primero.

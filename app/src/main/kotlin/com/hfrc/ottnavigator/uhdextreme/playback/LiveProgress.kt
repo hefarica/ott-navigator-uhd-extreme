@@ -31,7 +31,10 @@ internal class LiveProgress(private val stallMs: Long = 8_000L) {
             frames = rendered
             if (now - healthySince >= 60_000L) restarts = 0
         }
-        if (now - lastProgress < stallMs) return Action.OK
+        // The guard never opens media. The existing bounded, single-owner
+        // recovery path independently requires stalled playback counters.
+        val timeout = if (ApeLocal.frozen(now)) minOf(4000L,stallMs) else stallMs
+        if (now - lastProgress < timeout) return Action.OK
         anchor = -1L
         return if (++restarts <= 2) Action.REOPEN else Action.STOP
     }

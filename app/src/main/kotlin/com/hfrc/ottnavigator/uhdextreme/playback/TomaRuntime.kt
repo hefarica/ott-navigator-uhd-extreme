@@ -39,6 +39,7 @@ object TomaRuntime {
     private var currentKey=""
     @JvmStatic fun direct()=TomaDna.preferNative()
     @JvmStatic fun reset(){
+        ApeLocal.reset()
         ContourLab.reset()
         val p=owner
         if(p!=null && applied!=null) runCatching {
@@ -108,6 +109,7 @@ object TomaRuntime {
         val key=LabStore.current.takeIf{it in dna.rules} ?: "P4"
         val rule=dna.rules.getValue(key)
         if(currentKey!=key){
+            ApeLocal.reset()
             TomaNet.mapped=rule.headers
             currentKey=key
         }
@@ -122,6 +124,7 @@ object TomaRuntime {
         val now=SystemClock.elapsedRealtime()
         if(owner!==p || epoch!=generation || pressure?.plan!==policy){
             ContourLab.reset()
+            ApeLocal.reset()
             owner=p;epoch=generation;pressure=PressureSession(policy)
             start=now;previousTime=now;window=now;windowNumber=0;windowLost=0
             low=Long.MAX_VALUE;previousBytes=TomaNet.bytes;peakMbps=0.0
@@ -129,6 +132,7 @@ object TomaRuntime {
             tried.clear();applied=null
             synchronized(intervals){intervals.clear();lastFrame=0L}
         }
+        ApeLocal.submit(p,key,generation,buffer,rule.targetMs,now)
         ContourLab.sample(p,key,rule,now,delta,buffer,direct,observed)
         val state=checkNotNull(pressure)
         val measured=(TomaNet.bytes-previousBytes).coerceAtLeast(0L)*.008/(now-previousTime).coerceAtLeast(1L)
@@ -152,6 +156,7 @@ object TomaRuntime {
         val periods=if(close) synchronized(intervals){val copy=intervals.sorted();intervals.clear();copy} else emptyList()
         val receipt=JSONObject().apply {
             ContourLab.report(this)
+            ApeLocal.report(this,generation,key,now)
             put("generation",epoch);put("dna_sha256",dna.sha);put("dna_estado",dna.status);put("profile",key)
             put("mbps_utiles",if(TomaNet.bytes==0L)JSONObject.NULL else TomaNet.bytes*.008/maxOf(1L,now-start))
             put("mbps_pico",if(TomaNet.bytes==0L)JSONObject.NULL else peakMbps)

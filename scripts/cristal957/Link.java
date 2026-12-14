@@ -44,10 +44,10 @@ public final class Link {
                 var r=ri.getReference();
                 String owner=r instanceof MethodReference a?a.getDefiningClass():
                     r instanceof FieldReference f?f.getDefiningClass():r instanceof TypeReference t?t.getType():"";
-                if(!app(owner)&&!owner.startsWith("Landroidx/media3/"))continue;
+                if(!app(owner)&&!owner.startsWith("Landroidx/media3/")&&!owner.startsWith("Lcom/ape/crystalagent/"))continue;
                 checked++;
                 if(!defs.containsKey(owner)||(!(r instanceof TypeReference)&&!has(owner,r,0)))
-                    errors.add(d.getType().substring(ROOT.length())+" -> "+r);
+                    errors.add(d.getType()+" -> "+r);
             }
         }
     }
@@ -63,6 +63,7 @@ public final class Link {
                 String owner=t.substring(ROOT.length(),t.indexOf('$')==-1 ? t.length()-1 : t.indexOf('$'));
                 if(!t.equals(CONTROL) && !Set.of("playback/LiveReserve","ui/PlaybackVisibilityKt",
                     "playback/NativeLiveRouting","playback/PlaybackShaderController","ui/LabActivity",
+                    "playback/LiveProgress","playback/LiveForecast",
                     "module/shaders/EasuProgram","playback/LabStore","playback/LiveReadAhead","playback/net/ResilientHttpEngine",
                     "playback/net/ResilientHttpConnection","playback/net/UrlConnectionHttpOpener","net/UrlConnectionHttpTransport",
                     "playback/net/SingleConnectionLimiter").contains(owner))require(engines.put(t,d)==null,"duplicate "+t);
@@ -101,7 +102,7 @@ public final class Link {
         if(!added.isEmpty())DexFileFactory.writeDexFile(output.resolve("classes"+(built.getDexEntryNames().size()+1)+".dex").toString(),new ImmutableDexFile(OP,added));
         require(defs.containsKey(CONTROL)&&defs.containsKey(ROOT+"playback/RefreshHost;")&&
             defs.containsKey("Landroidx/media3/exoplayer/dash/DashMediaSource;"),"runtime incomplete");
-        for(var d:defs.values()) if(app(d.getType()))verify(d);
+        for(var d:defs.values()) if(app(d.getType())||d.getType().startsWith("Lcom/ape/crystalagent/"))verify(d);
         System.out.println("total="+defs.size()+" new="+added.size()+" references="+checked+" unresolved="+errors.size());
         errors.stream().limit(25).forEach(System.out::println);
         require(errors.isEmpty(),"unresolved references");

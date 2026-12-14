@@ -23,7 +23,7 @@ def assemble(work,release,out,dna):
     tools=sdk/"build-tools/36.0.0"
     ext=".exe" if os.name=="nt" else ""
     info=subprocess.check_output([tools/("aapt2"+ext),"dump","badging",release]).decode("utf8")
-    for s in ("name='"+APP+"'","versionCode='90510'","versionName='9.5.7'","Cristal 9.5.7",
+    for s in ("name='"+APP+"'","versionCode='90511'","versionName='9.5.7'","Cristal 9.5.7",
               "leanback-launchable-activity", "armeabi-v7a","arm64-v8a","x86_64"):
         check_conf(s in info,s)
     check_conf("application-debuggable" not in info and "uses-split" not in info,"release required")
@@ -63,7 +63,17 @@ def assemble(work,release,out,dna):
                    "contour profile mapping")
         record.update(contourSha256=overlay_sha)
         dexes=[apk.read(n) for n in apk.namelist() if n.endswith(".dex")]
-        for mark in (b"uniform float uContour",b"contour_delta",b"contour-sdr-v1",
+        master=apk.read("assets/quality-master.json")
+        ref=HERE.parents[1]/"app/src/test/resources/quality-master.json"
+        check_conf(json.loads(master)==json.loads(ref.read_bytes()),"different decision catalog")
+        record.update(apeMaster=json.loads(master)["integrity"]["self_sha256"])
+        # APE is local. Do not remove the user's independent optional assistant.
+        check_conf(not any(b"/ape/ott/brain/advice" in d for d in dexes),"unexpected APE endpoint")
+        for token in (b"api.telegram.org",b"getUpdates",b"chat_id",b"lab-feedback",b"/chat/completions",
+                      b"Activar consultas de calidad al LLM",b"Enviar avisos por Telegram"):
+            check_conf(any(token in d for d in dexes),"missing assistant feature "+str(token))
+        for mark in (b"ape_advice_digest",b"ape_video_frozen",b"ape.brain.facts/1",
+                     b"BUFFERING_STALL",b"grain_live_execution_verified",b"uniform float uContour",b"contour_delta",b"contour-sdr-v1",
                      b"cristal-live-silence",b"contour_draws",b"grain_design_class",
                      b"grain_track_verdict",overlay_sha.encode()):
             check_conf(any(mark in d for d in dexes),"missing packaged component "+str(mark))
@@ -87,7 +97,7 @@ def assemble(work,release,out,dna):
                    "source definition drift "+str(sorted(missing)[:4]))
         record.update(omittedDebugClasses=len(receiver),regeneratedHelpers=len(generated))
     verify_transport(aligned)
-    record.update(applicationId=APP, versionName="9.5.7",versionCode=90510,media3="1.11.1",
+    record.update(applicationId=APP, versionName="9.5.7",versionCode=90511,media3="1.11.1",
                   unsignedSha256=hashlib.sha256(aligned.read_bytes()).hexdigest(),deviceTested=False,
                   finalPayload=control.payload_digest(aligned),classes=len(classes),appClasses=len(names))
     (out/"result.json").write_text(json.dumps(record,indent=2),encoding="utf8")
