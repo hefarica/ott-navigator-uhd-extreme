@@ -82,6 +82,12 @@ jobs:
           java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.uhd.vpp.AfrPolicyTest
           java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.uhd.vpp.RefreshPlanTest
           python3 -B tests/replay-f1.py | java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.uhd.vpp.RefreshPlanTest replay
+      - name: Test Cristal recovery, automatic cadence and load control
+        run: |
+          cd scripts/vpp/cristal/continuity
+          javac --release 8 -cp "$RUNNER_TEMP/cadence" -d "$RUNNER_TEMP/cadence" Continuity.java ContinuityTest.java Rates.java Pressure.java SignalWindow.java RateTest.java
+          java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.playback.ContinuityTest
+          java -cp "$RUNNER_TEMP/cadence" com.hfrc.ottnavigator.uhdextreme.uhd.vpp.RateTest
       - name: Render production GLSL on a synthetic UHD strip
         run: |
           if ! python3 -c "import ctypes as c; c.CDLL('libEGL.so.1'); c.CDLL('libGLESv2.so.2'); c.CDLL('libEGL_mesa.so.0')" || ! dpkg -s libgl1-mesa-dri >/dev/null 2>&1; then
