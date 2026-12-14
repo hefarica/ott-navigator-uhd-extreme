@@ -25,10 +25,26 @@ def fixture():
             matrix[f"{col}{i}"] = value
     trial = dict(C7=control.BASE_SHA256, C8="A1", C9="Ganancia VPP", C10=Decimal(1),
                  C11=control.BASE_SHA256)
-    return dict(Reglas=matrix, Ensayo=trial, Motores=dict(B7="M01", C7="Menú", D7=Decimal("1.0"))), contract
+    criteria = {}
+    for i in range(1, 61):
+        criteria.update({f"B{i+6}": Decimal(i), f"H{i+6}": "Cumple", f"I{i+6}": f"Medición {i}"})
+    raw = json.dumps([[str(i)] for i in range(1, 61)], separators=(",", ":"))
+    contract["inventory"]["Criterios"] = dict(columns=["B"], rows=60,
+                                             sha256=hashlib.sha256(raw.encode()).hexdigest())
+    return dict(Reglas=matrix, Ensayo=trial, Criterios=criteria,
+                Motores=dict(B7="M01", C7="Menú", D7=Decimal("1.0"))), contract
 
 
 class GateTests(unittest.TestCase):
+    def test_cannot_repeat_failed_trial_or_approve_unverified_criteria(self):
+        sheets, contract = fixture()
+        with patch.dict(sheets["Reglas"], F9="Falla"), self.assertRaises(ValueError):
+            control.validate(sheets, contract, "Ensayar")
+        for row in (7, 35, 66):
+            for col, value in (("H", "Falla"), ("H", "Pendiente"), ("I", "")):
+                with patch.dict(sheets["Criterios"], {col+str(row): value}), self.assertRaises(ValueError):
+                    control.validate(sheets, contract, "Aprobar")
+
     def test_xml_parts_and_literal_cells(self):
         for name in ("worksheets/sheet1.xml", "/xl/worksheets/sheet1.xml"):
             self.assertEqual(control.part(name), "xl/worksheets/sheet1.xml")

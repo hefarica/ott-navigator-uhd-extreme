@@ -130,6 +130,39 @@
     ]
   ],
   "inventory": {
+    "Criterios": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G"
+      ],
+      "rows": 60,
+      "sha256": "afbcf54a28ca1fc17c2957b7cbe0d82a3dd24076f30b6a446528d6b4ee29b4aa"
+    },
+    "Registro": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J",
+        "K",
+        "L",
+        "M",
+        "N",
+        "O",
+        "P"
+      ],
+      "rows": 25,
+      "sha256": "a8aad01e62f0de238cece2339ba3ee35f770d2c3ce0941d5129452b209f1cfc5"
+    },
     "Motores": {
       "columns": [
         "B",
@@ -150,8 +183,8 @@
         "D",
         "E"
       ],
-      "rows": 9,
-      "sha256": "468b76ff63a7b0b8554141919df5db67156ed59f613d5fa57f7ced39555bb48a"
+      "rows": 11,
+      "sha256": "7153af0bcfde35b8465c4c6723d7b7c67a7d9c29b8f893becb8b631cd1802529"
     },
     "Funciones": {
       "columns": [

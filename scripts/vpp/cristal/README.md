@@ -54,6 +54,16 @@ python3 -B scripts/vpp/compare-live.py "$BEFORE" "$REPORT"
 python3 -B scripts/vpp/cristal/control.py Aprobar --workbook "$BOOK" --previous "$BASE" --backup "$BACKUP" --candidate "$SIGNED" --report "$REPORT"
 ```
 
+## Resultado de VPP-01 y ampliación a 60 reglas
+
+**VPP-01 quedó rechazada.** El 13 de diciembre de 2026, entre las 23:32:48 y las 23:35:46 de Bogotá, se ensayó la APK `f3a90b1e`. La reversión automática restauró la 9.5.6 `a6d71b18`. Se verificaron la huella y la conservación del UID. Después se observó vídeo de 720p.
+
+La [evidencia de las 25 muestras](../../../docs/vpp/cristal-ensayo-vpp-01.json) registra 1.323 dibujos de EASU, ninguno con refuerzo. En 21 muestras se estimaron 50 fps por PTS. Las 21 registraron descartes previos a la activación (`BASELINE_DROPS`). En 20 hubo más de dos descartes y en una hubo dos. La última muestra pertenece a otra ejecución, con superficie de 0 × 0.
+
+Antes del ensayo, a las 23:30:17, la 9.5.6 ya mostraba 30 intervalos mayores de 30 ms entre 1.438 intervalos de presentación en AVC 720p. Durante el ensayo se perdieron marcas de presentación de la capa y faltó una medición continua de 30 segundos. Quedan sin determinar la diferencia de fluidez y la calidad visual.
+
+El control se amplió de las 21 reglas iniciales a 60. Este ensayo queda registrado como fallido. Para aprobar otro ensayo se requiere comprobar que el refuerzo se aplicó en cada uno de los tres tramos y medir por separado la continuidad de la presentación y la imagen.
+
 ## Funcionamiento
 
 Se conservan el menú, la navegación y el laboratorio originales. En esta variante no se añade el panel de imagen del prototipo. El código consulta MQF y amvecm en modo de lectura, mide la interfaz y los contadores de vídeo por separado y usa la [referencia del canal modelo](../../../docs/vpp/referencia-4k.json). El registro local UHDVPP omite títulos, direcciones y credenciales.

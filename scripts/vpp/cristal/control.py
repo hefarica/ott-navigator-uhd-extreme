@@ -21,6 +21,7 @@ from verify import BASE_SHA256, check
 HERE = Path(__file__).resolve().parent
 STAGES = ("Preparar", "Ensayar", "Aprobar")
 REJECTED = {
+    "f3a90b1e28fadce63940544c0e6cc7c9e41c845357fd69b0e1da5aceb8962b02",
     "5f2686dcf57339375ca7f1d589fdba8a83e2031be379655877cf40aaa0707add",
     "40e2f6dc48eac275f850eed77a7f39fab9369199feed37d1894a3e4f89627429",
 }
@@ -63,8 +64,10 @@ def signer(exe, path):
 def check_candidate(previous, candidate, sha, contract):
     digest = contract.get("candidatePayloadSha256")
     # A new signature must not rehabilitate the previously rejected VPP binary.
-    check(digest != "c9b6fdc9dadc730e4fd02da1e50bf9c701c220f833f013103c5b302493187493",
-          "rejected VPP payload")
+    check(digest not in {
+        "c9b6fdc9dadc730e4fd02da1e50bf9c701c220f833f013103c5b302493187493",
+        "afdf8fdccc948b62211ffe42d1be3e20d67d39f2153cd330c98e4967d30b6bd0",
+    }, "rejected VPP payload")
     check(digest and digest == payload_digest(candidate), "unreviewed VPP payload")
     result = verify.verify(previous, candidate)
     check(result["candidateSha256"] == sha and set(result["changedDex"]) == verify.MUTABLE,
@@ -186,12 +189,24 @@ def validate(sheets, contract, stage):
     for n, (key, required, _, _) in enumerate(rules, 7):
         state = matrix.get(f"F{n}")
         check(state in ("Cumple", "Falla", "Pendiente"), "invalid state " + key)
+        if stage != "Preparar":
+            check(state != "Falla", "failed trial " + key)
         if STAGES.index(required) <= STAGES.index(stage):
             check(state == "Cumple" and evidence(matrix.get(f"G{n}")), "unmet rule " + key)
     for name, spec in contract["inventory"].items():
         rows = grid(sheets[name], spec["columns"], spec["rows"])
         data = json.dumps(rows, ensure_ascii=False, separators=(",", ":")).encode()
         check(hashlib.sha256(data).hexdigest() == spec["sha256"], "altered inventory " + name)
+    criteria = sheets["Criterios"]
+    check(contract["inventory"]["Criterios"]["rows"] == 60, "expected 60 criteria")
+    for number in range(1, 61):
+        row = number + 6
+        check(criteria.get(f"B{row}") == number, "wrong criterion ID")
+        result = criteria.get(f"H{row}")
+        check(result in ("Pendiente", "Cumple", "Falla"), "unknown result")
+        if stage == "Aprobar":
+            check(result == "Cumple" and evidence(criteria.get(f"I{row}")),
+                  f"criterion {number} not demonstrated")
     trial = sheets["Ensayo"]
     check(trial["C8"] == contract["trialId"] and re.fullmatch(r"[\w.-]{2,64}", trial["C8"]),
           "wrong trial")
