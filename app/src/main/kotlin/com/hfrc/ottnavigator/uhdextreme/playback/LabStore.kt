@@ -24,12 +24,22 @@ internal object LabStore {
         private set
     private lateinit var context: Context
     private lateinit var master: MasterKey
-    private var source = "lab-1.json"
-    private fun bundled(name: String) = context.assets.open(name).use { LabPolicy.parse(it.readBytes()) }
+    private var source = TomaDna.NAME
+    var hasToma=false
+        private set
+    private fun bundled(name: String):LabPolicy {
+        require(name in setOf("lab-0.json","lab-1.json","lab-2.json",TomaDna.NAME))
+        if(name==TomaDna.NAME)return TomaDna.bundled(context)
+        return context.assets.open(name).use { TomaDna.classic(it.readBytes()) }
+    }
     fun start(ctx: Context) {
         context = ctx.applicationContext
+        hasToma=context.assets.list("")?.contains("toma-backup.gz")==true
+        // Public, unassembled Gradle shells lack the private product catalogs.
+        if(!hasToma)source="lab-0.json"
+        policy = bundled(source)
+        notice = TomaDna.last
         worker.execute {
-            policy = runCatching { bundled("lab-1.json") }.getOrNull()
             if (Build.VERSION.SDK_INT >= 23) try {
                 master = MasterKey.Builder(context).setKeyScheme(MasterKey.KeyScheme.AES256_GCM).build()
                 val secure = EncryptedSharedPreferences.create(context,"lab-private",master,
@@ -38,13 +48,19 @@ internal object LabStore {
                 prefs = secure
                 val selected = secure.getString("source",source) ?: source
                 forcedProfile = secure.getString("profile","AUTO") ?: "AUTO"
-                policy = if (selected.startsWith("lab-")) bundled(selected)
-                    else encrypted(selected).openFileInput().use { LabPolicy.parse(it.readBytes()) }
+                policy = when {
+                    selected == TomaDna.NAME -> policy
+                    selected.startsWith("lab-") -> bundled(selected)
+                    else -> encrypted(selected).openFileInput().use { TomaDna.apply(TomaDna.imported(it.readBytes())) }
+                }
                 source = selected
                 PlaybackCoach.restore(secure)
             } catch (_: Exception) {
-                notice = "LAB local de respaldo"
+                policy=if(hasToma)TomaDna.fallback() else bundled("lab-0.json")
+                source=if(hasToma)TomaDna.NAME else "lab-0.json"
+                notice=TomaDna.last
             }
+            TomaDna.changed(forcedProfile)
             val active = policy
             notice = if (active == null) "LAB no disponible" else active.version + " · 12 perfiles"
             Log.i("UHDLAB","loaded=" + (active != null) + " profiles=" + active?.rules?.size + " fields=" + active?.values)
@@ -66,20 +82,30 @@ internal object LabStore {
             }
             data.toByteArray()
         }
-        val next = LabPolicy.parse(bytes)
+        val checked = try { TomaDna.imported(bytes) } catch(t:Exception) {
+            policy=if(hasToma)TomaDna.fallback() else bundled("lab-0.json")
+            source=if(hasToma)TomaDna.NAME else "lab-0.json"
+            secure.edit().putString("source",source).commit()
+            TomaDna.changed(forcedProfile)
+            notice="DNA_FALLBACK · "+(if(t is IllegalArgumentException)t.message?.take(42) else t.javaClass.simpleName)
+            Log.w("UHDDNA",notice)
+            return
+        }
+        val next = checked.first
         val slot = if (source == "a") "b" else "a"
         if (file(slot).exists()) check(file(slot).delete())
         encrypted(slot).openFileOutput().use { it.write(bytes) }
         check(encrypted(slot).openFileInput().use { it.readBytes().contentEquals(bytes) })
         check(secure.edit().putString("source",slot).commit())
-        policy = next
+        policy = TomaDna.apply(checked)
         source = slot
+        TomaDna.changed(forcedProfile)
         notice = next.version + " · " + next.values + " valores leídos"
         Log.i("UHDLAB","importedBytes=" + bytes.size + " profiles=" + next.rules.size +
             " fields=" + next.values + " encryptedVerified=true")
     }
     fun choose(index: Int, profile: String) {
-        require(index in -1..2 && (profile=="AUTO" || profile in LabPolicy.ids))
+        require(index in -1..3 && (profile=="AUTO" || profile in LabPolicy.ids))
         if (index >= 0) {
             val name = "lab-$index.json"
             policy = bundled(name)
@@ -87,6 +113,7 @@ internal object LabStore {
         }
         prefs?.edit()?.putString("source",source)?.putString("profile",profile)?.commit()
         forcedProfile = profile
+        TomaDna.changed(profile)
         notice = policy?.version.orEmpty() + " · " + forcedProfile
     }
 }

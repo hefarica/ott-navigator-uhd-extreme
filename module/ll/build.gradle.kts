@@ -8,7 +8,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        minSdk = 21
+        minSdk = 23
     }
 
     compileOptions {
@@ -35,7 +35,7 @@ dependencies {
     // Every live-policy number (target offsets, speed bounds, <6 s latency target) comes from
     // the mechanics contract; this module never repeats them.
     implementation(project(":core:mechanics"))
-    // Media3 1.4.1 models live settings as MediaItem.LiveConfiguration.
-    implementation("androidx.media3:media3-common:1.4.1")
+    val media3Version: String by project
+    implementation("androidx.media3:media3-common:$media3Version")
     testImplementation("junit:junit:4.13.2")
 }

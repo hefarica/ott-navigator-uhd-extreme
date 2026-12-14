@@ -6,11 +6,18 @@ import androidx.media3.exoplayer.LoadControl
 import androidx.media3.exoplayer.upstream.DefaultAllocator
 
 /** Other playback modes retain the repo's load-control plan. */
-internal class LiveLoadControl(plan: LoadControlPlan) : DefaultLoadControl(
-    DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE), plan.minBufferMs, plan.maxBufferMs,
-    plan.bufferForPlaybackMs, plan.bufferForPlaybackAfterRebufferMs, plan.targetBufferBytes,
-    false, 0, false,
+internal class LiveLoadControl private constructor(
+    plan: LoadControlPlan, private val pool: DefaultAllocator,
+) : DefaultLoadControl(
+    // Media3 1.11 groups the streaming and local values in pairs. Keep the
+    // original plan for both. Inherit every PlayerId callback from the concrete
+    // controller, since forwarding an interface skips its Java default methods.
+    pool, plan.minBufferMs, plan.minBufferMs, plan.maxBufferMs, plan.maxBufferMs,
+    plan.bufferForPlaybackMs, plan.bufferForPlaybackMs,
+    plan.bufferForPlaybackAfterRebufferMs, plan.bufferForPlaybackAfterRebufferMs,
+    plan.targetBufferBytes, false, false, 0, false, emptyMap(),
 ) {
+    constructor(plan: LoadControlPlan) : this(plan, DefaultAllocator(true, C.DEFAULT_BUFFER_SEGMENT_SIZE))
     val reserve = LiveReserve(plan.maxBufferMs,plan.bufferForPlaybackMs,plan.targetBufferBytes)
     @Volatile private var live = false
     fun confirmHls() { live = true }
@@ -20,10 +27,14 @@ internal class LiveLoadControl(plan: LoadControlPlan) : DefaultLoadControl(
     }
     override fun shouldStartPlayback(parameters: LoadControl.Parameters): Boolean =
         if (live) reserve.ready(parameters.bufferedDurationUs / 1000,
-            parameters.rebuffering, allocator.totalBytesAllocated)
+            parameters.rebuffering, pool.totalBytesAllocated)
         else super.shouldStartPlayback(parameters)
     override fun shouldContinueLoading(parameters: LoadControl.Parameters): Boolean {
         if (!live) return super.shouldContinueLoading(parameters)
-        return reserve.load(parameters.bufferedDurationUs / 1000,allocator.totalBytesAllocated)
+        val buffered = parameters.bufferedDurationUs / 1000
+        val allocated = pool.totalBytesAllocated
+        val load = reserve.load(buffered,allocated)
+        val horizon = com.hfrc.ottnavigator.uhdextreme.net.TomaNet.prefetchMs
+        return load || (buffered < minOf(horizon,reserve.maxMs.toLong()) && allocated < reserve.byteLimit)
     }
 }

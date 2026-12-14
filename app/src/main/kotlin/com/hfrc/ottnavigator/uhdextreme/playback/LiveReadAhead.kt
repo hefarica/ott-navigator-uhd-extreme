@@ -54,7 +54,7 @@ internal class LiveReadAhead(
         if (at == end) {
             deferred?.let { throw it }
             if (eof) return -1
-            val count = traffic.reads
+            val count = (traffic.reads + com.hfrc.ottnavigator.uhdextreme.net.TomaNet.ahead).coerceAtMost(LiveTraffic.MAX_READS)
             if (count == 1) {
                 val n = input(out, offset, length)
                 if (n > 0) traffic.received(n, clock())
@@ -69,7 +69,7 @@ internal class LiveReadAhead(
             val start = clock()
             traffic.received(first, start)
             for (i in 1 until count) {
-                if (Thread.currentThread().isInterrupted || i >= traffic.reads) break
+                if (Thread.currentThread().isInterrupted || i >= traffic.reads + com.hfrc.ottnavigator.uhdextreme.net.TomaNet.ahead) break
                 val ready = try { minOf(BLOCK, available()) } catch (_: IOException) { break }
                 if (ready <= 0) break
                 val n = try { input(data, end, ready) } catch (failure: IOException) {

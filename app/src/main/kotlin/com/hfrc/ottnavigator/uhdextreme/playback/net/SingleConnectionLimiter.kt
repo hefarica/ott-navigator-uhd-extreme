@@ -30,9 +30,18 @@ class SingleConnectionLimiter(maxConnections: Int) {
     fun acquire(timeoutMs: Long): Boolean {
         if (timeoutMs <= 0L) return false
         return try {
-            val acquired = semaphore.tryAcquire(timeoutMs, TimeUnit.MILLISECONDS)
-            if (acquired) activeCounter.incrementAndGet()
-            acquired
+            val start = System.nanoTime()
+            var success=false
+            do {
+                val available = if (com.hfrc.ottnavigator.uhdextreme.net.TomaNet.enabled)
+                    minOf(permits,com.hfrc.ottnavigator.uhdextreme.net.TomaNet.parallel,4) else permits
+                val busy = activeCounter.get()
+                if (busy < available && semaphore.tryAcquire()) {
+                    if (activeCounter.compareAndSet(busy,busy+1)) success=true else semaphore.release()
+                }
+                if (!success) Thread.sleep(minOf(timeoutMs,5L))
+            } while (!success && System.nanoTime()-start<TimeUnit.MILLISECONDS.toNanos(timeoutMs))
+            success
         } catch (e: InterruptedException) {
             Thread.currentThread().interrupt()
             false

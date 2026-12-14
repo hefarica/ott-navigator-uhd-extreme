@@ -8,7 +8,7 @@ android {
     compileSdk = 36
 
     defaultConfig {
-        minSdk = 21
+        minSdk = 23
     }
 
     compileOptions {
@@ -37,9 +37,7 @@ dependencies {
     // ShaderChain.toPlayerChain() returns the :core:player contract type, so it is part of the
     // public API of this module.
     api(project(":core:player"))
-    // Media3 effect classes for GlesEffectFactory. Pinned to the same Media3 train as :app
-    // (G4 moved :app to 1.8.1); mixing media3-effect 1.4.1 with media3-common 1.8.1 at runtime
-    // is not a supported combination. The used API is identical on both versions.
-    implementation("androidx.media3:media3-effect:1.8.1")
+    val media3Version: String by project
+    implementation("androidx.media3:media3-effect:$media3Version")
     testImplementation("junit:junit:4.13.2")
 }

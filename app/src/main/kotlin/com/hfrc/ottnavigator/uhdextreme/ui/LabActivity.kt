@@ -117,16 +117,29 @@ class LabActivity : Activity() {
                 }
             }
         }
-        button(controls,"Ver estado") { show(LabStore.notice) }
+        button(controls,"Ver estado") { show(LabStore.notice+" · "+TomaDna.last) }
         button(controls,"Volver al vídeo") { finish() }
-        note("Los perfiles se aplican al sintonizar. Los filtros externos se conservan como metadatos.")
-        val versions = row()
-        listOf(1 to "OMEGA 9.4.2",2 to "Fusión 9.4",0 to "APE 9.3").forEach { (idx,title) ->
-            button(versions,title) { task { LabStore.choose(idx,"AUTO"); LabStore.notice } }
-        }
+        note("La selección se aplica al canal activo y a los siguientes. Los cambios de superficie requieren volver a sintonizar.")
         val ids = listOf("AUTO")+LabPolicy.ids
         var selected = ids.indexOf(LabStore.forcedProfile).coerceAtLeast(0)
         val profile = note("Selección    " + ids[selected])
+        fun switchCatalog(index:Int) {
+            selected=0
+            profile.text="Selección    AUTO"
+            task { LabStore.choose(index,"AUTO"); LabStore.notice+" · "+TomaDna.last }
+        }
+        val versions = row()
+        listOf(1 to "OMEGA 9.4.2",2 to "Fusión 9.4",0 to "APE 9.3").forEach { (idx,title) ->
+            button(versions,title) { switchCatalog(idx) }
+        }
+        val toma = row()
+        if(LabStore.hasToma)button(toma,"TOMA 3.0 · F6 LAB PLUS") {
+            switchCatalog(3)
+        }
+        button(toma,"Ver sello y transporte") {
+            val data=TomaDna.active
+            show(if(data==null) "LAB clásico seleccionado" else TomaDna.last+" · "+data.records.size+" perfiles · "+data.fields+" valores leídos\nSHA-256 "+data.sha)
+        }
         val pick = row()
         fun step(dir: Int) {
             selected=(selected+dir+ids.size)%ids.size

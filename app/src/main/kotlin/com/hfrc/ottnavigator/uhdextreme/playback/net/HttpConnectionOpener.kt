@@ -2,6 +2,9 @@ package com.hfrc.ottnavigator.uhdextreme.playback.net
 
 import java.io.ByteArrayInputStream
 import java.io.Closeable
+
+import com.hfrc.ottnavigator.uhdextreme.net.TomaNet
+import com.hfrc.ottnavigator.uhdextreme.net.Resource
 import java.io.IOException
 import java.io.InputStream
 import java.net.HttpURLConnection
@@ -57,16 +60,20 @@ class UrlConnectionHttpOpener(
             connection.connect()
             val status = connection.responseCode
             val stream = if (status in 200..299) {
-                connection.inputStream
+                if (TomaNet.enabled && headers["Accept-Encoding"] != "identity")
+                    TomaNet.decode(connection.inputStream,connection.contentEncoding) else connection.inputStream
             } else {
                 connection.errorStream ?: ByteArrayInputStream(ByteArray(0))
             }
-            val contentLength = connection.getHeaderField("Content-Length")?.toLongOrNull() ?: -1L
+            val contentLength = if (TomaNet.enabled && connection.contentEncoding!=null && connection.contentEncoding!="identity") -1L else connection.getHeaderField("Content-Length")?.toLongOrNull() ?: -1L
             val contentRangeStart = parseContentRangeStart(connection.getHeaderField("Content-Range"))
             val responseHeaders: Map<String, List<String>> = connection.headerFields
                 .filterKeys { it != null }
                 .mapValues { it.value ?: emptyList() }
+            val measured = TomaNet.enabled
+            if (measured) TomaNet.opened()
             return object : HttpConnection {
+                private val closing = java.util.concurrent.atomic.AtomicBoolean()
                 override val requestUrl: String = url
                 override val statusCode: Int = status
                 override val contentLength: Long = contentLength
@@ -75,6 +82,8 @@ class UrlConnectionHttpOpener(
                 override val inputStream: InputStream = stream
 
                 override fun close() {
+                    if (!closing.compareAndSet(false,true)) return
+                    if (measured) TomaNet.closed()
                     try {
                         stream.close()
                     } finally {

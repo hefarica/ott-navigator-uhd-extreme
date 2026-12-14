@@ -2,6 +2,9 @@ package com.hfrc.ottnavigator.uhdextreme.playback.net
 
 import com.hfrc.ottnavigator.uhdextreme.net.XtreamClient
 import java.io.Closeable
+
+import com.hfrc.ottnavigator.uhdextreme.net.TomaNet
+import com.hfrc.ottnavigator.uhdextreme.net.Resource
 import java.io.IOException
 import java.io.InputStream
 import java.net.URI
@@ -52,7 +55,16 @@ class ResilientHttpEngine(
     }
 
     fun open(url: String, position: Long, requestedLength: Long): ResilientHttpConnection {
-        var ask = HttpRange.request(position,requestedLength,openFromZero)
+        val dna = TomaNet.enabled
+        val kind = TomaNet.classify(url,openFromZero)
+        val permitRange = dna && TomaNet.range(url,kind,openFromZero)
+        var ask = HttpRange.request(position,requestedLength,openFromZero || permitRange)
+        if (dna && !permitRange) ask = null
+        val limit = if (!dna) policy.maxRetries else if (openFromZero) minOf(1,policy.maxRetries) else kind.retries
+        fun delay(retry: Int) {
+            if(dna) TomaNet.retry(kind)
+            sleepBackoff(retry,if(dna && kind==Resource.MEDIA && TomaNet.healthy) 500L else 4000L, dna)
+        }
         var currentUrl = url
         var retries = 0
         var redirects = 0
@@ -75,11 +87,12 @@ class ResilientHttpEngine(
             try {
                 connection = opener.open(
                     url = currentUrl,
-                    headers = requestHeaders(ask),
+                    headers = if(dna) TomaNet.headers(kind,requestHeaders(null),ask) else requestHeaders(ask),
                     connectTimeoutMs = connectTimeoutMs,
-                    readTimeoutMs = readTimeoutMs,
+                    readTimeoutMs = if(dna) kind.timeout else readTimeoutMs,
                 )
                 val status = connection.statusCode
+                if(dna) TomaNet.status(status)
                 if (status in 300..399) {
                     // Real Xtream panels route with a 302 to a tokenized CDN URL. Java's automatic
                     // follow can drop the custom request headers on a cross-host hop; follow the
@@ -110,7 +123,7 @@ class ResilientHttpEngine(
                 reportRange?.invoke(status,ask != null,validPartial)
                 // Optional Range on a fresh TS. The only fallback starts at byte zero.
                 // Close the old body before acquiring the sole permit a second time.
-                if (openFromZero && ask != null && position == 0L && requestedLength < 0 &&
+                if ((openFromZero || permitRange) && ask != null && position == 0L && requestedLength < 0 &&
                     (status == 416 || status == 400 || status == 406 || status == 501 ||
                         status == 206 && !validPartial)) {
                     try { connection.close() } catch (_: IOException) { }
@@ -140,12 +153,13 @@ class ResilientHttpEngine(
                 }
                 connection = null
                 releaseSlot()
+                if (dna && status in listOf(403,407,429)) throw ResilientHttpException(failure)
                 when (failure.kind) {
                     HttpFailureKind.UNAUTHORIZED,
                     HttpFailureKind.FORBIDDEN,
                     -> {
                         val next = hooks.onForbidden?.resolve(currentUrl, retries)
-                        if (next != null && retries < policy.maxRetries) {
+                        if (next != null && retries < limit) {
                             currentUrl = next
                             retries++
                             continue
@@ -154,7 +168,7 @@ class ResilientHttpEngine(
                     }
                     HttpFailureKind.NOT_FOUND -> {
                         val next = hooks.onNotFound?.resolve(currentUrl, retries)
-                        if (next != null && retries < policy.maxRetries) {
+                        if (next != null && retries < limit) {
                             currentUrl = next
                             retries++
                             continue
@@ -162,8 +176,8 @@ class ResilientHttpEngine(
                         throw ResilientHttpException(failure)
                     }
                     HttpFailureKind.SERVER_ERROR -> {
-                        if (retries < policy.maxRetries) {
-                            sleepBackoff(retries)
+                        if (retries < limit) {
+                            delay(retries)
                             retries++
                             continue
                         }
@@ -187,8 +201,8 @@ class ResilientHttpEngine(
                 }
                 releaseSlot()
                 val failure = HttpFailureClassifier.fromException(e)
-                if (policy.shouldRetry(failure) && retries < policy.maxRetries) {
-                    sleepBackoff(retries)
+                if (policy.shouldRetry(failure) && retries < limit) {
+                    delay(retries)
                     retries++
                     continue
                 }
@@ -240,8 +254,8 @@ class ResilientHttpEngine(
         }
     }
 
-    private fun sleepBackoff(retryIndex: Int) {
-        val delayMs = policy.delayMs(retryIndex)
+    private fun sleepBackoff(retryIndex: Int, cap: Long, dna:Boolean) {
+        val delayMs = if(dna) minOf(cap,250L shl retryIndex.coerceAtMost(4)) else policy.delayMs(retryIndex)
         val deadline = System.nanoTime() + delayMs * 1_000_000L
         while (!cancelled && System.nanoTime() < deadline) {
             val remainingMs = (deadline - System.nanoTime()) / 1_000_000L
@@ -302,7 +316,7 @@ class ResilientHttpConnection internal constructor(
     fun read(buffer: ByteArray, offset: Int, length: Int): Int {
         if (closed) throw IOException("data source is closed")
         skipToPosition()
-        return connection.inputStream.read(buffer, offset, length)
+        return connection.inputStream.read(buffer, offset, length).also { if (TomaNet.enabled) TomaNet.received(it) }
     }
 
     internal fun availableBytes(): Int = try {
