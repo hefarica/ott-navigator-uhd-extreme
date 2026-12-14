@@ -159,18 +159,24 @@ private class EasuProgram(
         program.use()
         program.setSamplerTexIdUniform("uTex",inputTexId,0)
         val mode = budget.level
-        program.setFloatUniform("uLevel",mode.ordinal.toFloat())
-        program.setFloatUniform("uSharp",(strength + budget.sharpness - 0.23f).coerceIn(0f,0.35f))
+        val contour = ContourPass.current
+        val active = contour != null && contour.amount > 0f &&
+            mode != LiveFrameBudget.Level.FIT && budget.sharpness > 0.16f
+        program.setFloatUniform("uLevel",if (contour != null && !active) 0f else mode.ordinal.toFloat())
+        program.setFloatUniform("uContour",if (active) contour!!.amount else 0f)
+        program.setFloatUniform("uSharp",contour?.detail ?:
+            (strength + budget.sharpness - 0.23f).coerceIn(0f,0.35f))
         val spatial = budget.spatialOnly(target.width,target.height) && mode == LiveFrameBudget.Level.MOBILE
-        val lightDnr = if (spatial) budget.spatialDnr * 0.65f else 0f
+        val lightDnr = if (contour == null && spatial) budget.spatialDnr * 0.65f else 0f
         program.setFloatUniform("uSpatial",lightDnr)
         motion.bind(program,inputTexId,presentationTimeUs,
-            if (spatial || mode == LiveFrameBudget.Level.FIT) 0f else budget.spatialDnr)
+            if (contour != null || spatial || mode == LiveFrameBudget.Level.FIT) 0f else budget.spatialDnr)
         program.bindAttributesAndUniforms()
         timer.begin(budget)
         try {
             G.glDrawArrays(G.GL_TRIANGLE_STRIP,0,4)
             GlUtil.checkGlError()
+            if (active) contour!!.draws.incrementAndGet()
             motion.store(target)
         } finally {
             timer.end()
@@ -201,6 +207,7 @@ private class EasuProgram(
             uniform sampler2D uPrev;
             uniform float uDnr;
             uniform float uSpatial;
+            uniform float uContour;
             uniform vec2 uStep;
             uniform float uLevel;
             uniform float uSharp;
@@ -224,6 +231,29 @@ private class EasuProgram(
                 float lo=min(c,min(min(n,s),min(e,w)));
                 float hi=max(c,max(max(n,s),max(e,w)));
                 vec2 grad=vec2(e-w,s-n);
+                if (uContour > 0.0) {
+                    // Luma only. In quiet areas suppress small incoherent deviations.
+                    // On contours strengthen the normal, never the tangent or an isolated speck.
+                    float avg = 0.25*(n+s+e+w);
+                    float rangeL = hi-lo;
+                    float edge = max(abs(grad.x),abs(grad.y));
+                    float calm = (1.0-smoothstep(0.026,0.080,rangeL))
+                               * (1.0-smoothstep(0.016,0.050,edge));
+                    float coherent = smoothstep(0.050,0.145,edge)
+                                   * smoothstep(0.36,0.8,edge/max(0.001,rangeL));
+                    float normal = mix(0.5*(n+s),0.5*(w+e),
+                                       smoothstep(-0.03,0.03,abs(grad.x)-abs(grad.y)));
+                    float soften = clamp((avg-c)*uContour*calm,-3.0/255.0,3.0/255.0);
+                    float sharpen = clamp((c-normal)*uSharp*coherent,-2.0/255.0,2.0/255.0);
+                    float headroom = 1.0-max(center.r,max(center.g,center.b));
+                    float footroom = min(center.r,min(center.g,center.b));
+                    float shift = clamp(soften+sharpen,max(lo-c,-footroom),min(hi-c,headroom));
+                    // Round the one luma shift, never R, G and B independently.
+                    float codes = sign(shift)*floor(abs(shift)*255.0+0.5);
+                    shift = clamp(codes/255.0,max(lo-c,-footroom),min(hi-c,headroom));
+                    gl_FragColor = vec4(center+vec3(shift),1.0);
+                    return;
+                }
                 if (uSpatial > 0.0) {
                     // An isolated flat neighbourhood can be softened. Protect texture and moving
                     // edges using the local range. No history, ghosting or additional render pass.

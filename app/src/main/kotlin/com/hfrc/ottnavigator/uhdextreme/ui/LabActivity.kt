@@ -154,6 +154,18 @@ class LabActivity : Activity() {
         for ((name,cmd) in listOf("Automático" to "auto","Estabilidad" to "estable","Detalle" to "detalle")) {
             button(modes,name){ PlaybackCoach.command(cmd);show(LabStore.notice) }
         }
+        if (LabStore.hasToma) {
+            val info = note("Grano y contornos · " + ContourLab.status)
+            val contour = row()
+            listOf("Original","SDR hasta 1080p","SDR hasta 4K · prueba").forEachIndexed { mode, title ->
+                button(contour,title) {
+                    info.text = "Grano y contornos · " + ContourLab.choose(this,mode)
+                }
+            }
+            button(contour,"Ver GRAIN-X") {
+                info.text = ContourLab.grainStatus + " · " + ContourLab.status
+            }
+        }
         note("Asistente opcional",18f)
         note("Solo envía métricas de reproducción. Usa un servicio de confianza compatible con Chat Completions. Las llamadas pueden generar costes.")
         val old = PlaybackCoach.options

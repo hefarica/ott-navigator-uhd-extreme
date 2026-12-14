@@ -34,6 +34,7 @@ internal object LabStore {
     }
     fun start(ctx: Context) {
         context = ctx.applicationContext
+        ContourLab.load(context)
         hasToma=context.assets.list("")?.contains("toma-backup.gz")==true
         // Public, unassembled Gradle shells lack the private product catalogs.
         if(!hasToma)source="lab-0.json"

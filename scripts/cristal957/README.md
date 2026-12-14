@@ -40,6 +40,16 @@ Tras ejecutar el banco aislado y exportar su Excel y sus recibos, comprobar esta
 python -B scripts/cristal957/check_delivery.py --previous $prior --work $part --report "$merge\result.json" --apk "$merge\signed.apk" --workbook $balance --receipts $receipts
 ```
 
+## Candidatas 90509 y 90510
+
+Cada código conserva la identidad de la rama 9.5.7. Los resultados de Xiaomi de 90508 quedan como referencia histórica. No instalarlas sucesivamente para hacer la prueba. Usar únicamente la candidata elegida y comprobar firma, versión y respaldo primero.
+
+* 90509. LiveReserve y LiveLoadControl usan el retorno del perfil después de un corte. Se registra la excepción de límite de memoria. El vigilante de lectura y el propio socket aplican la ventana de frescura del TS en serie, entre 4,5 y 6,5 s, dentro del límite H3 de 20 s. Los segmentos mantienen H3. La vista conserva el contenido mientras se recupera el mismo canal. La salida física depende del decodificador, la superficie y la fuente.
+* 90510. Laboratorio UHD ofrece Original, SDR hasta 1080p y una prueba SDR hasta 4K. El predeterminado limita la ruta nueva a 1080p. Cambiar de ruta puede requerir resintonizar. El catálogo TOMA conserva su sello y el ajuste de imagen añade el suyo. El filtro se arma con cuadros de vídeo contados, formato SDR y reserva suficiente. El control de presupuesto puede dejar el dibujo en identidad. El contador de dibujo cambia únicamente tras una orden GL válida. Un dibujo no prueba presentación física.
+* El coste de textura se estima con el criterio de APE REA para la entrada y dos salidas, 12,5 % de margen y 16 MiB. La asignación local se limita a la décima parte de la memoria total y a lo disponible sobre la alerta del sistema. Es una estimación de admisión.
+* Referencia de origen en [APE](https://github.com/hefarica/APE-ARA-Crystal-UHD/tree/b37ac0c205dffef1bd66dfd45528c254be41de37/grain-x). El contrato 1.0.1 y su mapa definen clases de diseño y pisos de bits por píxel. El límite local de limpieza es el mínimo entre el perfil y 0,16 veces la limpieza espacial de luminancia. El detalle se acota por la clase. El cociente de tasa media indicada por la pista y píxeles por segundo observados es diagnóstico. Sin medición se publica NO_DATA. Se omiten la síntesis de grano y la cadena temporal de FFmpeg. No se certifica ejecución completa de GRAIN-X.
+* Ejecutar `python scripts/cristal957/contour_bench.py` con NumPy, Mesa EGL y GLES 2. Se compila el GLSL real y se comparan los doce perfiles contra identidad. Volver a medir en Xiaomi tres ventanas de 10 s por condición, con el mismo canal, descartes, reserva, exposición, color y contornos. Validar el corte, el primer cuadro nuevo y la ausencia de pantalla negra con observación externa.
+
 ## Corrección 90508 y prueba de reproducción
 
 La 90507 se cerraba al leer el primer flujo. El lector incluido en la copia invoca `ResilientHttpConnection.availableBytes$app_baseDebug()I`. El tipo de compilación había cambiado el sufijo del método. La 90508 conserva el nombre que espera el lector. La corrección no modifica los perfiles, el menú, las credenciales ni el modo de pantalla.

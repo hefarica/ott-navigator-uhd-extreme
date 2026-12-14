@@ -28,6 +28,7 @@ internal object TomaDna {
     fun changed(profile:String) {
         val d=active ?: return
         val id=profile.takeIf{it in d.rules} ?: LabStore.current.takeIf{it in d.rules} ?: "P4"
+        ContourLab.reset()
         TomaNet.mapped=d.rules.getValue(id).headers
         TomaNet.begin()
         revision++
@@ -59,7 +60,7 @@ internal object TomaDna {
     private var small=false
     fun preferNative():Boolean {
         val a=active?:return false
-        return small && a.plan!=null && a.rules.values.all{it.stages.isEmpty()}
+        return small && a.plan!=null && a.rules.values.all{it.stages.isEmpty()} && !ContourLab.enabled()
     }
     private fun validateJson(bytes:ByteArray,fallback:Boolean):Pair<LabPolicy,UhdReceiptProfile> {
         require(bytes.size in 32..4194304){"size"}
@@ -167,6 +168,7 @@ internal object TomaDna {
         TomaNet.mapped=d.rules.getValue("P4").headers
         TomaNet.enabled=true
         active=d
+        ContourLab.reset()
         last=d.status+" · "+d.sha.take(12)+" · 12 perfiles"
         Log.i("UHDDNA","dna_sha256="+d.sha+" dna_estado="+d.status+" profiles="+d.rules.size+" unknown="+d.unknown)
         return checked.first

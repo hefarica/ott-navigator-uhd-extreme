@@ -39,6 +39,7 @@ object TomaRuntime {
     private var currentKey=""
     @JvmStatic fun direct()=TomaDna.preferNative()
     @JvmStatic fun reset(){
+        ContourLab.reset()
         val p=owner
         if(p!=null && applied!=null) runCatching {
             p.trackSelectionParameters=p.trackSelectionParameters.buildUpon().clearOverridesOfType(C.TRACK_TYPE_VIDEO).build()
@@ -120,6 +121,7 @@ object TomaRuntime {
         }
         val now=SystemClock.elapsedRealtime()
         if(owner!==p || epoch!=generation || pressure?.plan!==policy){
+            ContourLab.reset()
             owner=p;epoch=generation;pressure=PressureSession(policy)
             start=now;previousTime=now;window=now;windowNumber=0;windowLost=0
             low=Long.MAX_VALUE;previousBytes=TomaNet.bytes;peakMbps=0.0
@@ -127,6 +129,7 @@ object TomaRuntime {
             tried.clear();applied=null
             synchronized(intervals){intervals.clear();lastFrame=0L}
         }
+        ContourLab.sample(p,key,rule,now,delta,buffer,direct,observed)
         val state=checkNotNull(pressure)
         val measured=(TomaNet.bytes-previousBytes).coerceAtLeast(0L)*.008/(now-previousTime).coerceAtLeast(1L)
         previousTime=now;previousBytes=TomaNet.bytes
@@ -148,6 +151,7 @@ object TomaRuntime {
         val close=now-window>=10000
         val periods=if(close) synchronized(intervals){val copy=intervals.sorted();intervals.clear();copy} else emptyList()
         val receipt=JSONObject().apply {
+            ContourLab.report(this)
             put("generation",epoch);put("dna_sha256",dna.sha);put("dna_estado",dna.status);put("profile",key)
             put("mbps_utiles",if(TomaNet.bytes==0L)JSONObject.NULL else TomaNet.bytes*.008/maxOf(1L,now-start))
             put("mbps_pico",if(TomaNet.bytes==0L)JSONObject.NULL else peakMbps)

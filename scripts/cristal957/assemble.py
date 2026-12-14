@@ -23,7 +23,7 @@ def assemble(work,release,out,dna):
     tools=sdk/"build-tools/36.0.0"
     ext=".exe" if os.name=="nt" else ""
     info=subprocess.check_output([tools/("aapt2"+ext),"dump","badging",release]).decode("utf8")
-    for s in ("name='"+APP+"'","versionCode='90509'","versionName='9.5.7'","Cristal 9.5.7",
+    for s in ("name='"+APP+"'","versionCode='90510'","versionName='9.5.7'","Cristal 9.5.7",
               "leanback-launchable-activity", "armeabi-v7a","arm64-v8a","x86_64"):
         check_conf(s in info,s)
     check_conf("application-debuggable" not in info and "uses-split" not in info,"release required")
@@ -54,6 +54,19 @@ def assemble(work,release,out,dna):
     classes=set()
     with zipfile.ZipFile(aligned) as apk,zipfile.ZipFile(player) as prior:
         check_conf(apk.read("assets/lab-3.json")==contract and gzip.decompress(apk.read("assets/toma-backup.gz"))==contract,"TOMA backup")
+        overlay=apk.read("assets/contours.json")
+        overlay_sha=hashlib.sha256(overlay).hexdigest()
+        check_conf(overlay_sha=="0f37b7cbd01d78003959729e7458e00b0d840c4d7c56631a6b3ebdb30cb11ddb","contour seal")
+        doc=json.loads(overlay)
+        check_conf(doc["baseSha256"]==hashlib.sha256(contract).hexdigest() and
+                   [p["id"] for p in doc["profiles"]]==["P"+str(i/2).removesuffix(".0") for i in range(12)],
+                   "contour profile mapping")
+        record.update(contourSha256=overlay_sha)
+        dexes=[apk.read(n) for n in apk.namelist() if n.endswith(".dex")]
+        for mark in (b"uniform float uContour",b"contour_delta",b"contour-sdr-v1",
+                     b"cristal-live-silence",b"contour_draws",b"grain_design_class",
+                     b"grain_track_verdict",overlay_sha.encode()):
+            check_conf(any(mark in d for d in dexes),"missing packaged component "+str(mark))
         check_conf(apk.testzip() is None and len(apk.namelist())==len(set(apk.namelist())),"invalid ZIP")
         for n in apk.namelist():
             if re.fullmatch("classes[0-9]*[.]dex",n):
@@ -74,7 +87,7 @@ def assemble(work,release,out,dna):
                    "source definition drift "+str(sorted(missing)[:4]))
         record.update(omittedDebugClasses=len(receiver),regeneratedHelpers=len(generated))
     verify_transport(aligned)
-    record.update(applicationId=APP, versionName="9.5.7",versionCode=90509,media3="1.11.1",
+    record.update(applicationId=APP, versionName="9.5.7",versionCode=90510,media3="1.11.1",
                   unsignedSha256=hashlib.sha256(aligned.read_bytes()).hexdigest(),deviceTested=False,
                   finalPayload=control.payload_digest(aligned),classes=len(classes),appClasses=len(names))
     (out/"result.json").write_text(json.dumps(record,indent=2),encoding="utf8")

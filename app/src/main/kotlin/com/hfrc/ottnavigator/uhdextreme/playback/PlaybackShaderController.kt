@@ -283,10 +283,13 @@ class PlaybackShaderController(
         val light = realtime && !uhdHdr
         // The costly edge-aware reconstruction is bounded by the intermediate raster.
         // Media3 then performs the final fit directly in its surface output pass.
-        val adaptive = light && geometry.squareHeight <= 1080
+        val first = geometry.ladder.firstOrNull()?.takeIf { it.toHeight <= 1080 }
+        val adaptive = light && if (ContourLab.enabled()) {
+            geometry.squareWidth <= 3840 && ContourLab.permits(geometry.squareWidth,geometry.squareHeight,
+                first?.toWidth ?: geometry.squareWidth,first?.toHeight ?: geometry.squareHeight)
+        } else geometry.squareHeight <= 1080
         val effective = if (light) buildList<androidx.media3.common.Effect> {
             if (adaptive) {
-                val first = geometry.ladder.firstOrNull()?.takeIf { it.toHeight <= 1080 }
                 add(com.hfrc.ottnavigator.uhdextreme.module.shaders.UhdRealtime.edge(
                     first?.toWidth ?: geometry.squareWidth,
                     first?.toHeight ?: geometry.squareHeight, liveBudget))
