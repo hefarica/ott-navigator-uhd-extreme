@@ -130,6 +130,106 @@
     ]
   ],
   "inventory": {
+    "OriginalAFR": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "rows": 22,
+      "sha256": "b6732e2570ed67b21cfcbfba6463feecba3ab00a0eb9aa4fd7d7894ab4f8fc25"
+    },
+    "Auditoria": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "rows": 14,
+      "sha256": "a552a2359b17d70597f1c963a328ff1ec72a0ae2f4d93a4d2c80e451e0941397"
+    },
+    "Preferencias": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "rows": 39,
+      "sha256": "cdd763290eb04166a2f54a796a4da9f8abca1c4a0892c26da389cdb1e61ca327"
+    },
+    "Reproductor": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "rows": 47,
+      "sha256": "52b565a9a02eca207c8e049b941d9ed14170ae8a82efc3e8575b66322e3fa8ee"
+    },
+    "ArchivosJSON": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H"
+      ],
+      "rows": 6,
+      "sha256": "992be385862974d62f9b2213bb24a98232e0ed91648dbbd0b354868fc9f86312"
+    },
+    "CruceLAB": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F",
+        "G",
+        "H",
+        "I",
+        "J"
+      ],
+      "rows": 36,
+      "sha256": "0f73a00e6250c8b904b7cbb8dcc33bd675f65bde30aa0410e3ca876bac95aa49"
+    },
+    "Copias": {
+      "columns": [
+        "B",
+        "C",
+        "D",
+        "E",
+        "F"
+      ],
+      "rows": 6,
+      "sha256": "4ed5337202e27dd4d0252afc9e72da51d9ab3b122f55b25addeebcca6aa17683"
+    },
+    "FuentesAFR": {
+      "columns": [
+        "B",
+        "C",
+        "D"
+      ],
+      "rows": 12,
+      "sha256": "ebde359fef6f79b40c4b96dd65bf8ae007368fbccf9a666eebaa00176766da1f"
+    },
     "ControlAFR": {
       "columns": [
         "B",
@@ -212,7 +312,7 @@
         "G"
       ],
       "rows": 60,
-      "sha256": "afbcf54a28ca1fc17c2957b7cbe0d82a3dd24076f30b6a446528d6b4ee29b4aa"
+      "sha256": "e7fb46c7ac69f37eba90ac3244531f78b1d5a889dc35cd7f644c34b25f9cfb5c"
     },
     "Registro": {
       "columns": [
@@ -307,7 +407,7 @@
         "Q"
       ],
       "rows": 36,
-      "sha256": "d0d8478b2981bdda14aebd66305b250a889296ec03e2125e2041c8885b77064c"
+      "sha256": "2540a2394d8b5dc77d1bac64931784cdf209d6be10669f9ae7f2eb569f59be22"
     },
     "Clases": {
       "columns": [
@@ -336,5 +436,6 @@
       "sha256": "b3cc8e419b0d4107a42bc9c689fd80d807ae6ab7e945f65c84616eda106b3bf7"
     }
   },
-  "candidatePayloadSha256": "afdf8fdccc948b62211ffe42d1be3e20d67d39f2153cd330c98e4967d30b6bd0"
+  "candidatePayloadSha256": "afdf8fdccc948b62211ffe42d1be3e20d67d39f2153cd330c98e4967d30b6bd0",
+  "configSha256": "c7211b5e78f5b34bb21b5011f4ae105b0eeeb64d9183f1abc48e225bc122f431"
 }

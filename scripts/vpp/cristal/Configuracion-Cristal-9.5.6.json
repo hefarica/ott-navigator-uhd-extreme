@@ -1,0 +1,2858 @@
+{
+  "schema": 1,
+  "labs": [
+    {
+      "lab": 0,
+      "asset": "assets/lab-0.json",
+      "version": "APE_v9.3_ZIP_LABELS_SIMULATED_12P",
+      "originalSourceValues": 42817,
+      "arrays": 55,
+      "values": 851
+    },
+    {
+      "lab": 1,
+      "asset": "assets/lab-1.json",
+      "version": "APE_v9.4.2_OMEGA_MEMC_SCD5_12P - Crystal 9.5.4",
+      "originalSourceValues": 46685,
+      "arrays": 2340,
+      "values": 49763
+    },
+    {
+      "lab": 2,
+      "asset": "assets/lab-2.json",
+      "version": "APE_v9.4_FUSION_OMEGA_DNR_12P",
+      "originalSourceValues": 46487,
+      "arrays": 55,
+      "values": 972
+    }
+  ],
+  "profiles": [
+    {
+      "lab": 0,
+      "id": "P0",
+      "input": [
+        7680,
+        4320
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 15000,
+      "effectiveSec": 15,
+      "requestedSec": 63,
+      "bufferSec": 20,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P0.5",
+      "input": [
+        7680,
+        4320
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 50,
+      "bufferSec": 15,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P1",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 24000,
+      "effectiveSec": 24,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P1.5",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P2",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 24000,
+      "effectiveSec": 24,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P2.5",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P3",
+      "input": [
+        1920,
+        1080
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 27000,
+      "effectiveSec": 27,
+      "requestedSec": 27,
+      "bufferSec": 8,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P3.5",
+      "input": [
+        1920,
+        1080
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P4",
+      "input": [
+        1280,
+        720
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 30000,
+      "effectiveSec": 30,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P4.5",
+      "input": [
+        1280,
+        720
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P5",
+      "input": [
+        854,
+        480
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 17000,
+      "effectiveSec": 17,
+      "requestedSec": 17,
+      "bufferSec": 5,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 0,
+      "id": "P5.5",
+      "input": [
+        854,
+        480
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 1,
+      "id": "P0",
+      "input": [
+        7680,
+        4320
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 30.0,
+      "settingFps": 30,
+      "measured": false,
+      "targetMs": 15000,
+      "effectiveSec": 15,
+      "requestedSec": 63,
+      "bufferSec": 20,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 5000,
+      "warmReadMs": 8000
+    },
+    {
+      "lab": 1,
+      "id": "P0.5",
+      "input": [
+        7680,
+        4320
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 50,
+      "bufferSec": 15,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 5000,
+      "warmReadMs": 8000
+    },
+    {
+      "lab": 1,
+      "id": "P1",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 24000,
+      "effectiveSec": 24,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 6500,
+      "warmReadMs": 10000
+    },
+    {
+      "lab": 1,
+      "id": "P1.5",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 6500,
+      "warmReadMs": 10000
+    },
+    {
+      "lab": 1,
+      "id": "P2",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": 30,
+      "measured": false,
+      "targetMs": 24000,
+      "effectiveSec": 24,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 1,
+      "id": "P2.5",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 1,
+      "id": "P3",
+      "input": [
+        1920,
+        1080
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 27000,
+      "effectiveSec": 27,
+      "requestedSec": 27,
+      "bufferSec": 8,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 1,
+      "id": "P3.5",
+      "input": [
+        1920,
+        1080
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 230,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 1,
+      "id": "P4",
+      "input": [
+        1280,
+        720
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": 30,
+      "measured": false,
+      "targetMs": 30000,
+      "effectiveSec": 30,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 235,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 1,
+      "id": "P4.5",
+      "input": [
+        1280,
+        720
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 235,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 1,
+      "id": "P5",
+      "input": [
+        854,
+        480
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": 30,
+      "measured": false,
+      "targetMs": 17000,
+      "effectiveSec": 17,
+      "requestedSec": 17,
+      "bufferSec": 5,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 220,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 1,
+      "id": "P5.5",
+      "input": [
+        854,
+        480
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": 60,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": 320,
+      "sharpnessMilli": 220,
+      "stableFrames": 180,
+      "readMs": 6000,
+      "warmReadMs": 9000
+    },
+    {
+      "lab": 2,
+      "id": "P0",
+      "input": [
+        7680,
+        4320
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 15000,
+      "effectiveSec": 15,
+      "requestedSec": 63,
+      "bufferSec": 20,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P0.5",
+      "input": [
+        7680,
+        4320
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 50,
+      "bufferSec": 15,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P1",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 24000,
+      "effectiveSec": 24,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P1.5",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P2",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 24000,
+      "effectiveSec": 24,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P2.5",
+      "input": [
+        3840,
+        2160
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P3",
+      "input": [
+        1920,
+        1080
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 27000,
+      "effectiveSec": 27,
+      "requestedSec": 27,
+      "bufferSec": 8,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P3.5",
+      "input": [
+        1920,
+        1080
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P4",
+      "input": [
+        1280,
+        720
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 30000,
+      "effectiveSec": 30,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P4.5",
+      "input": [
+        1280,
+        720
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 33,
+      "bufferSec": 10,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P5",
+      "input": [
+        854,
+        480
+      ],
+      "canvas": [
+        3840,
+        2160
+      ],
+      "declaredFps": 30.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 17000,
+      "effectiveSec": 17,
+      "requestedSec": 17,
+      "bufferSec": 5,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    },
+    {
+      "lab": 2,
+      "id": "P5.5",
+      "input": [
+        854,
+        480
+      ],
+      "canvas": [
+        5760,
+        3240
+      ],
+      "declaredFps": 60.0,
+      "settingFps": null,
+      "measured": false,
+      "targetMs": 20000,
+      "effectiveSec": 20,
+      "requestedSec": 40,
+      "bufferSec": 12,
+      "startupMs": 1500,
+      "resumeMs": 3000,
+      "phaseMilli": null,
+      "sharpnessMilli": null,
+      "stableFrames": null,
+      "readMs": null,
+      "warmReadMs": null
+    }
+  ],
+  "files": [
+    {
+      "path": "META-INF/native-image/io.opentelemetry/opentelemetry-api/reflect-config.json",
+      "sha256": "08af2da227fa0a6e50c23f8a47f2061f2b607f12c035068dfcb1d5262560958f",
+      "arrays": 9,
+      "values": 8
+    },
+    {
+      "path": "META-INF/native-image/io.opentelemetry/opentelemetry-api/resource-config.json",
+      "sha256": "09fd605738b5c9482c0b0378d8749cafcb9474dcbf6701f765851c7720734fb0",
+      "arrays": 2,
+      "values": 1
+    },
+    {
+      "path": "META-INF/native-image/io.opentelemetry/opentelemetry-sdk-trace/reflect-config.json",
+      "sha256": "962761a3cc52ab419e3041acba64fc980a52e3d246b802464f5e908af484caa3",
+      "arrays": 4,
+      "values": 9
+    },
+    {
+      "path": "assets/lab-0.json",
+      "sha256": "dab90cb4a9c293a93d1f52295e8985f7c71027c36f2dd9e5d7192fd5a04f132e",
+      "arrays": 55,
+      "values": 851
+    },
+    {
+      "path": "assets/lab-1.json",
+      "sha256": "b4ae3655bd8f552c9374688d90d79bc8b4a84e3aab7b6f642bd351ef61a3b539",
+      "arrays": 2340,
+      "values": 49763
+    },
+    {
+      "path": "assets/lab-2.json",
+      "sha256": "4f99fc7b8aca34f74bf04db2324a7671871375cd3e76f6ef091ec6bbb8531e35",
+      "arrays": 55,
+      "values": 972
+    }
+  ],
+  "settings": [
+    {
+      "id": "buffer_seconds",
+      "label": "Buffer size (s)",
+      "section": "Player",
+      "kind": "CHOICE",
+      "default": "60",
+      "values": [
+        "30",
+        "60",
+        "90"
+      ],
+      "playerRows": [
+        7,
+        45
+      ]
+    },
+    {
+      "id": "resize_mode",
+      "label": "Resize mode",
+      "section": "Player",
+      "kind": "INFO",
+      "default": "Fit (letterbox)",
+      "values": [],
+      "playerRows": [
+        26
+      ]
+    },
+    {
+      "id": "codec_mode",
+      "label": "Decoder",
+      "section": "Player",
+      "kind": "INFO",
+      "default": "Hardware, fall back to software",
+      "values": [],
+      "playerRows": [
+        38
+      ]
+    },
+    {
+      "id": "auto_frame_rate",
+      "label": "Match frame rate",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": [
+        28
+      ]
+    },
+    {
+      "id": "retry_times",
+      "label": "Retries before error",
+      "section": "Player",
+      "kind": "INFO",
+      "default": "3",
+      "values": [],
+      "playerRows": [
+        46
+      ]
+    },
+    {
+      "id": "quick_switch_ms",
+      "label": "Quick switch (ms)",
+      "section": "Player",
+      "kind": "INFO",
+      "default": "800",
+      "values": [],
+      "playerRows": [
+        15
+      ]
+    },
+    {
+      "id": "hud_style",
+      "label": "HUD style",
+      "section": "Player",
+      "kind": "INFO",
+      "default": "Style 2",
+      "values": [],
+      "playerRows": []
+    },
+    {
+      "id": "menu_hide_seconds",
+      "label": "Menu hides after (s)",
+      "section": "Player",
+      "kind": "INFO",
+      "default": "5",
+      "values": [],
+      "playerRows": [
+        19
+      ]
+    },
+    {
+      "id": "audio_delay_ms",
+      "label": "Audio delay (ms)",
+      "section": "Player",
+      "kind": "INFO",
+      "default": "0",
+      "values": [],
+      "playerRows": []
+    },
+    {
+      "id": "pip",
+      "label": "Picture in picture",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "recording",
+      "label": "Recording",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "show_numbers",
+      "label": "Channel numbers",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "show_quality",
+      "label": "Quality badges",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": [
+        20
+      ]
+    },
+    {
+      "id": "remove_sd",
+      "label": "Hide SD twins",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "favorites_first",
+      "label": "Favourites first",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "merge_categories",
+      "label": "Merge categories",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "guide_catchup",
+      "label": "Guide catch-up",
+      "section": "Player",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "tunneled_playback",
+      "label": "Tunneled playback",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "ml_upscaling",
+      "label": "ML upscaling",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "ml_chain_x4",
+      "label": "Neural x4 chain",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "ml_model_real_esrgan_x4",
+      "label": "Neural x4 model",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "sharpen_chain_cas",
+      "label": "CAS sharpen",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "sharpen_chain_rcas",
+      "label": "RCAS sharpen",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "hdr10_output",
+      "label": "HDR10 output",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "hlg_output",
+      "label": "HLG output",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "dolby_vision_output",
+      "label": "Dolby Vision output",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "hevc_main10",
+      "label": "HEVC Main10",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "av1_decode",
+      "label": "AV1 decode",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "audio_passthrough_ac3",
+      "label": "AC3 passthrough",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "audio_passthrough_eac3",
+      "label": "E-AC3 passthrough",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "audio_passthrough_atmos",
+      "label": "Atmos passthrough",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "multiview",
+      "label": "Multiview",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "picture_in_picture",
+      "label": "Picture-in-picture gate",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "resolution_4k",
+      "label": "Native 4K",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "true",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "upscale_to_4k",
+      "label": "SR upscale to 4K",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "resolution_6k",
+      "label": "6K",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "operating_rate",
+      "label": "KEY_OPERATING_RATE",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "cast_media_session",
+      "label": "GMS MediaSession",
+      "section": "Capability gates",
+      "kind": "TOGGLE",
+      "default": "false",
+      "values": [
+        "true",
+        "false"
+      ],
+      "playerRows": []
+    },
+    {
+      "id": "decoder_instances",
+      "label": "Decoder instances",
+      "section": "Device",
+      "kind": "INFO",
+      "default": "1",
+      "values": [],
+      "playerRows": []
+    }
+  ],
+  "player": [
+    {
+      "position": 1,
+      "section": "Reproductor",
+      "label": "Interfaz del reproductor",
+      "kind": "NAV",
+      "key": null,
+      "settingId": null,
+      "target": "Interfaz del reproductor",
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x000e / 0x0012 / 0x0015 · OriginalHomeKt.ReproductorPanel → rowsFor",
+      "limit": "Abre una subpágina. No cambia la reproducción."
+    },
+    {
+      "position": 2,
+      "section": "Reproductor",
+      "label": "Imagen",
+      "kind": "NAV",
+      "key": null,
+      "settingId": null,
+      "target": "Imagen",
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x001f / 0x0023 / 0x0026 · OriginalHomeKt.ReproductorPanel → rowsFor",
+      "limit": "Abre una subpágina. No cambia la reproducción."
+    },
+    {
+      "position": 3,
+      "section": "Reproductor",
+      "label": "Sonido y subtítulos",
+      "kind": "NAV",
+      "key": null,
+      "settingId": null,
+      "target": "Sonido y subtítulos",
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0031 / 0x0035 / 0x0038 · OriginalHomeKt.ReproductorPanel → rowsFor",
+      "limit": "Abre una subpágina. No cambia la reproducción."
+    },
+    {
+      "position": 4,
+      "section": "Reproductor",
+      "label": "Configurar preferencias de códecs",
+      "kind": "NAV",
+      "key": null,
+      "settingId": null,
+      "target": "Configurar preferencias de códecs",
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0044 / 0x004a / 0x004d · OriginalHomeKt.ReproductorPanel → rowsFor",
+      "limit": "Abre una subpágina. No cambia la reproducción."
+    },
+    {
+      "position": 5,
+      "section": "Reproductor",
+      "label": "Ajustes de códecs…",
+      "kind": "NAV",
+      "key": null,
+      "settingId": null,
+      "target": "Configurar preferencias de códecs",
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0059 / 0x005f / 0x0062 · OriginalHomeKt.ReproductorPanel → rowsFor",
+      "limit": "Abre la misma subpágina que «Configurar preferencias de códecs». No es otro ajuste."
+    },
+    {
+      "position": 6,
+      "section": "Reproductor",
+      "label": "Red y errores",
+      "kind": "NAV",
+      "key": null,
+      "settingId": null,
+      "target": "Red y errores",
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x006d / 0x0071 / 0x0074 · OriginalHomeKt.ReproductorPanel → rowsFor",
+      "limit": "Abre una subpágina. No cambia la reproducción."
+    },
+    {
+      "position": 7,
+      "section": "Reproductor",
+      "label": "Tamaño del búfer de emisión…",
+      "kind": "CHOICE",
+      "key": "buffer_seconds",
+      "settingId": "buffer_seconds",
+      "target": null,
+      "values": [
+        "30",
+        "60",
+        "90"
+      ],
+      "default": "60",
+      "engineRead": true,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x007f / 0x0084 / 0x0086 · classes6.dex · SettingsCatalog.<clinit> 0x0030 · classes13.dex · PlaybackController._init_$lambda$2 0x11 → buildLoadControl 0x12 → LiveLoadControl → newPlayer 0x2a",
+      "limit": "Dos filas comparten la misma clave. Al crear el control de carga se usa el valor guardado o el presupuesto del perfil si falta. No garantiza reserva real ni cambio en caliente."
+    },
+    {
+      "position": 8,
+      "section": "Reproductor",
+      "label": "Atrás desde el reproductor",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0092 / 0x0097 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 9,
+      "section": "Reproductor",
+      "label": "Detener la reproducción",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x00a3 / 0x00a9 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 10,
+      "section": "Reproductor",
+      "label": "⌂ Entrar automáticamente en el modo imagen en imagen del sistema al cambiar del reproductor a la pantalla de inicio",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x00b7 / 0x00bd · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 11,
+      "section": "Reproductor",
+      "label": "Sonido con la pantalla apagada",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x00ca / 0x00d0 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 12,
+      "section": "Reproductor",
+      "label": "Posición de la imagen en imagen",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x00de / 0x00e4 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 13,
+      "section": "Reproductor",
+      "label": "Tamaño de la imagen en imagen",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x00f2 / 0x00f8 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 14,
+      "section": "Reproductor",
+      "label": "Selección de códecs para imagen en imagen",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0106 / 0x010c · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 15,
+      "section": "Reproductor",
+      "label": "Retardo antes del cambio rápido de canal",
+      "kind": "INFO",
+      "key": "quick_switch_ms",
+      "settingId": "quick_switch_ms",
+      "target": null,
+      "values": [],
+      "default": "800",
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x011a / 0x0120 / 0x0122 · classes6.dex · SettingsCatalog.<clinit> 0x00cd",
+      "limit": "Solo lectura. Muestra el retardo del catálogo. No se encontró una lectura de esta clave al cambiar de canal."
+    },
+    {
+      "position": 16,
+      "section": "Reproductor",
+      "label": "Temporizador de apagado",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0130 / 0x0136 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 17,
+      "section": "Interfaz del reproductor",
+      "label": "Estilo de la interfaz del reproductor",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x014f / 0x0155 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 18,
+      "section": "Interfaz del reproductor",
+      "label": "Estilo visual del menú",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0160 / 0x0166 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 19,
+      "section": "Interfaz del reproductor",
+      "label": "Ocultar la interfaz durante la reproducción en",
+      "kind": "INFO",
+      "key": "menu_hide_seconds",
+      "settingId": "menu_hide_seconds",
+      "target": null,
+      "values": [],
+      "default": "5",
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0172 / 0x0178 / 0x017a · classes6.dex · SettingsCatalog.<clinit> 0x010d",
+      "limit": "Solo lectura. Muestra la duración del catálogo. No se encontró que el temporizador del menú lea esta clave."
+    },
+    {
+      "position": 20,
+      "section": "Interfaz del reproductor",
+      "label": "Mostrar calidad del flujo",
+      "kind": "TOGGLE",
+      "key": "show_quality",
+      "settingId": "show_quality",
+      "target": null,
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "true",
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0186 / 0x018a / 0x018c · classes6.dex · SettingsCatalog.<clinit> 0x01b6 · UiActions.flipSetting → AppGraph.flipSetting → SettingsStore.write",
+      "limit": "No se encontró lectura de la preferencia por los indicadores de calidad. El campo Mechanics$Settings.show_quality no demuestra conexión."
+    },
+    {
+      "position": 21,
+      "section": "Interfaz del reproductor",
+      "label": "Tiempo para ocultar el menú",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0198 / 0x019c · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 22,
+      "section": "Interfaz del reproductor",
+      "label": "Reloj en el reproductor",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x01a8 / 0x01ae · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 23,
+      "section": "Interfaz del reproductor",
+      "label": "Dónde mostrar el estado (búfer, volumen)",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x01ba / 0x01be · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 24,
+      "section": "Interfaz del reproductor",
+      "label": "No mostrar el estado de búfer",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x01ca / 0x01d0 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 25,
+      "section": "Interfaz del reproductor",
+      "label": "No mostrar la visualización de información al actualizarse una emisión",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x01dd / 0x01e3 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 26,
+      "section": "Imagen",
+      "label": "Relación de aspecto",
+      "kind": "INFO",
+      "key": "resize_mode",
+      "settingId": "resize_mode",
+      "target": null,
+      "values": [],
+      "default": "Fit (letterbox)",
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x01fe / 0x0202 / 0x0204 · classes6.dex · SettingsCatalog.<clinit> 0x004e",
+      "limit": "Solo lectura. El nombre resize_mode también figura como recurso de Media3. Eso no demuestra que el reproductor lea este ajuste."
+    },
+    {
+      "position": 27,
+      "section": "Imagen",
+      "label": "Zoom, %",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x020d / 0x0213 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 28,
+      "section": "Imagen",
+      "label": "Cambiar automáticamente la tasa de fotogramas para igualar el vídeo",
+      "kind": "TOGGLE",
+      "key": "auto_frame_rate",
+      "settingId": "auto_frame_rate",
+      "target": null,
+      "values": [
+        "true",
+        "false"
+      ],
+      "default": "true",
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0220 / 0x0227 / 0x0229 · classes6.dex · SettingsCatalog.<clinit> 0x008d · UiActions.flipSetting → AppGraph.flipSetting → SettingsStore.write · CrystalTvKt.VideoSurface 0x52–0x57",
+      "limit": "MatchCadence recibe PlaybackSnapshot.active y consulta getCadenceFps sin leer esta preferencia. El interruptor no gobierna esa ruta."
+    },
+    {
+      "position": 29,
+      "section": "Imagen",
+      "label": "Usar resolución de pantalla fija",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0235 / 0x023b · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 30,
+      "section": "Imagen",
+      "label": "Más opciones de tasa de fotogramas",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0247 / 0x024b · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 31,
+      "section": "Sonido y subtítulos",
+      "label": "Mostrar subtítulos",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0267 / 0x026d · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 32,
+      "section": "Sonido y subtítulos",
+      "label": "Elegir automáticamente",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0278 / 0x027c · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 33,
+      "section": "Sonido y subtítulos",
+      "label": "Idioma de la pista (Audio)",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0288 / 0x028c · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 34,
+      "section": "Sonido y subtítulos",
+      "label": "Idioma de la pista (Subtítulos)",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0298 / 0x029e · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 35,
+      "section": "Sonido y subtítulos",
+      "label": "Estilo de subtítulos",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x02aa / 0x02ae · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 36,
+      "section": "Sonido y subtítulos",
+      "label": "Ajuste manual fino del volumen de audio (limitado por el volumen del sistema)",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x02bb / 0x02bf · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 37,
+      "section": "Sonido y subtítulos",
+      "label": "Usar decodificador de audio de software",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x02cb / 0x02d1 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 38,
+      "section": "Configurar preferencias de códecs",
+      "label": "Códec",
+      "kind": "INFO",
+      "key": "codec_mode",
+      "settingId": "codec_mode",
+      "target": null,
+      "values": [],
+      "default": "Hardware, fall back to software",
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x02ed / 0x02f3 / 0x02f5 · classes6.dex · SettingsCatalog.<clinit> 0x006e",
+      "limit": "Solo lectura. Describe una política de selección de códec. No se encontró una lectura de esta clave al elegir el decodificador."
+    },
+    {
+      "position": 39,
+      "section": "Configurar preferencias de códecs",
+      "label": "Usar decodificador de audio de software",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x02ff / 0x0305 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 40,
+      "section": "Configurar preferencias de códecs",
+      "label": "Calidad del códec de hardware",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0310 / 0x0316 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 41,
+      "section": "Configurar preferencias de códecs",
+      "label": "Activar corrección de resolución (AmLogic)",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0322 / 0x0328 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 42,
+      "section": "Configurar preferencias de códecs",
+      "label": "Selección de pista por bitrate",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0334 / 0x0338 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 43,
+      "section": "Configurar preferencias de códecs",
+      "label": "Selección automática de pista de vídeo según la resolución",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0344 / 0x0348 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 44,
+      "section": "Configurar preferencias de códecs",
+      "label": "Reproductor externo",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0354 / 0x035a · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    },
+    {
+      "position": 45,
+      "section": "Red y errores",
+      "label": "Tamaño del búfer de emisión",
+      "kind": "CHOICE",
+      "key": "buffer_seconds",
+      "settingId": "buffer_seconds",
+      "target": null,
+      "values": [
+        "30",
+        "60",
+        "90"
+      ],
+      "default": "60",
+      "engineRead": true,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0376 / 0x037c / 0x037e · classes6.dex · SettingsCatalog.<clinit> 0x0030 · classes13.dex · PlaybackController._init_$lambda$2 0x11 → buildLoadControl 0x12 → LiveLoadControl → newPlayer 0x2a",
+      "limit": "Dos filas comparten la misma clave. Al crear el control de carga se usa el valor guardado o el presupuesto del perfil si falta. No garantiza reserva real ni cambio en caliente."
+    },
+    {
+      "position": 46,
+      "section": "Red y errores",
+      "label": "Veces que reintentar la carga del vídeo cuando se produce un error",
+      "kind": "INFO",
+      "key": "retry_times",
+      "settingId": "retry_times",
+      "target": null,
+      "values": [],
+      "default": "3",
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x0389 / 0x0390 / 0x0392 · classes6.dex · SettingsCatalog.<clinit> 0x00ad",
+      "limit": "Solo lectura. La presencia de un campo del mismo nombre en Mechanics no demuestra que el proceso de reintento lea el ajuste."
+    },
+    {
+      "position": 47,
+      "section": "Red y errores",
+      "label": "Eliminar canales rotos del cambio rápido",
+      "kind": "UNKNOWN",
+      "key": null,
+      "settingId": null,
+      "target": null,
+      "values": [],
+      "default": null,
+      "engineRead": false,
+      "proof": "classes4.dex · ReproductorCatalog.<clinit> 0x039d / 0x03a3 · OriginalHomeKt.ReproductorPanel → «sin control sustentado»",
+      "limit": "Sin clave ni subpágina. Esta fila no ofrece un ajuste operativo. No determina si la función existe en otra pantalla."
+    }
+  ],
+  "criteria": [
+    {
+      "id": 1,
+      "name": "Refresco adaptable",
+      "status": "Código"
+    },
+    {
+      "id": 2,
+      "name": "Presupuesto por cuadro",
+      "status": "Código"
+    },
+    {
+      "id": 3,
+      "name": "Cadencia con PTS",
+      "status": "Código"
+    },
+    {
+      "id": 4,
+      "name": "Máximo dos descartes",
+      "status": "Falla"
+    },
+    {
+      "id": 5,
+      "name": "Motor antijudder",
+      "status": "Parcial"
+    },
+    {
+      "id": 6,
+      "name": "Fluidez al abrir menú",
+      "status": "Pendiente"
+    },
+    {
+      "id": 7,
+      "name": "Mapa de movimiento",
+      "status": "Código"
+    },
+    {
+      "id": 8,
+      "name": "Motor antidesenfoque",
+      "status": "Pendiente"
+    },
+    {
+      "id": 9,
+      "name": "Salida a 120 fps",
+      "status": "Pendiente"
+    },
+    {
+      "id": 10,
+      "name": "Sonido y PCM",
+      "status": "Visto"
+    },
+    {
+      "id": 11,
+      "name": "Sincronía labial",
+      "status": "Sin verificar"
+    },
+    {
+      "id": 12,
+      "name": "Continuidad deportiva",
+      "status": "Falla"
+    },
+    {
+      "id": 13,
+      "name": "Superficie 4K forzada",
+      "status": "Visto"
+    },
+    {
+      "id": 14,
+      "name": "Crystal persistente",
+      "status": "Visto"
+    },
+    {
+      "id": 15,
+      "name": "Cuatro niveles FIT",
+      "status": "Código"
+    },
+    {
+      "id": 16,
+      "name": "Menos carga por nivel",
+      "status": "Parcial"
+    },
+    {
+      "id": 17,
+      "name": "Protección térmica",
+      "status": "Parcial"
+    },
+    {
+      "id": 18,
+      "name": "Escalado de SD y HD",
+      "status": "Parcial"
+    },
+    {
+      "id": 19,
+      "name": "Bordes y contraste",
+      "status": "Visto"
+    },
+    {
+      "id": 20,
+      "name": "Arenosidad y rostros",
+      "status": "Banco"
+    },
+    {
+      "id": 21,
+      "name": "Filtros especializados",
+      "status": "Parcial"
+    },
+    {
+      "id": 22,
+      "name": "4K nativo y HDR",
+      "status": "Sin verificar"
+    },
+    {
+      "id": 23,
+      "name": "6K y equipos de 2 GB",
+      "status": "Código"
+    },
+    {
+      "id": 24,
+      "name": "Superresolución con IA",
+      "status": "Pendiente"
+    },
+    {
+      "id": 25,
+      "name": "Arranque y zapping",
+      "status": "Parcial"
+    },
+    {
+      "id": 26,
+      "name": "Reserva por perfil",
+      "status": "Visto"
+    },
+    {
+      "id": 27,
+      "name": "Lectura intensiva",
+      "status": "Código"
+    },
+    {
+      "id": 28,
+      "name": "QoE y prevención",
+      "status": "Parcial"
+    },
+    {
+      "id": 29,
+      "name": "QoS sobre la red",
+      "status": "Pendiente"
+    },
+    {
+      "id": 30,
+      "name": "Precalentamiento",
+      "status": "Visto"
+    },
+    {
+      "id": 31,
+      "name": "Esperar al agotamiento",
+      "status": "Parcial"
+    },
+    {
+      "id": 32,
+      "name": "Reintentos en serie",
+      "status": "Visto"
+    },
+    {
+      "id": 33,
+      "name": "Retorno en menos de 1 s",
+      "status": "Falla"
+    },
+    {
+      "id": 34,
+      "name": "Evitar repeticiones",
+      "status": "Parcial"
+    },
+    {
+      "id": 35,
+      "name": "Reintentar sin aviso",
+      "status": "Sin verificar"
+    },
+    {
+      "id": 36,
+      "name": "Cero cortes en directo",
+      "status": "Falla"
+    },
+    {
+      "id": 37,
+      "name": "Tres cartuchos JSON",
+      "status": "Visto"
+    },
+    {
+      "id": 38,
+      "name": "Interpretación completa",
+      "status": "Parcial"
+    },
+    {
+      "id": 39,
+      "name": "452 nombres HTTP",
+      "status": "Código"
+    },
+    {
+      "id": 40,
+      "name": "HTTP/1.1, 2 y 3",
+      "status": "Sin verificar"
+    },
+    {
+      "id": 41,
+      "name": "Rangos y HTTP 206",
+      "status": "Parcial"
+    },
+    {
+      "id": 42,
+      "name": "Mayor tasa disponible",
+      "status": "Parcial"
+    },
+    {
+      "id": 43,
+      "name": "Compresión y códecs",
+      "status": "Parcial"
+    },
+    {
+      "id": 44,
+      "name": "Cola HLS en orden",
+      "status": "Banco"
+    },
+    {
+      "id": 45,
+      "name": "CMAF y fMP4",
+      "status": "Banco"
+    },
+    {
+      "id": 46,
+      "name": "LL-HLS completo",
+      "status": "Banco"
+    },
+    {
+      "id": 47,
+      "name": "Remultiplexado",
+      "status": "Banco"
+    },
+    {
+      "id": 48,
+      "name": "Un solo cupo",
+      "status": "Visto"
+    },
+    {
+      "id": 49,
+      "name": "Caché del directorio",
+      "status": "Código"
+    },
+    {
+      "id": 50,
+      "name": "Selector y mando",
+      "status": "Código"
+    },
+    {
+      "id": 51,
+      "name": "Cristal, icono y banner",
+      "status": "Parcial"
+    },
+    {
+      "id": 52,
+      "name": "Guía por canal",
+      "status": "Código"
+    },
+    {
+      "id": 53,
+      "name": "EPG masiva cada 2 h",
+      "status": "Pendiente"
+    },
+    {
+      "id": 54,
+      "name": "Logos",
+      "status": "Parcial"
+    },
+    {
+      "id": 55,
+      "name": "Inicio por temas",
+      "status": "Pendiente"
+    },
+    {
+      "id": 56,
+      "name": "Vista previa al zapear",
+      "status": "Pendiente"
+    },
+    {
+      "id": 57,
+      "name": "LLM y Telegram",
+      "status": "Código"
+    },
+    {
+      "id": 58,
+      "name": "Aprendizaje y correo",
+      "status": "Pendiente"
+    },
+    {
+      "id": 59,
+      "name": "Conviva, Lua y VPS",
+      "status": "Pendiente"
+    },
+    {
+      "id": 60,
+      "name": "Entrega y plataformas",
+      "status": "Sin verificar"
+    }
+  ],
+  "evidence": [
+    {
+      "apk": "a6d71b184e3d5e003e24694ca433730e550ac0791ca7650a1342a9363dc986d0",
+      "lab1": "b4ae3655bd8f552c9374688d90d79bc8b4a84e3aab7b6f642bd351ef61a3b539",
+      "balance": "5e04c32a82a2e926808901ab0ef9d762c82bef801de1e80723981282b00b81be",
+      "inventory": "5c99289b6dec05bc49cbe64916f47279b1770a5ef3d328eed1a1215276df3c82"
+    }
+  ],
+  "policies": [
+    {
+      "id": "OFF",
+      "label": "Desactivado"
+    },
+    {
+      "id": "EXACT",
+      "label": "Solo frecuencia exacta"
+    },
+    {
+      "id": "MULTIPLE",
+      "label": "Exacta o múltiplo entero"
+    },
+    {
+      "id": "SCALE",
+      "label": "Permitir también el cambio de resolución"
+    },
+    {
+      "id": "FIXED",
+      "label": "Modo fijo sin cambio automático"
+    }
+  ],
+  "bindings": [
+    {
+      "id": "MASTER",
+      "name": "auto_frame_rate",
+      "default": "true"
+    },
+    {
+      "id": "POLICY",
+      "name": "cristal.afr.policy",
+      "default": "MULTIPLE"
+    },
+    {
+      "id": "TWINS",
+      "name": "cristal.afr.twins",
+      "default": "true"
+    },
+    {
+      "id": "WIDTH",
+      "name": "cristal.afr.width",
+      "default": "0"
+    },
+    {
+      "id": "HEIGHT",
+      "name": "cristal.afr.height",
+      "default": "0"
+    },
+    {
+      "id": "FIXED",
+      "name": "cristal.afr.fixed",
+      "default": ""
+    },
+    {
+      "id": "EXCLUDE",
+      "name": "cristal.afr.exclude",
+      "default": ""
+    }
+  ],
+  "actions": [
+    {
+      "position": 28,
+      "id": "auto"
+    },
+    {
+      "position": 29,
+      "id": "fixed"
+    },
+    {
+      "position": 30,
+      "id": "more"
+    }
+  ],
+  "more": [
+    {
+      "id": "resolution",
+      "label": "Resolución de salida para el ajuste automático"
+    },
+    {
+      "id": "twins",
+      "label": "Tratar frecuencias fraccionarias como cercanas"
+    },
+    {
+      "id": "exclude",
+      "label": "Excluir modos de pantalla"
+    },
+    {
+      "id": "modes",
+      "label": "Ver frecuencias compatibles"
+    }
+  ],
+  "rates": [
+    {
+      "numerator": 24000,
+      "denominator": 1001,
+      "required": true
+    },
+    {
+      "numerator": 24,
+      "denominator": 1,
+      "required": false
+    },
+    {
+      "numerator": 25,
+      "denominator": 1,
+      "required": true
+    },
+    {
+      "numerator": 30000,
+      "denominator": 1001,
+      "required": false
+    },
+    {
+      "numerator": 30,
+      "denominator": 1,
+      "required": false
+    },
+    {
+      "numerator": 48000,
+      "denominator": 1001,
+      "required": false
+    },
+    {
+      "numerator": 48,
+      "denominator": 1,
+      "required": false
+    },
+    {
+      "numerator": 50,
+      "denominator": 1,
+      "required": true
+    },
+    {
+      "numerator": 60000,
+      "denominator": 1001,
+      "required": true
+    },
+    {
+      "numerator": 60,
+      "denominator": 1,
+      "required": false
+    }
+  ],
+  "sources": [
+    {
+      "id": "OTT",
+      "name": "OTT Navigator · Frecuencia y resolución",
+      "url": "https://faq.ott-nav.com/playback/frame-rate"
+    },
+    {
+      "id": "HIST",
+      "name": "OTT Navigator · Cambios de versión",
+      "url": "https://faq.ott-nav.com/changelog"
+    },
+    {
+      "id": "DEC",
+      "name": "OTT Navigator · Códecs",
+      "url": "https://faq.ott-nav.com/playback/codecs"
+    },
+    {
+      "id": "INT",
+      "name": "OTT Navigator · Entrelazado",
+      "url": "https://faq.ott-nav.com/playback/deinterlacing"
+    },
+    {
+      "id": "AV",
+      "name": "OTT Navigator · Sincronía",
+      "url": "https://faq.ott-nav.com/playback/audio-sync"
+    },
+    {
+      "id": "AND",
+      "name": "Android · Frecuencia solicitada y aplicada",
+      "url": "https://developer.android.com/media/optimize/performance/frame-rate"
+    },
+    {
+      "id": "MODE",
+      "name": "Android · Display.Mode",
+      "url": "https://developer.android.com/reference/android/view/Display.Mode"
+    },
+    {
+      "id": "TV",
+      "name": "Android · Preferencia del usuario",
+      "url": "https://developer.android.com/reference/android/hardware/display/DisplayManager"
+    },
+    {
+      "id": "M3",
+      "name": "Media3 · Propiedad de la solicitud de frecuencia",
+      "url": "https://developer.android.com/reference/androidx/media3/exoplayer/ExoPlayer.Builder"
+    },
+    {
+      "id": "KODI",
+      "name": "Kodi · Múltiplos y conversión 3:2",
+      "url": "https://kodi.wiki/view/Settings/System/Display"
+    },
+    {
+      "id": "APL",
+      "name": "Apple TV · Cambios de frecuencia",
+      "url": "https://support.apple.com/en-gb/102277"
+    },
+    {
+      "id": "FIRE",
+      "name": "Fire TV · Comprobar el modo negociado",
+      "url": "https://www.developer.amazon.com/docs/fire-tv/4k-apis-for-hdmi-mode-switch"
+    }
+  ],
+  "parity": [
+    {
+      "id": "A01",
+      "option": "Interruptor automático",
+      "original": "OTT inicia desactivado. Cristal tiene valor de catálogo true.",
+      "installed": "La fila 28 guarda texto. MatchCadence no consulta la clave.",
+      "lab": "Lectura conectada",
+      "accept": "Desactivar y comprobar que el selector propio deja de solicitar modos.",
+      "source": "OTT"
+    },
+    {
+      "id": "A02",
+      "option": "Modos de pantalla disponibles",
+      "original": "Mostrar tasas compatibles y detectar pantallas de un solo modo.",
+      "installed": "La lógica interna recorre modos. Lista visible sin acreditar.",
+      "lab": "Enumeración",
+      "accept": "Consultar la pantalla de la ventana. No ofrecer un modo inexistente.",
+      "source": "OTT"
+    },
+    {
+      "id": "A03",
+      "option": "Frecuencia o múltiplo",
+      "original": "Aceptar una proporción entera de refrescos por fotograma.",
+      "installed": "Busca múltiplos a la misma resolución. Tolerancia de 0,09 Hz.",
+      "lab": "Probado en banco",
+      "accept": "25 a 50 y 29,97 a 59,94. Rechazar 24 a 60 como coincidencia.",
+      "source": "OTT"
+    },
+    {
+      "id": "A04",
+      "option": "Cambio de resolución",
+      "original": "Puede cambiar el tamaño sin bajar de la resolución del contenido.",
+      "installed": "El selector conserva la resolución activa.",
+      "lab": "Probado en banco",
+      "accept": "Solo con autorización explícita. Mantener 4K en la prueba estricta.",
+      "source": "OTT"
+    },
+    {
+      "id": "A05",
+      "option": "Frecuencia exacta",
+      "original": "Exigir que un fotograma corresponda a un refresco.",
+      "installed": "No hay selector 1× conectado.",
+      "lab": "Probado en banco",
+      "accept": "Verificar 23,976, 25, 50 y 59,94 por separado en la TV.",
+      "source": "OTT"
+    },
+    {
+      "id": "A06",
+      "option": "Modo fijo sin ajuste automático",
+      "original": "Conservar una combinación explícita de resolución y frecuencia.",
+      "installed": "Fila 29 sin acción. El modo anterior se restaura al salir del vídeo.",
+      "lab": "Por sesión",
+      "accept": "Guardar el modo y resolverlo tras reconexión. Falta comprobar permanencia en toda la app.",
+      "source": "OTT"
+    },
+    {
+      "id": "A07",
+      "option": "Resolución fija con ajuste activo",
+      "original": "Permitir que varíe la tasa dentro de la resolución elegida.",
+      "installed": "La resolución actual se conserva, sin selector acreditado.",
+      "lab": "Probado en banco",
+      "accept": "Descartar otras resoluciones aun si ofrecen la tasa ideal.",
+      "source": "OTT"
+    },
+    {
+      "id": "A08",
+      "option": "Frecuencias fraccionarias",
+      "original": "La opción de 1.7.6.1 permite reducir transiciones entre tasas próximas.",
+      "installed": "La tolerancia interna no es un ajuste de usuario. OTT local es 1.7.3.3.",
+      "lab": "Probado en banco",
+      "accept": "Conservar precisión. No aprobar una pareja aproximada en el ensayo exacto.",
+      "source": "OTT"
+    },
+    {
+      "id": "A09",
+      "option": "Excluir modos",
+      "original": "Retirar combinaciones concretas del cambio automático en modo experto.",
+      "installed": "No se identificó un consumidor en MatchCadence.",
+      "lab": "Probado en banco",
+      "accept": "Bloquear por tamaño y tasa aunque cambie el identificador HDMI.",
+      "source": "OTT"
+    },
+    {
+      "id": "A10",
+      "option": "Más opciones y nivel de usuario",
+      "original": "Modo simplificado oculta las opciones. El experto muestra exclusiones.",
+      "installed": "Fila 30 sin acción enlazada.",
+      "lab": "Modelo de menú",
+      "accept": "Conservar posiciones, foco y navegación. Falta ensayo en el menú real.",
+      "source": "OTT"
+    },
+    {
+      "id": "A11",
+      "option": "Detectar la señal",
+      "original": "Usar la frecuencia de la pista o medir si falta.",
+      "installed": "LiveFrameBudget usa formato o una estimación inicial de ocho intervalos.",
+      "lab": "Probado en banco",
+      "accept": "Separar PTS y pantalla. Ante pérdida alterna evitar tratar 50 como 25.",
+      "source": "HIST"
+    },
+    {
+      "id": "A12",
+      "option": "Cambio estable y retorno",
+      "original": "Comprobar el modo real tras solicitarlo y liberar al terminar.",
+      "installed": "La solicitud se deduplica. El registro de intención no acredita el resultado.",
+      "lab": "Adaptador compilado",
+      "accept": "Dos lecturas. Si no confirma en cinco segundos, retirar y no reintentar en bucle.",
+      "source": "AND"
+    },
+    {
+      "id": "A13",
+      "option": "Permiso y transiciones",
+      "original": "Respetar la política de Android para transiciones con o sin corte.",
+      "installed": "No se ha acreditado el control completo de esa preferencia.",
+      "lab": "Adaptador compilado",
+      "accept": "Verificar nunca, solo continuo y siempre. No modificar los ajustes globales.",
+      "source": "TV"
+    },
+    {
+      "id": "A14",
+      "option": "Una solicitud coordinada",
+      "original": "Coordinar Media3 y la preferencia de modo de la ventana.",
+      "installed": "Media3 y MatchCadence tienen rutas distintas.",
+      "lab": "Adaptador compilado",
+      "accept": "Retirar solo peticiones propias y restituir Media3 al cerrar.",
+      "source": "M3"
+    },
+    {
+      "id": "C01",
+      "option": "Calidad del códec por hardware",
+      "original": "Automática, compatibilidad o ajuste de calidad.",
+      "installed": "Fila 40 sin control. Fila 38 informativa.",
+      "lab": "Pendiente",
+      "accept": "Una prueba de decodificación por variante, con el mismo clip.",
+      "source": "DEC"
+    },
+    {
+      "id": "C02",
+      "option": "Túnel por canal",
+      "original": "OTT ofrece decisión automática o manual, global y por canal.",
+      "installed": "Hay política de túnel. En F1 se observó GL sin túnel.",
+      "lab": "Pendiente F2",
+      "accept": "Comprobar sesión de audio y DEVICE durante 30 s. No deducirlo por el menú.",
+      "source": "DEC"
+    },
+    {
+      "id": "C03",
+      "option": "Desentrelazado",
+      "original": "En hardware lo decide el firmware. VLC ofrece otra vía por software.",
+      "installed": "No se acreditó ajuste de desentrelazado por canal.",
+      "lab": "Pendiente",
+      "accept": "Validar el movimiento de un patrón 1080i con datos de salida.",
+      "source": "INT"
+    },
+    {
+      "id": "C04",
+      "option": "Corrección Amlogic",
+      "original": "Ajuste de compatibilidad de resolución para ciertos decodificadores.",
+      "installed": "Fila 41 sin control. No se infiere su necesidad en Android 14.",
+      "lab": "Pendiente",
+      "accept": "Verificar el fallo antes de activar cualquier corrección.",
+      "source": "DEC"
+    },
+    {
+      "id": "C05",
+      "option": "Pista por bitrate o resolución",
+      "original": "Elegir variante entre las que realmente ofrece la fuente.",
+      "installed": "Filas 42 y 43 sin control conectado.",
+      "lab": "Pendiente",
+      "accept": "Comprobar la pista elegida. No fabricar variantes de un TS único.",
+      "source": "DEC"
+    },
+    {
+      "id": "C06",
+      "option": "Desfase de audio por canal",
+      "original": "Corrección por canal. El túnel forzado puede impedir ajustar el audio.",
+      "installed": "Existe ajuste por canal. No se midió la deriva.",
+      "lab": "Pendiente F7",
+      "accept": "Validar desfase absoluto inferior a 20 ms con reloj de referencia.",
+      "source": "AV"
+    },
+    {
+      "id": "C07",
+      "option": "Códec por canal, proveedor y externo",
+      "original": "La selección local puede prevalecer sobre el proveedor.",
+      "installed": "La fila 44 no dispara una selección acreditada.",
+      "lab": "Pendiente",
+      "accept": "Verificar precedencia de preferencias y una sola sesión.",
+      "source": "DEC"
+    },
+    {
+      "id": "C08",
+      "option": "Audio por software",
+      "original": "OTT permite cambiar la ruta de decodificación del sonido.",
+      "installed": "Las filas 37 y 39 no tienen acción asociada.",
+      "lab": "Pendiente F7",
+      "accept": "Confirmar PCM, compatibilidad del receptor y sincronía.",
+      "source": "DEC"
+    }
+  ]
+}

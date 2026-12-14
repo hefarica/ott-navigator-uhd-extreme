@@ -274,6 +274,15 @@ def require_stage(workbook, previous, backup, stage, candidate=None, report=None
         for path, addr in ((previous, "C7"), (backup, "C11")):
             check(hashlib.sha256(path.read_bytes()).hexdigest() == trial[addr].lower() == BASE_SHA256,
                   "wrong baseline or backup " + addr)
+        if "Preferencias" in contract["inventory"]:
+            import arrays
+            config = arrays.validate(arrays.parse(arrays.CONFIG.read_bytes()))
+            normalized = arrays.CONFIG.read_text(encoding="utf-8").encode("utf-8")
+            check(hashlib.sha256(normalized).hexdigest() == contract["configSha256"], "unreviewed JSON")
+            check(arrays.JAVA.read_text(encoding="utf-8") == arrays.java_text(config), "stale Android catalog")
+            arrays.check_book(config, workbook)
+            for key, rows in arrays.extract(previous).items():
+                check(config[key] == rows, "unexpected settings in APK " + key)
         sha = None
         if stage != "Preparar":
             check(candidate is not None and candidate.is_file(), "candidate required")
