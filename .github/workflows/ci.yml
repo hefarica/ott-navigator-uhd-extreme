@@ -37,6 +37,7 @@ jobs:
               :core:mechanics:test \
               :core:compat:test \
               :core:player:test \
+              :core:uhd:test \
               :core:modules:test \
               :core:net:testDebugUnitTest \
               :qoe:api:test \
@@ -54,6 +55,24 @@ jobs:
           done
           echo "Gradle failed after 3 attempts"
           exit 1
+
+  vpp:
+    name: VPP evidence and non-regression tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check measurement contracts
+        run: |
+          python3 -B scripts/vpp/test-matrix.py
+          python3 -B scripts/vpp/test-ledger.py
+          python3 -B scripts/vpp/test-reference.py
+      - name: Render production GLSL on a synthetic UHD strip
+        run: |
+          if ! python3 -c "import ctypes as c; c.CDLL('libEGL.so.1'); c.CDLL('libGLESv2.so.2'); c.CDLL('libEGL_mesa.so.0')" || ! dpkg -s libgl1-mesa-dri >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y libegl1 libegl-mesa0 libgles2 libgl1-mesa-dri
+          fi
+          python3 -B app/src/test/python/test-edge-aware-denoise.py
 
   php:
     name: PHP Xtream contract + metadata/EPG tests

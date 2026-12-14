@@ -173,6 +173,7 @@ dependencies {
     implementation("androidx.media3:media3-exoplayer:1.8.1")
     implementation("androidx.media3:media3-exoplayer-hls:1.8.1")
     implementation("androidx.media3:media3-ui:1.8.1")
+    implementation("androidx.media3:media3-effect:1.8.1")
     implementation("androidx.media3:media3-datasource:1.8.1")
 
     // Encrypted DeviceProfile store (API 21 compatible manifest in 1.1.0-alpha06).

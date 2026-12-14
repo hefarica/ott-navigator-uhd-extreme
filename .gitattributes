@@ -1,0 +1,4 @@
+# The following files have byte-for-byte manifests. Never convert line endings.
+/module/shaders/src/main/assets/shaders/** -text
+/module/ll/src/test/resources/fixtures/** -text
+/module/lua/src/test/resources/lua/** -text

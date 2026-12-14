@@ -2,6 +2,7 @@
 
 package com.hfrc.ottnavigator.uhdextreme.ui
 
+import android.view.SurfaceView
 import android.view.ViewGroup
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Canvas
@@ -30,6 +31,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -1918,6 +1920,11 @@ private fun InfoPanel(
 @Composable
 private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayout, onHome: () -> Unit) {
     val snapshot = state.playback
+    val title = if (snapshot.vppLab) "MP4 local" else state.ingest.selectedStream?.name ?: "Canal"
+    val labSurface = remember { LabSurfaceSize() }
+    DisposableEffect(labSurface) {
+        onDispose { labSurface.update(null) }
+    }
     // Re-read the service hand-off so a controller that appears after the first composition
     // actually reaches the PlayerView (otherwise audio can play with no video surface).
     val serviceConnected = state.serviceConnected
@@ -1937,6 +1944,8 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
             update = { view ->
                 val player = if (serviceConnected) AppGraph.controller?.exoPlayer else null
                 if (view.player !== player) view.player = player
+                val labActive = (snapshot.vppLab || snapshot.vppCrystal) && snapshot.active && player != null
+                labSurface.update(if (labActive) view.videoSurfaceView as? SurfaceView else null)
             },
             modifier = Modifier.fillMaxSize(),
         )
@@ -1947,14 +1956,26 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 BasicText(
-                    text = state.ingest.selectedStream?.name ?: "Canal",
+                    text = title,
                     style = TextStyle(fontFamily = Fira, fontSize = 26.sp, fontWeight = FontWeight.SemiBold, color = OriginalLook.text),
                 )
                 BasicText(
-                    text = if (snapshot.active) "Conectando…" else "Sin reproducción",
+                    text = if (snapshot.vppLab && snapshot.error != null) snapshot.error
+                        else if (snapshot.active) "Conectando…" else "Sin reproducción",
                     style = TextStyle(fontFamily = Fira, fontSize = 16.sp, color = OriginalLook.dim),
                 )
             }
+        }
+        if (snapshot.vppOverlay && snapshot.renderedFirstFrame && snapshot.vppMeter.isNotBlank()) {
+            BasicText(
+                text = snapshot.vppMeter,
+                modifier = Modifier.align(Alignment.TopStart).padding(18.dp)
+                    .testTag("vpp-meter").background(Color(0xD9121316))
+                    .padding(horizontal = 12.dp, vertical = 8.dp),
+                style = TextStyle(fontFamily = Fira, color = OriginalLook.text, fontSize = 14.sp),
+                maxLines = 4,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
         Clock(layout, Modifier.align(Alignment.TopEnd))
         Row(
@@ -1988,6 +2009,7 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
                     .padding(horizontal = 12.dp, vertical = 7.dp),
                 style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text),
             )
+            VppButton(snapshot)
             BasicText(
                 text = "Siguiente",
                 modifier = Modifier
@@ -1997,7 +2019,10 @@ private fun PlayerLayer(state: AppUiState, actions: UiActions, layout: HomeLayou
                 style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text),
             )
             BasicText(
-                text = (state.ingest.selectedStream?.name ?: "Canal"),
+                text = title,
+                modifier = Modifier.weight(1f),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
                 style = TextStyle(fontFamily = Fira, fontSize = 14.sp, color = OriginalLook.text.copy(alpha = 0.85f)),
             )
         }

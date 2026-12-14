@@ -4,6 +4,8 @@ Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Andr
 (`:app`) with a probe-driven compatibility layer, Media3 playback and the Xtream/M3U/XMLTV
 ingestion path, plus 14 supporting library modules.
 
+**Crystal 4K** · [Canal modelo, controles de imagen y mediciones](docs/vpp/README.md) · [Matriz 2×2](scripts/vpp/README.md) · [Registro de no regresión](scripts/vpp/LEDGER.md)
+
 **UI replica (2026-12-11):** the product surface is now a measured replica of the original
 `studio.scillarium.ottnavigator` 1.7.6.1 home: 56 dp rail, original wallpaper, Fira Sans
 Condensed + Material Design Icons, three central tiles, bottom row and side panels. Evidence

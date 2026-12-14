@@ -254,4 +254,37 @@ class PlaybackShaderControllerTest {
         assertEquals(ShaderMode.ACTIVE, controller.status().mode)
         assertFalse(controller.status().effects == 0)
     }
+
+    @Test
+    fun directSurvivesProfileAndSizeCallbacksWithoutAnotherGlSubmission() {
+        val sink = RecordingSink()
+        val (controller, _) = controller(sink = sink)
+        controller.setProfile(TestFacts.twoGigabyteProfile())
+        controller.onVideoSizeChanged(1280, 720)
+        assertEquals(1, controller.submittedEffects)
+        controller.useNative("SPORT_NATIVE")
+        val calls = sink.applied.size
+        controller.onVideoSizeChanged(1920, 1080)
+        controller.refresh()
+        controller.setProfile(TestFacts.twoGigabyteProfile())
+        assertEquals(calls, sink.applied.size)
+        assertTrue(sink.last().isEmpty())
+        assertEquals(0, controller.submittedEffects)
+        assertEquals("SPORT_NATIVE", controller.status().reason)
+    }
+
+    @Test
+    fun failedRemovalNeverClaimsZeroEffects() {
+        val controller = PlaybackShaderController(
+            sink = VideoEffectsSink { effects -> check(effects.isNotEmpty()) },
+            supportProvider = { GlesSupport(true, null) },
+            planProvider = { chain, _, _, _ -> goodPlan(chain) },
+        )
+        controller.setProfile(TestFacts.twoGigabyteProfile())
+        controller.onVideoSizeChanged(1280, 720)
+        assertEquals(1, controller.submittedEffects)
+        controller.useNative("SPORT_NATIVE")
+        assertTrue(controller.submittedEffects == null)
+        assertTrue(controller.status().reason!!.contains("unknown"))
+    }
 }

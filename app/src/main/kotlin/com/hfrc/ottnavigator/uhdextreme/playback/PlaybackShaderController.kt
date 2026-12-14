@@ -14,6 +14,8 @@ import com.hfrc.ottnavigator.uhdextreme.module.shaders.UhdShaderStageKind
 import com.hfrc.ottnavigator.uhdextreme.module.shaders.UhdShaderStageSpec
 import com.hfrc.ottnavigator.uhdextreme.module.shaders.VideoEffectsSink
 import com.hfrc.ottnavigator.uhdextreme.player.ShaderChain as PlayerShaderChain
+import com.hfrc.ottnavigator.uhdextreme.uhd.vpp.EdgeAwareDenoise
+import com.hfrc.ottnavigator.uhdextreme.uhd.effects.UhdEffectKind
 import com.hfrc.ottnavigator.uhdextreme.uhd.effects.UhdEffectChainBuilder
 import com.hfrc.ottnavigator.uhdextreme.uhd.effects.UhdEffectFacts
 import com.hfrc.ottnavigator.uhdextreme.uhd.geometry.AspectRatio
@@ -60,7 +62,11 @@ class PlaybackShaderController(
     private var sourceSar: AspectRatio = AspectRatio(1, 1)
     private var uhdRoute: UhdPolicyDecision? = null
     private var uhdHdr: Boolean = false
+    private var edgeAware = false
     private var applied: Boolean = false
+    private var suppression: String? = null
+    var submittedEffects: Int? = 0
+        private set
     private var current: ShaderEffectStatus = ShaderEffectStatus(ShaderMode.CLEARED)
 
     init {
@@ -99,6 +105,26 @@ class PlaybackShaderController(
         apply()
     }
 
+    /** A size callback alone must never re-enable GL during native playback or tunnelling. */
+    internal fun rememberGeometry(width: Int, height: Int, ratio: Float) {
+        videoWidth = width
+        videoHeight = height
+        sourceSar = sarFor(ratio)
+    }
+
+    internal fun useNative(reason: String) {
+        suppression = reason
+        uhdRoute = null
+        if (submittedEffects != 0) {
+            if (!applyEffects(emptyList())) {
+                update(ShaderEffectStatus(ShaderMode.HOLD_NATIVE, reason = "clear failed; effects unknown"))
+                return
+            }
+        }
+        applied = false
+        update(ShaderEffectStatus(ShaderMode.HOLD_NATIVE, reason = reason))
+    }
+
     /** The decoded video size became known (or changed): re-plan the SR target and apply. */
     fun onVideoSizeChanged(width: Int, height: Int, pixelWidthHeightRatio: Float = 1f) {
         if (width <= 0 || height <= 0) return
@@ -120,17 +146,24 @@ class PlaybackShaderController(
         width: Int,
         height: Int,
         hdr: Boolean,
+        edgeFilter: Boolean = false,
     ) {
         if (width > 0 && height > 0) {
             videoWidth = width
             videoHeight = height
         }
         uhdHdr = hdr
+        edgeAware = edgeFilter && !hdr
+        if (edgeFilter && hdr) {
+            useNative("PROTECTED_HDR")
+            return
+        }
         if (decision.path == UhdPresentationPath.TUNNEL) {
             uhdRoute = null
             disableForTunnel("TUNNEL: GL chain disabled by route exclusivity")
             return
         }
+        suppression = null
         uhdRoute = decision
         apply()
     }
@@ -151,21 +184,13 @@ class PlaybackShaderController(
      * The tunnel owns the video plane, so the GL chain must not run. Keep the visible HOLD status
      * with the exclusivity reason instead of silently dropping the effects.
      */
-    fun disableForTunnel(reason: String) {
-        applyEffects(emptyList())
-        applied = false
-        update(ShaderEffectStatus(ShaderMode.HOLD_NATIVE, reason = reason))
-    }
+    fun disableForTunnel(reason: String) = useNative(reason)
 
     /**
      * No real surface size is available yet. The policy must not use the decoded source or
      * DisplayMetrics as a substitute, so this is an explicit N_D hold.
      */
-    fun onSurfaceUnavailable(reason: String) {
-        applyEffects(emptyList())
-        applied = false
-        update(ShaderEffectStatus(ShaderMode.HOLD_NATIVE, reason = reason))
-    }
+    fun onSurfaceUnavailable(reason: String) = useNative(reason)
 
     /**
      * Build the GL chain from the resolver, not from a fixed tier. The policy already chose
@@ -228,7 +253,9 @@ class PlaybackShaderController(
         }
         val plan = try {
             UhdShaderPlanner.plan(
-                stages = chain.stages.map { stage ->
+                // Crystal protects contours before scaling. Do not stack three sharpen
+                // passes or a Gaussian blur on a noisy source in this mode.
+                stages = chain.stages.filter { !edgeAware || it.kind == UhdEffectKind.SCALE }.map { stage ->
                     UhdShaderStageSpec(
                         kind = UhdShaderStageKind.valueOf(stage.kind.name),
                         toWidth = stage.toWidth,
@@ -247,7 +274,8 @@ class PlaybackShaderController(
             hold("UHD effect plan refused: " + (plan.reason ?: "unsupported"))
             return
         }
-        if (!applyEffects(plan.effects)) {
+        val effects = if (edgeAware) listOf(EdgeAwareDenoise()) + plan.effects else plan.effects
+        if (!applyEffects(effects)) {
             hold("the player refused setVideoEffects; hold_native")
             return
         }
@@ -255,11 +283,12 @@ class PlaybackShaderController(
         update(
             ShaderEffectStatus(
                 mode = ShaderMode.ACTIVE,
-                chainId = "uhd-" + geometry.band.label + "-" + chain.scaleStageCount + "s",
-                effects = plan.effects.size,
+                chainId = (if (edgeAware) "edge-v1-" else "uhd-") + geometry.band.label + "-" + chain.scaleStageCount + "s",
+                effects = effects.size,
                 passthroughPasses = plan.passthroughKinds.map { it.name },
                 reason = decision.path.name + ": resolver " + geometry.band.label +
-                    " (" + chain.scaleStageCount + " scale stages), CAS after scale",
+                    " (" + chain.scaleStageCount + " scale stages)" +
+                    if (edgeAware) ", edge-aware SDR" else ", CAS after scale",
                 canvasWidth = geometry.canvasWidth,
                 canvasHeight = geometry.canvasHeight,
                 activeWidth = geometry.activeRegion.width,
@@ -270,12 +299,13 @@ class PlaybackShaderController(
     }
 
     private fun apply() {
+        suppression?.let { useNative(it); return }
         val resolvedProfile = profile
         if (resolvedProfile == null) {
             hold("no device profile yet")
             return
         }
-        if (explicitChain == null) {
+        if (explicitChain == null || edgeAware) {
             val route = uhdRoute
             if (route != null) {
                 applyUhd(route, resolvedProfile)
@@ -381,8 +411,10 @@ class PlaybackShaderController(
     private fun applyEffects(effects: List<androidx.media3.common.Effect>): Boolean =
         try {
             sink.apply(effects)
+            submittedEffects = effects.size
             true
         } catch (t: RuntimeException) {
+            submittedEffects = null
             log("sink failure=" + t.javaClass.simpleName + " message=" + (t.message ?: "-"))
             false
         }

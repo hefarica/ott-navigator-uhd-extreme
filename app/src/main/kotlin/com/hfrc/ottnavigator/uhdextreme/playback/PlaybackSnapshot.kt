@@ -26,6 +26,12 @@ data class PlaybackSnapshot(
     val lastSwitch: String = "",
     val digits: String = "",
     val error: String? = null,
+    val vppLab: Boolean = false,
+    val vppCrystal: Boolean = false,
+    val vppReady: Boolean = false,
+    val vppTrial: Boolean = false,
+    val vppOverlay: Boolean = false,
+    val vppMeter: String = "",
 ) {
     /** A short line for the settings/profile screen and the notification. */
     val summary: String
