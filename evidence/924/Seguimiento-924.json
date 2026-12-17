@@ -1,0 +1,285 @@
+{
+  "corte": "16 de diciembre de 2026",
+  "fases": {
+    "F0": {
+      "objetivo": "Diagnóstico de la 923AP",
+      "estado": "Hecho",
+      "resultado": "Las huellas coinciden. Los siete DEX contienen 22 clases LAB. La base incluye dos rutas de lectura de LAB y carece de llamadas directas a AudioSync.sample.",
+      "evidencia": "F0_grep.txt, líneas 1–22, 91–157 y 312. Firma.txt y Badging.txt.",
+      "pendiente": "Sin pendientes en el diagnóstico. Las huellas de los archivos nuevos se controlan en F1."
+    },
+    "F1": {
+      "objetivo": "Identidad y arranque de LAB 4",
+      "estado": "Parcial",
+      "resultado": "923AP es la base de LAB 4. El arranque simulado activó 12 perfiles. Se rechazaron alteraciones. Se validaron la firma v1, v2 y v3, 83 controles independientes de 24 clases y 24 casos del catálogo.",
+      "evidencia": "F1.txt, F8.txt y AUTO.txt. LabIdentity.java y PruebaIdentidad.java.",
+      "pendiente": "Confirmar el arranque con el hardware real. La lista de los 55 controles originales no estaba entre los archivos."
+    },
+    "F2": {
+      "objetivo": "Sincronía automática",
+      "estado": "Parcial",
+      "resultado": "Con el LAB real y relojes sintéticos a 125 ms, P95 absoluto de 9,773 y 13,517 ms. El ajuste PCM16 opera por generación. El DEX firmado incluye una llamada a AudioSync.sample.",
+      "evidencia": "F2.txt, F8.txt, Enlaces-DEX.txt y OutputClocks.java.",
+      "pendiente": "Medir desfase y pulsos en el Xiaomi. Sonic independiente y ajuste en paso directo siguen sin adaptador."
+    },
+    "F3": {
+      "objetivo": "Guía XMLTV",
+      "estado": "Parcial",
+      "resultado": "La cuenta Xtream activa inicia la descarga. Revisión cada 6 h o reintento en 15 min. El lector procesó 457.763 programas en la prueba local. Pasaron 2.883 controles, 27 de decisiones y 9 de SQLite.",
+      "evidencia": "AUTO.txt, Enlaces-DEX.txt y EpgRepository.kt.",
+      "pendiente": "Medir en el Xiaomi la cobertura de 12 horas, el tiempo de refresco y la lectura de la caché de Streamcoach."
+    },
+    "F4": {
+      "objetivo": "Navegación por canales",
+      "estado": "Parcial",
+      "resultado": "La vista de TV conserva posición y foco por categoría. Ofrece búsqueda, páginas de 200 y cambio de canal. Hay pruebas locales con 28.000 registros sintéticos.",
+      "evidencia": "F4.txt, ChannelNavigatorTest.kt y ChannelNavigation.kt.",
+      "pendiente": "Probar el retorno tras bajar 100 posiciones, el filtro en menos de 200 ms, la paginación y los FPS con 28.000 canales."
+    },
+    "F5": {
+      "objetivo": "Motores y ajustes",
+      "estado": "Parcial",
+      "resultado": "Compilan el panel y los ajustes unificados. De 39 opciones, 4 tienen control, 34 muestran el motivo de indisponibilidad y grabación queda oculta. Hay 38 nombres de opciones en ambos idiomas.",
+      "evidencia": "F5.txt, AUTO.txt, Ajustes924Test.kt y Motores924.kt.",
+      "pendiente": "Contrastar los indicadores con el Xiaomi, la persistencia y la respuesta real de cada opción."
+    },
+    "F6": {
+      "objetivo": "Errores y confirmación",
+      "estado": "Parcial",
+      "resultado": "Se compilaron las acciones de recuperación de la guía, las confirmaciones, el plazo de 10 s antes de borrar o restablecer y la ayuda en LAB.",
+      "evidencia": "F6.txt, Plazo924Test.kt y Confirmar924.kt.",
+      "pendiente": "Probar acciones ante fallos, confirmaciones, deshacer durante 10 s y ayuda contextual en LAB."
+    },
+    "F7": {
+      "objetivo": "Funciones opcionales",
+      "estado": "Parcial",
+      "resultado": "El selector de frecuencia pasó 124 controles. La APK incluye selección y ajuste de subtítulos, tres estilos y referencia de vídeo relativa al audio PCM.",
+      "evidencia": "F7.txt, Notas-Subtitulos.md y MatchCadence.kt.",
+      "pendiente": "Medir frecuencia y subtítulos con señales reales. Persisten brechas de HDR, DVR y multivista."
+    },
+    "F8": {
+      "objetivo": "Pruebas en Xiaomi",
+      "estado": "Parcial",
+      "resultado": "Pasaron 11 pruebas con ADB simulado y 3.017 comprobaciones de intervalos. Hay guía e informe vacío para distinguir cadencia de vídeo, interfaz y deriva.",
+      "evidencia": "F8.txt, F8-Guia.md y F8-Informe-vacio.md.",
+      "pendiente": "Ejecutar A/B de las versiones y observar 924 en tres señales con referencia de sincronía. Sin mediciones en Xiaomi."
+    },
+    "F9": {
+      "objetivo": "Entrega y reversión",
+      "estado": "Parcial",
+      "resultado": "APK 90524 firmada con el certificado de 923AP. Entrega local con informe, huellas, respaldo y seguimiento de las 26 brechas. Nueve hojas originales conservadas y dos de seguimiento.",
+      "evidencia": "AUTO.txt, Enlaces-DEX.txt y Validacion-924.txt.",
+      "pendiente": "Incorporar las mediciones que faltan y revisar la copia en Excel de escritorio."
+    }
+  },
+  "brechas": {
+    "B01": {
+      "asunto": "Sincronía A/V",
+      "fase": "F2",
+      "estado": "Parcial",
+      "resultado": "Los relojes y el ajuste PCM16 se ejercitaron con datos sintéticos. El P95 fue inferior a 15 ms en ambos sentidos. La ruta de audio directo solo observa la deriva.",
+      "evidencia": "AvSync924Test.java, convergence(). OutputClocks.java y SlewPcm.java.",
+      "pendiente": "Medir P95 < 15 ms en régimen estable, 4 h sin resincronización brusca y cero fallos de política tras iniciar."
+    },
+    "B02": {
+      "asunto": "Medición en Xiaomi",
+      "fase": "F8",
+      "estado": "Parcial",
+      "resultado": "El script distingue las versiones y recoge métricas por sesión. Todavía faltan las sesiones A/B con señales reales y la medición de 924 en el Xiaomi.",
+      "evidencia": "medir_f8.py, identity(), ui_times() y surface_times().",
+      "pendiente": "Medir 30 min por canal y 4 h por versión. Incluir 50 fps, HEVC 4K, temperatura, memoria, cortes y deriva."
+    },
+    "B03": {
+      "asunto": "Selección de formato",
+      "fase": "F8",
+      "estado": "Pendiente",
+      "resultado": "El inventario documenta el selector de la 923. Falta contrastar la oferta del proveedor con la elección en vivo.",
+      "evidencia": "Brechas, B03. Sistemas-923, sección de entrega.",
+      "pendiente": "Comparar diez canales. Registrar fMP4 o baja latencia si están disponibles y comprobar el respaldo TS y HEVC."
+    },
+    "B04": {
+      "asunto": "Cadencia de pantalla",
+      "fase": "F7",
+      "estado": "Parcial",
+      "resultado": "Con el ajuste automático activo, la ruta solicita la frecuencia mediante Surface.setFrameRate o el modo de pantalla. La prueba JVM solo mide la selección del modo.",
+      "evidencia": "MatchCadence.kt, RateLink924. Cadence924.java y Cadence924Test.java.",
+      "pendiente": "Medir en vídeo de 50 fps. Como máximo el 5 % de intervalos debe superar 30 ms. Comprobar el cambio sin parpadeo."
+    },
+    "B05": {
+      "asunto": "Cobertura de la guía",
+      "fase": "F3",
+      "estado": "Parcial",
+      "resultado": "Al iniciar sesión se programa la actualización automática. El motor protege la guía anterior ante cortes o datos vencidos. Cobertura real pendiente.",
+      "evidencia": "AUTO.txt, GuideDb.kt y GuidePolicyTest.java.",
+      "pendiente": "Comprobar ≥ 80 % de canales con guía en 12 h, caché < 2 s, refresco < 60 s y RSS < 120 MB al leer 200 MB."
+    },
+    "B06": {
+      "asunto": "Grabación y pausa en vivo",
+      "fase": "F7",
+      "estado": "Pendiente",
+      "resultado": "El catálogo de ajustes oculta la grabación. La reproducción de emisiones anteriores del proveedor depende de su archivo y permisos.",
+      "evidencia": "Ajustes924.kt, rows. GuideLogic.kt, replayError(). Brechas, B06.",
+      "pendiente": "Grabar 30 min sin huecos, comprobar tamaño inferior a 1,2 veces el original y reanudar en dos acciones."
+    },
+    "B07": {
+      "asunto": "Subtítulos",
+      "fase": "F7",
+      "estado": "Parcial",
+      "resultado": "La APK ofrece selección de pista compatible, tres estilos y ajuste de ±5 s. Se incluyeron tres casos de prueba locales de tiempo de subtítulos.",
+      "evidencia": "CaptionTiming924Test.kt, CaptionRenderer924.kt y F7.txt.",
+      "pendiente": "Probar SRT, ASS y WebVTT en TS y fMP4. Ajustar ±5 s y revisar los cuadros perdidos al activar la pista."
+    },
+    "B08": {
+      "asunto": "HDR y conversión de tonos",
+      "fase": "F7",
+      "estado": "Pendiente",
+      "resultado": "El catálogo distingue la disponibilidad de HDR10, HLG y Dolby Vision. Hace falta verificar la conversión de tonos y la salida real.",
+      "evidencia": "Ajustes924.kt. Brechas, B08. Especificación F7.4.",
+      "pendiente": "Contrastar HDR10+, Dolby Vision y conversión de tonos. Medir PSNR de banda > 40 dB y comparar visualmente."
+    },
+    "B09": {
+      "asunto": "Lua, Python y FFmpeg",
+      "fase": "—",
+      "estado": "Pendiente",
+      "resultado": "El plan original propone intérpretes y transcodificación. El alcance F0–F9 no encarga integrar estos motores.",
+      "evidencia": "Brechas, B09. Alcance de F0–F9.",
+      "pendiente": "Si se incorpora Lua, medir carga < 200 ms, consumo de memoria y aislamiento con límite de ejecución."
+    },
+    "B10": {
+      "asunto": "Captura de imagen",
+      "fase": "—",
+      "estado": "Pendiente",
+      "resultado": "El inventario propone captura con MediaProjection. Esta función queda fuera de la implementación solicitada en F0–F9.",
+      "evidencia": "Brechas, B10. Alcance de F0–F9.",
+      "pendiente": "Antes de habilitarla, probar ≤ 5 ms por muestra y menos del 3 % de CPU adicional. Mantenerla apagada al iniciar."
+    },
+    "B11": {
+      "asunto": "Multivista y PiP",
+      "fase": "F7",
+      "estado": "Pendiente",
+      "resultado": "El control de ventana flotante depende de la compatibilidad del dispositivo. Falta acreditar la reproducción simultánea de varias señales.",
+      "evidencia": "Ajustes924.kt. Brechas, B11. Especificación F7.4.",
+      "pendiente": "Probar cuatro señales 720p a ≥ 25 fps y cambio de foco < 300 ms bajo límites de memoria y temperatura."
+    },
+    "B12": {
+      "asunto": "Navegación con el mando",
+      "fase": "F4",
+      "estado": "Parcial",
+      "resultado": "La pantalla de TV incluye controles de regreso al último canal, cambio con el mando, búsqueda y consulta de la guía.",
+      "evidencia": "CrystalTv.kt, lastChannel(), zap() y guideTool().",
+      "pendiente": "Medir el primer canal en menos de 2 s y los tiempos de presentación con el mando. El objetivo es 16 ms por cuadro."
+    },
+    "B13": {
+      "asunto": "Ajuste manual de A/V",
+      "fase": "F7",
+      "estado": "Parcial",
+      "resultado": "Se añadió referencia de vídeo relativa al ajuste manual de audio PCM guardado por canal. El vídeo conserva su velocidad.",
+      "evidencia": "Notas-Subtitulos.md, CrystalTv.kt y PlaybackController.kt.",
+      "pendiente": "Verificar signo y persistencia con señal real. Pendiente el desplazamiento independiente del vídeo."
+    },
+    "B14": {
+      "asunto": "Ecualización y volumen",
+      "fase": "—",
+      "estado": "Pendiente",
+      "resultado": "El plan original pide ecualización y realce de volumen. Estas funciones quedan fuera de F0–F9.",
+      "evidencia": "Brechas, B14. Alcance de F0–F9.",
+      "pendiente": "Si se incorpora el efecto, comparar PCM con y sin ecualización y verificar su exclusión con audio comprimido directo."
+    },
+    "U01": {
+      "asunto": "Posición y foco",
+      "fase": "F4",
+      "estado": "Parcial",
+      "resultado": "Cada categoría conserva canal, índice, posición visible y desplazamiento. La consulta de búsqueda mantiene una posición independiente.",
+      "evidencia": "ChannelNavigation.kt, ChannelViewport.saver. CrystalTv.kt, scrollToItem().",
+      "pendiente": "Bajar 100 posiciones, reproducir, volver y comprobar selección, posición, desplazamiento y foco en el Xiaomi."
+    },
+    "U02": {
+      "asunto": "Ajustes unificados",
+      "fase": "F5",
+      "estado": "Parcial",
+      "resultado": "Los ajustes usan el almacén existente y mantienen las preferencias. El catálogo anterior queda oculto.",
+      "evidencia": "Ajustes924.kt y Ajustes924Test.kt. SettingsStore.kt.",
+      "pendiente": "Migrar las preferencias y comprobar una única pantalla y una única fuente de valores, en español e inglés."
+    },
+    "U03": {
+      "asunto": "Controles sin efecto",
+      "fase": "F5",
+      "estado": "Parcial",
+      "resultado": "Los controles disponibles son la reserva, los números de canal, la frecuencia de pantalla y PiP en equipos compatibles. Las 34 opciones inactivas tienen motivo.",
+      "evidencia": "Ajustes924.kt, controls y rows. Ajustes-estatico.txt.",
+      "pendiente": "Probar cada interruptor y explicar por qué está deshabilitado cuando su motor no esté disponible."
+    },
+    "U04": {
+      "asunto": "Estado de motores",
+      "fase": "F5",
+      "estado": "Parcial",
+      "resultado": "El panel reúne estado de LAB, deriva, formato, imagen, cadencia, reserva, estado térmico y huellas de los archivos.",
+      "evidencia": "Motores924.kt, render(), thermal() y digests().",
+      "pendiente": "Comparar con los registros de LAB, A/V, imagen, formato, cadencia, reserva, temperatura y huellas."
+    },
+    "U05": {
+      "asunto": "Errores con solución",
+      "fase": "F6",
+      "estado": "Parcial",
+      "resultado": "La guía distingue un canal sin programación y ofrece Probar EPG, Reintentar y Ajustes. Falta probar la respuesta a fallos reales.",
+      "evidencia": "CrystalTv.kt, diagnosticAction(). GuideLogic.kt y GuideLogicTest.kt.",
+      "pendiente": "Forzar un error de red, una guía vacía y un canal sin programas. Verificar causa y al menos una acción por mensaje."
+    },
+    "U06": {
+      "asunto": "Confirmar y deshacer",
+      "fase": "F6",
+      "estado": "Parcial",
+      "resultado": "La confirmación aplaza 10 s el cambio. Deshacer o Atrás lo cancelan antes de escribir. El borrado de claves tiene su propio diálogo.",
+      "evidencia": "Confirmar924.kt, ask(). Plazo924.kt y Plazo924Test.kt.",
+      "pendiente": "Probar cancelar, confirmar, deshacer en los primeros 10 s y esperar al vencimiento con datos de prueba."
+    },
+    "U07": {
+      "asunto": "Guía multicanal",
+      "fase": "F3",
+      "estado": "Parcial",
+      "resultado": "La guía muestra última copia y próxima revisión. Si se suspende el equipo, al volver comprueba el vencimiento. Consulta páginas y distingue XMLTV, metadatos y guía corta.",
+      "evidencia": "EpgRepository.kt, CrystalTv.kt y AUTO.txt.",
+      "pendiente": "Validar ahora y después, navegación ±12 h, reproducción, acceso a emisiones anteriores y fuente activa."
+    },
+    "U08": {
+      "asunto": "Filtro y cambio de canal",
+      "fase": "F4",
+      "estado": "Parcial",
+      "resultado": "La pantalla incluye un índice de búsqueda y cambio de canal con CH+ y CH−. Falta medir la respuesta con el mando.",
+      "evidencia": "ChannelNavigator.kt. CrystalTv.kt, zap(). ChannelNavigatorTest.kt.",
+      "pendiente": "Con 28.000 canales, medir el filtro en menos de 200 ms y probar ambas teclas sin alterar el orden."
+    },
+    "U09": {
+      "asunto": "Idiomas e iconos",
+      "fase": "F5",
+      "estado": "Parcial",
+      "resultado": "Se verificaron 38 etiquetas de ajustes en español e inglés. La APK firmada conserva los identificadores de recursos de la base.",
+      "evidencia": "AUTO.txt, Ajustes924.kt y OriginalHome.kt.",
+      "pendiente": "Comprobar ambos idiomas en el televisor. Queda la revisión visual de iconos y otras pantallas."
+    },
+    "U10": {
+      "asunto": "Ayuda de LAB",
+      "fase": "F6",
+      "estado": "Parcial",
+      "resultado": "El panel LAB explica cómo pasar del Excel a la configuración, aplicar el perfil y exportar la traza.",
+      "evidencia": "LabActivity.kt, ayuda «Del Excel a la traza». UX-Hallazgos, U10.",
+      "pendiente": "Seguir con el mando los pasos de importación, aplicación del perfil y exportación de la traza."
+    },
+    "U11": {
+      "asunto": "Páginas de canales",
+      "fase": "F4",
+      "estado": "Parcial",
+      "resultado": "La interfaz muestra bloques de 200 canales y permite cargar más. La búsqueda usa un índice del catálogo local.",
+      "evidencia": "ChannelNavigator.kt, PAGE y pageFor(). CrystalTv.kt.",
+      "pendiente": "Cargar páginas de 200, recorrer el límite entre páginas y revisar el foco y los FPS en una lista de 28.000 canales."
+    },
+    "U12": {
+      "asunto": "Reserva en pantalla",
+      "fase": "F5",
+      "estado": "Parcial",
+      "resultado": "El panel de motores incluye la reserva de LAB. Sigue pendiente el indicador por umbrales en la pantalla de reproducción.",
+      "evidencia": "Motores924.kt, render(). UX-Hallazgos, U12.",
+      "pendiente": "Contrastar la reserva con el registro y probar el indicador de búfer mientras cambia el nivel durante la reproducción."
+    }
+  }
+}

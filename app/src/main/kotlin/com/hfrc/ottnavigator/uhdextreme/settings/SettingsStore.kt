@@ -29,6 +29,14 @@ class SettingsStore(context: Context) {
         return out
     }
 
+    /** Remove overrides, not unknown IDs. In particular a missing buffer_seconds
+     * restores adaptive playback; storing an explicit default is not equivalent. */
+    fun resetKnown924() {
+        val edit = prefs.edit()
+        SettingsCatalog.rows.forEach { edit.remove(it.id) }
+        edit.apply()
+    }
+
     /** Persist one accepted value. */
     fun write(id: String, value: String) {
         prefs.edit().putString(id, value).apply()

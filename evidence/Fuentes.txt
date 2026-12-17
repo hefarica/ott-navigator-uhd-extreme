@@ -1,0 +1,68 @@
+hefarica/ott-navigator-uhd-extreme · copia local · rama lab/cristal-923-flujo
+afcc79542974d6ac414bcf86fa8ec3ad0a244f3f
+Los números de línea refieren a la revisión, sin los cambios de 923AV.
+
+app/src/main/java/com/hfrc/ottnavigator/lab/LabBoot.java
+14: public final class LabBoot {
+71: if(a.apkSha256==null || !a.apkSha256.matches("[a-fA-F0-9]{64}")) return fallback(a,"SHA del APK ausente");
+72: LabBulletproof.Loaded loaded = LabBulletproof.load(lab4,lut,a.apkSha256);
+81: if(!LabIdentity.valid(a,proof,lab4,lut,contours)) return fallback(a,"Identidad o huellas incompatibles");
+
+app/src/main/java/com/hfrc/ottnavigator/lab/AudioSync.java
+8: public final class AudioSync {
+
+app/src/main/java/com/hfrc/ottnavigator/lab/AvSyncGuard.java
+10: public final class AvSyncGuard {
+
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/CrystalTv.kt
+156: internal fun CrystalTv(tv: CrystalState, panel: CrystalPanel, state: AppUiState, actions: UiActions,
+
+app/src/main/java/com/hfrc/ottnavigator/lab/LabIdentity.java
+52: && a.apkSha256.matches("[0-9a-f]{64}") && !BASE.equals(a.apkSha256)
+53: && a.payloadSha256.matches("[0-9a-f]{64}") && a.payloadSha256.equals(id.opt("payload_sha256"))
+56: && BASE.equals(id.opt("base_sha256")) && LAB.equals(AnatomySelfScan.sha256Hex(lab))
+
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/LabStore.kt
+27: @Volatile private var source = Lectura4.NAME
+34: if (!hasToma || source != Lectura4.NAME || Lectura4.active()) return@execute
+40: policy = Lectura4.read(context)
+63: policy = bundled(if (source==Lectura4.NAME) TomaDna.NAME else source)
+75: selected == Lectura4.NAME -> policy
+77: else -> encrypted(selected).openFileInput().use { TomaDna.apply(TomaDna.imported(it.readBytes())) }
+87: native4 = if (source==Lectura4.NAME) "esperando verificación" else "selección manual"
+126: policy = TomaDna.apply(checked)
+137: val name = if (index==4) Lectura4.NAME else "lab-$index.json"
+138: policy = if(index==4) Lectura4.read(context) else bundled(name)
+
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/Lectura4.kt
+14: fun active() = TomaDna.active?.sha == PIN && Arranque.current()?.labActive == true
+28: return TomaDna.apply(parse(context.assets.open(NAME).use { it.readBytes() }))
+
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/Flujo.kt
+116: audioSync.reset()
+182: val boot = Arranque.current()?.takeIf { Lectura4.active() }
+241: audioSync.reset()
+277: .put("av_sync",audioSync.unavailable(Arranque.current()?.takeIf { it.labActive }?.loaded?.manifest))
+
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ingest/IngestController.kt
+144: streams = emptyList(),
+221: fun selectCategory(categoryId: String?) {
+237: streams = emptyList(),
+260: fun loadEpg(stream: XtreamLiveStream) {
+280: val result = runCatching { active.shortEpg(stream.streamId).listings }
+301: streams = emptyList()
+311: streams = emptyList(),
+335: streams = emptyList()
+
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/TomaDna.kt
+
+app/src/main/java/com/hfrc/ottnavigator/lab/Arranque.java
+24: state=LabBoot.signed(a,read(assets,"lab-4.json"),read(assets,"lut.bin"),
+
+scripts/flujo923/empaquetar.py
+9: BASE = Path.home()/'Downloads/Cristal-921-APE-90521/Cristal-921-APE-90521-Lab.apk'
+39: def digest(source,patch):
+44: h.update((sha(patch[n] if n in patch else source.read(n))+' '+n+'\n').encode())
+145: check(sha(BASE.read_bytes())==SHA,'Wrong base APK')
+156: key=Path.home()/'.android/debug.keystore'
+206: deviceTests='PENDING',signature='local Android debug',baseAssetsUnchanged=True,lab=proof,inputs=BUNDLE)

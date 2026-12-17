@@ -1,0 +1,19 @@
+SHA-256 de la plantilla cc9f846fcf8bb2c996c5dc1c11737d85f7134d356e69190984c893c67df85425
+SHA-256 de la copia 145aa35c4b3fd4d577da249f1a3cf89f38d9c43f8210c0fadba2a540bbd17464
+Identidad binaria de los 9 XML originales, 3 gráficos, dibujos, recursos y relaciones de cada hoja.
+Se conservaron 1602 celdas con sus formatos y 8 fórmulas históricas.
+Se conservaron las 4 referencias de filtro y se añadieron 2 en las nuevas hojas.
+Estado 924 26 filas contrastadas con sus textos, estados y pruebas.
+Total, sin estado, pendiente, parcial, local y medido [26, 0, 7, 19, 0, 0]
+Fases 924 10 filas contrastadas con sus textos, estados y pruebas.
+Estructura, navegación interna, validaciones, condiciones, filtros, paneles fijos y valores verificados.
+Formula checks passed (0 declared Active Selection ranges).
+Worksheet order and error-cache checks passed (11 worksheet parts checked).
+Libro guardado y abierto de nuevo. Los totales y las diez fases concuerdan con las entradas.
+En la prueba de recálculo, cada fila indica el total y los recuentos sin estado, pendiente, parcial, local y medido.
+B01 Local 26 / 0 / 7 / 18 / 1 / 0 Histórico C13 6,55
+B01 vacío 26 / 1 / 7 / 18 / 0 / 0 Histórico C13 6,55
+B01 0 26 / 1 / 7 / 18 / 0 / 0 Histórico C13 6,55
+B01 Fuera de lista 26 / 1 / 7 / 18 / 0 / 0 Histórico C13 6,55
+B01 Parcial 26 / 0 / 7 / 19 / 0 / 0 Histórico C13 6,55
+Se restauró B01 en la copia de prueba. El archivo guardado se conserva intacto.

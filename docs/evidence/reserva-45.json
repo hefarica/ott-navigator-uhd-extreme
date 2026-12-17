@@ -1,0 +1,154 @@
+{
+  "date": "2026-12-13",
+  "timeZone": "America/Bogota",
+  "model": "MiTV-AFMU1",
+  "channel": "TNT SPORTS ULTIMATE 4K",
+  "scope": "Directo MPEG-TS. Los tiempos de retorno llegan al primer cuadro de la nueva fuente. No miden el intervalo visible sin imagen.",
+  "baseCommit": "5af80f25999ba58c8d811a019ecd3ad2cbb59074",
+  "pilot39": {
+    "apkSha256": "5C92EA1EEFD87DB66D468B6AD98BBEC8F9401EC603A250E2B99A77B6B3A6FF97",
+    "events": [
+      {
+        "at": "14:36:13.217",
+        "reserveMs": 2308,
+        "initialOpenFailedMs": 1599,
+        "retainedMs": 1216,
+        "retryWaitMs": 8000,
+        "recoveredMs": 13001
+      },
+      {
+        "at": "14:46:33.585",
+        "reserveMs": 2291,
+        "initialOpenFailedMs": 723,
+        "retainedMs": 1880,
+        "retryWaitMs": 8000,
+        "recoveredMs": 11168
+      }
+    ]
+  },
+  "pilot43": {
+    "apkSha256": "02D40D67DD9404B27509A6493879B676168EC93D86E64F141545D97822F218AF",
+    "events": [
+      {
+        "at": "15:01:10.254",
+        "forcedReadError": true,
+        "reserveMs": 23448,
+        "prewarmClaimAfterMs": 17,
+        "activeHttpAfterClaim": 1,
+        "http": 200,
+        "range": true,
+        "partial": false,
+        "warmMs": 1834,
+        "handoffReserveMs": 21697,
+        "bufferingSample": true,
+        "recoveredMs": 2605,
+        "firstDeltaUs": 1820000,
+        "clockReset": false,
+        "reserveMsAt150128": 24096
+      },
+      {
+        "at": "15:02:00.282",
+        "forcedReadError": false,
+        "quietMs": 3003,
+        "warmMs": 1671,
+        "prefixBytes": 69371,
+        "handoffReserveMs": 18682,
+        "secondDelayMs": 250,
+        "recoveredMs": 14430,
+        "attempts": 2,
+        "firstDeltaUs": 180000
+      }
+    ]
+  },
+  "pilot44": {
+    "apkSha256": "E87DBCCAE8F0763F8723D1484E4A874E6793A8B56F7F985F0E04D90A6048D837",
+    "firstFrameMs": 2581,
+    "source": "3840x2160",
+    "surface": "3840x2160",
+    "maxSampleBeforeCutMs": 19880,
+    "loadCapBytes": 33554432,
+    "events": [
+      {
+        "at": "15:08:12.125",
+        "forcedReadError": false,
+        "quietMs": 4762,
+        "reserveMs": 13154,
+        "prewarmClaimAfterMs": 12,
+        "activeHttpAfterClaim": 1,
+        "warmFailedMs": [
+          5893,
+          5947
+        ],
+        "failureClass": [
+          "OTHER",
+          "OTHER"
+        ],
+        "retainedMs": [
+          7411,
+          1212
+        ],
+        "waitMs": [
+          250,
+          500
+        ],
+        "handoffReserveMs": 707,
+        "recoveredMs": 27501,
+        "discardedBytes": 46198050,
+        "firstDeltaUs": 320000,
+        "underflowAfterRecoveryMs": 178,
+        "stable": false
+      }
+    ]
+  },
+  "pilot45": {
+    "apkSha256": "7A1DD2826727C673ACEC5104C139622B02EF8308C13A39B1D8D944F2ABE2E60E",
+    "apk": "OTT-UHD-Cristal-45-Candidata-Xiaomi.apk",
+    "type": "baseDebug",
+    "abi": "armeabi-v7a",
+    "gradle": {
+      "total": 1162,
+      "passed": 1136,
+      "skipped": 26,
+      "failed": 0
+    },
+    "test": {
+      "method": "longOverlapKeepsOneConnectionAndOnlyOneWindow",
+      "syntheticOverlapBytes": 46198050,
+      "capacityBytes": 12582912,
+      "connectionsOpened": 1
+    },
+    "forcedReadError": false,
+    "zeroStallsCertified": false,
+    "device": {
+      "installedAndHashVerified": true,
+      "firstFrameMs": 2887,
+      "rangeRequested": true,
+      "http": 200,
+      "partial": false,
+      "prewarmRequestSocketOpened": false,
+      "sampleWindowStartsAtFirstPlaying": true,
+      "initialBufferingAt": "15:15:01.170",
+      "first": "15:15:02.332",
+      "end": "15:17:09.065",
+      "samples": 109,
+      "playing": 109,
+      "buffering": 0,
+      "minReserveMs": 2616,
+      "avgReserveMs": 21407,
+      "maxReserveMs": 24458,
+      "lastReserveMs": 23389,
+      "lastState": "PLAYING",
+      "cutsDetected": 0,
+      "handoffs": 0,
+      "lastVideo": {
+        "time": "15:17:08.904",
+        "frames": 6350,
+        "decoderDrops": 28,
+        "source": "3840x2160",
+        "surface": "3840x2160",
+        "audioFrames": 5993
+      },
+      "firstAtFinalDropCount": "15:15:04.589"
+    }
+  }
+}

@@ -1,0 +1,46 @@
+﻿923 original = 576536624109eadbe2cfd42ab1afa3cedc49a8c2505b077d9c48c686b7cd60cd
+923 respaldo = 576536624109EADBE2CFD42AB1AFA3CEDC49A8C2505B077D9C48C686B7CD60CD
+924 primera = d64e8b89dfdaa4208a3143dee25fd3057872cd1f3e37cf3d81296083178fcb1c
+924 repeticion = D64E8B89DFDAA4208A3143DEE25FD3057872CD1F3E37CF3D81296083178FCB1C
+924 entregada = D64E8B89DFDAA4208A3143DEE25FD3057872CD1F3E37CF3D81296083178FCB1C
+bytes entregados = 11508810
+zipalign -c -P 16 4 = PASS
+GRADLE-LOCK acquired after 5ms; tasks: :app:testBaseDebugUnitTest :core:net:testDebugUnitTest :app:classpath924
+BUILD SUCCESSFUL in 2s
+GRADLE-LOCK released; exit=0
+PASS 129808
+JVM SYNTHETIC n=360 warmup=120 steady=240 interval_ms=125 first_us=91700 p95_abs_us=9773 p99_abs_us=9796 missing_pairs=0
+JVM SYNTHETIC n=360 warmup=120 steady=240 interval_ms=125 first_us=-92300 p95_abs_us=13517 p99_abs_us=13542 missing_pairs=0
+PASS AvSync924Test checks=3856
+PASS EPG checks=2883 JVM, HTTP simulado sin red
+PASS XMLTV bytes=209715200 channels=28000 programmes=457763 badTimes=0 parserMs=1599 Java=17.0.10
+GuidePolicyTest PASS 27
+Ran 9 tests in 0.159s
+OK
+Ran 15 tests in 0.147s
+OK
+PASS CatalogStore 924 24
+PASS Cadence924Test checks=124
+PASS Presentation924Test checks=3017
+Ran 11 tests in 0.024s
+OK
+CERTIFICATE MATCH 923AP 1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2
+Retired nested classes=71
+References OK incoming=538 outgoing=22353 Voraz=8
+DEX [classes.dex, classes4.dex, classes6.dex, classes7.dex] classes=20406 selected=755
+I18N ES/EN 38/38
+PASS Cristal-924-APE-90524-Lab.apk d64e8b89dfdaa4208a3143dee25fd3057872cd1f3e37cf3d81296083178fcb1c 755 selected
+Gradle app {'tests': 571, 'failures': 0, 'errors': 0, 'skipped': 0}
+Gradle core/net {'tests': 82, 'failures': 0, 'errors': 0, 'skipped': 0}
+OK 37  LabBoot.signed: LAB 4 activo
+Arranque.summary JVM = LAB 4 activo · 12 perfiles · HEVC sí · 10 bits sí · AV1 sí · HDR compatible sí · LUT 255 · reserva de referencia 12.0 s
+OK 80  invalid proof wins over previously valid receipt
+OK 81  fallback summary
+OK 82  re-verified identity
+OK 83  APK unchanged
+PASS independent_checks=83 required_dex_classes=24
+file=d64e8b89dfdaa4208a3143dee25fd3057872cd1f3e37cf3d81296083178fcb1c dex=7 classes=20406
+missing=[]
+package: name='com.hfrc.ottnavigator.cristal924' versionCode='90524' versionName='924AP' platformBuildVersionName='16' 
+targetSdkVersion:'36'
+application-label:'Cristal924-AP'

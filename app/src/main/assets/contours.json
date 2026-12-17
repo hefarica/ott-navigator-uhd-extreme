@@ -1,0 +1,109 @@
+{
+  "schema": "cristal.contours/1",
+  "baseSha256": "488fef17f3030a8898ac0fe4c0d6897afce46c5ed34e9a47c3ed122f4efe6493",
+  "profiles": [
+    {
+      "id": "P0",
+      "denoiseMilli": 300,
+      "detailMilli": 180,
+      "grainClass": "G2_heavy"
+    },
+    {
+      "id": "P0.5",
+      "denoiseMilli": 310,
+      "detailMilli": 185,
+      "grainClass": "G1_light"
+    },
+    {
+      "id": "P1",
+      "denoiseMilli": 320,
+      "detailMilli": 190,
+      "grainClass": "G3_upscale"
+    },
+    {
+      "id": "P1.5",
+      "denoiseMilli": 330,
+      "detailMilli": 195,
+      "grainClass": "G3_upscale"
+    },
+    {
+      "id": "P2",
+      "denoiseMilli": 340,
+      "detailMilli": 200,
+      "grainClass": "G2_heavy"
+    },
+    {
+      "id": "P2.5",
+      "denoiseMilli": 350,
+      "detailMilli": 205,
+      "grainClass": "G1_light"
+    },
+    {
+      "id": "P3",
+      "denoiseMilli": 360,
+      "detailMilli": 210,
+      "grainClass": "G1_light"
+    },
+    {
+      "id": "P3.5",
+      "denoiseMilli": 370,
+      "detailMilli": 215,
+      "grainClass": "G1_light"
+    },
+    {
+      "id": "P4",
+      "denoiseMilli": 380,
+      "detailMilli": 220,
+      "grainClass": "G3_upscale"
+    },
+    {
+      "id": "P4.5",
+      "denoiseMilli": 390,
+      "detailMilli": 225,
+      "grainClass": "G3_upscale"
+    },
+    {
+      "id": "P5",
+      "denoiseMilli": 400,
+      "detailMilli": 230,
+      "grainClass": "G3_upscale"
+    },
+    {
+      "id": "P5.5",
+      "denoiseMilli": 410,
+      "detailMilli": 235,
+      "grainClass": "G3_upscale"
+    }
+  ],
+  "grainX": {
+    "version": "1.0.1",
+    "contractBlob": "5c7dbead30007ad7b475925baa70200a2af3eb7a",
+    "mapBlob": "9d1b8ab2b68ba9b6e536007d706ed87175e93cd4",
+    "classes": [
+      {
+        "id": "G0_clean",
+        "bppFloor": 0.045,
+        "spatialLuma": 0,
+        "sharpLimit": 0.25
+      },
+      {
+        "id": "G1_light",
+        "bppFloor": 0.06,
+        "spatialLuma": 1.2,
+        "sharpLimit": 0.45
+      },
+      {
+        "id": "G2_heavy",
+        "bppFloor": 0.07,
+        "spatialLuma": 0.8,
+        "sharpLimit": 0.3
+      },
+      {
+        "id": "G3_upscale",
+        "bppFloor": 0.075,
+        "spatialLuma": 2.5,
+        "sharpLimit": 0.2
+      }
+    ]
+  }
+}

@@ -94,7 +94,14 @@ class PlaybackService : Service() {
                 return START_NOT_STICKY
             }
         }
-        return START_STICKY
+        return START_NOT_STICKY
+    }
+
+    /** Tarea eliminada (back/home y swipe): la reproduccion no debe sobrevivir a la app. */
+    override fun onTaskRemoved(rootIntent: Intent?) {
+        controller?.stop()
+        stopSelf()
+        super.onTaskRemoved(rootIntent)
     }
 
     override fun onBind(intent: Intent?): IBinder = binder

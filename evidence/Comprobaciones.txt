@@ -1,0 +1,39 @@
+lab/cristal-923-av
+afcc79542974d6ac414bcf86fa8ec3ad0a244f3f
+origen hefarica/ott-navigator-uhd-extreme
+
+app/src/main/java/com/hfrc/ottnavigator/lab/AudioSync.java
+app/src/main/java/com/hfrc/ottnavigator/lab/AvSyncGuard.java
+app/src/main/java/com/hfrc/ottnavigator/lab/LabBoot.java
+app/src/main/java/com/hfrc/ottnavigator/lab/LabIdentity.java
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/Lectura4.kt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/playback/TomaDna.kt
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/CrystalTv.kt
+576536624109EADBE2CFD42AB1AFA3CEDC49A8C2505B077D9C48C686B7CD60CD
+[('lab-4.json', 'a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87'), ('lut.bin', '81363a377e86193c02f66bda2fecd9375af442b6e5f65db7a587ca02091e8f17'), ('contours-4.json', '6599d9504ee9d2182e5008e3f764f03b463d41506c8e001068979edc2af043d8'), ('identidad.json', '62c4a75a408d51aa9ef7c1186c52efd104eb85b12a635ee9157b9a589d28fcef')]
+{'base_sha256': '66bcc14c6212ee8fca628e44c932f9843c2e1c14c69d02519105c8a00d2e82b6', 'certificate_sha256': '1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2', 'package': 'com.hfrc.ottnavigator.cristal923', 'payload_sha256': 'bc16df8550651650287a4f6e8d11b8990795f61bfe88893fa426660954690eb9', 'version_code': 90523}
+['classes.dex', 'classes2.dex', 'classes3.dex', 'classes4.dex', 'classes5.dex', 'classes6.dex', 'classes7.dex']
+
+Gradle wrapper
+
+distributionUrl=[origen omitido]/gradle-8.11.1-bin.zip
+validateDistributionUrl=true
+Repos
+lab/cristal-923-av
+lab/cristal-923-flujo
+BASE = Path.home()/'Downloads/Cristal-921-APE-90521/Cristal-921-APE-90521-Lab.apk'
+    key=Path.home()/'.android/debug.keystore'
+    check(key.is_file(),'Missing default Android debug keystore')
+                    deviceTests='PENDING',signature='local Android 
+debug',baseAssetsUnchanged=True,lab=proof,inputs=BUNDLE)
+
+Consulta de nombre sin abrir claves
+Get-ChildItem -Path "$env:USERPROFILE" -Recurse -File -Force -Filter 'krystal913.p12' -ErrorAction SilentlyContinue
+krystal913.p12 encontrados 0
+El alcance es el perfil de Windows accesible. La búsqueda no prueba ausencia en ubicaciones externas o inaccesibles.
+Build tools 36.0.0
+gradlew True
+zipalign True
+Android Debug Bridge version 1.0.41
+Version 37.0.0-14910828
+Python 3.12.10

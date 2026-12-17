@@ -42,10 +42,6 @@ import com.hfrc.ottnavigator.uhdextreme.net.XtreamLiveStream
 import com.hfrc.ottnavigator.uhdextreme.net.ExternalPlaylistConfig
 import com.hfrc.ottnavigator.uhdextreme.playback.PlaybackSnapshot
 import com.hfrc.ottnavigator.uhdextreme.playback.UhdPlayerViewConfig
-import com.hfrc.ottnavigator.uhdextreme.settings.SettingKind
-import com.hfrc.ottnavigator.uhdextreme.settings.SettingSpec
-import com.hfrc.ottnavigator.uhdextreme.settings.SettingsCatalog
-import com.hfrc.ottnavigator.uhdextreme.settings.SettingsModel
 
 /** What the TV UI can ask the activity to do; the activity owns service/probe/PiP access. */
 interface UiActions {
@@ -97,21 +93,21 @@ private fun Header(state: AppUiState) {
                 text = "OTT NAVIGATOR UHD EXTREME",
                 style = TextStyle(
                     color = Palette.accent,
-                    fontSize = 18.sp,
+                    fontSize = OriginalType.snap(18).sp,
                     fontWeight = FontWeight.Bold,
                 ),
             )
             Spacer(Modifier.width(20.dp))
             BasicText(
                 text = profileLine(state),
-                style = TextStyle(color = Palette.text, fontSize = 12.sp),
+                style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(12).sp),
                 maxLines = 1,
             )
         }
         if (state.probing) {
             BasicText(
                 text = "probing device capabilities…",
-                style = TextStyle(color = Palette.blue, fontSize = 12.sp),
+                style = TextStyle(color = Palette.blue, fontSize = OriginalType.snap(12).sp),
             )
         }
         val profile = state.profile
@@ -120,7 +116,7 @@ private fun Header(state: AppUiState) {
             BasicText(
                 text = "limited profile: " + profile.degradations.size + " degradation(s) — " +
                     (first?.code ?: "") + ": " + (first?.detail ?: ""),
-                style = TextStyle(color = Palette.warn, fontSize = 12.sp),
+                style = TextStyle(color = Palette.warn, fontSize = OriginalType.snap(12).sp),
                 maxLines = 2,
             )
         }
@@ -139,6 +135,7 @@ private fun profileLine(state: AppUiState): String {
 
 @Composable
 private fun TabRow(selected: Int, firstTabFocus: FocusRequester, onSelect: (Int) -> Unit) {
+    if (!Ajustes924.legacy) return
     val tabs = listOf("Player", "Live / EPG", "Settings (gated)", "Device profile")
     Row(
         modifier = Modifier
@@ -166,7 +163,7 @@ private fun TabRow(selected: Int, firstTabFocus: FocusRequester, onSelect: (Int)
                 modifier = modifier,
                 style = TextStyle(
                     color = if (index == selected) Palette.accent else Palette.text,
-                    fontSize = 14.sp,
+                    fontSize = OriginalType.snap(14).sp,
                     fontWeight = if (index == selected) FontWeight.Bold else FontWeight.Normal,
                 ),
             )
@@ -209,7 +206,7 @@ private fun PlayerScreen(state: AppUiState, actions: UiActions) {
                     modifier = Modifier.fillMaxSize(),
                 )
             }
-            if (!snapshot.renderedFirstFrame) {
+            if (snapshot.showInitialMessage) {
                 Column(
                     modifier = Modifier
                         .fillMaxSize()
@@ -226,17 +223,17 @@ private fun PlayerScreen(state: AppUiState, actions: UiActions) {
                         },
                         style = TextStyle(
                             color = Palette.accent,
-                            fontSize = 30.sp,
+                            fontSize = OriginalType.snap(30).sp,
                             fontWeight = FontWeight.Bold,
                         ),
                     )
                     BasicText(
                         text = snapshot.quality.ifEmpty { "quality —" } + " · " + snapshot.playerState.name,
-                        style = TextStyle(color = Palette.text, fontSize = 16.sp),
+                        style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(16).sp),
                     )
                     BasicText(
                         text = "the picture appears as soon as the first frame is rendered",
-                        style = TextStyle(color = Palette.dim, fontSize = 12.sp),
+                        style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(12).sp),
                     )
                 }
             }
@@ -254,13 +251,13 @@ private fun PlayerScreen(state: AppUiState, actions: UiActions) {
             Spacer(Modifier.width(12.dp))
             BasicText(
                 text = snapshot.summary,
-                style = TextStyle(color = Palette.text, fontSize = 13.sp),
+                style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(13).sp),
             )
         }
         BasicText(
             text = statusLine(snapshot),
-            style = TextStyle(color = Palette.dim, fontSize = 12.sp),
-            maxLines = 2,
+            style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(12).sp),
+            maxLines = 4,
         )
     }
 }
@@ -273,128 +270,23 @@ private fun statusLine(snapshot: PlaybackSnapshot): String =
         " channels=" + snapshot.channelCount +
         " digits='" + snapshot.digits + "'" +
         " last=" + snapshot.lastSwitch +
+        " availableTracks=" + snapshot.availableTracks.joinToString("|") +
+        " selectedTracks=" + snapshot.selectedTracks.joinToString("|") +
+        " videoFormat=" + (snapshot.videoFormat ?: "N_D") +
+        " decoderInit=" + (snapshot.decoderInit ?: "N_D") +
+        " errorCode=" + (snapshot.errorCode?.toString() ?: "N_D") +
+        " errorName=" + (snapshot.errorCodeName ?: "N_D") +
+        " errorCause=" + (snapshot.errorCause ?: "N_D") +
         (if (snapshot.error != null) " error=" + snapshot.error else "")
 
 // ---------------------------------------------------------------------- settings
 
 @Composable
 private fun SettingsScreen(state: AppUiState, actions: UiActions) {
-    val profile = state.profile
-    val revision = state.settingsRevision
-    if (profile == null) {
-        WaitingForProfile()
-        return
+    // No separate editing code or persistence, even if the development tabs return.
+    if (Ajustes924.legacy) {
+        ReproductorPanel(state, actions, {}, remember { FocusRequester() })
     }
-    val model = state.settingsModel ?: return
-    val gateStates = remember(profile, revision) {
-        model.gateStates(profile).associate { (spec, gate) -> spec.id to gate }
-    }
-    LazyColumn(
-        modifier = Modifier.fillMaxSize().padding(horizontal = 20.dp, vertical = 8.dp),
-    ) {
-        SettingsCatalog.sections.forEach { section ->
-            item(key = "section-" + section) { SectionHeader(section) }
-            items(SettingsCatalog.rowsIn(section), key = { it.id }) { spec ->
-                val gate = gateStates[spec.id]
-                val enabled = gate?.enabled ?: (spec.kind != SettingKind.INFO)
-                SettingRow(
-                    spec = spec,
-                    enabled = enabled,
-                    capabilityGated = gate != null,
-                    value = model.value(spec.id) ?: "",
-                    reason = gate?.reason,
-                    onActivate = {
-                        when (spec.kind) {
-                            SettingKind.TOGGLE -> actions.flipSetting(spec.id)
-                            SettingKind.CHOICE -> {
-                                if (spec.values.isNotEmpty()) {
-                                    val current = spec.values.indexOf(model.value(spec.id))
-                                    val next = spec.values[(current + 1) % spec.values.size]
-                                    actions.setSetting(spec.id, next)
-                                }
-                            }
-                            SettingKind.INFO -> Unit
-                        }
-                    },
-                )
-            }
-        }
-    }
-}
-
-@Composable
-private fun SettingRow(
-    spec: SettingSpec,
-    enabled: Boolean,
-    capabilityGated: Boolean,
-    value: String,
-    reason: String?,
-    onActivate: () -> Unit,
-) {
-    var focused by remember { mutableStateOf(false) }
-    val actionable = enabled && spec.kind != SettingKind.INFO
-    var modifier = Modifier
-        .fillMaxWidth()
-        .padding(vertical = 3.dp)
-    if (actionable) {
-        modifier = modifier
-            .onFocusChanged { focused = it.isFocused }
-            .clickable { onActivate() }
-    }
-    modifier = modifier
-        .background(if (enabled) Palette.panel else Palette.panel.copy(alpha = 0.35f))
-        .border(1.dp, if (focused) Palette.accent else Palette.line)
-        .padding(horizontal = 14.dp, vertical = 8.dp)
-    Column(modifier = modifier) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            BasicText(
-                text = spec.label,
-                style = TextStyle(
-                    color = if (enabled) Palette.text else Palette.dim,
-                    fontSize = 15.sp,
-                ),
-            )
-            BasicText(
-                text = if (spec.kind == SettingKind.TOGGLE && capabilityGated && !enabled) {
-                    "OFF"
-                } else {
-                    displayValue(spec, value)
-                },
-                style = TextStyle(
-                    color = if (enabled) Palette.accent else Palette.dim,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.Bold,
-                ),
-            )
-        }
-        BasicText(
-            text = spec.description,
-            style = TextStyle(color = Palette.dim, fontSize = 11.sp),
-            maxLines = 1,
-        )
-        if (!enabled) {
-            if (capabilityGated) {
-                BasicText(
-                    text = "DISABLED — " + (reason ?: "not supported by the device profile"),
-                    style = TextStyle(color = Palette.warn, fontSize = 11.sp),
-                    maxLines = 2,
-                )
-            } else {
-                BasicText(
-                    text = "read-only in this slice",
-                    style = TextStyle(color = Palette.dim, fontSize = 11.sp),
-                )
-            }
-        }
-    }
-}
-
-private fun displayValue(spec: SettingSpec, value: String): String = when (spec.kind) {
-    SettingKind.TOGGLE -> if (value == "true") "ON" else "OFF"
-    SettingKind.CHOICE, SettingKind.INFO -> value
 }
 
 // ---------------------------------------------------------------------- profile
@@ -416,7 +308,7 @@ private fun ProfileScreen(state: AppUiState, actions: UiActions) {
                 BasicText(
                     text = "probe: " + state.probeDurationMs + " ms" +
                         (if (state.probeError != null) " · FAILED: " + state.probeError else ""),
-                    style = TextStyle(color = Palette.text, fontSize = 13.sp),
+                    style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(13).sp),
                 )
             }
         }
@@ -455,7 +347,7 @@ private fun ProfileScreen(state: AppUiState, actions: UiActions) {
                 BasicText(
                     text = "WARNING: internal storage is below the estimated recording quota; " +
                         "recordings would be refused rather than silently truncated.",
-                    style = TextStyle(color = Palette.warn, fontSize = 12.sp),
+                    style = TextStyle(color = Palette.warn, fontSize = OriginalType.snap(12).sp),
                     maxLines = 3,
                 )
             }
@@ -506,7 +398,7 @@ private fun WaitingForProfile() {
     ) {
         BasicText(
             text = "probing the device before showing capabilities…",
-            style = TextStyle(color = Palette.accent, fontSize = 18.sp),
+            style = TextStyle(color = Palette.accent, fontSize = OriginalType.snap(18).sp),
         )
     }
 }
@@ -524,7 +416,7 @@ private fun ActionButton(label: String, onClick: () -> Unit) {
             .padding(horizontal = 16.dp, vertical = 8.dp),
         style = TextStyle(
             color = if (focused) Palette.accent else Palette.text,
-            fontSize = 14.sp,
+            fontSize = OriginalType.snap(14).sp,
             fontWeight = FontWeight.Bold,
         ),
     )
@@ -537,7 +429,7 @@ private fun SectionHeader(text: String) {
         modifier = Modifier.fillMaxWidth().padding(top = 14.dp, bottom = 6.dp),
         style = TextStyle(
             color = Palette.blue,
-            fontSize = 14.sp,
+            fontSize = OriginalType.snap(14).sp,
             fontWeight = FontWeight.Bold,
         ),
     )
@@ -555,12 +447,12 @@ private fun InfoRow(label: String, value: String) {
             BasicText(
                 text = label,
                 modifier = Modifier.width(230.dp),
-                style = TextStyle(color = Palette.accent, fontSize = 12.sp),
+                style = TextStyle(color = Palette.accent, fontSize = OriginalType.snap(12).sp),
             )
         }
         BasicText(
             text = value,
-            style = TextStyle(color = Palette.text, fontSize = 12.sp),
+            style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(12).sp),
             maxLines = 3,
         )
     }
@@ -571,7 +463,7 @@ private fun BodyText(text: String) {
     BasicText(
         text = text,
         modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
-        style = TextStyle(color = Palette.dim, fontSize = 12.sp),
+        style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(12).sp),
         maxLines = 4,
     )
 }

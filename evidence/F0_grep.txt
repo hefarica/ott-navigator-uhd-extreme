@@ -1,0 +1,312 @@
+F0 · 923AP · archivo Cristal-923-APE-90523-Lab.apk 576536624109eadbe2cfd42ab1afa3cedc49a8c2505b077d9c48c686b7cd60cd
+assets/lab-3.json 198448 d42cbdeacab28e30a810ddb09f6ce8e76c082cb4945939711900c50bfbc738c0
+assets/lab_bulletproof/lab-4.json 510171 a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87
+Referencia del LAB {"apk": "Cristal-921-APE-90521-Lab.apk", "min_sdk": 23, "package": "com.hfrc.ottnavigator.cristal921", "sha256": "66bcc14c6212ee8fca628e44c932f9843c2e1c14c69d02519105c8a00d2e82b6", "signed": true, "size_mb": 10.95, "target_sdk": 36, "version_code": 90521, "version_name": "921AP"}
+assets/lab_bulletproof/contours-4.json 1932 6599d9504ee9d2182e5008e3f764f03b463d41506c8e001068979edc2af043d8
+assets/lab_bulletproof/lut.bin 2048 81363a377e86193c02f66bda2fecd9375af442b6e5f65db7a587ca02091e8f17
+assets/lab_bulletproof/identidad.json 342 62c4a75a408d51aa9ef7c1186c52efd104eb85b12a635ee9157b9a589d28fcef
+Identidad {"base_sha256": "66bcc14c6212ee8fca628e44c932f9843c2e1c14c69d02519105c8a00d2e82b6", "certificate_sha256": "1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2", "package": "com.hfrc.ottnavigator.cristal923", "payload_sha256": "bc16df8550651650287a4f6e8d11b8990795f61bfe88893fa426660954690eb9", "version_code": 90523}
+classes.dex sha256 10b5ea707b0d00c63f2f89b543d21206fda2d0dda068b75fb221a2b54b75bee6 clases 8807
+classes2.dex sha256 47b679b3e498e4d4d55a7f0647fbdf19540174754adb6992890d98219c4a2612 clases 29
+classes3.dex sha256 57858805c2b26ebc238367d318d49d23fd3ba3d2b8ca18a29899a816ed4dc7d2 clases 6847
+classes4.dex sha256 3532eed5a5329e85cbd3d67a6cc4ba487835370a04108d6e37d3fa35cd3dacea clases 4459
+classes5.dex sha256 ba21373145e02e85c8f7304de6800bc39130fc99d0ed0e65b1412fa0258e8c7e clases 28
+classes6.dex sha256 6ad36a64e753ddf085ded439f1e502e50c1c31f202effc29641cec7828d75f5a clases 28
+classes7.dex sha256 aa8b9ac6eb7d3fdf0cc28d51686070f24e8d718d2d03a57c002b3e1de220f22f clases 26
+Total de clases DEX 20224
+com/hfrc/ottnavigator/lab/ incluyendo anidadas 22 sin signo $ 13
+Las rutas de la app se abrevian desde com/hfrc/ottnavigator/. Números de línea de baksmali 3.0.10.
+La app incluye com/hfrc/ottnavigator/ y cristal/. Los resultados de UI se limitan a rutas con /ui/.
+invoke = llamadas directas en todos los DEX, incluso internas. appinvoke = llamadas directas de la app.
+ui = coincidencias de uso o tipos en la UI. literal = campo o const-string exacto en la app.
+Un cero no excluye reflexión. Una referencia no acredita uso real. Se muestran hasta 14 ubicaciones por búsqueda.
+
+Declaraciones seleccionadas
+classes4/lab/AudioSync.smali:356  sample
+classes4/lab/LabBoot.smali:93  boot
+classes4/lab/LabBoot.smali:828  signed
+classes4/lab/LabIdentity.smali:365  valid
+classes4/uhdextreme/ingest/IngestController.smali:3966  loadEpg
+classes4/uhdextreme/ingest/IngestController.smali:4765  selectCategory
+classes4/uhdextreme/net/XmltvParser.smali:357  parse
+classes4/uhdextreme/net/XtreamClient.smali:1939  shortEpg
+classes4/uhdextreme/net/XtreamClient.smali:2127  xmltv
+classes4/uhdextreme/net/XtreamClient.smali:2164  xmltvUrl
+classes4/uhdextreme/net/XtreamUrls.smali:1608  xmltvUrl
+classes4/uhdextreme/playback/Lectura4.smali:134  active
+classes4/uhdextreme/playback/Lectura4.smali:416  parse
+
+=== LAB ===
+invoke        6  Lectura4;->active(
+    classes4/uhdextreme/playback/ContourLab.smali:585  prepare
+    classes4/uhdextreme/playback/ContourLab.smali:1143  enabled
+    classes4/uhdextreme/playback/ContourLab.smali:2953  report
+    classes4/uhdextreme/playback/ContourLab.smali:3562  sample
+    classes4/uhdextreme/playback/Flujo.smali:466  apply
+    classes4/uhdextreme/playback/LabStore.smali:475  refresh4$lambda$1
+invoke        2  Lectura4;->read(
+    classes4/uhdextreme/playback/LabStore.smali:531  refresh4$lambda$1
+    classes4/uhdextreme/playback/LabStore.smali:1181  choose
+invoke        1  Lectura4;->parse
+    classes4/uhdextreme/playback/Lectura4.smali:562  read
+invoke        1  LabIdentity;->valid(
+    classes4/lab/LabBoot.smali:848  signed
+invoke        1  LabBoot;->signed(
+    classes4/lab/Arranque.smali:205  scan
+invoke        0  LabBoot;->boot(
+invoke        6  TomaDna;->apply(
+    classes4/uhdextreme/playback/LabStore.smali:780  start$lambda$4
+    classes4/uhdextreme/playback/LabStore.smali:1668  importProfile
+    classes4/uhdextreme/playback/Lectura4.smali:566  read
+    classes4/uhdextreme/playback/TomaDna.smali:2822  bundled
+    classes4/uhdextreme/playback/TomaDna.smali:3462  classic
+    classes4/uhdextreme/playback/TomaDna.smali:3490  fallback
+invoke        9  Arranque;->current(
+    classes4/uhdextreme/playback/ContourLab.smali:567  prepare
+    classes4/uhdextreme/playback/Flujo.smali:450  apply
+    classes4/uhdextreme/playback/Flujo.smali:1645  preferCodecs
+    classes4/uhdextreme/playback/Flujo.smali:2096  prepare$lambda$0
+    classes4/uhdextreme/playback/Flujo.smali:2559  seal
+    classes4/uhdextreme/playback/Flujo.smali:4603  tick$app_baseDebug
+    classes4/uhdextreme/playback/LabStore.smali:485  refresh4$lambda$1
+    classes4/uhdextreme/playback/Lectura4.smali:166  active
+    classes4/uhdextreme/playback/Lectura4.smali:503  read
+invoke        0  Arranque;->start(
+invoke       58  LabStore;->
+    classes4/uhdextreme/AppGraph.smali:945  initialize
+    classes4/uhdextreme/playback/ApeLocal.smali:427  load
+    classes4/uhdextreme/playback/ApeLocal.smali:810  submit
+    classes4/uhdextreme/playback/Flujo.smali:2132  prepare$lambda$0
+    classes4/uhdextreme/playback/Flujo.smali:2735  seal
+    classes4/uhdextreme/playback/LabStore$$ExternalSyntheticLambda0.smali:25  run
+    classes4/uhdextreme/playback/LabStore$$ExternalSyntheticLambda1.smali:25  run
+    classes4/uhdextreme/playback/LabStore$$ExternalSyntheticLambda2.smali:25  newThread
+    classes4/uhdextreme/playback/LabStore.smali:122  $r8$lambda$A-v9VburC1mH532Apc_6oR1Stpw
+    classes4/uhdextreme/playback/LabStore.smali:130  $r8$lambda$AAYDJ6RTIhA-k_2bU7VpHOBaSOs
+    classes4/uhdextreme/playback/LabStore.smali:138  $r8$lambda$jBbtVdpQ-fqcf8_B-1Rq-eQEsfE
+    classes4/uhdextreme/playback/LabStore.smali:150  <clinit>
+    classes4/uhdextreme/playback/LabStore.smali:368  encrypted
+    classes4/uhdextreme/playback/LabStore.smali:729  start$lambda$4
+invoke        0  TomaDna;->load(
+literal       8  lab-3.json
+    classes4/uhdextreme/playback/LabStore.smali:217  bundled
+    classes4/uhdextreme/playback/LabStore.smali:873  start$lambda$4
+    classes4/uhdextreme/playback/LabStore.smali:1903  importProfile
+    classes4/uhdextreme/playback/LabStore.smali:2188  start
+    classes4/uhdextreme/playback/TomaDna.smali:78  [campo]
+    classes4/uhdextreme/playback/TomaDna.smali:2548  bundled
+    classes4/cristal/metadata/CristalMetadata.smali:1653  parseVerified
+    classes4/cristal/metadata/MetadataBridge.smali:576  initialize
+literal       7  lab_bulletproof/lab-4.json
+    classes4/uhdextreme/playback/LabStore.smali:181  <clinit>
+    classes4/uhdextreme/playback/LabStore.smali:465  refresh4$lambda$1
+    classes4/uhdextreme/playback/LabStore.smali:589  start$lambda$4
+    classes4/uhdextreme/playback/LabStore.smali:1134  choose
+    classes4/uhdextreme/playback/LabStore.smali:2180  start
+    classes4/uhdextreme/playback/Lectura4.smali:57  [campo]
+    classes4/uhdextreme/playback/Lectura4.smali:529  read
+literal      13  d42cbdeacab28e30a810ddb09f6ce8e76c082cb4945939711900c50bfbc738c0
+    classes4/uhdextreme/playback/ContourLab.smali:1131  enabled
+    classes4/uhdextreme/playback/ContourLab.smali:1508  load
+    classes4/uhdextreme/playback/TomaDna.smali:80  [campo]
+    classes4/uhdextreme/playback/TomaDna.smali:2588  bundled
+    classes4/uhdextreme/playback/TomaDna.smali:2734  bundled
+    classes4/cristal/flujo/ReservaLab.smali:7  [campo]
+    classes4/cristal/flujo/ReservaLab.smali:446  limitedTarget
+    classes4/cristal/metadata/CatalogStore.smali:145  <init>
+    classes4/cristal/metadata/CatalogStore.smali:2024  verify
+    classes4/cristal/metadata/CristalMetadata$Base.smali:127  <init>
+    classes4/cristal/metadata/CristalMetadata.smali:51  [campo]
+    classes6/cristal/voraz/Catalog.smali:25  [campo]
+    classes6/cristal/voraz/Wire.smali:1774  profile
+literal       8  a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87
+    classes4/lab/LabBoot.smali:874  signed
+    classes4/lab/LabIdentity.smali:15  [campo]
+    classes4/lab/LabIdentity.smali:513  valid
+    classes4/uhdextreme/playback/Lectura4.smali:59  [campo]
+    classes4/uhdextreme/playback/Lectura4.smali:156  active
+    classes4/uhdextreme/playback/Lectura4.smali:243  canonical
+    classes4/uhdextreme/playback/Lectura4.smali:465  parse
+    classes6/cristal/voraz/Wire.smali:1791  profile
+literal       3  66bcc14c6212ee8fca628e44c932f9843c2e1c14c69d02519105c8a00d2e82b6
+    classes4/lab/LabBoot.smali:906  signed
+    classes4/lab/LabIdentity.smali:7  [campo]
+    classes4/lab/LabIdentity.smali:409  valid
+
+=== AV ===
+invoke        0  AudioSync;->sample(
+invoke        0  AudioSync$Output;-><init>(
+invoke        3  AudioSync;->reset(
+    classes4/lab/AudioSync.smali:100  configure
+    classes4/uhdextreme/playback/Flujo.smali:1304  finish
+    classes4/uhdextreme/playback/Flujo.smali:3718  tick$app_baseDebug
+invoke        1  AudioSync;->unavailable(
+    classes4/uhdextreme/playback/Flujo.smali:4657  tick$app_baseDebug
+invoke        5  AvSyncGuard;->
+    classes4/lab/AudioSync.smali:80  clearMeasurements
+    classes4/lab/AudioSync.smali:252  configure
+    classes4/lab/AudioSync.smali:689  sample
+    classes4/lab/AvSyncGuard.smali:151  onSample
+    classes4/lab/AvSyncGuard.smali:380  onSample
+invoke        2  PlaybackController;->adjustAudio(
+    classes4/uhdextreme/ui/CrystalTvKt.smali:6092  CrystalTv$closeTrim
+    classes4/uhdextreme/ui/CrystalTvKt.smali:7075  CrystalTv$key
+invoke        2  ChannelAudioSync;->setRequestedMs(
+    classes4/uhdextreme/playback/PlaybackController.smali:15244  startPlayback
+    classes4/uhdextreme/playback/PlaybackController.smali:17252  adjustAudio
+invoke        0  SonicAudioProcessor;->setSpeed(
+
+=== EPG ===
+invoke        2  XtreamUrls;->xmltvUrl
+    classes4/uhdextreme/net/XtreamClient.smali:2149  xmltv
+    classes4/uhdextreme/net/XtreamClient.smali:2184  xmltvUrl
+invoke        0  XtreamClient;->xmltv(
+invoke        0  XtreamClient;->xmltvUrl(
+invoke        0  XtreamClient;->xmltv$default(
+invoke        3  XmltvParser;->parse
+    classes4/uhdextreme/net/XmltvParser.smali:913  parse
+    classes4/uhdextreme/net/XmltvParser.smali:918  parse
+    classes4/uhdextreme/net/XtreamClient.smali:2157  xmltv
+invoke        2  XtreamClient;->shortEpg
+    classes4/uhdextreme/ingest/IngestController.smali:1898  loadEpg$lambda$13
+    classes4/uhdextreme/net/XtreamClient.smali:1175  shortEpg$default
+invoke        1  MetadataClient;->fetch
+    classes4/uhdextreme/ingest/IngestController.smali:1272  connect$lambda$5$lambda$3
+invoke        0  XtreamClient;->getShortEpg
+invoke        3  IngestController;->loadEpg
+    classes4/uhdextreme/ingest/IngestController.smali:207  $r8$lambda$eeHN9X3QJSyUmCUbLKNBRLR36gw
+    classes4/uhdextreme/ingest/IngestController.smali:249  $r8$lambda$zSJle-eQsasiiGjete674hQ3SZs
+    classes4/uhdextreme/MainActivity$actions$1.smali:209  ingestLoadEpg
+invoke        2  DocumentBuilderFactory;->newInstance(
+    classes4/uhdextreme/module/ll/DashManifestParser.smali:363  parse
+    classes4/uhdextreme/net/XmltvParser.smali:381  parse
+literal       0  url-tvg
+literal       0  x-tvg-url
+literal       0  tvg-id
+literal       2  epg_channel_id
+    classes4/uhdextreme/net/XtreamLiveStream$Companion.smali:494  parse
+    classes4/uhdextreme/net/XtreamLiveStream.smali:214  <clinit>
+literal       0  disallow-doctype-decl
+
+=== UX ===
+ui           15  ->LazyColumn
+    classes4/uhdextreme/ui/IngestScreenKt.smali:1043  CategoriesPane
+    classes4/uhdextreme/ui/IngestScreenKt.smali:3164  EpgPane
+    classes4/uhdextreme/ui/IngestScreenKt.smali:17330  StreamsPane
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:5010  ControlsPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:5091  ControlsPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:6574  GuidePanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:6841  GuidePanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:12391  InfoPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:15516  LivePanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:29707  RadioPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:34102  ReproductorPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:37272  SearchPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:40475  SettingsPanel
+    classes4/uhdextreme/ui/UhdAppKt.smali:5534  ProfileScreen
+ui            0  ->rememberSaveable
+ui            0  ->rememberLazyListState
+ui            0  LazyListState;->scrollToItem
+ui            0  LazyListState;->animateScrollToItem
+ui            0  LazyListState;->requestScrollToItem
+ui           15  Landroidx/compose/foundation/lazy/LazyListState;
+    classes4/uhdextreme/ui/IngestScreenKt.smali:1043  CategoriesPane
+    classes4/uhdextreme/ui/IngestScreenKt.smali:3164  EpgPane
+    classes4/uhdextreme/ui/IngestScreenKt.smali:17330  StreamsPane
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:5010  ControlsPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:5091  ControlsPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:6574  GuidePanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:6841  GuidePanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:12391  InfoPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:15516  LivePanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:29707  RadioPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:34102  ReproductorPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:37272  SearchPanel
+    classes4/uhdextreme/ui/OriginalHomeKt.smali:40475  SettingsPanel
+    classes4/uhdextreme/ui/UhdAppKt.smali:5534  ProfileScreen
+appinvoke     0  Surface;->setFrameRate
+appinvoke     3  Display;->getMode(
+    classes4/uhdextreme/playback/UhdPlayerViewConfig.smali:125  apply
+    classes4/uhdextreme/ui/MatchCadenceKt$MatchCadence$3$1.smali:324  invokeSuspend
+    classes5/uhdextreme/playback/RefreshHost.smali:670  tick
+appinvoke     1  IngestController;->selectCategory(
+    classes4/uhdextreme/MainActivity$actions$1.smali:405  ingestSelectCategory
+appinvoke     0  IngestController;->selectStream(
+appinvoke     0  MediaMuxer;->
+appinvoke     0  MediaRecorder;->
+literal       1  hud_style
+    classes4/uhdextreme/settings/SettingsCatalog.smali:308  <clinit>
+literal       1  audio_delay_ms
+    classes4/uhdextreme/settings/SettingsCatalog.smali:366  <clinit>
+literal       1  remove_sd
+    classes4/uhdextreme/settings/SettingsCatalog.smali:511  <clinit>
+literal       1  favorites_first
+    classes4/uhdextreme/settings/SettingsCatalog.smali:540  <clinit>
+literal       1  merge_categories
+    classes4/uhdextreme/settings/SettingsCatalog.smali:571  <clinit>
+literal       1  guide_catchup
+    classes4/uhdextreme/settings/SettingsCatalog.smali:600  <clinit>
+literal       1  decoder_instances
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1268  <clinit>
+literal       3  auto_frame_rate
+    classes4/uhdextreme/settings/SettingsCatalog.smali:221  <clinit>
+    classes4/uhdextreme/ui/ReproductorCatalog.smali:663  <clinit>
+    classes5/uhdextreme/playback/RefreshHost.smali:131  configure
+literal       1  Settings (gated)
+    classes4/uhdextreme/ui/UhdAppKt.smali:8841  TabRow
+literal       0  Sin tele-guía EPG
+literal       5  ml_upscaling
+    classes4/uhdextreme/compat/SettingsGate.smali:96  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:262  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1006  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:658  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:668  <clinit>
+literal       0  ml_x4
+literal       0  sharpen
+literal       5  hdr10_output
+    classes4/uhdextreme/compat/SettingsGate.smali:84  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:272  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1145  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:809  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:819  <clinit>
+literal       5  hlg_output
+    classes4/uhdextreme/compat/SettingsGate.smali:88  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:274  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1164  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:840  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:850  <clinit>
+literal       5  dolby_vision_output
+    classes4/uhdextreme/compat/SettingsGate.smali:82  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:276  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1189  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:869  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:879  <clinit>
+literal       5  multiview
+    classes4/uhdextreme/compat/SettingsGate.smali:98  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:288  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1359  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1055  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1065  <clinit>
+literal       5  picture_in_picture
+    classes4/uhdextreme/compat/SettingsGate.smali:102  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:290  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1386  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1086  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1096  <clinit>
+literal       5  upscale_to_4k
+    classes4/uhdextreme/compat/SettingsGate.smali:114  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:294  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1440  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1146  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1156  <clinit>
+literal       5  cast_media_session
+    classes4/uhdextreme/compat/SettingsGate.smali:80  [campo]
+    classes4/uhdextreme/compat/SettingsGate.smali:258  <clinit>
+    classes4/uhdextreme/compat/SettingsGate.smali:1521  states
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1237  <clinit>
+    classes4/uhdextreme/settings/SettingsCatalog.smali:1247  <clinit>
+literal       2  recording
+    classes4/uhdextreme/settings/SettingsCatalog.smali:424  <clinit>
+    classes4/uhdextreme/ui/UhdAppKt.smali:5375  ProfileScreen
+
+Clases LAB Anatomy, AnatomySelfScan, AnatomySource, AndroidAnatomySource, Arranque, Arranque$$ExternalSyntheticLambda0, AudioSync, AudioSync$Output, AudioSync$Pcm, AvSyncGuard, AvSyncGuard$Decision, AvSyncGuard$Policy, EdgeLut, LabBoot, LabBoot$Profile, LabBoot$Resolved, LabBoot-IA, LabBulletproof, LabBulletproof$Loaded, LabIdentity, PolicyEngine, PolicyEngine$$ExternalSyntheticLambda0

@@ -1,0 +1,3 @@
+PASS EPG checks=2883 JVM, HTTP simulado sin red
+PASS XMLTV bytes=209715200 channels=28000 programmes=457763 badTimes=0 parserMs=1951 Java=21.0.13.1
+peakRssBytes=53878784 source=proc-self-status-VmHWM

@@ -1,0 +1,25 @@
+Python 3.12.16
+test_ambiguous_normalized_name (__main__.AdapterTests.test_ambiguous_normalized_name) ... ok
+test_analyze_gzip_bom_cp1252_doctype_entities_overlap (__main__.AdapterTests.test_analyze_gzip_bom_cp1252_doctype_entities_overlap) ... ok
+test_bad_args_and_path_redacted (__main__.AdapterTests.test_bad_args_and_path_redacted) ... ok
+test_coverage_threshold_and_duplicates (__main__.AdapterTests.test_coverage_threshold_and_duplicates) ... ok
+test_empty_catalogue_no_coverage (__main__.AdapterTests.test_empty_catalogue_no_coverage) ... ok
+test_fetch_positional_and_hidden_with_mock_transport (__main__.AdapterTests.test_fetch_positional_and_hidden_with_mock_transport) ... ok
+test_http_401_no_credentials_in_errors (__main__.AdapterTests.test_http_401_no_credentials_in_errors) ... ok
+test_limit_compressed_and_decompressed (__main__.AdapterTests.test_limit_compressed_and_decompressed) ... ok
+test_no_catalogue_no_invented_coverage (__main__.AdapterTests.test_no_catalogue_no_invented_coverage) ... ok
+test_no_terminal_must_not_echo (__main__.AdapterTests.test_no_terminal_must_not_echo) ... ok
+test_redirect_is_not_followed (__main__.AdapterTests.test_redirect_is_not_followed) ... ok
+test_rollback_and_invalid_documents (__main__.AdapterTests.test_rollback_and_invalid_documents) ... ok
+test_split_entity_and_cdata (__main__.AdapterTests.test_split_entity_and_cdata) ... ok
+test_timeout_retries_twice (__main__.AdapterTests.test_timeout_retries_twice) ... ok
+test_timezone_and_invalid_dates (__main__.AdapterTests.test_timezone_and_invalid_dates) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.030s
+
+OK
+1c2c5e033255cc3c2f10263c242c852f104d442e73193d5e1a9bbabe4d8c48fd  upload/epg_adapter (1).py
+ba3c31f780d44a40c7b76ff6ea0b14f9331407632af8f61afc4704acc527e72f  herr924/epg/epg_adapter.py
+ca3b8e30924c389294d41f20cd4e56af53a117c1e51abc5617026082609c173e  herr924/epg/test_epg_adapter.py
+ae86b544ecb75c75e24a161e0c7b54a26a3137a7535e2e92a3fd912eb8e1dc13  herr924/epg/presion_local.py

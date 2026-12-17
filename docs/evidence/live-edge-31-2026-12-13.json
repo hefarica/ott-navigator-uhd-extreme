@@ -1,0 +1,131 @@
+{
+  "ev_id": "CRISTAL-XIAOMI-RETORNO-31-20261213",
+  "date": "2026-12-13",
+  "time_zone": "America/Bogota",
+  "source": {
+    "commit": "85e7b04299c8f61d496e3edd59a48af9059bd537",
+    "base": "01a10dc10db7bfa6ac42b949cfd7455f7a18bf61",
+    "tag": "xiaomi-retorno-31-20261213",
+    "app_tree": "06557ea0fc10abf43bcf6b18917ffef428b495b4",
+    "packaged_delta_files_verified": 14
+  },
+  "installed": {
+    "device": "MiTV-AFMU1",
+    "api": 34,
+    "abi": "armeabi-v7a",
+    "variant": "baseDebug",
+    "bytes": 13602997,
+    "sha256": "E8BA1AA8B986FE7D8BCAC88D8255546DA7599F25E82FBB9463D80D4E94AAC949",
+    "same_signing_certificate": true,
+    "replace_in_place": true
+  },
+  "local_test": {
+    "tasks": [
+      ":core:mechanics:test",
+      ":core:compat:test",
+      ":core:player:test",
+      ":core:modules:test",
+      ":core:net:testDebugUnitTest",
+      ":qoe:api:test",
+      ":qoe:otel:testDebugUnitTest",
+      ":qoe:conviva:testDebugUnitTest",
+      ":qoe:conviva:testReleaseUnitTest",
+      ":module:shaders:testDebugUnitTest",
+      ":module:ll:testDebugUnitTest",
+      ":module:vvc:testDebugUnitTest",
+      ":module:lua:testDebugUnitTest",
+      ":app:testBaseDebugUnitTest",
+      ":app:assembleBaseDebug"
+    ],
+    "original_s": 35,
+    "rerun_s": 156,
+    "exit": 0,
+    "total": 1093,
+    "passed": 1067,
+    "skipped": 26,
+    "failed": 0
+  },
+  "rebuild": {
+    "sha256": "B3B0E58493A00D318A7C61F5673B45BB8E97C805F7754D049600164C472745B3",
+    "non_signature_entries": 434,
+    "changed_entries": [
+      "classes4.dex"
+    ],
+    "different_disassemblies_after_normalizing_offsets": [
+      "CrystalTvKt",
+      "IngestScreenKt",
+      "OriginalHomeKt$OriginalHome$10",
+      "OriginalHomeKt",
+      "UhdAppKt"
+    ],
+    "byte_identical": false,
+    "installed": false
+  },
+  "catalog": {
+    "login_ms": 2620,
+    "preview_ms": 2763,
+    "preview_count": 96,
+    "cache_ms": 4032,
+    "cache_count": 26568,
+    "index_ms": 1198
+  },
+  "live": {
+    "selection": "Ziggo Sport 1 HD",
+    "first_request_local": "13:47:16.656",
+    "first_frame_ms": 5913,
+    "video": "video/avc",
+    "input": [
+      1280,
+      720
+    ],
+    "surface": [
+      3840,
+      2160
+    ],
+    "route": "ACTIVE",
+    "audio": "audio/mp4a-latm",
+    "pcm": true,
+    "progress": [
+      {
+        "sample_local": "13:47:43.040",
+        "position_ms": 20137,
+        "video_frames": 1014,
+        "decoder_drops": 100,
+        "audio_frames": 881
+      },
+      {
+        "sample_local": "13:48:06.416",
+        "position_ms": 43504,
+        "video_frames": 2160,
+        "decoder_drops": 537,
+        "audio_frames": 1888
+      }
+    ],
+    "last_stats_before_zap": {
+      "sample_local": "13:48:06.564",
+      "player_state": "PLAYING",
+      "buffer_ms": 23938
+    },
+    "next_request_local": "13:48:07.001",
+    "lip_sync_verified": false,
+    "native_4k": false
+  },
+  "controlled_eof": {
+    "scope": "Ensayo anterior con el mismo binario y otra señal. El intervalo hasta el primer cuadro nuevo incluye tiempo que aún cubría el búfer.",
+    "initial_reserve_ms": 19191,
+    "warm_ms": 1610,
+    "prefix_bytes": 66475,
+    "remaining_ms": 17692,
+    "to_new_frame_ms": 3295,
+    "skipped_samples": 573
+  },
+  "limits": [
+    "Una sola emisión comprobada tras el retorno. El cambio de versión y la variación del tiempo de respuesta coinciden. La causa de la indisponibilidad anterior sigue abierta.",
+    "Se observaron pérdidas de cuadros. La presencia de PCM y el avance de los contadores no acreditan el sincronismo labial.",
+    "La guía por lotes y el control Lua posterior se conservan por separado."
+  ],
+  "alternatives": {
+    "qoe_lua": "ee0306a0acb08b821c90836939c8207033e1889e",
+    "epg_snapshot": "83fd240ef5b1d4327284099be9b2c5f142b87928"
+  }
+}

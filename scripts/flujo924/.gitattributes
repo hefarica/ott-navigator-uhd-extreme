@@ -1,0 +1,3 @@
+lab/*.json -text
+lab/*.bin -text
+huellas.json -text

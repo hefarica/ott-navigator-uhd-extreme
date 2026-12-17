@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Shaka</title>
+<script src="shaka-player.compiled.js"></script></head>
+<body style="margin:0;background:#000"><video id="v" autoplay playsinline style="width:100vw;height:100vh"></video>
+<script>
+function N(x,f){try{return window.UhdNative&&UhdNative[x]?UhdNative[x](String(f)):0}catch(e){return 0}}
+function go(){
+  shaka.polyfill.installAll();
+  if(!shaka.Player.isBrowserSupported()){N('onError','MSE no soportado en esta WebView');return}
+  var v=document.getElementById('v'),p=new shaka.Player();
+  p.attach(v);
+  p.configure({streaming:{lowLatencyMode:true,rebufferingGoal:1,bufferingGoal:3},abr:{defaultBandwidthEstimate:25000000}});
+  var u=decodeURIComponent(location.hash.replace(/^#url=/,''));
+  p.load(u).then(function(){N('onReady',u.slice(0,60))}).catch(function(e){N('onError',e.code||e)});
+}
+if(document.readyState==='complete')go();else window.addEventListener('load',go);
+</script></body></html>

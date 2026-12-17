@@ -50,19 +50,22 @@ class UrlConnectionHttpTransport : HttpTransport {
                 ?: throw IngestException.transport("the URL did not open an HTTP connection")
             connection.requestMethod = "GET"
             connection.connectTimeout = connectTimeoutMs
-            connection.readTimeout = readTimeoutMs
+            val dna = TomaNet.enabled
+            connection.readTimeout = if (dna) Resource.API.timeout else readTimeoutMs
             connection.instanceFollowRedirects = true
             connection.setRequestProperty("Accept", "application/json, application/xml, text/xml, audio/x-mpegurl, */*")
             connection.setRequestProperty("User-Agent", USER_AGENT)
-            for ((name, value) in headers) connection.setRequestProperty(name, value)
+            val outgoing = if(dna) ReglasHttp.headers(Resource.API,TomaNet.headers(Resource.API,headers)) else headers
+            for ((name, value) in outgoing) connection.setRequestProperty(name, value)
 
             val status = connection.responseCode
+            if (dna) TomaNet.status(status)
             val stream: InputStream = if (status in 200..299) {
                 connection.inputStream
             } else {
-                connection.errorStream ?: connection.inputStream
+                connection.errorStream
             }
-            val body = readBounded(stream, maxBodyBytes)
+            val body = readBounded(if (dna && stream != null) TomaNet.decode(stream,connection.contentEncoding) else stream, maxBodyBytes)
             val contentType = connection.contentType
             return HttpResponse(status, body, contentType)
         } catch (e: IngestException) {

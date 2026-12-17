@@ -1,0 +1,29 @@
+openjdk version "21.0.13.1" 2026-11-17
+OpenJDK Runtime Environment (build 21.0.13.1+2-1-deb13u1-Debian)
+OpenJDK 64-Bit Server VM (build 21.0.13.1+2-1-deb13u1-Debian, mixed mode, sharing)
+Python 3.12.16
+SQLite 3.55.0
+GuidePolicyTest PASS 22
+test_28000_unique_streams_and_strict_12h_boundary (__main__.TestGuideDb.test_28000_unique_streams_and_strict_12h_boundary) ... ok
+test_duplicate_does_not_double_count (__main__.TestGuideDb.test_duplicate_does_not_double_count) ... ok
+test_half_open_and_stream_coverage (__main__.TestGuideDb.test_half_open_and_stream_coverage) ... ok
+test_index_and_compiled_bindings (__main__.TestGuideDb.test_index_and_compiled_bindings) ... ok
+test_swap_account_and_expire (__main__.TestGuideDb.test_swap_account_and_expire) ... ok
+test_three_days_purge_and_pattern_preservation (__main__.TestGuideDb.test_three_days_purge_and_pattern_preservation) ... ok
+test_wal_preserves_old_after_interrupted_stream (__main__.TestGuideDb.test_wal_preserves_old_after_interrupted_stream) ... ok
+test_whole_cache_disabled_for_other_accounts (__main__.TestGuideDb.test_whole_cache_disabled_for_other_accounts) ... ok
+
+----------------------------------------------------------------------
+Ran 8 tests in 0.031s
+
+OK
+base IngestController.kt f548ac15892566d50b61cf76eeee37d671d4509c1160f9b4965aee998a573f65
+F3 IngestController.kt e9a20700ed8b517f1f57d189abebdaf1464c8155437c3db6274e6e668b5c984d
+base IngestController.kt f548ac15892566d50b61cf76eeee37d671d4509c1160f9b4965aee998a573f65
+F3 IngestController.kt e9a20700ed8b517f1f57d189abebdaf1464c8155437c3db6274e6e668b5c984d
+Idempotent 923 -> F3 source transform PASS
+cddb987d4e9535e4e6cf3ea2823ac2b2995c4306c5fb89a0d5f4f1948d2d1d47  guia924/src/EpgRepository.kt
+4f4cd0f01577b271faffaac6bc1a7b0fd2af3c31436313da7e7778afa93cf53e  guia924/src/GuideDb.kt
+252493ae9e477c93270f5b5475ae4f1b10d1c4dfd89f94b6bdff9e6f0d724c65  guia924/src/GuidePolicy.java
+e9a20700ed8b517f1f57d189abebdaf1464c8155437c3db6274e6e668b5c984d  guia924/src/IngestController.kt
+7c8efd34b896f827535a88febaece978dd5e317b9c25943bc033c8ddbe1050e9  guia924/integrar.py

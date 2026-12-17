@@ -100,6 +100,18 @@ object UhdSurfacePolicy {
 object UhdPlayerViewConfig {
     fun apply(view: PlayerView) {
         view.resizeMode = AspectRatioFrameLayout.RESIZE_MODE_FIT
+        // Android TV can composite a 1080p UI over a UHD SurfaceView buffer.
+        // Request the larger video buffer only when the active physical mode supports it.
+        val surface = view.videoSurfaceView as? android.view.SurfaceView
+        if (surface != null && android.os.Build.VERSION.SDK_INT >= 23) {
+            val manager = view.context.getSystemService(android.content.Context.DISPLAY_SERVICE)
+                as android.hardware.display.DisplayManager
+            val mode = manager.getDisplay(android.view.Display.DEFAULT_DISPLAY)?.mode
+            if (mode != null && mode.physicalWidth >= UhdGeometryResolver.CANVAS_WIDTH &&
+                mode.physicalHeight >= UhdGeometryResolver.CANVAS_HEIGHT) {
+                surface.holder.setFixedSize(UhdGeometryResolver.CANVAS_WIDTH, UhdGeometryResolver.CANVAS_HEIGHT)
+            }
+        }
         // Media3 1.8.1 PlayerView has no public setAspectRatio(float); its first child is the
         // public AspectRatioFrameLayout used for the video surface. Forcing it to 16:9 keeps a
         // 4:3 source on the 1920x1080 surface instead of shrinking it to 1440x1080.

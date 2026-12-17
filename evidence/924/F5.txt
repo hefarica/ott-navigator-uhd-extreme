@@ -1,0 +1,116 @@
+﻿Hash 923AP de entrada = 576536624109eadbe2cfd42ab1afa3cedc49a8c2505b077d9c48c686b7cd60cd
+APK 924 = a053fed44b3e52d6b6f3b35510d107ae7a0358197b4728a0b1dc4571a7b62cbd
+Payload = c8965fc82c71ed1bac9b3e053595ee2931bb8cb1c2f432b0f87d3d49ceed4887
+GRADLE-LOCK acquired after 96ms; tasks: :app:testBaseDebugUnitTest :core:net:testDebugUnitTest :app:classpath924
+BUILD SUCCESSFUL in 43s
+142 actionable tasks: 7 executed, 135 up-to-date
+GRADLE-LOCK released; exit=0
+CERTIFICATE MATCH 923AP 1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2
+LAB4 923AP -> 924 {'lab-4.json': '6a9d08dc7e090d8ce8ce2b18730df7e4760a5c18a3aec00500c7797451df4f1f', 'lut.bin': '81363a377e86193c02f66bda2fecd9375af442b6e5f65db7a587ca02091e8f17', 'contours-4.json': '1360431125442e3caa7c04f4ff97e63bb114f68fab4c6ec9d66eaa1a5b079f68'}
+References OK incoming=530 outgoing=21103 Voraz=8
+DEX [classes.dex, classes4.dex, classes6.dex, classes7.dex] classes=20362 selected=709
+PASS Cristal-924-APE-90524-Lab.apk a053fed44b3e52d6b6f3b35510d107ae7a0358197b4728a0b1dc4571a7b62cbd 709 selected
+Verified using v1 scheme (JAR signing): true
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): true
+Signer #1 certificate SHA-256 digest: 1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2
+Signer #1 public key SHA-256 digest: b4548be208b2814e9b571a8f14ba6caa6178682369b895c83c6234d522c41567
+Gradle app {'tests': 564, 'failures': 0, 'errors': 0, 'skipped': 0}
+Gradle core/net {'tests': 82, 'failures': 0, 'errors': 0, 'skipped': 0}
+TOMA NATIVE PASS version=Cristal 9.6 LAB BULLETPROOF TOMA 3.1 (APK 923) profiles=12 override=12s invalid=rejected
+JVM test only. Simulated HEVC 10-bit, AVC, AV1, HDR. No Android runtime.
+apk_sha256=a053fed44b3e52d6b6f3b35510d107ae7a0358197b4728a0b1dc4571a7b62cbd
+payload_sha256=c8965fc82c71ed1bac9b3e053595ee2931bb8cb1c2f432b0f87d3d49ceed4887
+certificate_v1_sha256=1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2
+dex_definitions=20362
+identity_sha256=9f81e0dcf98a2e16b7874a15cdea5bbfb0074cae72041b714ebc8f5160116e42
+lab_sha256=6a9d08dc7e090d8ce8ce2b18730df7e4760a5c18a3aec00500c7797451df4f1f
+lut_sha256=81363a377e86193c02f66bda2fecd9375af442b6e5f65db7a587ca02091e8f17
+contours_sha256=1360431125442e3caa7c04f4ff97e63bb114f68fab4c6ec9d66eaa1a5b079f68
+OK 1  manifest package
+OK 2  manifest version
+OK 3  actual v1 signer
+OK 4  self scan SHA-256
+OK 5  independent payload digest
+OK 6  923AP base
+OK 7  924 file SHA is distinct from the signed base
+OK 8  identity payload
+OK 9  LabIdentity.valid
+OK 10  policy source SHA
+OK 11  policy source version
+OK 12  DEX class com.hfrc.ottnavigator.lab.LabBoot
+OK 13  DEX class com.hfrc.ottnavigator.lab.LabIdentity
+OK 14  DEX class com.hfrc.ottnavigator.lab.Arranque
+OK 15  DEX class com.hfrc.ottnavigator.lab.Anatomy
+OK 16  DEX class com.hfrc.ottnavigator.lab.AnatomySelfScan
+OK 17  DEX class com.hfrc.ottnavigator.lab.AnatomySource
+OK 18  DEX class com.hfrc.ottnavigator.lab.AndroidAnatomySource
+OK 19  DEX class com.hfrc.ottnavigator.lab.EdgeLut
+OK 20  DEX class com.hfrc.ottnavigator.lab.LabBulletproof
+OK 21  DEX class com.hfrc.ottnavigator.lab.PolicyEngine
+OK 22  DEX class com.hfrc.ottnavigator.uhdextreme.playback.TomaDna
+OK 23  DEX class com.hfrc.ottnavigator.uhdextreme.playback.Lectura4
+OK 24  DEX class com.hfrc.ottnavigator.uhdextreme.playback.LabStore
+OK 25  DEX class com.hfrc.ottnavigator.uhdextreme.playback.Flujo
+OK 26  DEX class cristal.voraz.Wire
+OK 27  DEX class cristal.entrega.KrystalDeliverySelector
+OK 28  DEX class cristal.entrega.DeliveryEvidence
+OK 29  DEX class androidx.media3.exoplayer.hls.HlsMediaSource
+OK 30  DEX class androidx.media3.exoplayer.hls.playlist.HlsPlaylistParser
+OK 31  DEX class androidx.media3.exoplayer.dash.DashMediaSource
+OK 32  DEX class androidx.media3.exoplayer.dash.manifest.DashManifestParser
+OK 33  DEX class androidx.media3.extractor.mp4.FragmentedMp4Extractor
+OK 34  DEX class androidx.media3.extractor.ts.TsExtractor
+OK 35  DEX class com.hfrc.ottnavigator.uhdextreme.module.ll.LiveConfigFactory
+OK 36  repeatable fingerprint
+fingerprint_jvm=a1326577fe319ce33241119d5ee91609003e38a6d21c764b649f07b42ea3fbe6
+OK 37  LabBoot.signed: LAB 4 activo
+OK 38  loaded LAB
+OK 39  all 12 profiles
+OK 40  codec order
+OK 41  LUT combo of simulated decoder set and packaged modules
+OK 42  LL/HLS + TS fallback
+routes=[ll_hls, dash_ll, hls_fmp4, hls_ts, dash, mpeg_ts]
+OK 43  profile P0
+OK 44  profile P0.5
+OK 45  profile P1
+OK 46  profile P1.5
+OK 47  profile P2
+OK 48  profile P2.5
+OK 49  profile P3
+OK 50  profile P3.5
+OK 51  profile P4
+OK 52  profile P4.5
+OK 53  profile P5
+OK 54  profile P5.5
+OK 55  capabilities affect fingerprint
+OK 56  no HEVC or AV1 decoder
+OK 57  missing LL parser
+OK 58  reject changed LAB + TS fallback
+OK 59  reject changed LUT + TS fallback
+OK 60  reject changed contours + TS fallback
+OK 61  reject missing identity + TS fallback
+OK 62  reject bad payload + TS fallback
+OK 63  reject missing signer + TS fallback
+OK 64  reject base passed as final file + TS fallback
+OK 65  reject wrong version + TS fallback
+OK 66  reject wrong package + TS fallback
+OK 67  fresh JVM before Arranque
+OK 68  blocked before verification
+OK 69  Arranque.current
+OK 70  Arranque.summary
+Arranque.summary JVM = LAB 4 activo · 12 perfiles · HEVC sí · 10 bits sí · AV1 sí · HDR compatible sí · LUT 255 · reserva de referencia 12.0 s
+OK 71  blocked until TomaDna.apply
+OK 72  Lectura4.NAME
+OK 73  Lectura4.PIN
+OK 74  Lectura4.CONTOURS
+OK 75  raw signed digest retained after canonicalization
+OK 76  Toma rules match profiles
+OK 77  TomaDna.apply returned parsed policy
+OK 78  TomaDna.active is the parsed receipt
+OK 79  Lectura4.active() == true
+OK 80  invalid proof wins over previously valid receipt
+OK 81  fallback summary
+OK 82  re-verified identity
+OK 83  APK unchanged
+PASS independent_checks=83 required_dex_classes=24

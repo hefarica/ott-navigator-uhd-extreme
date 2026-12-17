@@ -309,7 +309,16 @@ class MainActivity : ComponentActivity() {
 
     override fun onUserLeaveHint() {
         super.onUserLeaveHint()
-        if (AppGraph.pipEnabled() && AppGraph.ui.playback.active) enterPipIfPossible()
+        // Home (intencion de salir): PiP la conserva; si no, se frena la reproduccion.
+        if (AppGraph.pipEnabled() && AppGraph.ui.playback.active) {
+            enterPipIfPossible()
+            return
+        }
+        if (AppGraph.controller != null || AppGraph.ui.playback.active) {
+            runCatching {
+                startService(Intent(this, PlaybackService::class.java).setAction(PlaybackService.ACTION_STOP))
+            }
+        }
     }
 
     // ------------------------------------------------------------------ probe / playback wiring
@@ -427,7 +436,7 @@ class MainActivity : ComponentActivity() {
                 MediaSpec(
                     url = request.url,
                     format = request.format,
-                    meta = ContentMeta(title = request.label, live = true, advertisedFps = request.advertisedFps),
+                    meta = ContentMeta(title = request.label, live = true),
                 ),
                 profile,
             )

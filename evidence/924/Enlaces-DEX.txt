@@ -1,0 +1,45 @@
+Static references only; offsets in DEX code units. No playback measured.
+file=d64e8b89dfdaa4208a3143dee25fd3057872cd1f3e37cf3d81296083178fcb1c dex=7 classes=20406
+classes.dex 761f97ac5aabfcb099d46ac7d3d9a515ebaba668dd2f4b2887d32ca60d7d9adc
+classes2.dex 47b679b3e498e4d4d55a7f0647fbdf19540174754adb6992890d98219c4a2612
+classes3.dex 57858805c2b26ebc238367d318d49d23fd3ba3d2b8ca18a29899a816ed4dc7d2
+classes4.dex 5893f85d2fd1da431e81a79908353359de0c37d1b7960b66faea09fff612222d
+classes5.dex ba21373145e02e85c8f7304de6800bc39130fc99d0ed0e65b1412fa0258e8c7e
+classes6.dex be50a08d35b03cbf0bbb5d0f059f07397b087d8ec26b361afa054d832a06ace4
+classes7.dex afa466dae1c16d6b0753e107e6472c16aa4be99aa7867ed6bdb5b66846fe7c38
+Flujo.prepare                       2 Lcristal/voraz/Wire;->init @0 Lcristal/krystal/Lab;->init @45
+Arranque.init                       2 Lcom/hfrc/ottnavigator/uhdextreme/playback/Flujo;->prepare @25 Lcristal/metadata/MetadataBridge;->prepare @18
+LabBoot.signed                      1 Lcom/hfrc/ottnavigator/lab/Arranque;->scan @43
+LabStore.refresh4                   2 Lcom/hfrc/ottnavigator/uhdextreme/playback/Flujo;->prepare$lambda$5 @28 Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->start$lambda$4 @235
+Lectura4.read                       2 Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->refresh4$lambda$1 @56 Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->choose @90
+Lectura4.active                     7 Lcom/hfrc/ottnavigator/uhdextreme/playback/ContourLab;->prepare @13 Lcom/hfrc/ottnavigator/uhdextreme/playback/ContourLab;->enabled @29 Lcom/hfrc/ottnavigator/uhdextreme/playback/ContourLab;->report @10
+Flujo.beforeFrame                   1 Lcom/hfrc/ottnavigator/uhdextreme/playback/RefreshHost;->frame @38
+OutputClocks.state                  2 Lcom/hfrc/ottnavigator/lab/OutputClocks;->state @10 Lcom/hfrc/ottnavigator/uhdextreme/playback/Flujo$startAv$task$1;->run @151
+AudioSync.sample                    1 Lcom/hfrc/ottnavigator/lab/OutputClocks;->sample @309
+PlaybackController.adjustAudio      3 Lcom/hfrc/ottnavigator/uhdextreme/playback/Flujo;->startAv$lambda$3 @60 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt;->CrystalTv$closeTrim @26 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt;->CrystalTv$key @131
+AvTrace.offer                       1 Lcom/hfrc/ottnavigator/uhdextreme/playback/Flujo$startAv$task$1;->run @232
+ZapSession.request                  1 Lcom/hfrc/ottnavigator/uhdextreme/playback/PlaybackController;->startPlayback @7
+ZapSession.first                    1 Lcom/hfrc/ottnavigator/uhdextreme/playback/PlaybackController$bindPlayer$3;->onRenderedFirstFrame @22
+Flujo.zapLinear                     1 Lcom/hfrc/ottnavigator/uhdextreme/playback/PlaybackController;->buildMediaSource @90
+EpgRepository.connect               1 Lcom/hfrc/ottnavigator/uhdextreme/ingest/IngestController;->connect$lambda$7$lambda$6 @41
+XtreamClient.xmltvUrl               1 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->download @16
+EpgDownload.fetch                   1 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->download$fetch @11
+EpgParser.parse                     1 Lcom/hfrc/ottnavigator/uhdextreme/epg/GuideDb;->replace @263
+GuideDb.replace                     1 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->download$fetch$lambda$20 @27
+EpgRepository.guideFor              2 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->select$lambda$37$page @19 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt$CrystalTv$5$1$result$1;->invokeSuspend @45
+EpgRepository.checkDue              1 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt$CrystalTv$3$1;->invokeSuspend @33
+GuidePolicy.due                     1 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->checkDue @37
+GuidePolicy.next                    3 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->schedule$lambda$17 @126 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->schedule$lambda$17 @281 Lcom/hfrc/ottnavigator/uhdextreme/epg/EpgRepository;->select$lambda$37 @88
+EpgRepository.refresh               4 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt;->CrystalTv$guideTool @42 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt;->CrystalTv$retryGuide @14 Lcom/hfrc/ottnavigator/uhdextreme/ui/OriginalHomeKt;->GuidePanel$lambda$242$lambda$241$lambda$234$lambda$233 @2
+EpgRepository.replay                1 Lcom/hfrc/ottnavigator/uhdextreme/ingest/IngestController;->catchUpRequest @85
+ChannelNavigator.filter             1 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt$CrystalTv$2$1$filtered$1;->invokeSuspend @31
+ChannelNavigator.position           2 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt;->CrystalTv @2029 Lcom/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt;->CrystalTv$zap @22
+Motores924.open                     1 Lcom/hfrc/ottnavigator/uhdextreme/ui/LabActivity;->onCreate$lambda$12 @5
+Ajustes924.block                    1 Lcom/hfrc/ottnavigator/uhdextreme/ui/OriginalHomeKt$ReproductorPanel$lambda$188$lambda$187$lambda$186$lambda$185$$inlined$items$default$4;->invoke @131
+Ajustes924.titles                   1 Lcom/hfrc/ottnavigator/uhdextreme/ui/OriginalHomeKt$ReproductorPanel$2$1$1;->invokeSuspend @46
+Confirmar924.ask                    2 Lcom/hfrc/ottnavigator/uhdextreme/ui/Confirmar924;->reset @39 Lcom/hfrc/ottnavigator/uhdextreme/ui/LabActivity;->onCreate$lambda$47 @50
+Confirmar924.reset                  1 Lcom/hfrc/ottnavigator/uhdextreme/ui/OriginalHomeKt;->GeneralPanel$lambda$304$lambda$303 @2
+Surface.setFrameRate                3 Lcom/hfrc/ottnavigator/uhdextreme/ui/RateLink924;->clear @44 Lcom/hfrc/ottnavigator/uhdextreme/ui/RateLink924;->hint @34 Lcom/hfrc/ottnavigator/uhdextreme/ui/RateLink924;->hint @38
+CaptionRenderer924.<init>           1 Lcom/hfrc/ottnavigator/uhdextreme/playback/ProbeRenderersFactory;->buildTextRenderers @60
+Presentation924.begin               1 Lcom/hfrc/ottnavigator/lab/OutputClocks;->begin @16
+missing=[]

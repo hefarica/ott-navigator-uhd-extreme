@@ -1,12 +1,47 @@
+# OTT Navigator UHD Extreme · Cristal
+
+**Continuidad del directo · 13 dic 2026.** La 45 incorpora una ventana de lectura móvil y se instaló como piloto en el Xiaomi. La continuidad sin microcortes sigue pendiente de certificación. La 31 se conserva como respaldo. Ver el [plan preventivo](docs/PLAN-PREVENTIVO.md), los [perfiles LAB](docs/MAPA-BUFER.md), el [registro de las pruebas](docs/evidence/reserva-45.json) y el [simulador para abrir localmente](docs/Reserva-en-directo.html).
+
+**Piloto 39 en Xiaomi.** La base de retorno sigue siendo la 31. Ver [recuperación y pruebas en TNT 4K](docs/CONTINUIDAD-EN-DIRECTO.md) y [huella y tiempos de la 39](docs/evidence/directo-39.json). La medición del corte controlado y la del corte espontáneo corresponden a condiciones distintas.
+
+**Punto de retorno de Xiaomi 31** · [Código etiquetado](https://github.com/hefarica/ott-navigator-uhd-extreme/tree/xiaomi-retorno-31-20261213) · [Huella de la copia instalada](docs/SSOT-APK.md) · [Cómo restaurarla](docs/SOP-APK.md) · [Mediciones del directo](docs/evidence/live-edge-31-2026-12-13.json)
+
+El 13 de diciembre se recuperó la reproducción en el Xiaomi con Cristal 31. La señal observada fue 720p sobre superficie UHD, con salida PCM y descartes de vídeo pendientes de optimizar. Las ramas `respaldo/continuidad-33-20261213` y `respaldo/guia-36-20261213` conservan las pruebas posteriores.
+
+[Inventario de la 31](docs/INVENTARIO-31.md) y [resguardo verificado de la APK](scripts/Guardar-ApkValidada.ps1). El retorno de Xiaomi conserva el binario original. Las pruebas de continuidad y portada se mantienen en ramas independientes.
+
+**Corte del 13 de diciembre de 2026** · Android TV · Kotlin, Compose y Media3 1.8.1 · Rama de integración `ui/cristal-rea`
+
+UHD Extreme busca que una señal IPTV se pueda ver de principio a fin en un reproductor compacto conectado a un televisor 4K. El reto práctico es decidir cuándo dedicar recursos a mejorar el detalle y cuándo reservarlos para que avancen el sonido y la imagen.
+
+**Hito en el Xiaomi MiTV-AFMU1.** En Sky Sports Main Events 4K, canal 4441 del catálogo de prueba, recuperamos una pista AAC identificada por el transporte como Dolby. En el piloto anterior de la versión 29 se observaron vídeo HEVC de 3840 × 2160, presentación a 50 fps en una ventana corta y salida PCM estéreo a 48 kHz. La apertura requirió un reintento. La sincronía labial sigue pendiente de verificación en el televisor.
+
+| Para qué | Documento |
+|---|---|
+| Saber qué incluye esta APK y qué queda abierto | [SSOT de la APK](docs/SSOT-APK.md) |
+| Compilar, actualizar, ajustar el audio y volver a la versión anterior | [SOP de operación y pruebas](docs/SOP-APK.md) |
+| Entender las decisiones de diseño, los resultados y el futuro del proyecto | [White Paper](docs/WHITE-PAPER-UHD.md) |
+| Contrastar los números del canal con las observaciones | [Registro técnico del 4441](docs/evidence/sky-4441-2026-12-13.json) |
+
+### En el televisor
+
+1. Con la cuenta configurada, abre **Directo**. Usa izquierda y derecha para navegar entre grupos, canales y programación. El número de canal depende de tu lista.
+2. Pulsa **OK** para abrir el panel de reproducción. **A/V** ajusta el sonido en canales con PCM. Si se oye antes, pulsa derecha. Si llega después, pulsa izquierda. **OK** guarda y **Atrás** cancela.
+3. En **LAB** empieza en Automático. Usa Estabilidad para proteger la reserva o Detalle cuando el dispositivo tenga margen. La app funciona sin claves de un modelo de lenguaje ni de Telegram.
+
+Esta rama contiene una compilación de prueba. La homologación sigue abierta en los tres equipos objetivo. Los requisitos vigentes se encuentran en [SPEC-INAPP-4K](SPEC-INAPP-4K.md) y [ADR-0001](docs/adr/ADR-0001-SUCCESSION.md).
+
+---
+
+## Referencia técnica anterior a Cristal
+
+Se conserva a continuación la documentación previa para reproducir los ensayos históricos. Para interpretar resultados de esta rama, consulta primero el SSOT del corte.
+
 # OTT Navigator UHD Extreme — Android port
 
 Native Kotlin port of the OTT Navigator UHD Extreme prototype: a TV-capable Android app
 (`:app`) with a probe-driven compatibility layer, Media3 playback and the Xtream/M3U/XMLTV
 ingestion path, plus 14 supporting library modules.
-
-**Xiaomi con Cristal 45 LAB-BRAIN 9.5.6** · [Actualización VPP que conserva el menú, los recursos y el reproductor originales](scripts/vpp/cristal/README.md). El APK general de Gradle usa otra interfaz y no corresponde a esa instalación.
-
-**Prototipo Crystal 4K** · [Canal modelo, controles de imagen y mediciones](docs/vpp/README.md) · [Matriz 2×2](scripts/vpp/README.md) · [Registro de no regresión](scripts/vpp/LEDGER.md)
 
 **UI replica (2026-12-11):** the product surface is now a measured replica of the original
 `studio.scillarium.ottnavigator` 1.7.6.1 home: 56 dp rail, original wallpaper, Fira Sans

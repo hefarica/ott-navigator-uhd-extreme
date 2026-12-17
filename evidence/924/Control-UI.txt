@@ -1,0 +1,24 @@
+APK 923 576536624109eadbe2cfd42ab1afa3cedc49a8c2505b077d9c48c686b7cd60cd
+DEX 7 definiciones únicas 20224
+Presencia en APK lifecycle ViewModel ViewModelProvider ViewModelStoreOwner
+Presencia en APK compose/foundation/text BasicTextFieldKt KeyboardOptions KeyboardActions
+Presencia en APK compose/foundation/lazy LazyListState LazyListScope
+Presencia en APK compose/runtime/saveable Saver RememberSaveableKt
+Presencia en APK compose/foundation ClickableKt
+Presencia en APK compose/ui/focus FocusRequester
+Presencia en APK compose/ui/graphics SolidColor
+Presencia en APK compose/ui/text/input ImeAction
+71555c41c58f09e25293a7e5e89db0dbafafe6034e2c59dada97f44005677515 mirror/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHome.kt
+1c110ebbca4293e74f236d2339d66e6b67596c78a91d55742d629cd72b3add3c mirror/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/CrystalCatalog.kt
+31ae6e4d6e2e66edd20efd15793cabc203fff45784830e1b0d42d320cc5d6934 mirror/app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/CrystalTv.kt
+522499fc24d19bfb98c15de583197b065c789fa0a05c8e2341fcb78009d39be8 pantalla924/f3/src/CrystalTv.kt
+6d9edf973337d7fad41bcd4be5038654769cc041d2582e6a05137097b6984ab4 pantalla924/f3/src/GuideLogic.kt
+04a7149c81c926a3b7357f6b0f7e28c531ff75453b5719029d504d50f2eccc86 pantalla924/f3/tests/GuideLogicTest.kt
+719b1d7d059da6d216a68cd729f2226d63b4c3a05bb01fc5919b9f04ef72325f pantalla924/f4/src/ChannelNavigation.kt
+f3fe608df30c685612c13f1443f4905d611f03b66e1cc3e91e5296e6d6b5eb90 pantalla924/f4/src/ChannelNavigator.kt
+41088140faecc8ee92c8f041c7c613662f103ab6a138d7c786cc6c8c75559afb pantalla924/f4/src/CrystalCatalog.kt
+8034e971ded47b5494a2b1112796acdbe00287949b5ae88ffbd9cd69de1706ab pantalla924/f4/src/CrystalTv.kt
+6bc34f1cce1fc4f20bfd17d5e101bd0e3e8d78ccd77a68cd0494b89f69073d83 pantalla924/f4/tests/ChannelNavigatorTest.kt
+f3 ruta de entrada, controles, menú y superficie base revisados
+f4 ruta de entrada, controles, menú y superficie base revisados
+Verificación estática. No ejecuta Gradle, no mide rendimiento ni valida el control remoto en el Stick.

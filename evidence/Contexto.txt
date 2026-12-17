@@ -1,0 +1,158 @@
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt$$ExternalSyntheticLambda0.smali
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt$$ExternalSyntheticLambda1.smali
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt$$ExternalSyntheticLambda2.smali
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt$$ExternalSyntheticLambda3.smali
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt$MatchCadence$3$1.smali
+11    value = Lcom/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt;->MatchCadence(ZLandroidx/compose/runtime/Composer;I)V
+324  invokeSuspend  invoke-virtual {v5}, Landroid/view/Display;->getMode()Landroid/view/Display$Mode;
+329  invokeSuspend  invoke-virtual {v5}, Landroid/view/Display;->getSupportedModes()[Landroid/view/Display$Mode;
+534  invokeSuspend  iget v7, v7, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
+550  invokeSuspend  iput v9, v8, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
+552  invokeSuspend  invoke-virtual {v7, v8}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt$MatchCadence$lambda$7$lambda$6$$inlined$onDispose$1.smali
+11    value = Lcom/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt;->MatchCadence(ZLandroidx/compose/runtime/Composer;I)V
+76  dispose  iget v0, v0, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
+91  dispose  iput v2, v1, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
+93  dispose  invoke-virtual {v0, v1}, Landroid/view/Window;->setAttributes(Landroid/view/WindowManager$LayoutParams;)V
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt.smali
+237  MatchCadence  iget v2, v2, Landroid/view/WindowManager$LayoutParams;->preferredDisplayModeId:I
+452  MatchCadence$lambda$1  invoke-static {p0, p2, p1}, Lcom/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt;->MatchCadence(ZLandroidx/compose/runtime/Composer;I)V
+468  MatchCadence$lambda$2  invoke-static {p0, p2, p1}, Lcom/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt;->MatchCadence(ZLandroidx/compose/runtime/Composer;I)V
+501  MatchCadence$lambda$9  invoke-static {p0, p2, p1}, Lcom/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt;->MatchCadence(ZLandroidx/compose/runtime/Composer;I)V
+
+classes4/com/hfrc/ottnavigator/uhdextreme/playback/UhdPlayerViewConfig.smali
+125  apply  invoke-virtual {v4}, Landroid/view/Display;->getMode()Landroid/view/Display$Mode;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/net/XmltvParser.smali
+340  trySetFeature  invoke-virtual {p1, p2, p3}, Ljavax/xml/parsers/DocumentBuilderFactory;->setFeature(Ljava/lang/String;Z)V
+397  parse  const-string [función XML] disallow-doctype-decl
+913  parse  invoke-direct {v1, v11}, Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvParser;->parseEpochSeconds(Ljava/lang/String;)Ljava/lang/Long;
+918  parse  invoke-direct {v1, v12}, Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvParser;->parseEpochSeconds(Ljava/lang/String;)Ljava/lang/Long;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/net/XtreamClient.smali
+98    .field public static final DEFAULT_READ_TIMEOUT_MS:I = 0x3a98
+108    .field public static final MAX_BODY_BYTES:I = 0x2000000
+172  <init>  iput p4, p0, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamClient;->readTimeoutMs:I
+240  <init>  const/16 v2, 0x3a98
+1048  requestText  iget v7, p0, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamClient;->readTimeoutMs:I
+1052  requestText  const/high16 v8, 0x2000000
+1175  shortEpg$default  invoke-virtual {p0, p1, p2}, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamClient;->shortEpg(II)Lcom/hfrc/ottnavigator/uhdextreme/net/EpgList;
+2149  xmltv  invoke-virtual {v1, v2, v3, v4}, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamUrls;->xmltvUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+2157  xmltv  invoke-virtual {v0, v1}, Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvParser;->parse(Ljava/lang/String;)Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvDocument;
+2184  xmltvUrl  invoke-virtual {v0, v1, v2, v3}, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamUrls;->xmltvUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/net/XtreamUrls.smali
+264  encode  invoke-virtual {p1, v1}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+classes4/com/hfrc/ottnavigator/uhdextreme/net/MetadataClient.smali
+111  <init>  iput p4, p0, Lcom/hfrc/ottnavigator/uhdextreme/net/MetadataClient;->readTimeoutMs:I
+252  fetch  iget v6, p0, Lcom/hfrc/ottnavigator/uhdextreme/net/MetadataClient;->readTimeoutMs:I
+
+classes4/com/hfrc/ottnavigator/uhdextreme/compat/SettingsGate.smali
+92    .field public static final ML_CHAIN_X4:Ljava/lang/String; = "ml_chain_x4"
+94    .field public static final ML_MODEL_REAL_ESRGAN_X4:Ljava/lang/String; = "ml_model_real_esrgan_x4"
+96    .field public static final ML_UPSCALING:Ljava/lang/String; = "ml_upscaling"
+108    .field public static final SHARPEN_CHAIN_CAS:Ljava/lang/String; = "sharpen_chain_cas"
+110    .field public static final SHARPEN_CHAIN_RCAS:Ljava/lang/String; = "sharpen_chain_rcas"
+262  <clinit>  const-string v2, "ml_upscaling"
+264  <clinit>  const-string v3, "ml_chain_x4"
+266  <clinit>  const-string v4, "ml_model_real_esrgan_x4"
+268  <clinit>  const-string v5, "sharpen_chain_cas"
+270  <clinit>  const-string v6, "sharpen_chain_rcas"
+1006  states  const-string v8, "ml_upscaling"
+1025  states  const-string v8, "ml_chain_x4"
+1058  states  const-string v8, "ml_model_real_esrgan_x4"
+1091  states  const-string v8, "sharpen_chain_cas"
+1124  states  const-string v8, "sharpen_chain_rcas"
+
+classes4/com/hfrc/ottnavigator/uhdextreme/settings/SettingsCatalog.smali
+658  <clinit>  const-string v9, "ml_upscaling"
+668  <clinit>  const-string v15, "ml_upscaling"
+689  <clinit>  const-string v10, "ml_chain_x4"
+699  <clinit>  const-string v16, "ml_chain_x4"
+720  <clinit>  const-string v11, "ml_model_real_esrgan_x4"
+730  <clinit>  const-string v17, "ml_model_real_esrgan_x4"
+749  <clinit>  const-string v12, "sharpen_chain_cas"
+759  <clinit>  const-string v18, "sharpen_chain_cas"
+778  <clinit>  const-string v13, "sharpen_chain_rcas"
+788  <clinit>  const-string v19, "sharpen_chain_rcas"
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/UhdAppKt.smali
+5534  ProfileScreen  invoke-static/range {v7 .. v18}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+8476  SettingsScreen  invoke-static/range {v4 .. v15}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+
+classes5/com/hfrc/ottnavigator/uhdextreme/playback/RefreshHost.smali
+670  tick  invoke-virtual {v0}, Landroid/view/Display;->getMode()Landroid/view/Display$Mode;
+
+classes4/com/hfrc/ottnavigator/lab/LabBoot.smali
+848  signed  invoke-static {p0, v0, p1, p2, p3}, Lcom/hfrc/ottnavigator/lab/LabIdentity;->valid(Lcom/hfrc/ottnavigator/lab/Anatomy;Lorg/json/JSONObject;[B[B[B)Z
+874  signed  const-string v2, "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87"
+
+classes6/cristal/voraz/Wire.smali
+623  configure  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+647  delivery  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+1774  profile  const-string v1, "d42cbdeacab28e30a810ddb09f6ce8e76c082cb4945939711900c50bfbc738c0"
+1791  profile  const-string v2, "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87"
+1960  receipt  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+2649  restore  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+2758  sentBytes  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+2992  takeRecovery  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+3752  tick  invoke-virtual/range {v1 .. v20}, Lcristal/voraz/Control;->sample(JJJJDDZIDDZ)V
+3896  timeline  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+3923  tune  invoke-static {p0, p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+4006  visual  invoke-static/range {p0 .. p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+4025  visual  invoke-static/range {p0 .. p1}, Lcristal/voraz/Wire;->active(J)Lcristal/voraz/Wire;
+
+classes4/com/hfrc/ottnavigator/lab/AnatomySelfScan.smali
+419  sha256Hex  invoke-virtual {p0, v0}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+
+classes4/com/hfrc/ottnavigator/lab/LabIdentity.smali
+15    .field static final LAB:Ljava/lang/String; = "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87"
+294  payload  invoke-virtual {v9, v10}, Ljava/lang/String;->getBytes(Ljava/nio/charset/Charset;)[B
+513  valid  const-string v0, "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87"
+
+classes4/com/hfrc/ottnavigator/uhdextreme/playback/LabStore.smali
+475  refresh4$lambda$1  invoke-virtual {v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->active()Z
+531  refresh4$lambda$1  invoke-virtual {v0, v1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->read(Landroid/content/Context;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+780  start$lambda$4  invoke-virtual {v8, v9}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+916  start$lambda$4  invoke-virtual {v1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->refresh4()V
+1181  choose  invoke-virtual {v4, v5}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->read(Landroid/content/Context;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1668  importProfile  invoke-virtual {v0, v2}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+2044  refresh4  invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+2218  start  invoke-interface {v0, v1}, Ljava/util/concurrent/ExecutorService;->execute(Ljava/lang/Runnable;)V
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/IngestScreenKt.smali
+1043  CategoriesPane  invoke-static/range {v5 .. v16}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+3164  EpgPane  invoke-static/range {v5 .. v16}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+17330  StreamsPane  invoke-static/range {v5 .. v16}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/OriginalHomeKt.smali
+5010  ControlsPanel  invoke-static/range {v11 .. v22}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/
+5091  ControlsPanel  invoke-static/range {v11 .. v22}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/
+6574  GuidePanel  invoke-static/range {v6 .. v17}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+6841  GuidePanel  invoke-static/range {v6 .. v17}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+12391  InfoPanel  invoke-static/range {v8 .. v19}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+15516  LivePanel  invoke-static/range {v15 .. v26}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/
+25762  PrimaryActionTile  const/high16 v16, 0x2000000
+29707  RadioPanel  invoke-static/range {v8 .. v19}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+31373  RailItem  const/high16 v16, 0x2000000
+34102  ReproductorPanel  invoke-static/range {v8 .. v19}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+37272  SearchPanel  invoke-static/range {v9 .. v20}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+37847  SecondaryActionTile  const/high16 v16, 0x2000000
+40475  SettingsPanel  invoke-static/range {v7 .. v18}, Landroidx/compose/foundation/lazy/LazyDslKt;->LazyColumn(Landroidx/compose/ui/Modifier;Landroidx/compose/foundation/lazy/LazyListState;Landroidx/compose/foundation/layout/P
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ui/CrystalTvKt.smali
+9130  GuideColumns  const/high16 v11, 0x2000000
+13195  VideoSurface  invoke-static {v0, v6, v1}, Lcom/hfrc/ottnavigator/uhdextreme/ui/MatchCadenceKt;->MatchCadence(ZLandroidx/compose/runtime/Composer;I)V
+
+classes4/com/hfrc/ottnavigator/lab/AvSyncGuard.smali
+
+classes4/com/hfrc/ottnavigator/lab/AudioSync.smali
+463  sample  const-wide/32 v12, 0xee6b280

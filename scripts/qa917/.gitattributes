@@ -1,0 +1,5 @@
+# Shader hashes and calibration receipts are byte-sensitive.
+gl/* -text
+gl/base.vert -diff
+*.csv -text -diff
+*.json -text

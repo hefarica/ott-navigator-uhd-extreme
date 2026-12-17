@@ -65,7 +65,7 @@ fun IngestScreen(state: AppUiState, actions: UiActions) {
         ingest.error?.let { error ->
             BasicText(
                 text = "ERROR — " + error,
-                style = TextStyle(color = Palette.warn, fontSize = 12.sp),
+                style = TextStyle(color = Palette.warn, fontSize = OriginalType.snap(12).sp),
                 maxLines = 2,
             )
         }
@@ -89,13 +89,13 @@ fun IngestScreen(state: AppUiState, actions: UiActions) {
                     } else {
                         "enter a panel base URL and credentials, then press Connect"
                     },
-                    style = TextStyle(color = Palette.dim, fontSize = 15.sp),
+                    style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(15).sp),
                 )
             }
         }
         BasicText(
             text = ingest.status + (if (ingest.panelLabel.isEmpty()) "" else "  ·  " + ingest.panelLabel),
-            style = TextStyle(color = Palette.dim, fontSize = 11.sp),
+            style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(11).sp),
             maxLines = 1,
         )
     }
@@ -118,7 +118,7 @@ private fun PanelForm(ingest: IngestUiState, actions: UiActions) {
     ) {
         BasicText(
             text = "PANEL — base URL switch (PHP fixture server or a real Xtream panel)",
-            style = TextStyle(color = Palette.blue, fontSize = 13.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(color = Palette.blue, fontSize = OriginalType.snap(13).sp, fontWeight = FontWeight.Bold),
         )
         Row(
             modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
@@ -135,7 +135,7 @@ private fun PanelForm(ingest: IngestUiState, actions: UiActions) {
                 },
                 style = TextStyle(
                     color = if (ingest.encryptionAvailable) Palette.dim else Palette.warn,
-                    fontSize = 11.sp,
+                    fontSize = OriginalType.snap(11).sp,
                 ),
                 maxLines = 1,
             )
@@ -159,7 +159,7 @@ private fun PanelForm(ingest: IngestUiState, actions: UiActions) {
             if (ingest.savedCredential) {
                 BasicText(
                     text = "saved credentials present",
-                    style = TextStyle(color = Palette.dim, fontSize = 11.sp),
+                    style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(11).sp),
                 )
             }
         }
@@ -188,14 +188,14 @@ private fun ExternalPlaylistForm(ingest: IngestUiState, actions: UiActions) {
     ) {
         BasicText(
             text = "EXTERNAL PLAYLIST — optional JWT/HLS (headers stored encrypted; token redacted)",
-            style = TextStyle(color = Palette.blue, fontSize = 11.sp, fontWeight = FontWeight.Bold),
+            style = TextStyle(color = Palette.blue, fontSize = OriginalType.snap(11).sp, fontWeight = FontWeight.Bold),
         )
         FieldRow("Playlist URL", playlistUrl) { playlistUrl = it }
         FieldRow("Headers", headers) { headers = it }
         BasicText(
             text = "Headers format: Name: value; Name2: value2 (Authorization accepted). " +
                 "Leave blank to keep only the saved config.",
-            style = TextStyle(color = Palette.dim, fontSize = 9.sp),
+            style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(9).sp),
             maxLines = 2,
         )
         FieldRow("Token endpoint", tokenEndpoint) { tokenEndpoint = it }
@@ -225,7 +225,7 @@ private fun ExternalPlaylistForm(ingest: IngestUiState, actions: UiActions) {
                 BasicText(
                     text = "saved · headers redacted · token " +
                         (if (saved.tokenEndpoint.isNullOrBlank()) "static" else "refresh"),
-                    style = TextStyle(color = Palette.dim, fontSize = 9.sp),
+                    style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(9).sp),
                     maxLines = 1,
                 )
             }
@@ -247,13 +247,13 @@ private fun FieldRow(
         BasicText(
             text = label,
             modifier = Modifier.width(110.dp),
-            style = TextStyle(color = Palette.text, fontSize = 12.sp),
+            style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(12).sp),
         )
         BasicTextField(
             value = value,
             onValueChange = onValueChange,
             singleLine = true,
-            textStyle = TextStyle(color = Palette.text, fontSize = 13.sp),
+            textStyle = TextStyle(color = Palette.text, fontSize = OriginalType.snap(13).sp),
             visualTransformation = if (password) PasswordVisualTransformation() else VisualTransformation.None,
             modifier = Modifier
                 .weight(1f)
@@ -312,7 +312,7 @@ private fun StreamsPane(ingest: IngestUiState, actions: UiActions, modifier: Mod
                 if (hideDuplicates && hidden > 0) {
                     BasicText(
                         text = hidden.toString() + " hidden",
-                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                        style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
                     )
                 }
             }
@@ -357,7 +357,7 @@ private fun StreamRow(
             // Exact pre-t54 fallback: no logo row, no extra metadata lines.
             BasicText(
                 text = stream.num.toString() + ". " + stream.name,
-                style = TextStyle(color = Palette.text, fontSize = 13.sp),
+                style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(13).sp),
                 maxLines = 1,
             )
             val badges = buildString {
@@ -367,7 +367,7 @@ private fun StreamRow(
             }
             BasicText(
                 text = badges,
-                style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
                 maxLines = 1,
             )
         } else {
@@ -377,7 +377,7 @@ private fun StreamRow(
                 Column(Modifier.weight(1f)) {
                     BasicText(
                         text = stream.num.toString() + ". " + stream.name,
-                        style = TextStyle(color = Palette.text, fontSize = 13.sp),
+                        style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(13).sp),
                         maxLines = 1,
                     )
                     val badges = buildString {
@@ -390,20 +390,20 @@ private fun StreamRow(
                     }
                     BasicText(
                         text = badges,
-                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                        style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
                         maxLines = 1,
                     )
                     metadata.current?.let { program ->
                         BasicText(
                             text = "NOW · " + programLine(program),
-                            style = TextStyle(color = Palette.accent, fontSize = 10.sp),
+                            style = TextStyle(color = Palette.accent, fontSize = OriginalType.snap(10).sp),
                             maxLines = 1,
                         )
                     }
                     metadata.next?.let { program ->
                         BasicText(
                             text = "NEXT · " + programLine(program),
-                            style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                            style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
                             maxLines = 1,
                         )
                     }
@@ -438,13 +438,13 @@ private fun ChannelLogo(url: String?) {
         ) {
             BasicText(
                 text = "LOGO",
-                style = TextStyle(color = Palette.dim, fontSize = 7.sp),
+                style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(7).sp),
             )
         }
     }
 }
 
-private fun loadLogo(url: String): ImageBitmap? {
+internal fun loadLogo(url: String): ImageBitmap? {
     var connection: HttpURLConnection? = null
     return try {
         connection = (URL(url).openConnection() as HttpURLConnection).apply {
@@ -454,7 +454,22 @@ private fun loadLogo(url: String): ImageBitmap? {
             useCaches = false
         }
         connection.inputStream.use { input ->
-            BitmapFactory.decodeStream(input)?.asImageBitmap()
+            val bytes = java.io.ByteArrayOutputStream()
+            val chunk = ByteArray(8192)
+            while (true) {
+                val n = input.read(chunk)
+                if (n < 0) break
+                if (bytes.size() + n > 1024 * 1024) return null
+                bytes.write(chunk,0,n)
+            }
+            val raw = bytes.toByteArray()
+            val opts = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+            BitmapFactory.decodeByteArray(raw,0,raw.size,opts)
+            if (opts.outWidth <= 0 || opts.outHeight <= 0) return null
+            opts.inSampleSize = 1
+            while (maxOf(opts.outWidth,opts.outHeight) / opts.inSampleSize > 192) opts.inSampleSize *= 2
+            opts.inJustDecodeBounds = false
+            BitmapFactory.decodeByteArray(raw,0,raw.size,opts)?.asImageBitmap()
         }
     } catch (t: Throwable) {
         null
@@ -487,7 +502,7 @@ private fun EpgPane(ingest: IngestUiState, actions: UiActions, modifier: Modifie
             BasicText(
                 text = stream.name,
                 modifier = Modifier.weight(1f),
-                style = TextStyle(color = Palette.text, fontSize = 12.sp),
+                style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(12).sp),
                 maxLines = 1,
             )
             IngestActionButton("Play live") { actions.ingestPlayLive(stream.streamId) }
@@ -531,28 +546,28 @@ private fun MetadataSummary(metadata: MetadataChannel) {
                 metadata.category?.let { category ->
                     BasicText(
                         text = "category · " + category,
-                        style = TextStyle(color = Palette.blue, fontSize = 10.sp),
+                        style = TextStyle(color = Palette.blue, fontSize = OriginalType.snap(10).sp),
                         maxLines = 1,
                     )
                 }
                 metadata.current?.let { program ->
                     BasicText(
                         text = "NOW · " + programLine(program),
-                        style = TextStyle(color = Palette.accent, fontSize = 11.sp),
+                        style = TextStyle(color = Palette.accent, fontSize = OriginalType.snap(11).sp),
                         maxLines = 2,
                     )
                 }
                 metadata.next?.let { program ->
                     BasicText(
                         text = "NEXT · " + programLine(program),
-                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                        style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
                         maxLines = 2,
                     )
                 }
                 if (!metadata.duplicateGroup.isNullOrBlank()) {
                     BasicText(
                         text = "duplicate group · " + metadata.duplicateGroup,
-                        style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                        style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
                         maxLines = 1,
                     )
                 }
@@ -573,18 +588,18 @@ private fun EpgRow(listing: EpgListing, catchUpEnabled: Boolean, onCatchUp: () -
     ) {
         BasicText(
             text = listing.title,
-            style = TextStyle(color = Palette.text, fontSize = 13.sp),
+            style = TextStyle(color = Palette.text, fontSize = OriginalType.snap(13).sp),
             maxLines = 1,
         )
         BasicText(
             text = listing.start + " → " + listing.end,
-            style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+            style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
             maxLines = 1,
         )
         if (listing.description.isNotBlank()) {
             BasicText(
                 text = listing.description,
-                style = TextStyle(color = Palette.dim, fontSize = 10.sp),
+                style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(10).sp),
                 maxLines = 2,
             )
         }
@@ -611,7 +626,7 @@ private fun SelectableRow(text: String, selected: Boolean, onClick: () -> Unit) 
             .padding(horizontal = 10.dp, vertical = 6.dp),
         style = TextStyle(
             color = if (selected) Palette.accent else Palette.text,
-            fontSize = 12.sp,
+            fontSize = OriginalType.snap(12).sp,
             fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
         ),
         maxLines = 2,
@@ -637,7 +652,7 @@ private fun IngestActionButton(
         modifier = modifier,
         style = TextStyle(
             color = if (enabled) (if (focused) Palette.accent else Palette.text) else Palette.dim,
-            fontSize = 12.sp,
+            fontSize = OriginalType.snap(12).sp,
             fontWeight = FontWeight.Bold,
         ),
     )
@@ -648,7 +663,7 @@ private fun PaneTitle(text: String) {
     BasicText(
         text = text,
         modifier = Modifier.fillMaxWidth().padding(bottom = 4.dp),
-        style = TextStyle(color = Palette.blue, fontSize = 13.sp, fontWeight = FontWeight.Bold),
+        style = TextStyle(color = Palette.blue, fontSize = OriginalType.snap(13).sp, fontWeight = FontWeight.Bold),
     )
 }
 
@@ -657,7 +672,7 @@ private fun EmptyText(text: String) {
     BasicText(
         text = text,
         modifier = Modifier.fillMaxWidth().padding(vertical = 6.dp),
-        style = TextStyle(color = Palette.dim, fontSize = 12.sp),
+        style = TextStyle(color = Palette.dim, fontSize = OriginalType.snap(12).sp),
         maxLines = 3,
     )
 }

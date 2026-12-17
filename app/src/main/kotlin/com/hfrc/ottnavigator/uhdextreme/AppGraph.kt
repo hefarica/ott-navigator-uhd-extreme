@@ -102,6 +102,7 @@ object AppGraph {
     fun initialize(context: Context) {
         if (::appContext.isInitialized) return
         appContext = context.applicationContext
+        com.hfrc.ottnavigator.uhdextreme.playback.LabStore.start(appContext)
         settingsStore = SettingsStore(appContext)
         // Deliberately no ProfileRepository / IngestSettingsStore here: both create an
         // EncryptedSharedPreferences + MasterKey, which is keystore/prefs I/O on the main thread.

@@ -1,0 +1,31 @@
+Rama local lab/cristal-923-flujo · afcc79542974d6ac414bcf86fa8ec3ad0a244f3f
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/MatchCadence.kt
+16 internal fun bestRate(fps: Float, current: Float, available: List<Float>): Float? {
+17 if (!fps.isFinite() || fps !in 12f..120.1f) return null
+18 fun fits(rate: Float): Boolean {
+19 val multiple = (rate / fps).roundToInt()
+20 return multiple in 1..10 && abs(rate - multiple * fps) < 0.09f
+22 if (fits(current)) return current
+23 return available.filter(::fits).minByOrNull { abs(it - fps) }
+26 private tailrec fun activityOf(context: Context): Activity? = when (context) {
+33 internal fun MatchCadence(active: Boolean) {
+34 if (!active || Build.VERSION.SDK_INT < 23) return
+37 val previous = remember(window) { window.attributes.preferredDisplayModeId }
+40 if (window.attributes.preferredDisplayModeId != previous) {
+41 window.attributes = window.attributes.apply { preferredDisplayModeId = previous }
+46 var previousFps = 0f
+50 val fps = AppGraph.controller?.cadenceFps ?: 0f
+51 if (fps <= 0 || abs(previousFps - fps) > .05f) { previousFps = fps; continue }
+52 val display = view.display ?: continue
+53 val current = display.mode
+54 val modes = display.supportedModes.filter {
+57 val target = bestRate(fps,current.refreshRate,modes.map { it.refreshRate }) ?: continue
+58 val mode = modes.firstOrNull { it.refreshRate == target } ?: continue
+59 if (mode.modeId == requested) continue
+60 requested = mode.modeId
+61 if (current.modeId != requested || window.attributes.preferredDisplayModeId != previous) {
+62 window.attributes = window.attributes.apply { preferredDisplayModeId = requested }
+64 Log.i("UHDREFRESH","sourceFps=" + fps + " requestHz=" + target + " beforeHz=" + current.refreshRate)
+
+app/src/main/kotlin/com/hfrc/ottnavigator/uhdextreme/ui/CrystalTv.kt
+132 MatchCadence(active)

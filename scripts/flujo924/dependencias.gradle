@@ -1,0 +1,14 @@
+// Supply D8 the same compile classpath as the Android Gradle Plugin.
+gradle.projectsEvaluated {
+    def app = gradle.rootProject.project(':app')
+    def compile = app.tasks.named('compileBaseDebugJavaWithJavac')
+    app.tasks.register('classpath924') {
+        dependsOn(compile)
+        def out = app.layout.buildDirectory.file('classpath924.txt')
+        outputs.file(out)
+        outputs.upToDateWhen { false }
+        doLast {
+            out.get().asFile.setText(compile.get().classpath.files.findAll { it.exists() }.collect { it.absolutePath }.join('\n') + '\n', 'UTF-8')
+        }
+    }
+}

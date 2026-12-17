@@ -22,6 +22,8 @@ class ResilientDataSource(
     private var engine: ResilientHttpEngine? = null
     private var connection: ResilientHttpConnection? = null
     private var dataSpec: DataSpec? = null
+    internal var liveSlot: LiveSlot? = null
+    private var warmed: LiveHandoff? = null
 
     override fun addTransferListener(transferListener: TransferListener) {
         listeners += transferListener
@@ -33,14 +35,21 @@ class ResilientDataSource(
         // Media3 reuses the same DataSource instance across load retries. A cancelled engine is
         // terminal, so every open gets a fresh one; reusing it would fail with "cancelled" and
         // trap live playback in a retry loop.
-        val current = engineFactory()
+        val prime = if (dataSpec.position == 0L) liveSlot?.take() else null
+        liveSlot = null
+        warmed = prime
+        val current = prime?.engine ?: engineFactory()
         engine = current
-        val opened = current.open(
+        val start = android.os.SystemClock.elapsedRealtime()
+        val opened = prime?.connection ?: current.open(
             url = dataSpec.uri.toString(),
             position = dataSpec.position,
             requestedLength = dataSpec.length,
         )
         connection = opened
+        if (dataSpec.uri.path?.contains("/live/") == true) {
+            android.util.Log.i("UHDQOS","openMs=" + (android.os.SystemClock.elapsedRealtime()-start))
+        }
         val spec = dataSpec
         for (listener in listeners) listener.onTransferInitializing(this, spec, true)
         for (listener in listeners) listener.onTransferStart(this, spec, true)
@@ -49,7 +58,7 @@ class ResilientDataSource(
 
     override fun read(buffer: ByteArray, offset: Int, length: Int): Int {
         val opened = connection ?: return -1
-        val read = opened.read(buffer, offset, length)
+        val read = warmed?.read(buffer,offset,length) ?: opened.read(buffer,offset,length)
         if (read > 0) {
             val spec = dataSpec
             if (spec != null) {
@@ -59,6 +68,8 @@ class ResilientDataSource(
         return read
     }
 
+    internal fun availableBytes(): Int = connection?.availableBytes() ?: 0
+
     override fun getUri(): Uri? = connection?.url?.let { Uri.parse(it) } ?: dataSpec?.uri
 
     override fun getResponseHeaders(): Map<String, List<String>> =
@@ -67,6 +78,7 @@ class ResilientDataSource(
     override fun close() {
         val opened = connection
         connection = null
+        warmed = null
         val current = engine
         engine = null
         current?.cancel()

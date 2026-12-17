@@ -1,0 +1,109 @@
+{
+ "baseSha256": "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87",
+ "grainX": {
+  "classes": [
+   {
+    "bppFloor": 0.045,
+    "id": "G0_clean",
+    "sharpLimit": 0.25,
+    "spatialLuma": 0
+   },
+   {
+    "bppFloor": 0.06,
+    "id": "G1_light",
+    "sharpLimit": 0.45,
+    "spatialLuma": 1.2
+   },
+   {
+    "bppFloor": 0.07,
+    "id": "G2_heavy",
+    "sharpLimit": 0.3,
+    "spatialLuma": 0.8
+   },
+   {
+    "bppFloor": 0.075,
+    "id": "G3_upscale",
+    "sharpLimit": 0.2,
+    "spatialLuma": 2.5
+   }
+  ],
+  "contractBlob": "5c7dbead30007ad7b475925baa70200a2af3eb7a",
+  "mapBlob": "9d1b8ab2b68ba9b6e536007d706ed87175e93cd4",
+  "version": "1.0.1"
+ },
+ "profiles": [
+  {
+   "denoiseMilli": 300,
+   "detailMilli": 180,
+   "grainClass": "G2_heavy",
+   "id": "P0"
+  },
+  {
+   "denoiseMilli": 310,
+   "detailMilli": 185,
+   "grainClass": "G1_light",
+   "id": "P0.5"
+  },
+  {
+   "denoiseMilli": 320,
+   "detailMilli": 190,
+   "grainClass": "G3_upscale",
+   "id": "P1"
+  },
+  {
+   "denoiseMilli": 330,
+   "detailMilli": 195,
+   "grainClass": "G3_upscale",
+   "id": "P1.5"
+  },
+  {
+   "denoiseMilli": 340,
+   "detailMilli": 200,
+   "grainClass": "G2_heavy",
+   "id": "P2"
+  },
+  {
+   "denoiseMilli": 350,
+   "detailMilli": 205,
+   "grainClass": "G1_light",
+   "id": "P2.5"
+  },
+  {
+   "denoiseMilli": 360,
+   "detailMilli": 210,
+   "grainClass": "G1_light",
+   "id": "P3"
+  },
+  {
+   "denoiseMilli": 370,
+   "detailMilli": 215,
+   "grainClass": "G1_light",
+   "id": "P3.5"
+  },
+  {
+   "denoiseMilli": 380,
+   "detailMilli": 220,
+   "grainClass": "G3_upscale",
+   "id": "P4"
+  },
+  {
+   "denoiseMilli": 390,
+   "detailMilli": 225,
+   "grainClass": "G3_upscale",
+   "id": "P4.5"
+  },
+  {
+   "denoiseMilli": 400,
+   "detailMilli": 230,
+   "grainClass": "G3_upscale",
+   "id": "P5"
+  },
+  {
+   "denoiseMilli": 410,
+   "detailMilli": 235,
+   "grainClass": "G3_upscale",
+   "id": "P5.5"
+  }
+ ],
+ "schema": "cristal.contours/1"
+}

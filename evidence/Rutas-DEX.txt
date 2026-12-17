@@ -1,0 +1,422 @@
+
+classes4/com/hfrc/ottnavigator/lab/LabIdentity.smali
+365 valid   .method static valid(Lcom/hfrc/ottnavigator/lab/Anatomy;Lorg/json/JSONObject;[B[B[B)Z
+366 valid   .registers 10
+367 valid   .param p0, "a"    # Lcom/hfrc/ottnavigator/lab/Anatomy;
+368 valid   .param p1, "id"    # Lorg/json/JSONObject;
+369 valid   .param p2, "lab"    # [B
+370 valid   .param p3, "lut"    # [B
+371 valid   .param p4, "contours"    # [B
+374 valid   if-eqz p0, :cond_ae
+376 valid   if-eqz p1, :cond_ae
+378 valid   iget-wide v0, p0, Lcom/hfrc/ottnavigator/lab/Anatomy;->versionCode:J
+380 valid   const-wide/32 v2, 0x1619b
+382 valid   cmp-long v0, v0, v2
+384 valid   if-nez v0, :cond_ae
+386 valid   iget-object v0, p0, Lcom/hfrc/ottnavigator/lab/Anatomy;->packageName:Ljava/lang/String;
+388 valid   const-string v1, "com.hfrc.ottnavigator.cristal923"
+390 valid   invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+392 valid   move-result v0
+394 valid   if-eqz v0, :cond_ae
+396 valid   iget-object v0, p0, Lcom/hfrc/ottnavigator/lab/Anatomy;->apkSha256:Ljava/lang/String;
+399 valid   const-string v2, "[0-9a-f]{64}"
+401 valid   invoke-virtual {v0, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+403 valid   move-result v0
+405 valid   if-eqz v0, :cond_ae
+407 valid   iget-object v0, p0, Lcom/hfrc/ottnavigator/lab/Anatomy;->apkSha256:Ljava/lang/String;
+409 valid   const-string v3, "66bcc14c6212ee8fca628e44c932f9843c2e1c14c69d02519105c8a00d2e82b6"
+411 valid   invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+413 valid   move-result v0
+415 valid   if-nez v0, :cond_ae
+417 valid   iget-object v0, p0, Lcom/hfrc/ottnavigator/lab/Anatomy;->payloadSha256:Ljava/lang/String;
+420 valid   invoke-virtual {v0, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+422 valid   move-result v0
+424 valid   if-eqz v0, :cond_ae
+426 valid   iget-object v0, p0, Lcom/hfrc/ottnavigator/lab/Anatomy;->payloadSha256:Ljava/lang/String;
+428 valid   const-string v4, "payload_sha256"
+430 valid   invoke-virtual {p1, v4}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+432 valid   move-result-object v4
+434 valid   invoke-virtual {v0, v4}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+436 valid   move-result v0
+438 valid   if-eqz v0, :cond_ae
+441 valid   const v0, 0x1619b
+443 valid   invoke-static {v0}, Ljava/lang/Integer;->valueOf(I)Ljava/lang/Integer;
+445 valid   move-result-object v0
+447 valid   const-string v4, "version_code"
+449 valid   invoke-virtual {p1, v4}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+451 valid   move-result-object v4
+453 valid   invoke-virtual {v0, v4}, Ljava/lang/Integer;->equals(Ljava/lang/Object;)Z
+455 valid   move-result v0
+457 valid   if-eqz v0, :cond_ae
+459 valid   const-string v0, "package"
+461 valid   invoke-virtual {p1, v0}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+463 valid   move-result-object v0
+465 valid   invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+467 valid   move-result v0
+469 valid   if-eqz v0, :cond_ae
+472 valid   const-string v0, "1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2"
+474 valid   invoke-virtual {v0, v2}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
+476 valid   move-result v1
+478 valid   if-eqz v1, :cond_ae
+480 valid   iget-object v1, p0, Lcom/hfrc/ottnavigator/lab/Anatomy;->signerSha256:Ljava/lang/String;
+482 valid   invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+484 valid   move-result v1
+486 valid   if-eqz v1, :cond_ae
+488 valid   const-string v1, "certificate_sha256"
+490 valid   invoke-virtual {p1, v1}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+492 valid   move-result-object v1
+494 valid   invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+496 valid   move-result v0
+498 valid   if-eqz v0, :cond_ae
+501 valid   const-string v0, "base_sha256"
+503 valid   invoke-virtual {p1, v0}, Lorg/json/JSONObject;->opt(Ljava/lang/String;)Ljava/lang/Object;
+505 valid   move-result-object v0
+507 valid   invoke-virtual {v3, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+509 valid   move-result v0
+511 valid   if-eqz v0, :cond_ae
+513 valid   const-string v0, "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87"
+515 valid   invoke-static {p2}, Lcom/hfrc/ottnavigator/lab/AnatomySelfScan;->sha256Hex([B)Ljava/lang/String;
+517 valid   move-result-object v1
+519 valid   invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+521 valid   move-result v0
+523 valid   if-eqz v0, :cond_ae
+526 valid   invoke-static {p3}, Lcom/hfrc/ottnavigator/lab/AnatomySelfScan;->sha256Hex([B)Ljava/lang/String;
+528 valid   move-result-object v0
+530 valid   const-string v1, "81363a377e86193c02f66bda2fecd9375af442b6e5f65db7a587ca02091e8f17"
+532 valid   invoke-virtual {v1, v0}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+534 valid   move-result v0
+536 valid   if-eqz v0, :cond_ae
+538 valid   const-string v0, "6599d9504ee9d2182e5008e3f764f03b463d41506c8e001068979edc2af043d8"
+540 valid   invoke-static {p4}, Lcom/hfrc/ottnavigator/lab/AnatomySelfScan;->sha256Hex([B)Ljava/lang/String;
+542 valid   move-result-object v1
+544 valid   invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+546 valid   move-result v0
+548 valid   if-eqz v0, :cond_ae
+550 valid   const/4 v0, 0x1
+552 valid   goto :goto_af
+554 valid   :cond_ae
+555 valid   const/4 v0, 0x0
+558 valid   :goto_af
+559 valid   return v0
+
+classes4/com/hfrc/ottnavigator/uhdextreme/playback/LabStore.smali
+122 $r8$lambda$A-v9VburC1mH532Apc_6oR1Stpw   invoke-static {}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->start$lambda$4()V
+130 $r8$lambda$AAYDJ6RTIhA-k_2bU7VpHOBaSOs   invoke-static {}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->refresh4$lambda$1()V
+138 $r8$lambda$jBbtVdpQ-fqcf8_B-1Rq-eQEsfE   invoke-static {p0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->worker$lambda$0(Ljava/lang/Runnable;)Ljava/lang/Thread;
+150 <clinit>   invoke-direct {v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;-><init>()V
+152 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+163 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->worker:Ljava/util/concurrent/ExecutorService;
+168 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+173 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->current:Ljava/lang/String;
+178 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+183 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+188 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+192 <clinit>   sput v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->$stable:I
+246 bundled   sget-object v3, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+266 bundled   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+355 encrypted   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+368 encrypted   invoke-direct {p0, p1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->file(Ljava/lang/String;)Ljava/io/File;
+372 encrypted   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->master:Landroidx/security/crypto/MasterKey;
+411 file   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+459 refresh4$lambda$1   sget-boolean v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+463 refresh4$lambda$1   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+473 refresh4$lambda$1   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;
+475 refresh4$lambda$1   invoke-virtual {v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->active()Z
+507 refresh4$lambda$1   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+518 refresh4$lambda$1   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;
+520 refresh4$lambda$1   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+531 refresh4$lambda$1   invoke-virtual {v0, v1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->read(Landroid/content/Context;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+535 refresh4$lambda$1   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+540 refresh4$lambda$1   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+551 refresh4$lambda$1   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+556 refresh4$lambda$1   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+570 refresh4$lambda$1   sput-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+599 start$lambda$4   sget-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+625 start$lambda$4   sput-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->master:Landroidx/security/crypto/MasterKey;
+628 start$lambda$4   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+639 start$lambda$4   sget-object v6, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->master:Landroidx/security/crypto/MasterKey;
+667 start$lambda$4   sput-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->prefs:Landroid/content/SharedPreferences;
+672 start$lambda$4   sget-object v6, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+680 start$lambda$4   sget-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+699 start$lambda$4   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+711 start$lambda$4   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+727 start$lambda$4   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+729 start$lambda$4   invoke-direct {v0, v5}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->bundled(Ljava/lang/String;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+737 start$lambda$4   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+739 start$lambda$4   invoke-direct {v0, v5}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->encrypted(Ljava/lang/String;)Landroidx/security/crypto/EncryptedFile;
+780 start$lambda$4   invoke-virtual {v8, v9}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+795 start$lambda$4   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+798 start$lambda$4   sput-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+844 start$lambda$4   sget-boolean v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+859 start$lambda$4   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+861 start$lambda$4   invoke-direct {v4, v5}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->bundled(Ljava/lang/String;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+866 start$lambda$4   sput-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+869 start$lambda$4   sget-boolean v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+876 start$lambda$4   sput-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+885 start$lambda$4   sput-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+892 start$lambda$4   sput-boolean v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->initialized:Z
+895 start$lambda$4   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+911 start$lambda$4   sput-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+914 start$lambda$4   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+916 start$lambda$4   invoke-virtual {v1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->refresh4()V
+921 start$lambda$4   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+926 start$lambda$4   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+960 start$lambda$4   sput-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+1168 choose   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;
+1170 choose   sget-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+1181 choose   invoke-virtual {v4, v5}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->read(Landroid/content/Context;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1188 choose   invoke-direct {p0, v3}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->bundled(Ljava/lang/String;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1193 choose   sput-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1196 choose   sput-object v3, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+1209 choose   sput-object v2, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+1214 choose   sget-object v2, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->prefs:Landroid/content/SharedPreferences;
+1226 choose   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+1244 choose   sput-object p2, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+1252 choose   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1266 choose   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+1290 choose   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+1314 getCurrent   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->current:Ljava/lang/String;
+1323 getForcedProfile   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+1332 getHasToma   sget-boolean v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+1341 getNative4   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+1350 getNotice   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+1359 getPolicy   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1368 getPrefs   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->prefs:Landroid/content/SharedPreferences;
+1377 getWorker   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->worker:Ljava/util/concurrent/ExecutorService;
+1393 importProfile   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->prefs:Landroid/content/SharedPreferences;
+1526 importProfile   sget-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+1541 importProfile   invoke-direct {p0, v6}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->file(Ljava/lang/String;)Ljava/io/File;
+1553 importProfile   invoke-direct {p0, v6}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->file(Ljava/lang/String;)Ljava/io/File;
+1575 importProfile   invoke-direct {p0, v6}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->encrypted(Ljava/lang/String;)Landroidx/security/crypto/EncryptedFile;
+1607 importProfile   invoke-direct {p0, v6}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->encrypted(Ljava/lang/String;)Landroidx/security/crypto/EncryptedFile;
+1668 importProfile   invoke-virtual {v0, v2}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1672 importProfile   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1675 importProfile   sput-object v6, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+1680 importProfile   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->native4:Ljava/lang/String;
+1685 importProfile   sget-object v3, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+1726 importProfile   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+1876 importProfile   sget-boolean v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+1891 importProfile   invoke-direct {p0, v5}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->bundled(Ljava/lang/String;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1896 importProfile   sput-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+1899 importProfile   sget-boolean v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+1906 importProfile   sput-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+1913 importProfile   sget-object v5, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+1924 importProfile   sget-object v4, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->forcedProfile:Ljava/lang/String;
+1976 importProfile   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+1981 importProfile   sget-object v3, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+2030 refresh4   sget-boolean v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->initialized:Z
+2038 refresh4   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->worker:Ljava/util/concurrent/ExecutorService;
+2059 setCurrent   sput-object p1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->current:Ljava/lang/String;
+2073 setNotice   sput-object p1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+2091 start   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+2096 start   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+2114 start   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+2126 start   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->context:Landroid/content/Context;
+2165 start   sput-boolean v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+2168 start   sget-boolean v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->hasToma:Z
+2174 start   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+2178 start   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+2193 start   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->source:Ljava/lang/String;
+2196 start   invoke-direct {p0, v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->bundled(Ljava/lang/String;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+2200 start   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->policy:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+2209 start   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->notice:Ljava/lang/String;
+2212 start   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->worker:Ljava/util/concurrent/ExecutorService;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/playback/Lectura4.smali
+68 $r8$lambda$ayPV4Fb-q8cS3IpJzp40e0pJJ2o   invoke-static {p0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->canonical$lambda$0(B)Ljava/lang/CharSequence;
+80 <clinit>   invoke-direct {v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;-><init>()V
+82 <clinit>   sput-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;
+134 active   .method public final active()Z
+135 active   .registers 4
+138 active   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;
+140 active   invoke-virtual {v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->getActive()Lcom/hfrc/ottnavigator/uhdextreme/playback/UhdReceiptProfile;
+142 active   move-result-object v0
+144 active   if-eqz v0, :cond_d
+146 active   invoke-virtual {v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/UhdReceiptProfile;->getSha()Ljava/lang/String;
+148 active   move-result-object v0
+150 active   goto :goto_e
+152 active   :cond_d
+153 active   const/4 v0, 0x0
+155 active   :goto_e
+156 active   const-string v1, "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87"
+158 active   invoke-static {v0, v1}, Lkotlin/jvm/internal/Intrinsics;->areEqual(Ljava/lang/Object;Ljava/lang/Object;)Z
+160 active   move-result v0
+162 active   const/4 v1, 0x0
+164 active   if-eqz v0, :cond_28
+166 active   invoke-static {}, Lcom/hfrc/ottnavigator/lab/Arranque;->current()Lcom/hfrc/ottnavigator/lab/LabBoot$Resolved;
+168 active   move-result-object v0
+170 active   const/4 v2, 0x1
+172 active   if-eqz v0, :cond_24
+174 active   iget-boolean v0, v0, Lcom/hfrc/ottnavigator/lab/LabBoot$Resolved;->labActive:Z
+176 active   if-ne v0, v2, :cond_24
+178 active   move v0, v2
+180 active   goto :goto_25
+182 active   :cond_24
+183 active   move v0, v1
+185 active   :goto_25
+186 active   if-eqz v0, :cond_28
+188 active   move v1, v2
+190 active   :cond_28
+191 active   return v1
+436 parse   invoke-virtual {p0, p1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->canonical([B)[B
+494 read   .method public final read(Landroid/content/Context;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+495 read   .registers 7
+496 read   .param p1, "context"    # Landroid/content/Context;
+498 read   const-string v0, "context"
+500 read   invoke-static {p1, v0}, Lkotlin/jvm/internal/Intrinsics;->checkNotNullParameter(Ljava/lang/Object;Ljava/lang/String;)V
+503 read   invoke-static {}, Lcom/hfrc/ottnavigator/lab/Arranque;->current()Lcom/hfrc/ottnavigator/lab/LabBoot$Resolved;
+505 read   move-result-object v0
+507 read   const/4 v1, 0x0
+509 read   if-eqz v0, :cond_12
+511 read   iget-boolean v0, v0, Lcom/hfrc/ottnavigator/lab/LabBoot$Resolved;->labActive:Z
+513 read   const/4 v2, 0x1
+515 read   if-ne v0, v2, :cond_12
+517 read   move v1, v2
+519 read   :cond_12
+520 read   if-eqz v1, :cond_41
+523 read   sget-object v0, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;
+525 read   invoke-virtual {p1}, Landroid/content/Context;->getAssets()Landroid/content/res/AssetManager;
+527 read   move-result-object v1
+529 read   const-string v2, "lab_bulletproof/lab-4.json"
+531 read   invoke-virtual {v1, v2}, Landroid/content/res/AssetManager;->open(Ljava/lang/String;)Ljava/io/InputStream;
+533 read   move-result-object v1
+535 read   check-cast v1, Ljava/io/Closeable;
+537 read   :try_start_22
+538 read   move-object v2, v1
+540 read   check-cast v2, Ljava/io/InputStream;
+543 read   .local v2, "it\\1":Ljava/io/InputStream;
+544 read   const/4 v3, 0x0
+547 read   .local v3, "$i$a$-use-Lectura4$read$1\\1\\28\\0":I
+548 read   invoke-static {v2}, Lkotlin/jvm/internal/Intrinsics;->checkNotNull(Ljava/lang/Object;)V
+550 read   invoke-static {v2}, Lkotlin/io/ByteStreamsKt;->readBytes(Ljava/io/InputStream;)[B
+552 read   move-result-object v4
+553 read   :try_end_2d
+554 read   .catchall {:try_start_22 .. :try_end_2d} :catchall_3a
+556 read   .end local v2    # "it\\1":Ljava/io/InputStream;
+557 read   .end local v3    # "$i$a$-use-Lectura4$read$1\\1\\28\\0":I
+558 read   const/4 v2, 0x0
+560 read   invoke-static {v1, v2}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+562 read   invoke-virtual {p0, v4}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->parse([B)Lkotlin/Pair;
+564 read   move-result-object v1
+566 read   invoke-virtual {v0, v1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+568 read   move-result-object v0
+570 read   return-object v0
+572 read   :catchall_3a
+573 read   move-exception v0
+575 read   .end local p1    # "context":Landroid/content/Context;
+576 read   :try_start_3b
+577 read   throw v0
+578 read   :try_end_3c
+579 read   .catchall {:try_start_3b .. :try_end_3c} :catchall_3c
+581 read   .restart local p1    # "context":Landroid/content/Context;
+582 read   :catchall_3c
+583 read   move-exception v2
+585 read   invoke-static {v1, v0}, Lkotlin/io/CloseableKt;->closeFinally(Ljava/io/Closeable;Ljava/lang/Throwable;)V
+587 read   throw v2
+590 read   :cond_41
+591 read   new-instance v0, Ljava/lang/IllegalStateException;
+593 read   const-string v1, "Check failed."
+595 read   invoke-direct {v0, v1}, Ljava/lang/IllegalStateException;-><init>(Ljava/lang/String;)V
+597 read   throw v0
+
+classes4/com/hfrc/ottnavigator/lab/Arranque.smali
+205 scan   invoke-static {v0, v2, v3, v4, v5}, Lcom/hfrc/ottnavigator/lab/LabBoot;->signed(Lcom/hfrc/ottnavigator/lab/Anatomy;[B[B[B[B)Lcom/hfrc/ottnavigator/lab/LabBoot$Resolved;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/playback/TomaDna.smali
+2822 bundled   invoke-virtual {p0, p1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+2894 changed   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+2896 changed   invoke-virtual {v1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->getCurrent()Ljava/lang/String;
+3462 classic   invoke-virtual {v1, v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+3490 fallback   invoke-virtual {p0, v0}, Lcom/hfrc/ottnavigator/uhdextreme/playback/TomaDna;->apply(Lkotlin/Pair;)Lcom/hfrc/ottnavigator/uhdextreme/playback/LabPolicy;
+
+classes4/com/hfrc/ottnavigator/lab/LabBoot.smali
+134 boot   invoke-static {p1, p2, v1}, Lcom/hfrc/ottnavigator/lab/LabBulletproof;->load(Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lcom/hfrc/ottnavigator/lab/LabBulletproof$Loaded;
+848 signed   invoke-static {p0, v0, p1, p2, p3}, Lcom/hfrc/ottnavigator/lab/LabIdentity;->valid(Lcom/hfrc/ottnavigator/lab/Anatomy;Lorg/json/JSONObject;[B[B[B)Z
+908 signed   invoke-static {v2, v3, v4}, Lcom/hfrc/ottnavigator/lab/LabBulletproof;->load(Ljava/io/InputStream;Ljava/io/InputStream;Ljava/lang/String;)Lcom/hfrc/ottnavigator/lab/LabBulletproof$Loaded;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/ingest/IngestController.smali
+375 <init>   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+382 <init>   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+389 <init>   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+396 <init>   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+815 connect$lambda$5   invoke-virtual {v11}, Lcom/hfrc/ottnavigator/uhdextreme/ingest/CatalogSnapshot;->getStreams()Ljava/util/List;
+1398 connect$lambda$5$present$lambda$1   invoke-virtual/range {p4 .. p4}, Lcom/hfrc/ottnavigator/uhdextreme/ingest/CatalogSnapshot;->getStreams()Ljava/util/List;
+1545 connect$lambda$5$present$lambda$1   invoke-virtual/range {p4 .. p4}, Lcom/hfrc/ottnavigator/uhdextreme/ingest/CatalogSnapshot;->getStreams()Ljava/util/List;
+2022 loadEpg$lambda$13$lambda$12   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+2271 resetDelivery   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+2915 connect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+2937 connect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+2942 connect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+2954 connect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3119 disconnect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3126 disconnect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3139 disconnect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3152 disconnect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3157 disconnect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3169 disconnect   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3515 forget   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3522 forget   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+3535 forget   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+4044 loadEpg   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+4057 loadEpg   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+4844 selectCategory   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+4861 selectCategory   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+4866 selectCategory   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/playback/Flujo.smali
+263 <clinit>   invoke-direct {v2}, Lcom/hfrc/ottnavigator/lab/AudioSync;-><init>()V
+293 <clinit>   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+464 apply   sget-object v12, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;
+466 apply   invoke-virtual {v12}, Lcom/hfrc/ottnavigator/uhdextreme/playback/Lectura4;->active()Z
+1304 finish   invoke-virtual {v4}, Lcom/hfrc/ottnavigator/lab/AudioSync;->reset()V
+1894 preferCodecs   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+2109 prepare$lambda$0   invoke-static {}, Lkotlin/collections/CollectionsKt;->emptyList()Ljava/util/List;
+2130 prepare$lambda$0   sget-object v1, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+2132 prepare$lambda$0   invoke-virtual {v1}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->refresh4()V
+2733 seal   sget-object v3, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->INSTANCE:Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;
+2735 seal   invoke-virtual {v3}, Lcom/hfrc/ottnavigator/uhdextreme/playback/LabStore;->getWorker()Ljava/util/concurrent/ExecutorService;
+3718 tick$app_baseDebug   invoke-virtual {v0}, Lcom/hfrc/ottnavigator/lab/AudioSync;->reset()V
+4657 tick$app_baseDebug   invoke-virtual {v5, v3}, Lcom/hfrc/ottnavigator/lab/AudioSync;->unavailable(Lorg/json/JSONObject;)Lorg/json/JSONObject;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/net/XmltvParser.smali
+329 trySetFeature   .method private final trySetFeature(Ljavax/xml/parsers/DocumentBuilderFactory;Ljava/lang/String;Z)V
+331 trySetFeature   .param p1, "factory"    # Ljavax/xml/parsers/DocumentBuilderFactory;
+340 trySetFeature   invoke-virtual {p1, p2, p3}, Ljavax/xml/parsers/DocumentBuilderFactory;->setFeature(Ljava/lang/String;Z)V
+381 parse   invoke-static {}, Ljavax/xml/parsers/DocumentBuilderFactory;->newInstance()Ljavax/xml/parsers/DocumentBuilderFactory;
+386 parse   .local v3, "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+389 parse   invoke-virtual {v3, v0}, Ljavax/xml/parsers/DocumentBuilderFactory;->setNamespaceAware(Z)V
+392 parse   invoke-virtual {v3, v0}, Ljavax/xml/parsers/DocumentBuilderFactory;->setExpandEntityReferences(Z)V
+401 parse   invoke-direct {v1, v3, v4, v5}, Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvParser;->trySetFeature(Ljavax/xml/parsers/DocumentBuilderFactory;Ljava/lang/String;Z)V
+406 parse   invoke-direct {v1, v3, v4, v0}, Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvParser;->trySetFeature(Ljavax/xml/parsers/DocumentBuilderFactory;Ljava/lang/String;Z)V
+411 parse   invoke-direct {v1, v3, v4, v0}, Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvParser;->trySetFeature(Ljavax/xml/parsers/DocumentBuilderFactory;Ljava/lang/String;Z)V
+416 parse   invoke-direct {v1, v3, v4, v0}, Lcom/hfrc/ottnavigator/uhdextreme/net/XmltvParser;->trySetFeature(Ljavax/xml/parsers/DocumentBuilderFactory;Ljava/lang/String;Z)V
+423 parse   invoke-virtual {v3}, Ljavax/xml/parsers/DocumentBuilderFactory;->newDocumentBuilder()Ljavax/xml/parsers/DocumentBuilder;
+683 parse   .end local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+684 parse   .local v18, "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+714 parse   .end local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+715 parse   .restart local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+721 parse   .end local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+722 parse   .restart local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+758 parse   .end local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+759 parse   .restart local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+764 parse   .end local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+766 parse   .restart local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1040 parse   .end local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1041 parse   .local v3, "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1045 parse   .end local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1046 parse   .restart local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1085 parse   .end local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1086 parse   .restart local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1106 parse   .end local v3    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1108 parse   .restart local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+1152 parse   .end local v18    # "factory":Ljavax/xml/parsers/DocumentBuilderFactory;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/net/XtreamClient.smali
+1175 shortEpg$default   invoke-virtual {p0, p1, p2}, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamClient;->shortEpg(II)Lcom/hfrc/ottnavigator/uhdextreme/net/EpgList;
+2149 xmltv   invoke-virtual {v1, v2, v3, v4}, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamUrls;->xmltvUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+2184 xmltvUrl   invoke-virtual {v0, v1, v2, v3}, Lcom/hfrc/ottnavigator/uhdextreme/net/XtreamUrls;->xmltvUrl(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;
+
+classes4/com/hfrc/ottnavigator/uhdextreme/net/XtreamUrls.smali
+
+classes5/com/hfrc/ottnavigator/uhdextreme/playback/RefreshHost.smali
+670 tick   invoke-virtual {v0}, Landroid/view/Display;->getMode()Landroid/view/Display$Mode;

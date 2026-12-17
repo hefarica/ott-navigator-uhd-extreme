@@ -1,0 +1,23 @@
+[
+ "Ajustes924.kt",
+ "CaptionRenderer924.kt",
+ "CaptionTiming924.kt",
+ "ChannelNavigation.kt",
+ "ChannelNavigator.kt",
+ "Confirmar924.kt",
+ "CrystalCatalog.kt",
+ "CrystalTv.kt",
+ "EpgRepository.kt",
+ "EventosFlujo.kt",
+ "Flujo.kt",
+ "GuideDb.kt",
+ "GuideLogic.kt",
+ "IngestController.kt",
+ "LabActivity.kt",
+ "MatchCadence.kt",
+ "Motores924.kt",
+ "OriginalHome.kt",
+ "Plazo924.kt",
+ "SettingsStore.kt",
+ "UhdApp.kt"
+]

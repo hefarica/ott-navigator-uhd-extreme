@@ -1,0 +1,19 @@
+Prueba estática de F5 y F6. No ejecuta Android ni sustituye los casos JUnit.
+OK f5 · segunda ejecución idéntica byte por byte
+OK f6 · segunda ejecución idéntica byte por byte
+OK Inventario real de 39 ID únicos, 38 traducidos y grabación excluida
+OK Grabación oculta, lista cerrada de controles y pestaña heredada inactiva
+OK Cuatro controles con consumidor. Las otras 34 filas llevan motivo
+OK buffer_seconds · referencia en PlaybackController.kt
+OK pip · referencia en AppGraph.kt
+OK auto_frame_rate · referencia en MatchCadence.kt
+OK show_numbers · referencia en CrystalTv.kt
+OK Se integran las capturas de Flujo F2 y se invalida el estado al terminar
+OK Panel de motores y campos de telemetría sin logger propio
+OK Los siete modos de imagen conservan el orden original
+OK Restablecimiento acotado al catálogo SettingsStore
+OK Ambas acciones destructivas pasan por confirmación y cancelación de ciclo de vida
+OK Ventana de deshacer de 10 s sin restaurar secretos
+OK La guía fuera del diseño de TV también enlaza reintento, diagnóstico y ajustes
+OK Nombre original de exportación y ayuda contextual de tres pasos
+Pendiente fuera de esta prueba: compilación, JUnit, mandos del Stick, preferencias físicas y contraste con logcat.

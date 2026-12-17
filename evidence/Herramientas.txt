@@ -1,0 +1,23 @@
+openjdk version "17.0.10" 2024-01-16 LTS
+OpenJDK Runtime Environment Microsoft-8902769 (build 17.0.10+7-LTS)
+OpenJDK 64-Bit Server VM Microsoft-8902769 (build 17.0.10+7-LTS, mixed mode, sharing)
+baksmali 3.0.10 ([origen omitido])
+Copyright (C) 2010 Ben Gruver (JesusFreke@JesusFreke.com)
+BSD license ([origen omitido])
+smali 3.0.10 ([origen omitido])
+Copyright (C) 2010 Ben Gruver (JesusFreke@JesusFreke.com)
+BSD license ([origen omitido])
+Python 3.12.10
+
+Android Build Tools 36.0.0
+smali-3.0.10.jar b54c34f7a1b769b1e637f8a26909c68f399c273f3e5cde3e308e91107c135305
+smali-baksmali-3.0.10.jar 7d6578dfe5c44f1984b64268e91834432b0942d49e08186a501039dd92b58213
+smali-util-3.0.10.jar cc2ef8349765644e4b15371f2c9f77d69b5412a094a38fe5fd992a124b7322fe
+smali-dexlib2-3.0.10.jar 688dee6a46962a4dd1774b64be926534b0b6504bfd5d5c9f89c0f5af284f50c1
+guava-31.1-android.jar 32ac2ed709d96d278b5d2e3e5cea178fa4939939c525fb647532f013308db309
+jcommander-1.85.jar fa7552d2831a2b20778d86851d093edca68fbc0a77f792b6223110e4fae67a70
+jsr305-3.0.2.jar 766ad2a0783f2687962c8ad74ceecc38a28b9f72a2d085ee438b7813e928d0c7
+antlr-3.5.2.jar 5ac36c2acfb0a0f3d37dafe20b5b570f2643e2d000c648d44503c2738be643df
+antlr-runtime-3.5.2.jar ce3fc8ecb10f39e9a3cddcbb2ce350d272d9cd3d0b1e18e6fe73c3b9389c8734
+stringtemplate-3.2.1.jar f66ce72e965e5301cb0f020e54d2ba6ad76feb91b3cbfc30dbbf00c06a6df6d7
+failureaccess-1.0.1.jar a171ee4c734dd2da837e4b16be9df4661afab72a41adaf31eb84dfdaf936ca26

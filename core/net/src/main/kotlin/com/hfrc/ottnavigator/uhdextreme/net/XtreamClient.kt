@@ -125,6 +125,7 @@ class XtreamClient(
     private fun requestJson(url: String): JsonValue = Json.parse(requestText(url))
 
     private fun requestText(url: String): String {
+        val retries = if (TomaNet.enabled) Resource.API.retries else this.retries
         var attempt = 0
         while (true) {
             val response = try {
@@ -158,7 +159,10 @@ class XtreamClient(
     private fun sleepBackoff(attempt: Int) {
         if (retryBackoffMs <= 0L) return
         try {
-            Thread.sleep(retryBackoffMs * attempt)
+            if (TomaNet.enabled) {
+                TomaNet.retry(Resource.API)
+                Thread.sleep(longArrayOf(250,750,1500)[attempt-1])
+            } else Thread.sleep(retryBackoffMs * attempt)
         } catch (e: InterruptedException) {
             Thread.currentThread().interrupt()
             throw IngestException.transport("interrupted while retrying", e)

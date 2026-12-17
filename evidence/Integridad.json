@@ -1,0 +1,16 @@
+{
+  "apk_sha256": "576536624109eadbe2cfd42ab1afa3cedc49a8c2505b077d9c48c686b7cd60cd",
+  "entradas_carga": 260,
+  "payload_verificado": "bc16df8550651650287a4f6e8d11b8990795f61bfe88893fa426660954690eb9",
+  "lab4_sha256": "a1addbaa29df80d0d87bfff7d74034d2f4d9c38bac158e7132cdaddb8b5b3a87",
+  "simulacion_en_memoria": {
+    "cambio": "Solo se sustituye la primera referencia al nombre del archivo 921AP por 923AP. No se escribe en la APK.",
+    "lab4_sha256": "0f11e8a26c24d58ccaca9bc0494c4935decf8e22b7351beac13f33742e6d8fc6",
+    "payload_sha256": "8f9734ab738988b7d3724a49dc2b03f820b53624b6a79cd979d3935dca712e84",
+    "coincide_con_identidad": false
+  },
+  "longitud_ascii": {
+    "lab-3.json": 10,
+    "lab_bulletproof/lab-4.json": 26
+  }
+}

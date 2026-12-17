@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "device": "llvmpipe (LLVM 19.1.7, 256 bits)",
+  "field": false,
+  "relativeCost": [
+    5,
+    5,
+    29,
+    150,
+    5,
+    28,
+    44,
+    0
+  ],
+  "n": 432,
+  "shader": "81884ce51e9493b55d3c29d81d100061b13571ebbca9531ce4cd929c669613be",
+  "rawSha": "736ede99932b635ed19c511379f5f4c91962779262805555a7e8f2f2cdb3487a"
+}

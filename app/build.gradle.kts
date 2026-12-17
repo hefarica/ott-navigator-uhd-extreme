@@ -17,7 +17,21 @@ if (keystorePropertiesFile.isFile) {
     keystorePropertiesFile.inputStream().use { keystoreProperties.load(it) }
 }
 
+// Build the exact same Voraz sources in Gradle and in the offline lab.
+// The old header-only compiler uses JVM binary names for nested classes.
+val materializarVoraz by tasks.registering(Sync::class) {
+    from("../scripts/voraz/src") { include("*.java") }
+    from("../scripts/flujo923") { include("Catalog.java") }
+    into(layout.buildDirectory.dir("generated/voraz923"))
+    filteringCharset = "UTF-8"
+    filter { line: String -> line.replace("DataSource\$Factory","DataSource.Factory")
+        .replace("HlsMediaPlaylist\$SegmentBase","HlsMediaPlaylist.SegmentBase") }
+}
+tasks.named("preBuild").configure { dependsOn(materializarVoraz) }
+
 android {
+    sourceSets.getByName("main").java.srcDir(layout.buildDirectory.dir("generated/voraz923"))
+    sourceSets.getByName("main").java.srcDir("../scripts/qa917/src")
     namespace = "com.hfrc.ottnavigator.uhdextreme"
     compileSdk = 36
     // Pin the installed 36.0.0. AGP 8.9.2 defaults to build-tools 35.0.0 and would install it;
@@ -25,13 +39,13 @@ android {
     buildToolsVersion = "36.0.0"
 
     defaultConfig {
-        applicationId = "com.hfrc.ottnavigator.uhdextreme"
+        applicationId = "com.hfrc.ottnavigator.cristal957"
         // Product floor: API 23. The old 21 floor forced dead branches in
         // EncryptedSharedPreferences and Media3; no target stick/box is below 23.
         minSdk = 23
         targetSdk = 36
-        versionCode = 1
-        versionName = rootProject.version.toString()
+        versionCode = 90511
+        versionName = "9.5.7"
     }
 
     // Real native packaging: the hello-world is a smoke library, not a player engine.
@@ -63,11 +77,11 @@ android {
         }
         create("full") {
             dimension = "modules"
-            versionNameSuffix = "-full"
+            // The complete installation has the exact public version.
         }
     }
 
-    // One APK per ABI, no universal APK (see tools/check_apk_size.ps1 for the size gate).
+    // One universal install plus individual ABI checks (see tools/check_apk_size.ps1 for the size gate).
     // The skeleton has no .so files yet; the split outputs appear once the native modules
     // (:player:mpv, :module:vvc, :module:ll) actually package libraries per ABI.
     splits {
@@ -75,7 +89,7 @@ android {
             isEnable = true
             reset()
             include("arm64-v8a", "armeabi-v7a", "x86_64")
-            isUniversalApk = false
+            isUniversalApk = true
         }
     }
 
@@ -96,12 +110,12 @@ android {
             isMinifyEnabled = false
             isShrinkResources = false
         }
-        // Release: R8 minify + resource shrinking. Signed with `signingConfigs.release` when
+        // Keep the diagnostic names and shader resources on this standalone build. Signed with `signingConfigs.release` when
         // app/port/keystore.properties exists; otherwise the build stays unsigned (AGP names
         // the APK `*-unsigned.apk`) and the device evidence gate uses the debug APKs.
         release {
-            isMinifyEnabled = true
-            isShrinkResources = true
+            isMinifyEnabled = false
+            isShrinkResources = false
             proguardFiles(
                 getDefaultProguardFile("proguard-android-optimize.txt"),
                 "proguard-rules.pro",
@@ -166,18 +180,13 @@ dependencies {
     implementation("androidx.compose.foundation:foundation:1.6.8")
     implementation("androidx.compose.runtime:runtime:1.6.8")
 
-    // LAN TS owns the ExoPlayer; HLS uses the HLS module. G4 keeps the newest Media3 release that
-    // still supports minSdk 21: Media3 1.9.0 raised its minSdk to 23 (checked against the
-    // official release notes and the AAR manifest), so 1.8.1 is the latest compatible stable.
-    // See docs/STATE.md and docs/G4_PLAYBACK_PATH.md for the evidence.
-    implementation("androidx.media3:media3-exoplayer:1.8.1")
-    implementation("androidx.media3:media3-exoplayer-hls:1.8.1")
-    implementation("androidx.media3:media3-ui:1.8.1")
-    implementation("androidx.media3:media3-effect:1.8.1")
-    implementation("androidx.media3:media3-datasource:1.8.1")
+    val media3Version: String by project
+    for (component in listOf("exoplayer", "exoplayer-hls", "exoplayer-dash", "effect", "ui", "datasource")) {
+        implementation("androidx.media3:media3-$component:$media3Version")
+    }
 
-    // Encrypted DeviceProfile store (API 21 compatible manifest in 1.1.0-alpha06).
-    implementation("androidx.security:security-crypto:1.1.0-alpha06")
+    implementation("androidx.security:security-crypto:1.1.0")
+    implementation(files("libs/libvlc-arm64.aar"))
 
     // Local unit tests (JVM) for the pure-Kotlin parts of :app (QoE observer, format mapping).
     testImplementation("junit:junit:4.13.2")

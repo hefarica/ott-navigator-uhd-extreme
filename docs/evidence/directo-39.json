@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-13",
+  "zone": "America/Bogota",
+  "device": "MiTV-AFMU1",
+  "app": "com.hfrc.ottnavigator.uhdextreme",
+  "build": "baseDebug armeabi-v7a",
+  "channel": "TNT Sports Ultimate 4K",
+  "transport": "MPEG_TS",
+  "baseline31": {
+    "cut": "14:01:22.076",
+    "stale": "14:01:32.226",
+    "unexpected407": ["14:01:41.424","14:01:46.086"],
+    "exhausted": "14:01:46.092",
+    "later502": ["14:10:45.034","14:10:48.019","14:10:51.721","14:10:56.399"]
+  },
+  "spontaneous37": {
+    "commit": "c5797690d9558c1712973ab4028d106d499d8d41",
+    "sha256": "F5B38F25440B967AECC7B188DEF773178E3BB624CE6219055EB21856DD354D6C",
+    "cut": "14:17:34.302", "bufferMs": 800,
+    "requests": ["14:17:36.693","14:17:45.124","14:18:24.032","14:18:58.508","14:19:12.471","14:19:27.609","14:19:43.869"],
+    "outcomes": ["STALE","SERVICE","SERVICE","STALE","STALE","STALE","FIRST_FRAME"],
+    "firstFrame": "14:19:52.038", "recoveredMs": 137736,
+    "skippedSamples": 885, "firstDeltaUs": 2560000, "clockReset": false, "activeHttp": 1
+  },
+  "controlled39": {
+    "commit": "8b1a5858aecfd8dd6b2fcc0c7849da1867c79152", "appTree": "45a1918236770ed36f67c315ddf3224ad3a317e0",
+    "file": "OTT-UHD-Cristal-39-Directo-Xiaomi.apk",
+    "bytes": 13596585, "sha256": "5C92EA1EEFD87DB66D468B6AD98BBEC8F9401EC603A250E2B99A77B6B3A6FF97",
+    "installedHashVerified": true, "firstTuneMs": 3606,
+    "fault": "one debug read interrupted, network remained active",
+    "cut": "14:25:21.135", "reserveMs": 21432, "activeHttpAtCut": 0,
+    "warmMs": 1718, "prefixBytes": 60683, "reserveMsAtHandoff": 19808,
+    "firstFrame": "14:25:24.204", "recoveredMs": 3069, "attempts": 1,
+    "skippedSamples": 184, "discardedBytes": 2933446, "firstDeltaUs": 720000, "clockReset": false,
+    "activeHttpAtFirstFrame": 1, "beforeCutDecoderDrops": 24,
+    "sample": {"time": "14:26:15.210", "positionMs": 50813, "source": "3840x2160", "surface": "3840x2160", "codec": "video/hevc", "route": "NATIVE_DIRECT", "frames": 2544, "decoderDrops": 1, "pcm": true, "audioFrames": 2397, "nextBufferMs": 21489},
+    "tests": {"passed":1098,"skipped":26,"failed":0},
+    "visibleGapMs": null, "lipSyncMs": null, "certified": false
+  }
+}

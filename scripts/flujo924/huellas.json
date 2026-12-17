@@ -1,0 +1,10 @@
+{
+ "apk": "576536624109eadbe2cfd42ab1afa3cedc49a8c2505b077d9c48c686b7cd60cd",
+ "assets": {
+  "contours-4.json": "1360431125442e3caa7c04f4ff97e63bb114f68fab4c6ec9d66eaa1a5b079f68",
+  "lab-4.json": "6a9d08dc7e090d8ce8ce2b18730df7e4760a5c18a3aec00500c7797451df4f1f",
+  "lut.bin": "81363a377e86193c02f66bda2fecd9375af442b6e5f65db7a587ca02091e8f17"
+ },
+ "certificate": "1935b44070faa3a59386ebe3c83aeedf5b834d4b0bd4bed0c256439adc08faf2",
+ "profiles": 12
+}
